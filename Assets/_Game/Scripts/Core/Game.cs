@@ -4,6 +4,7 @@ using System.IO;
 using Deadzone.Buildings;
 using Deadzone.Data;
 using Deadzone.Economy;
+using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.SaveSystem;
@@ -30,6 +31,8 @@ namespace Deadzone.Core
         public static HeroManager Heroes { get; private set; }
         public static ItemDatabase ItemDb { get; private set; }
         public static InventoryService Inventory { get; private set; }
+        public static EquipmentDatabase EquipDb { get; private set; }
+        public static EquipmentService Equipment { get; private set; }
         /// <summary>Time source for production and construction. Replace with a server clock for multiplayer.</summary>
         public static IGameClock Clock { get; set; } = new SystemGameClock();
         public static GameState State { get; private set; } = GameState.Booting;
@@ -73,6 +76,8 @@ namespace Deadzone.Core
             Heroes = null;
             ItemDb = null;
             Inventory = null;
+            EquipDb = null;
+            Equipment = null;
             Clock = new SystemGameClock();
             State = GameState.Booting;
             PlayerPower.ClearSources();
@@ -90,6 +95,7 @@ namespace Deadzone.Core
             BuildingDb = BuildingDatabase.Load();
             HeroDb = HeroDatabase.Load();
             ItemDb = ItemDatabase.Load();
+            EquipDb = EquipmentDatabase.Load();
             Application.targetFrameRate = Config.targetFrameRate;
 
             Saves = new SaveService(string.IsNullOrEmpty(SaveDirectoryOverride) ? Path.Combine(Application.persistentDataPath, "saves") : SaveDirectoryOverride) { Clock = Clock };
@@ -101,6 +107,7 @@ namespace Deadzone.Core
             PlayerData.AddStartingBuildings(Player, Config.startingBuildings, Buildings.Now());
             HeroManager.AddStartingHeroes(Player, HeroDb);
             InventoryService.AddStarterItems(Player, ItemDb);
+            EquipmentService.AddStarterEquipment(Player, EquipDb);
 
             // Offline catch-up: finish constructions and credit capped production exactly once, then record the login.
             // The HUD does not exist yet, so the completions are remembered and shown by the HUD when it starts.
@@ -193,6 +200,9 @@ namespace Deadzone.Core
             PlayerPower.Register(Heroes);
             Inventory = new InventoryService(Player, ItemDb, Wallet, Heroes, Upgrades, () => Save(false));
             InventoryService.AddStarterItems(Player, ItemDb);
+            EquipmentService.AddStarterEquipment(Player, EquipDb);
+            Equipment = new EquipmentService(Player, EquipDb, Heroes, Wallet, () => { Buildings.RecalculatePower(); Save(false); });
+            Heroes.Equipment = Equipment;
             Loc.SetLanguage(Player.language);
         }
     }

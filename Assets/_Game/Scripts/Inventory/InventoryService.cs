@@ -137,8 +137,11 @@ namespace Deadzone.Inventory
                 }
                 case ItemEffect.HeroExperience:
                 {
+                    // No waste: only as many books as fully fit. If not even one fits, a single book may overshoot (the last one).
                     long remaining = HeroXpRemaining(targetId);
-                    return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
+                    if (remaining <= 0) return 0;
+                    long whole = remaining / value;
+                    return (int)Math.Min(have, Math.Max(1, whole));
                 }
                 case ItemEffect.ConstructionSpeedup:
                 {
@@ -235,24 +238,25 @@ namespace Deadzone.Inventory
         // ------------------------------------------------------------------ hero XP books ("Train" button)
 
         /// <summary>
-        /// The XP book the hero screen uses: the smallest owned book that fills the missing experience, otherwise the biggest owned book.
-        /// Null when the hero cannot take experience or no book is owned.
+        /// The XP book the hero screen uses, chosen to waste as little experience as possible: the biggest owned book that still fits
+        /// completely into the missing experience; if every book is bigger, the smallest one. Null when the hero cannot take
+        /// experience (max level or full bar) or no book is owned - then no book is ever consumed.
         /// </summary>
         public ItemDefinition GetBestXpBook(string heroId)
         {
             long remaining = HeroXpRemaining(heroId);
             if (remaining <= 0) return null;
 
-            ItemDefinition smallestEnough = null;
-            ItemDefinition biggest = null;
+            ItemDefinition biggestFitting = null;
+            ItemDefinition smallest = null;
             foreach (InventoryItemData stack in data.inventory)
             {
                 ItemDefinition item = database.Get(stack.itemId);
-                if (item == null || item.effect != ItemEffect.HeroExperience || stack.amount <= 0) continue;
-                if (item.effectValue >= remaining && (smallestEnough == null || item.effectValue < smallestEnough.effectValue)) smallestEnough = item;
-                if (biggest == null || item.effectValue > biggest.effectValue) biggest = item;
+                if (item == null || item.effect != ItemEffect.HeroExperience || stack.amount <= 0 || item.effectValue <= 0) continue;
+                if (item.effectValue <= remaining && (biggestFitting == null || item.effectValue > biggestFitting.effectValue)) biggestFitting = item;
+                if (smallest == null || item.effectValue < smallest.effectValue) smallest = item;
             }
-            return smallestEnough != null ? smallestEnough : biggest;
+            return biggestFitting != null ? biggestFitting : smallest;
         }
 
         /// <summary>Total experience of all owned XP books (for the hero screen).</summary>

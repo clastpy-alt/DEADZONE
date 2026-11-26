@@ -1,8 +1,8 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 03.2 (Envanter Sistemi, v0.3.2) TAMAM (yerel commit, push yok) · PHASE 03.3'e kullanıcı komutu olmadan geçilmez
+Aktif faz: PHASE 03.3 (Kahraman Ekipman Sistemi, v0.3.3) TAMAM (yerel commit, push yok) · PHASE 03.4'e kullanıcı komutu olmadan geçilmez
 Son güncelleme: 2026-11-26
 
-Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 0 hata. **EditMode: 185/185, PlayMode: 25/25 geçti (+1 Explicit çalıştırılmadı)** (ölçüldü, Test Runner, 2026-11-26; hiçbir test silinmedi/devre dışı bırakılmadı). Console: 0 hata/0 uyarı.
+Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 0 hata. **EditMode: 208/208, PlayMode: 29/29 geçti (+1 Explicit çalıştırılmadı)** (ölçüldü, Test Runner, 2026-11-26; hiçbir test silinmedi/devre dışı bırakılmadı). Console: 0 hata/0 uyarı.
 
 ## PHASE 02 görevleri
 - COMPLETED      02.00 Cila: bilgi sayfası yerleşimi, toast konumu, kamera yakınlığı, TMP taşma
@@ -54,6 +54,15 @@ Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 
 - COMPLETED      03.24 Testler: InventoryTests (24) + HeroTests/SaveV2 güncellemesi (gevşetme yok) + Phase032PlayModeTests (6)
 - TEST_REQUIRED  Tost mesajları, yer tutucu eşya detayı ve EN dil elle görülmedi; araştırma/eğitim hızlandırma, ekipman, parça, özel eşya sonraki fazlarda
 
+## PHASE 03.3 görevleri
+- COMPLETED      03.30 Ekipman altyapısı: EquipmentDefinition/Database (SO), merkezi EquipmentConfig (seviye 1–50, büyüme, maliyet), EquipmentInstanceData, EquipmentService; 6 yuva, 12 parça (R/SR/SSR/UR); Validate Equipment
+- COMPLETED      03.31 İşlemler: tak/çıkar/değiştir, kaynakla geliştirme (hepsi ya da hiç), istatistik ve güç HeroManager+PlayerPower'a yansır; bir örnek tek kahramanda
+- COMPLETED      03.32 UI: hero detayında 6 yuva, ekipman görünümü (liste, karşılaştırma, Tak/Çıkar/Geliştir); Unity Play'de elle görüldü ve denendi (Viktor, silah)
+- COMPLETED      03.33 Kayıt V5 (v4→v5 geriye uyumlu, SanitizeEquipment, servis onarımı), başlangıç parçaları bir kez
+- COMPLETED      03.34 XP kitabı düzeltmesi: israfsız seçim ve MaxUsable; azami seviyede kitap harcanmaz (testli)
+- COMPLETED      03.35 Testler: EquipmentTests (21), InventoryTests (XP kitabı, +2), SaveV2 sürüm güncellemesi (gevşetme yok), Phase033PlayModeTests (4)
+- TEST_REQUIRED  EN dilde ekipman ekranı elle görülmedi; ikonlar geçici; ekipman kaynağı (ganimet/mağaza) ve savaş etkisi sonraki fazlarda
+
 ## Unity'de elle doğrulananlar (Play, Portrait 1080x1920 Game görünümü)
 Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, güç artar), HQ gereksinimi uyarısı, Bilgi penceresi, İnşaat penceresi, İptal (onay+iade), Hızlandır (onay, 1 Elmas, seviye arttı), Topla (cüzdan arttı), kayıt kalıcılığı.
 
@@ -63,9 +72,9 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - TEST_REQUIRED  EN dil, Yeni Oyun onayı (kullanıcının kaydı silinmesin diye denenmedi), UIGallery
 
 ## Önemli tasarım kararları (tekrar sorgulamadan devam et)
-- Statik oyun verisi = ScriptableObject (GameConfig, BuildingDefinition/Database, HeroDatabase, ItemDatabase), oyuncu verisi = PlayerData (JSON, v4). Kaynaklar yalnız `ResourceWallet` ile değişir.
+- Statik oyun verisi = ScriptableObject (GameConfig, BuildingDefinition/Database, HeroDatabase, ItemDatabase, EquipmentDatabase/EquipmentConfig), oyuncu verisi = PlayerData (JSON, v5). Kaynaklar yalnız `ResourceWallet` ile değişir.
 - Zaman tek kaynaktan: `IGameClock` (UTC saniye); `BuildingManager.Now()` geri gitmez.
-- Servisler `Game` statik tutucusunda: Config, Saves, Player, Wallet, BuildingDb, Buildings, Upgrades, HeroDb, Heroes, ItemDb, Inventory, Clock. Tek GameManager yok.
+- Servisler `Game` statik tutucusunda: Config, Saves, Player, Wallet, BuildingDb, Buildings, Upgrades, HeroDb, Heroes, ItemDb, Inventory, EquipDb, Equipment, Clock. Tek GameManager yok.
 - Hangi HUD butonunun çalıştığı tek yerde: `FeatureRouter.IsAvailable` (HudFeature.cs).
 - Sahneler/prefablar/SO'lar Editor araçlarıyla üretilir; var olan üzerine yazılmaz. Eski sahneler `Setup Phase 02` ile yamalanır (info paneli layoutVersion).
 - Placeholder geometri/ikon adlarında `_PH` / `[PLACEHOLDER]`.

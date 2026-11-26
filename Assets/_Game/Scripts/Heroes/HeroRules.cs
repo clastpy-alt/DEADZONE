@@ -54,6 +54,14 @@ namespace Deadzone.Heroes
             };
         }
 
+        public static HeroStats Add(HeroStats a, HeroStats b) => new HeroStats
+        {
+            attack = a.attack + b.attack,
+            defense = a.defense + b.defense,
+            health = a.health + b.health,
+            leadership = a.leadership + b.leadership
+        };
+
         public static long PowerOf(HeroStats stats)
         {
             double power = (stats.attack * 2.0 + stats.defense * 1.5 + stats.health / 5.0 + stats.leadership * 3.0) / 4.0;

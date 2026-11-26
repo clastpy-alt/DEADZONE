@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using Deadzone.Buildings;
 using Deadzone.Data;
+using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
 
@@ -42,6 +43,10 @@ namespace Deadzone.SaveSystem
         /// <summary>PHASE 03.2: item stacks and the one-time flag for the starting test items.</summary>
         public List<InventoryItemData> inventory = new List<InventoryItemData>();
         public bool starterItemsReceived;
+
+        // ---- Save version 5 (PHASE 03.3)
+        public List<EquipmentInstanceData> equipment = new List<EquipmentInstanceData>();
+        public bool starterEquipmentReceived;
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 

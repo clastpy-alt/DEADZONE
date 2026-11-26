@@ -1,0 +1,277 @@
+using System;
+using System.Collections.Generic;
+using Deadzone.Core;
+using Deadzone.Data;
+using Deadzone.Economy;
+using Deadzone.Heroes;
+using Deadzone.SaveSystem;
+
+namespace Deadzone.Equipment
+{
+    /// <summary>
+    /// Owns the player's equipment: granting, equipping, unequipping, swapping and the paid upgrade. Every action validates first and
+    /// changes state only afterwards; the upgrade charges with ResourceWallet.TrySpendAll (all-or-nothing). The wearer is stored on
+    /// the piece itself, so one piece can never be worn by two heroes, and a failed or repeated call never loses or duplicates
+    /// pieces or resources.
+    /// </summary>
+    public sealed class EquipmentService : IHeroEquipmentBonus
+    {
+        private readonly PlayerData data;
+        private readonly EquipmentDatabase database;
+        private readonly HeroManager heroes;
+        private readonly ResourceWallet wallet;
+        private readonly Action onChanged;
+        private bool busy;
+
+        /// <param name="onChanged">Called after a successful change (the game recalculates power and saves).</param>
+        public EquipmentService(PlayerData data, EquipmentDatabase database, HeroManager heroes, ResourceWallet wallet, Action onChanged)
+        {
+            this.data = data;
+            this.database = database;
+            this.heroes = heroes;
+            this.wallet = wallet;
+            this.onChanged = onChanged;
+            if (this.data.equipment == null) this.data.equipment = new List<EquipmentInstanceData>();
+            Repair();
+        }
+
+        public IReadOnlyList<EquipmentInstanceData> Owned => data.equipment;
+        public EquipmentDatabase Database => database;
+        public EquipmentConfig Config => database.Config;
+        public int MaxLevel => Config.MaxLevel;
+
+        public EquipmentInstanceData Get(string instanceId) => string.IsNullOrEmpty(instanceId) ? null : data.equipment.Find(e => e.instanceId == instanceId);
+        public EquipmentDefinition GetDefinition(EquipmentInstanceData piece) => piece == null ? null : database.Get(piece.definitionId);
+
+        /// <summary>Repairs impossible saved states: one piece per hero slot (extra pieces go back to the bag), no pieces for missing heroes.</summary>
+        private void Repair()
+        {
+            var taken = new HashSet<string>();
+            foreach (EquipmentInstanceData piece in data.equipment)
+            {
+                if (!piece.IsEquipped) { piece.equippedHeroId = null; continue; }
+                EquipmentDefinition definition = database.Get(piece.definitionId);
+                if (definition == null || heroes.Get(piece.equippedHeroId) == null) { piece.equippedHeroId = null; continue; }
+                if (!taken.Add(piece.equippedHeroId + "|" + (int)definition.slot)) piece.equippedHeroId = null;
+            }
+        }
+
+        // ------------------------------------------------------------------ granting
+
+        /// <summary>
+        /// Gives one of every defined piece exactly once per save (flag stored in the save) so the system can be tried before loot
+        /// exists. A missing or empty database does not use up the grant. Returns the number of pieces given.
+        /// </summary>
+        public static int AddStarterEquipment(PlayerData data, EquipmentDatabase database)
+        {
+            if (data.equipment == null) data.equipment = new List<EquipmentInstanceData>();
+            if (data.starterEquipmentReceived) return 0;
+            if (database == null || database.definitions.Count == 0) return 0;
+
+            int given = 0;
+            foreach (EquipmentDefinition definition in database.definitions)
+            {
+                if (definition == null || string.IsNullOrEmpty(definition.equipmentId)) continue;
+                data.equipment.Add(NewPiece(definition.equipmentId));
+                given++;
+            }
+            data.starterEquipmentReceived = true;
+            return given;
+        }
+
+        private static EquipmentInstanceData NewPiece(string definitionId) =>
+            new EquipmentInstanceData { instanceId = Guid.NewGuid().ToString("N"), definitionId = definitionId, level = 1 };
+
+        /// <summary>Adds a new piece (future loot/shop). Null for an unknown definition.</summary>
+        public EquipmentInstanceData Grant(string definitionId)
+        {
+            if (database.Get(definitionId) == null) return null;
+            EquipmentInstanceData piece = NewPiece(definitionId);
+            data.equipment.Add(piece);
+            Changed(null);
+            return piece;
+        }
+
+        // ------------------------------------------------------------------ queries
+
+        public EquipmentInstanceData GetEquipped(string heroId, EquipmentSlot slot)
+        {
+            if (string.IsNullOrEmpty(heroId)) return null;
+            foreach (EquipmentInstanceData piece in data.equipment)
+            {
+                if (piece.equippedHeroId != heroId) continue;
+                EquipmentDefinition definition = database.Get(piece.definitionId);
+                if (definition != null && definition.slot == slot) return piece;
+            }
+            return null;
+        }
+
+        /// <summary>All owned pieces of a slot (worn by anyone or not), best rarity and level first.</summary>
+        public List<EquipmentInstanceData> GetPieces(EquipmentSlot slot)
+        {
+            var list = new List<EquipmentInstanceData>();
+            foreach (EquipmentInstanceData piece in data.equipment)
+            {
+                EquipmentDefinition definition = database.Get(piece.definitionId);
+                if (definition != null && definition.slot == slot) list.Add(piece);
+            }
+            list.Sort((a, b) =>
+            {
+                int byRarity = (int)database.Get(b.definitionId).rarity - (int)database.Get(a.definitionId).rarity;
+                if (byRarity != 0) return byRarity;
+                int byLevel = b.level - a.level;
+                return byLevel != 0 ? byLevel : string.CompareOrdinal(a.instanceId, b.instanceId);
+            });
+            return list;
+        }
+
+        public HeroStats GetStats(EquipmentInstanceData piece)
+        {
+            EquipmentDefinition definition = GetDefinition(piece);
+            return definition == null ? default : definition.GetStats(piece.level, Config);
+        }
+
+        public long GetPower(EquipmentInstanceData piece)
+        {
+            EquipmentDefinition definition = GetDefinition(piece);
+            return definition == null ? 0 : definition.GetPower(piece.level, Config);
+        }
+
+        public HeroStats GetBonusStats(string heroId) => SumStats(heroId, null, null);
+
+        public long GetBonusPower(string heroId) => SumFlatPower(heroId, null, null);
+
+        private HeroStats SumStats(string heroId, EquipmentSlot? replacedSlot, EquipmentInstanceData replacement)
+        {
+            HeroStats total = default;
+            if (string.IsNullOrEmpty(heroId)) return total;
+            foreach (EquipmentInstanceData piece in data.equipment)
+            {
+                if (piece.equippedHeroId != heroId) continue;
+                EquipmentDefinition definition = database.Get(piece.definitionId);
+                if (definition == null) continue;
+                if (replacedSlot.HasValue && definition.slot == replacedSlot.Value) continue;
+                total = HeroRules.Add(total, definition.GetStats(piece.level, Config));
+            }
+            if (replacement != null) total = HeroRules.Add(total, GetStats(replacement));
+            return total;
+        }
+
+        private long SumFlatPower(string heroId, EquipmentSlot? replacedSlot, EquipmentInstanceData replacement)
+        {
+            long total = 0;
+            if (string.IsNullOrEmpty(heroId)) return total;
+            foreach (EquipmentInstanceData piece in data.equipment)
+            {
+                if (piece.equippedHeroId != heroId) continue;
+                EquipmentDefinition definition = database.Get(piece.definitionId);
+                if (definition == null) continue;
+                if (replacedSlot.HasValue && definition.slot == replacedSlot.Value) continue;
+                total += definition.GetFlatPower(piece.level, Config);
+            }
+            EquipmentDefinition replacementDefinition = GetDefinition(replacement);
+            if (replacementDefinition != null) total += replacementDefinition.GetFlatPower(replacement.level, Config);
+            return total;
+        }
+
+        /// <summary>Hero stats and power if 'piece' replaced whatever the hero wears in that slot (null piece = slot emptied). Nothing is changed.</summary>
+        public void Preview(string heroId, EquipmentSlot slot, EquipmentInstanceData piece, out HeroStats stats, out long power)
+        {
+            stats = HeroRules.Add(heroes.GetBaseStats(heroId), SumStats(heroId, slot, piece));
+            power = HeroRules.PowerOf(stats) + SumFlatPower(heroId, slot, piece);
+        }
+
+        // ------------------------------------------------------------------ equip / unequip
+
+        public EquipmentResult CanEquip(string heroId, string instanceId)
+        {
+            if (heroes.Get(heroId) == null || heroes.GetDefinition(heroId) == null) return EquipmentResult.UnknownHero;
+            EquipmentInstanceData piece = Get(instanceId);
+            if (piece == null) return EquipmentResult.UnknownEquipment;
+            if (GetDefinition(piece) == null) return EquipmentResult.UnknownDefinition;
+            if (piece.equippedHeroId == heroId) return EquipmentResult.AlreadyEquipped;
+            if (piece.IsEquipped) return EquipmentResult.EquippedElsewhere;
+            return EquipmentResult.Success;
+        }
+
+        /// <summary>Wears the piece. A piece already in that slot goes back to the bag (swap). A piece worn by another hero is refused.</summary>
+        public EquipmentResult Equip(string heroId, string instanceId)
+        {
+            if (busy) return EquipmentResult.Busy;
+            busy = true;
+            try
+            {
+                EquipmentResult check = CanEquip(heroId, instanceId);
+                if (check != EquipmentResult.Success) return check;
+
+                EquipmentInstanceData piece = Get(instanceId);
+                EquipmentInstanceData old = GetEquipped(heroId, GetDefinition(piece).slot);
+                if (old != null) old.equippedHeroId = null;
+                piece.equippedHeroId = heroId;
+                Changed(heroId);
+                return EquipmentResult.Success;
+            }
+            finally { busy = false; }
+        }
+
+        public EquipmentResult Unequip(string instanceId)
+        {
+            if (busy) return EquipmentResult.Busy;
+            busy = true;
+            try
+            {
+                EquipmentInstanceData piece = Get(instanceId);
+                if (piece == null) return EquipmentResult.UnknownEquipment;
+                if (!piece.IsEquipped) return EquipmentResult.NotEquipped;
+                string heroId = piece.equippedHeroId;
+                piece.equippedHeroId = null;
+                Changed(heroId);
+                return EquipmentResult.Success;
+            }
+            finally { busy = false; }
+        }
+
+        // ------------------------------------------------------------------ upgrade
+
+        public List<ResourceAmount> UpgradeCost(EquipmentInstanceData piece)
+        {
+            EquipmentDefinition definition = GetDefinition(piece);
+            return definition == null ? new List<ResourceAmount>() : Config.UpgradeCost(definition.rarity, piece.level);
+        }
+
+        public EquipmentResult CanUpgrade(string instanceId)
+        {
+            EquipmentInstanceData piece = Get(instanceId);
+            if (piece == null) return EquipmentResult.UnknownEquipment;
+            if (GetDefinition(piece) == null) return EquipmentResult.UnknownDefinition;
+            if (piece.level >= MaxLevel) return EquipmentResult.MaxLevel;
+            return wallet.CanAffordAll(UpgradeCost(piece)) ? EquipmentResult.Success : EquipmentResult.NotEnoughResources;
+        }
+
+        /// <summary>Charges the cost once (all or nothing), then raises the level by exactly one.</summary>
+        public EquipmentResult TryUpgrade(string instanceId)
+        {
+            if (busy) return EquipmentResult.Busy;
+            busy = true;
+            try
+            {
+                EquipmentResult check = CanUpgrade(instanceId);
+                if (check != EquipmentResult.Success) return check;
+
+                EquipmentInstanceData piece = Get(instanceId);
+                if (!wallet.TrySpendAll(UpgradeCost(piece))) return EquipmentResult.NotEnoughResources;
+                piece.level++;
+                Changed(piece.equippedHeroId);
+                return EquipmentResult.Success;
+            }
+            finally { busy = false; }
+        }
+
+        private void Changed(string heroId)
+        {
+            GameEvents.RaiseEquipmentChanged();
+            if (!string.IsNullOrEmpty(heroId)) GameEvents.RaiseHeroChanged(heroId);
+            onChanged?.Invoke();
+        }
+    }
+}

@@ -11,6 +11,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 2) MigrateV1ToV2(data, nowUtc);
             if (fromVersion < 3) MigrateV2ToV3(data);
             if (fromVersion < 4) MigrateV3ToV4(data);
+            if (fromVersion < 5) MigrateV4ToV5(data);
         }
 
         /// <summary>
@@ -45,6 +46,12 @@ namespace Deadzone.SaveSystem
             if (data.inventory == null) data.inventory = new System.Collections.Generic.List<Inventory.InventoryItemData>();
         }
 
+        /// <summary>Version 5 added equipment. Older saves get an empty list; the starting pieces are given once at start-up.</summary>
+        private static void MigrateV4ToV5(PlayerData data)
+        {
+            if (data.equipment == null) data.equipment = new System.Collections.Generic.List<Equipment.EquipmentInstanceData>();
+        }
+
         /// <summary>Repairs impossible values instead of rejecting the whole save.</summary>
         public static void Sanitize(PlayerData data, long nowUtc)
         {
@@ -73,6 +80,7 @@ namespace Deadzone.SaveSystem
 
             SanitizeHeroes(data);
             SanitizeInventory(data);
+            SanitizeEquipment(data);
 
             if (data.lastLoginUtc < 0) data.lastLoginUtc = 0;
             if (data.lastSeenUtc < 0) data.lastSeenUtc = 0;
@@ -114,6 +122,23 @@ namespace Deadzone.SaveSystem
             data.inventory.Clear();
             data.inventory.AddRange(merged.Values);
             data.inventory.RemoveAll(i => i.amount <= 0);
+        }
+
+        /// <summary>
+        /// Broken pieces are dropped, a repeated instance id keeps only its first piece (so a piece can never exist twice), levels
+        /// are clamped. Unknown definition ids are kept (the piece may come back in a later version).
+        /// </summary>
+        private static void SanitizeEquipment(PlayerData data)
+        {
+            if (data.equipment == null) data.equipment = new System.Collections.Generic.List<Equipment.EquipmentInstanceData>();
+            data.equipment.RemoveAll(e => e == null || string.IsNullOrEmpty(e.instanceId) || string.IsNullOrEmpty(e.definitionId));
+            var seen = new System.Collections.Generic.HashSet<string>();
+            data.equipment.RemoveAll(e => !seen.Add(e.instanceId));
+            foreach (Equipment.EquipmentInstanceData piece in data.equipment)
+            {
+                piece.level = Math.Max(1, Math.Min(Equipment.EquipmentConfig.AbsoluteMaxLevel, piece.level));
+                if (string.IsNullOrEmpty(piece.equippedHeroId)) piece.equippedHeroId = null;
+            }
         }
     }
 }

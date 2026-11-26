@@ -33,6 +33,8 @@ namespace Deadzone.Heroes
         public PowerCategory Category => PowerCategory.Hero;
         public IReadOnlyList<HeroInstanceData> Owned => data.heroes;
         public HeroDatabase Database => database;
+        /// <summary>Worn-equipment bonuses (null = none). Set by Game once the equipment service exists.</summary>
+        public IHeroEquipmentBonus Equipment { get; set; }
 
         public HeroInstanceData Get(string heroId) => string.IsNullOrEmpty(heroId) ? null : data.heroes.Find(h => h.heroId == heroId);
         public HeroDefinition GetDefinition(string heroId) => database.Get(heroId);
@@ -40,19 +42,27 @@ namespace Deadzone.Heroes
         public long GetPower()
         {
             long total = 0;
-            foreach (HeroInstanceData hero in data.heroes)
-            {
-                HeroDefinition definition = database.Get(hero.heroId);
-                if (definition != null) total += definition.GetPower(hero.level, hero.stars);
-            }
+            foreach (HeroInstanceData hero in data.heroes) total += GetPower(hero.heroId);
             return total;
         }
 
-        public long GetPower(string heroId)
+        /// <summary>Base stats (level and stars) without equipment.</summary>
+        public HeroStats GetBaseStats(string heroId)
         {
             HeroInstanceData hero = Get(heroId);
             HeroDefinition definition = database.Get(heroId);
-            return hero == null || definition == null ? 0 : definition.GetPower(hero.level, hero.stars);
+            return hero == null || definition == null ? default : definition.GetStats(hero.level, hero.stars);
+        }
+
+        /// <summary>Stats including the worn equipment.</summary>
+        public HeroStats GetStats(string heroId) => HeroRules.Add(GetBaseStats(heroId), Equipment != null ? Equipment.GetBonusStats(heroId) : default);
+
+        /// <summary>Combat power including the worn equipment.</summary>
+        public long GetPower(string heroId)
+        {
+            HeroInstanceData hero = Get(heroId);
+            if (hero == null || database.Get(heroId) == null) return 0;
+            return HeroRules.PowerOf(GetStats(heroId)) + (Equipment != null ? Equipment.GetBonusPower(heroId) : 0);
         }
 
         /// <summary>Adds the starting heroes that are missing. Existing heroes are never touched. Returns how many were added.</summary>

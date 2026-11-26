@@ -15,7 +15,7 @@ namespace Deadzone.UI
     /// Hero screen (HUD "Kahramanlar"): list of owned heroes and a detail view with stats, experience bar, abilities and the paid
     /// level-up. All rules live in HeroManager; this class only shows state and forwards button presses.
     /// </summary>
-    public sealed class HeroesPanel : MonoBehaviour
+    public sealed partial class HeroesPanel : MonoBehaviour
     {
         [System.Serializable]
         public sealed class Widgets
@@ -31,6 +31,10 @@ namespace Deadzone.UI
             public TMP_Text initials, nameText, classText, levelText, descriptionText, statsText, abilitiesText, costText, reasonText, trainLabel, levelUpLabel;
             public Image[] starPips;
             public ProgressBarView xpBar;
+            // PHASE 03.3
+            public TMP_Text slotsHeader;
+            public EquipmentSlotView[] slotViews;
+            public EquipmentWidgets equip = new EquipmentWidgets();
         }
 
         private const string Green = "#6BE08F";
@@ -62,6 +66,7 @@ namespace Deadzone.UI
         {
             GameEvents.HeroChanged += OnHeroChanged;
             GameEvents.InventoryChanged += RefreshAll;
+            GameEvents.EquipmentChanged += RefreshAll;
             GameEvents.ResourceChanged += OnResourceChanged;
             GameEvents.LanguageChanged += RefreshAll;
             if (w.closeButton != null) w.closeButton.onClick.AddListener(Hide);
@@ -69,12 +74,14 @@ namespace Deadzone.UI
             if (w.backButton != null) w.backButton.onClick.AddListener(ShowList);
             if (w.trainButton != null) w.trainButton.onClick.AddListener(OnUseBook);
             if (w.levelUpButton != null) w.levelUpButton.onClick.AddListener(OnLevelUp);
+            EquipOnEnable();
         }
 
         private void OnDisable()
         {
             GameEvents.HeroChanged -= OnHeroChanged;
             GameEvents.InventoryChanged -= RefreshAll;
+            GameEvents.EquipmentChanged -= RefreshAll;
             GameEvents.ResourceChanged -= OnResourceChanged;
             GameEvents.LanguageChanged -= RefreshAll;
             if (w.closeButton != null) w.closeButton.onClick.RemoveListener(Hide);
@@ -82,14 +89,16 @@ namespace Deadzone.UI
             if (w.backButton != null) w.backButton.onClick.RemoveListener(ShowList);
             if (w.trainButton != null) w.trainButton.onClick.RemoveListener(OnUseBook);
             if (w.levelUpButton != null) w.levelUpButton.onClick.RemoveListener(OnLevelUp);
+            EquipOnDisable();
         }
 
         private void OnHeroChanged(string heroId) => RefreshAll();
-        private void OnResourceChanged(ResourceType type, long amount) { if (w.detailView != null && w.detailView.activeSelf) RefreshDetail(); }
+        private void OnResourceChanged(ResourceType type, long amount) { RefreshAll(); }
 
         private void RefreshAll()
         {
-            if (w.detailView != null && w.detailView.activeSelf) RefreshDetail();
+            if (EquipViewActive) RefreshEquip();
+            else if (w.detailView != null && w.detailView.activeSelf) RefreshDetail();
             else if (w.listView != null && w.listView.activeSelf) BuildList();
         }
 
@@ -98,6 +107,7 @@ namespace Deadzone.UI
         private void ShowList()
         {
             selectedId = null;
+            HideEquipView();
             w.detailView.SetActive(false);
             w.listView.SetActive(true);
             BuildList();
@@ -135,6 +145,7 @@ namespace Deadzone.UI
         private void ShowDetail(string heroId)
         {
             selectedId = heroId;
+            HideEquipView();
             w.listView.SetActive(false);
             w.detailView.SetActive(true);
             RefreshDetail();
@@ -160,7 +171,8 @@ namespace Deadzone.UI
             bool max = hero.level >= HeroRules.MaxLevel;
             w.xpBar.SetProgress(max ? 1 : hero.experience, max ? 1 : HeroRules.XpToNext(hero.level));
 
-            w.statsText.text = BuildStats(definition, hero, max);
+            w.statsText.text = BuildStats(hero, max);
+            RefreshSlots();
             w.abilitiesText.text = BuildAbilities(definition, hero);
             w.costText.text = BuildCosts(hero, max);
 
@@ -188,10 +200,13 @@ namespace Deadzone.UI
             }
         }
 
-        private static string BuildStats(HeroDefinition definition, HeroInstanceData hero, bool max)
+        private string BuildStats(HeroInstanceData hero, bool max)
         {
-            HeroStats now = definition.GetStats(hero.level, hero.stars);
-            HeroStats next = max ? now : definition.GetStats(hero.level + 1, hero.stars);
+            HeroDefinition definition = Game.Heroes.GetDefinition(hero.heroId);
+            HeroStats now = Game.Heroes.GetStats(hero.heroId);
+            HeroStats bonus = Game.Equipment != null ? Game.Equipment.GetBonusStats(hero.heroId) : default;
+            // Next level's gain is shown on top of the worn equipment (equipment bonuses do not change with the hero level).
+            HeroStats next = max ? now : HeroRules.Add(definition.GetStats(hero.level + 1, hero.stars), bonus);
             var sb = new StringBuilder();
             AppendStat(sb, "heroes.stat.attack", now.attack, next.attack);
             AppendStat(sb, "heroes.stat.defense", now.defense, next.defense);

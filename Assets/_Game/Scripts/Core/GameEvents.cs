@@ -18,6 +18,7 @@ namespace Deadzone.Core
         public static event Action<string, int> ConstructionCompleted;
         public static event Action PowerChanged;
         public static event Action<string> HeroChanged;
+        public static event Action EquipmentChanged;
         public static event Action InventoryChanged;
 
         public static void RaiseResourceChanged(ResourceType type, long amount) => ResourceChanged?.Invoke(type, amount);
@@ -36,6 +37,7 @@ namespace Deadzone.Core
         public static void RaiseConstructionCompleted(string buildingId, int newLevel) => ConstructionCompleted?.Invoke(buildingId, newLevel);
         public static void RaisePowerChanged() => PowerChanged?.Invoke();
         public static void RaiseHeroChanged(string heroId) => HeroChanged?.Invoke(heroId);
+        public static void RaiseEquipmentChanged() => EquipmentChanged?.Invoke();
         public static void RaiseInventoryChanged() => InventoryChanged?.Invoke();
 
         /// <summary>Used when Enter Play Mode runs without a domain reload.</summary>
@@ -52,6 +54,7 @@ namespace Deadzone.Core
             ConstructionCompleted = null;
             PowerChanged = null;
             HeroChanged = null;
+            EquipmentChanged = null;
             InventoryChanged = null;
             BuildingSelectionController.Track(null);
         }

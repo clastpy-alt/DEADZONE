@@ -356,23 +356,56 @@ namespace Deadzone.Tests.EditMode
         }
 
         [Test]
-        public void BestXpBook_IsTheSmallestThatFills_ElseTheBiggest_ElseNull()
+        public void BestXpBook_IsTheBiggestThatFitsCompletely_ElseTheSmallest_ElseNull()
         {
             Assert.IsNull(inventory.GetBestXpBook("marcus"), "no books owned");
             Assert.AreEqual(ItemUseResult.NotOwned, inventory.UseBestXpBook("marcus").result);
 
             inventory.Add("xp_100", 2);
             inventory.Add("xp_500", 1);
-            Assert.AreEqual("xp_100", inventory.GetBestXpBook("marcus").itemId, "100 fills the 100 XP bar of level 1");
+            Assert.AreEqual("xp_100", inventory.GetBestXpBook("marcus").itemId, "level 1 needs 100: the 500 book would waste 400");
 
             heroes.Get("marcus").level = 5; // needs 100 + 50*4 + 2*16 = 332
-            Assert.AreEqual("xp_500", inventory.GetBestXpBook("marcus").itemId);
-            heroes.Get("marcus").experience = 300;
-            Assert.AreEqual("xp_100", inventory.GetBestXpBook("marcus").itemId, "32 missing: the smallest book is enough");
+            Assert.AreEqual("xp_100", inventory.GetBestXpBook("marcus").itemId, "500 does not fit into 332, 100 wastes nothing");
+            heroes.Get("marcus").level = 12; // needs 100 + 550 + 242 = 892
+            Assert.AreEqual("xp_500", inventory.GetBestXpBook("marcus").itemId, "500 fits completely");
+            heroes.Get("marcus").experience = 880; // 12 missing: nothing fits, the smallest book is used
+            Assert.AreEqual("xp_100", inventory.GetBestXpBook("marcus").itemId);
 
             Assert.IsTrue(inventory.UseBestXpBook("marcus").Success);
             Assert.AreEqual(1, inventory.Count("xp_100"));
             Assert.AreEqual(1, inventory.Count("xp_500"));
+        }
+
+        [Test]
+        public void XpBooks_MaxUsable_NeverWastesMoreThanTheLastBook()
+        {
+            inventory.Add("xp_100", 20);
+            heroes.Get("marcus").level = 12; // 892 missing
+            Assert.AreEqual(8, inventory.MaxUsable("xp_100", "marcus"), "8 books fit completely, the 9th would waste 8 XP");
+            Assert.AreEqual(ItemUseResult.QuantityTooHigh, inventory.TryUse("xp_100", 9, "marcus").result);
+            Assert.AreEqual(20, inventory.Count("xp_100"), "the refused call consumed nothing");
+            Assert.IsTrue(inventory.TryUse("xp_100", 8, "marcus").Success);
+            Assert.AreEqual(800, heroes.Get("marcus").experience);
+            Assert.AreEqual(1, inventory.MaxUsable("xp_100", "marcus"), "92 missing: one last book may overshoot");
+        }
+
+        [Test]
+        public void XpBooks_AreNeverConsumedAtTheMaxLevel_OrWithAFullBar()
+        {
+            inventory.Add("xp_100", 3);
+            inventory.Add("xp_500", 3);
+            heroes.Get("marcus").level = HeroRules.MaxLevel;
+            Assert.IsNull(inventory.GetBestXpBook("marcus"));
+            Assert.AreEqual(0, inventory.MaxUsable("xp_100", "marcus"));
+            Assert.AreEqual(ItemUseResult.TargetFull, inventory.UseBestXpBook("marcus").result);
+            Assert.AreEqual(ItemUseResult.TargetFull, inventory.TryUse("xp_500", 1, "marcus").result);
+
+            heroes.Get("raven").experience = HeroRules.XpToNext(1);
+            Assert.IsNull(inventory.GetBestXpBook("raven"));
+            Assert.AreEqual(ItemUseResult.TargetFull, inventory.UseBestXpBook("raven").result);
+            Assert.AreEqual(3, inventory.Count("xp_100"));
+            Assert.AreEqual(3, inventory.Count("xp_500"));
         }
 
         // ---------------------------------------------------------------- construction speedups

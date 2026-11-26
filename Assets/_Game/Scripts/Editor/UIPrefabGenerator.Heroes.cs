@@ -143,23 +143,27 @@ namespace Deadzone.EditorTools
             w.xpBar = bar.GetComponent<ProgressBarView>();
 
             w.statsText = Body(detail, "Stats", 30f, 20f, TextAlignmentOptions.TopLeft, UIColors.TextPrimary);
-            Strip(w.statsText.rectTransform, 28f, 28f, 568f, 190f);
-            w.abilitiesText = Body(detail, "Abilities", 26f, 18f, TextAlignmentOptions.TopLeft, UIColors.TextPrimary);
-            Strip(w.abilitiesText.rectTransform, 28f, 28f, 770f, 290f);
-            w.costText = Body(detail, "Cost", 28f, 18f, TextAlignmentOptions.TopLeft, UIColors.TextPrimary);
-            Strip(w.costText.rectTransform, 28f, 28f, 1068f, 110f);
-            w.reasonText = Body(detail, "Reason", 28f, 18f, TextAlignmentOptions.Center, UIColors.Danger, FontStyles.Bold);
-            Strip(w.reasonText.rectTransform, 28f, 28f, 1186f, 44f);
+            Strip(w.statsText.rectTransform, 28f, 28f, 568f, 170f);
+            BuildEquipmentSlots(detail, w);
+            w.abilitiesText = Body(detail, "Abilities", 24f, 16f, TextAlignmentOptions.TopLeft, UIColors.TextPrimary);
+            Strip(w.abilitiesText.rectTransform, 28f, 28f, 898f, 220f);
+            w.costText = Body(detail, "Cost", 26f, 16f, TextAlignmentOptions.TopLeft, UIColors.TextPrimary);
+            Strip(w.costText.rectTransform, 28f, 28f, 1122f, 72f);
+            w.reasonText = Body(detail, "Reason", 26f, 16f, TextAlignmentOptions.Center, UIColors.Danger, FontStyles.Bold);
+            Strip(w.reasonText.rectTransform, 28f, 28f, 1196f, 38f);
 
             w.trainButton = UIFactory.CreateButton("TrainButton", detail, UIColors.Panel, UIColors.Silver, "heroes.xpbook", 34f, out TextMeshProUGUI trainLabel);
             w.trainLabel = trainLabel;
-            Column((RectTransform)w.trainButton.transform, 0f, 0.4f, 28f, 8f, 1240f, 100f);
+            Column((RectTransform)w.trainButton.transform, 0f, 0.4f, 28f, 8f, 1240f, 90f);
             StaticLabel(w.trainButton);
             w.levelUpButton = UIFactory.CreateButton("LevelUpButton", detail, UIColors.MilitaryGreen, UIColors.Gold, "heroes.levelup", 34f, out TextMeshProUGUI levelUpLabel);
             w.levelUpLabel = levelUpLabel;
-            Column((RectTransform)w.levelUpButton.transform, 0.4f, 1f, 8f, 28f, 1240f, 100f);
+            Column((RectTransform)w.levelUpButton.transform, 0.4f, 1f, 8f, 28f, 1240f, 90f);
             StaticLabel(w.levelUpButton);
             w.detailView.SetActive(false);
+
+            BuildEquipmentView(window, w.equip);
+            w.equip.view.SetActive(false);
 
             var view = root.AddComponent<HeroesPanel>();
             view.Bind(w);

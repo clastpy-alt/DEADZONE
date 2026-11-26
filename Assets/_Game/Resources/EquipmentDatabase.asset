@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6133b478370d0464c9a30878ab799dce, type: 3}
+  m_Name: EquipmentDatabase
+  m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDatabase
+  config: {fileID: 11400000, guid: 0c4a01dddf812514ba479e8b939c32f0, type: 2}
+  definitions:
+  - {fileID: 11400000, guid: 93d818ca95064dc449d8c3b6fa766f91, type: 2}
+  - {fileID: 11400000, guid: 809842165e141474ab32a4772a7a2a73, type: 2}
+  - {fileID: 11400000, guid: 29681da871df9064eb9948e88bbde767, type: 2}
+  - {fileID: 11400000, guid: b7b332a9cc90f6a48a186166a920b7b0, type: 2}
+  - {fileID: 11400000, guid: 0cfeefa4db8177441b53d06d50f002ab, type: 2}
+  - {fileID: 11400000, guid: 880c1ec24411b694eb291fb6a4b7b18a, type: 2}
+  - {fileID: 11400000, guid: fcd7db767dc6e314aa5519ed3fe69b8c, type: 2}
+  - {fileID: 11400000, guid: 8548f4c930d32674989f8a2c51e737d1, type: 2}
+  - {fileID: 11400000, guid: 4b87b6a5e143bf44a8d50ce83ce1e45c, type: 2}
+  - {fileID: 11400000, guid: f435dcd9c5e99454aac60a2e9e9a8c96, type: 2}
+  - {fileID: 11400000, guid: e42a122bf29f00a4b8b8d76135392ce6, type: 2}
+  - {fileID: 11400000, guid: c8619a1d00ff68b4db0ab7dbfd25e501, type: 2}
