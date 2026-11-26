@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using Deadzone.Buildings;
 using Deadzone.Data;
+using Deadzone.Heroes;
 
 namespace Deadzone.SaveSystem
 {
@@ -34,6 +35,9 @@ namespace Deadzone.SaveSystem
         public long lastLoginUtc;
         /// <summary>Highest clock value ever observed; protects against setting the device clock backwards.</summary>
         public long lastSeenUtc;
+
+        // ---- Save version 3
+        public List<HeroInstanceData> heroes = new List<HeroInstanceData>();
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 

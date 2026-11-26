@@ -1,0 +1,113 @@
+using System.Collections.Generic;
+using Deadzone.Data;
+using Deadzone.Heroes;
+using UnityEditor;
+using UnityEngine;
+
+namespace Deadzone.EditorTools
+{
+    /// <summary>
+    /// Creates the HeroDefinition assets and the HeroDatabase from a seed table (the only place hero seeds live; at runtime
+    /// everything is read from the assets). Re-running never overwrites existing assets, so hand edits survive; missing heroes
+    /// are added to the database.
+    /// </summary>
+    internal static class HeroDataGenerator
+    {
+        public const string HeroFolder = EditorPaths.Root + "/ScriptableObjects/Heroes";
+        public const string DatabaseAsset = EditorPaths.Resources + "/HeroDatabase.asset";
+
+        private sealed class Seed
+        {
+            public string Id, Class, Color;
+            public HeroClass HeroClass;
+            public Rarity Rarity;
+            public int Attack, Defense, Health, Leadership;
+            public float Growth;
+            public HeroAbility[] Abilities;
+        }
+
+        private static HeroAbility Active(string id, HeroAbilityEffect effect, float value, float duration, float cooldown, int stars = 1) =>
+            new HeroAbility { abilityId = id, nameKey = "ability." + id, descKey = "ability." + id + ".desc", kind = HeroAbilityKind.Active, effect = effect, value = value, durationSeconds = duration, cooldownSeconds = cooldown, requiredStars = stars };
+
+        private static HeroAbility Passive(string id, HeroAbilityEffect effect, float value, int stars = 1) =>
+            new HeroAbility { abilityId = id, nameKey = "ability." + id, descKey = "ability." + id + ".desc", kind = HeroAbilityKind.Passive, effect = effect, value = value, requiredStars = stars };
+
+        private static readonly Seed[] Seeds =
+        {
+            new Seed { Id = "marcus", HeroClass = HeroClass.InfantryCommander, Rarity = Rarity.Rare, Color = "#46604A",
+                Attack = 62, Defense = 55, Health = 900, Leadership = 45, Growth = 0.05f,
+                Abilities = new[] { Active("rally_cry", HeroAbilityEffect.AttackBoost, 15f, 30f, 90f), Passive("veteran", HeroAbilityEffect.LeadershipBoost, 10f, 2) } },
+            new Seed { Id = "raven", HeroClass = HeroClass.Sniper, Rarity = Rarity.Epic, Color = "#4A5A7A",
+                Attack = 95, Defense = 32, Health = 620, Leadership = 30, Growth = 0.055f,
+                Abilities = new[] { Active("headshot", HeroAbilityEffect.DirectDamage, 250f, 0f, 60f), Passive("eagle_eye", HeroAbilityEffect.CriticalChance, 12f, 2) } },
+            new Seed { Id = "viktor", HeroClass = HeroClass.HeavyWeapons, Rarity = Rarity.Legendary, Color = "#7A5A3A",
+                Attack = 85, Defense = 70, Health = 1100, Leadership = 38, Growth = 0.06f,
+                Abilities = new[] { Active("barrage", HeroAbilityEffect.AreaDamage, 180f, 0f, 75f), Passive("armor_plating", HeroAbilityEffect.DefenseBoost, 12f, 2) } },
+        };
+
+        public static string Generate()
+        {
+            EditorPaths.EnsureFolder(HeroFolder);
+            EditorPaths.EnsureFolder(EditorPaths.Resources);
+
+            var database = AssetDatabase.LoadAssetAtPath<HeroDatabase>(DatabaseAsset);
+            bool newDatabase = database == null;
+            if (newDatabase)
+            {
+                database = ScriptableObject.CreateInstance<HeroDatabase>();
+                AssetDatabase.CreateAsset(database, DatabaseAsset);
+            }
+
+            int created = 0;
+            int added = 0;
+            foreach (Seed seed in Seeds)
+            {
+                string path = $"{HeroFolder}/Hero_{seed.Id}.asset";
+                var hero = AssetDatabase.LoadAssetAtPath<HeroDefinition>(path);
+                if (hero == null)
+                {
+                    hero = ScriptableObject.CreateInstance<HeroDefinition>();
+                    hero.heroId = seed.Id;
+                    hero.nameKey = "hero." + seed.Id;
+                    hero.descKey = "hero." + seed.Id + ".desc";
+                    hero.heroClass = seed.HeroClass;
+                    hero.rarity = seed.Rarity;
+                    hero.baseAttack = seed.Attack;
+                    hero.baseDefense = seed.Defense;
+                    hero.baseHealth = seed.Health;
+                    hero.baseLeadership = seed.Leadership;
+                    hero.levelGrowth = seed.Growth;
+                    hero.starBonus = 0.2f;
+                    hero.startsOwned = true;
+                    ColorUtility.TryParseHtmlString(seed.Color, out Color color);
+                    hero.portraitColor = color;
+                    hero.abilities = new List<HeroAbility>(seed.Abilities);
+                    AssetDatabase.CreateAsset(hero, path);
+                    created++;
+                }
+                if (!database.definitions.Contains(hero))
+                {
+                    database.definitions.Add(hero);
+                    added++;
+                }
+            }
+
+            EditorUtility.SetDirty(database);
+            AssetDatabase.SaveAssets();
+            return $"Hero data: {created} new hero asset(s), {added} added to the database ({database.definitions.Count} total){(newDatabase ? ", database created" : string.Empty)}.";
+        }
+
+        public static string Validate(out bool ok)
+        {
+            var database = AssetDatabase.LoadAssetAtPath<HeroDatabase>(DatabaseAsset);
+            if (database == null)
+            {
+                ok = false;
+                return "HeroDatabase.asset missing (Tools > DEADZONE > Generate Hero Data).";
+            }
+            List<string> problems = database.Validate();
+            ok = problems.Count == 0;
+            return ok ? $"Heroes OK ({database.definitions.Count} heroes)." : "Heroes: " + string.Join("; ", problems);
+        }
+    }
+}

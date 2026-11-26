@@ -9,6 +9,7 @@ namespace Deadzone.SaveSystem
         public static void Migrate(PlayerData data, int fromVersion, long nowUtc)
         {
             if (fromVersion < 2) MigrateV1ToV2(data, nowUtc);
+            if (fromVersion < 3) MigrateV2ToV3(data);
         }
 
         /// <summary>
@@ -23,6 +24,15 @@ namespace Deadzone.SaveSystem
             PlayerData.AddStartingBuildings(data, GameConfig.DefaultStartingBuildings(), nowUtc);
             if (data.lastLoginUtc <= 0) data.lastLoginUtc = nowUtc;
             if (data.lastSeenUtc <= 0) data.lastSeenUtc = nowUtc;
+        }
+
+        /// <summary>
+        /// Version 3 added heroes. Older saves simply have an empty list; the starting heroes are added by the game at start-up
+        /// (HeroManager.AddStartingHeroes), so no resources, levels or power are lost or invented here.
+        /// </summary>
+        private static void MigrateV2ToV3(PlayerData data)
+        {
+            if (data.heroes == null) data.heroes = new System.Collections.Generic.List<Heroes.HeroInstanceData>();
         }
 
         /// <summary>Repairs impossible values instead of rejecting the whole save.</summary>
@@ -51,8 +61,25 @@ namespace Deadzone.SaveSystem
                 if (job.paid == null) job.paid = new System.Collections.Generic.List<ResourceAmount>();
             }
 
+            SanitizeHeroes(data);
+
             if (data.lastLoginUtc < 0) data.lastLoginUtc = 0;
             if (data.lastSeenUtc < 0) data.lastSeenUtc = 0;
+        }
+
+        /// <summary>Heroes keep unknown ids (a hero may come back in a later version) but impossible numbers are clamped.</summary>
+        private static void SanitizeHeroes(PlayerData data)
+        {
+            if (data.heroes == null) data.heroes = new System.Collections.Generic.List<Heroes.HeroInstanceData>();
+            data.heroes.RemoveAll(h => h == null || string.IsNullOrEmpty(h.heroId));
+            var seen = new System.Collections.Generic.HashSet<string>();
+            data.heroes.RemoveAll(h => !seen.Add(h.heroId));
+            foreach (Heroes.HeroInstanceData hero in data.heroes)
+            {
+                hero.level = Math.Max(1, Math.Min(Heroes.HeroRules.MaxLevel, hero.level));
+                hero.stars = Math.Max(1, Math.Min(Heroes.HeroRules.MaxStars, hero.stars));
+                hero.experience = Math.Max(0, Math.Min(Heroes.HeroRules.XpToNext(hero.level), hero.experience));
+            }
         }
     }
 }

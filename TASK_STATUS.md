@@ -1,8 +1,8 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 02.5 (Profesyonel Grafik Yenileme, v0.2.5) — grup 1 (02.50), grup 2 (02.51–02.53 dokümanlar) ve grup 3 (02.54/02.55/02.57 modeller + katmanlar + materyaller) tamam; 02.56 ve sonrası sırada · PHASE 03'e kullanıcı komutu olmadan geçilmez
+Aktif faz: PHASE 03.1 (Kahraman Sistemi, v0.3.1) TAMAM (yerel commit, push yok) · PHASE 03.2'ye kullanıcı komutu olmadan geçilmez
 Son güncelleme: 2026-11-26
 
-Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 0 hata. **EditMode: 108/108, PlayMode: 9/9 geçti** (ölçüldü, Test Runner, 2026-11-26; hiçbir test silinmedi/devre dışı bırakılmadı). Console: 0 hata/0 uyarı.
+Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 0 hata. **EditMode: 162/162, PlayMode: 19/19 geçti** (ölçüldü, Test Runner, 2026-11-26; hiçbir test silinmedi/devre dışı bırakılmadı). Console: 0 hata/0 uyarı.
 
 ## PHASE 02 görevleri
 - COMPLETED      02.00 Cila: bilgi sayfası yerleşimi, toast konumu, kamera yakınlığı, TMP taşma
@@ -38,6 +38,13 @@ Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 
 - COMPLETED      02.64 QA: EditMode 140/140, PlayMode 14/14, 8 ekran görüntüsü 1080x1920
 - COMPLETED      02.65 Dokümanlar güncellendi
 - TEST_REQUIRED  Gerçek cihaz/Android build FPS ve bellek ölçümleri — ölçülmedi; hiçbir performans hedefi karşılandı olarak raporlanmaz
+
+## PHASE 03.1 görevleri
+- COMPLETED      03.10 Kahraman altyapısı: SO tabanlı HeroDefinition/HeroDatabase; ID, isim, portre (geçici), R/SR/SSR/UR (mevcut Rarity), seviye 1–100, yıldız 1–5, saldırı/savunma/sağlık/liderlik, XP, güç, aktif/pasif yetenek verisi. Marcus (R), Raven (SR), Viktor (SSR)
+- COMPLETED      03.11 UI: Kahramanlar butonu açık (FeatureRouter); liste, detay, istatistik (+artış), XP çubuğu, maliyet satırları, Eğit / Seviye Yükselt (Unity Play'de elle görüldü ve denendi)
+- COMPLETED      03.12 Entegrasyon: Save V3 (v2→v3 geriye uyumlu, SanitizeHeroes), kahraman gücü PlayerPower'a (IPowerSource), seviye maliyeti TrySpendAll (hepsi ya da hiç), `busy` korumalı, çift seviye atlama/kaynak çoğaltma yok
+- COMPLETED      03.13 Testler: HeroTests (22) + SaveV2 sürüm güncellemesi (gevşetme değil); Phase031PlayModeTests (5)
+- TEST_REQUIRED  Eğit = geçici XP kaynağı; yıldız yükseltme ve yetenek kullanımı sonraki fazlarda; EN dilde ekran elle görülmedi
 
 ## Unity'de elle doğrulananlar (Play, Portrait 1080x1920 Game görünümü)
 Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, güç artar), HQ gereksinimi uyarısı, Bilgi penceresi, İnşaat penceresi, İptal (onay+iade), Hızlandır (onay, 1 Elmas, seviye arttı), Topla (cüzdan arttı), kayıt kalıcılığı.

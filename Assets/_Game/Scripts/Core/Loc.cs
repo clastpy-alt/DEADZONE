@@ -119,10 +119,10 @@ namespace Deadzone.Core
 
         private static bool TryGetValues(string key, out string[] values)
         {
-            return Table.TryGetValue(key, out values) || BuildingTable.TryGetValue(key, out values);
+            return Table.TryGetValue(key, out values) || BuildingTable.TryGetValue(key, out values) || HeroTable.TryGetValue(key, out values);
         }
 
-        public static bool Has(string key) => !string.IsNullOrEmpty(key) && (Table.ContainsKey(key) || BuildingTable.ContainsKey(key));
+        public static bool Has(string key) => !string.IsNullOrEmpty(key) && (Table.ContainsKey(key) || BuildingTable.ContainsKey(key) || HeroTable.ContainsKey(key));
 
         public static IEnumerable<string> FindIncompleteKeys()
         {
@@ -142,6 +142,7 @@ namespace Deadzone.Core
         {
             foreach (KeyValuePair<string, string[]> pair in Table) yield return pair;
             foreach (KeyValuePair<string, string[]> pair in BuildingTable) yield return pair;
+            foreach (KeyValuePair<string, string[]> pair in HeroTable) yield return pair;
         }
     }
 }

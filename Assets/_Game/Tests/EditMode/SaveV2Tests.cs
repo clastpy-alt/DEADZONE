@@ -47,15 +47,15 @@ namespace Deadzone.Tests
             service.Save(data);
 
             string json = File.ReadAllText(service.MainPath);
-            Assert.IsTrue(json.Contains("\"version\":2"), "test precondition: envelope format");
-            File.WriteAllText(service.MainPath, json.Replace("\"version\":2", "\"version\":1"));
+            Assert.IsTrue(json.Contains("\"version\":3"), "test precondition: envelope format");
+            File.WriteAllText(service.MainPath, json.Replace("\"version\":3", "\"version\":1"));
             return data;
         }
 
         // ---------------------------------------------------------------- Save Version Migration
 
         [Test]
-        public void CurrentSaveVersion_IsTwo() => Assert.AreEqual(2, SaveService.CurrentVersion);
+        public void CurrentSaveVersion_IsThree() => Assert.AreEqual(3, SaveService.CurrentVersion);
 
         [Test]
         public void Migration_V1ToV2_AddsStartingBuildings_AndKeepsEverythingElse()
@@ -105,7 +105,7 @@ namespace Deadzone.Tests
             PlayerData loaded = service.Load(config).Data;
             service.Save(loaded);
 
-            StringAssert.Contains("\"version\":2", File.ReadAllText(service.MainPath));
+            StringAssert.Contains("\"version\":3", File.ReadAllText(service.MainPath));
             PlayerData again = new SaveService(directory).Load(config).Data;
             Assert.AreEqual(GameConfig.DefaultStartingBuildings().Count, again.buildings.Count, "no duplicate starting buildings after another round trip");
         }

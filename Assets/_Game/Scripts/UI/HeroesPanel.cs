@@ -1,0 +1,280 @@
+using System.Collections.Generic;
+using System.Text;
+using Deadzone.Core;
+using Deadzone.Data;
+using Deadzone.Heroes;
+using Deadzone.SaveSystem;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Deadzone.UI
+{
+    /// <summary>
+    /// Hero screen (HUD "Kahramanlar"): list of owned heroes and a detail view with stats, experience bar, abilities and the paid
+    /// level-up. All rules live in HeroManager; this class only shows state and forwards button presses.
+    /// </summary>
+    public sealed class HeroesPanel : MonoBehaviour
+    {
+        [System.Serializable]
+        public sealed class Widgets
+        {
+            public UIPanel panel;
+            public Button closeButton, dimButton, backButton, trainButton, levelUpButton;
+            public GameObject listView, detailView;
+            public RectTransform rowContainer;
+            public HeroRowView rowTemplate;
+            public TMP_Text emptyText;
+            public Image portrait;
+            public TMP_Text initials, nameText, classText, levelText, descriptionText, statsText, abilitiesText, costText, reasonText, trainLabel, levelUpLabel;
+            public Image[] starPips;
+            public ProgressBarView xpBar;
+        }
+
+        private const string Green = "#6BE08F";
+        private const string Red = "#FF6B6B";
+
+        [SerializeField] private Widgets w = new Widgets();
+
+        private string selectedId;
+        private readonly List<GameObject> rows = new List<GameObject>();
+
+        public void Bind(Widgets widgets) => w = widgets;
+
+        /// <summary>Opens the (possibly inactive) panel of the current scene on the hero list.</summary>
+        public static void Open()
+        {
+            var instance = FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
+            if (instance == null || !Game.IsInitialized)
+            {
+                ToastView.Show(Loc.T("nav.heroes") + ": " + Loc.T("feature.locked"));
+                return;
+            }
+            instance.w.panel.Show();
+            instance.ShowList();
+        }
+
+        public void Hide() => w.panel.Hide();
+
+        private void OnEnable()
+        {
+            GameEvents.HeroChanged += OnHeroChanged;
+            GameEvents.ResourceChanged += OnResourceChanged;
+            GameEvents.LanguageChanged += RefreshAll;
+            if (w.closeButton != null) w.closeButton.onClick.AddListener(Hide);
+            if (w.dimButton != null) w.dimButton.onClick.AddListener(Hide);
+            if (w.backButton != null) w.backButton.onClick.AddListener(ShowList);
+            if (w.trainButton != null) w.trainButton.onClick.AddListener(OnTrain);
+            if (w.levelUpButton != null) w.levelUpButton.onClick.AddListener(OnLevelUp);
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.HeroChanged -= OnHeroChanged;
+            GameEvents.ResourceChanged -= OnResourceChanged;
+            GameEvents.LanguageChanged -= RefreshAll;
+            if (w.closeButton != null) w.closeButton.onClick.RemoveListener(Hide);
+            if (w.dimButton != null) w.dimButton.onClick.RemoveListener(Hide);
+            if (w.backButton != null) w.backButton.onClick.RemoveListener(ShowList);
+            if (w.trainButton != null) w.trainButton.onClick.RemoveListener(OnTrain);
+            if (w.levelUpButton != null) w.levelUpButton.onClick.RemoveListener(OnLevelUp);
+        }
+
+        private void OnHeroChanged(string heroId) => RefreshAll();
+        private void OnResourceChanged(ResourceType type, long amount) { if (w.detailView != null && w.detailView.activeSelf) RefreshDetail(); }
+
+        private void RefreshAll()
+        {
+            if (w.detailView != null && w.detailView.activeSelf) RefreshDetail();
+            else if (w.listView != null && w.listView.activeSelf) BuildList();
+        }
+
+        // ------------------------------------------------------------------ list
+
+        private void ShowList()
+        {
+            selectedId = null;
+            w.detailView.SetActive(false);
+            w.listView.SetActive(true);
+            BuildList();
+        }
+
+        private void BuildList()
+        {
+            foreach (GameObject row in rows) Destroy(row);
+            rows.Clear();
+            if (!Game.IsInitialized) return;
+
+            var owned = new List<HeroInstanceData>(Game.Heroes.Owned);
+            owned.RemoveAll(h => Game.Heroes.GetDefinition(h.heroId) == null);
+            owned.Sort((a, b) =>
+            {
+                int byRank = (int)Game.Heroes.GetDefinition(b.heroId).rarity - (int)Game.Heroes.GetDefinition(a.heroId).rarity;
+                return byRank != 0 ? byRank : string.CompareOrdinal(a.heroId, b.heroId);
+            });
+
+            w.emptyText.gameObject.SetActive(owned.Count == 0);
+            foreach (HeroInstanceData hero in owned)
+            {
+                HeroDefinition definition = Game.Heroes.GetDefinition(hero.heroId);
+                HeroRowView row = Instantiate(w.rowTemplate, w.rowContainer);
+                row.gameObject.SetActive(true);
+                row.Set(definition, hero, Game.Heroes.GetPower(hero.heroId));
+                string id = hero.heroId;
+                row.Button.onClick.AddListener(() => ShowDetail(id));
+                rows.Add(row.gameObject);
+            }
+        }
+
+        // ------------------------------------------------------------------ detail
+
+        private void ShowDetail(string heroId)
+        {
+            selectedId = heroId;
+            w.listView.SetActive(false);
+            w.detailView.SetActive(true);
+            RefreshDetail();
+        }
+
+        private void RefreshDetail()
+        {
+            if (!Game.IsInitialized || string.IsNullOrEmpty(selectedId)) return;
+            HeroInstanceData hero = Game.Heroes.Get(selectedId);
+            HeroDefinition definition = Game.Heroes.GetDefinition(selectedId);
+            if (hero == null || definition == null) { ShowList(); return; }
+
+            string heroName = Loc.T(definition.nameKey);
+            HeroPortrait.Apply(w.portrait, w.initials, definition, heroName);
+            w.nameText.text = heroName;
+            Color rank = RarityStyle.ColorOf(definition.rarity);
+            w.classText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(rank)}><b>{RarityStyle.HeroCode(definition.rarity)}</b></color>  {Loc.T(definition.ClassKey)}";
+            w.levelText.text = string.Format(Loc.T("heroes.level"), hero.level, HeroRules.MaxLevel) + "    "
+                + string.Format(Loc.T("heroes.power"), NumberFormatter.Compact(Game.Heroes.GetPower(selectedId)));
+            w.descriptionText.text = Loc.T(definition.descKey);
+            HeroPortrait.SetStars(w.starPips, hero.stars);
+
+            bool max = hero.level >= HeroRules.MaxLevel;
+            w.xpBar.SetProgress(max ? 1 : hero.experience, max ? 1 : HeroRules.XpToNext(hero.level));
+
+            w.statsText.text = BuildStats(definition, hero, max);
+            w.abilitiesText.text = BuildAbilities(definition, hero);
+            w.costText.text = BuildCosts(hero, max);
+
+            HeroActionResult train = Game.Heroes.CanTrain(selectedId);
+            HeroActionResult levelUp = Game.Heroes.CanLevelUp(selectedId);
+            w.trainButton.interactable = train == HeroActionResult.Success;
+            w.levelUpButton.interactable = levelUp == HeroActionResult.Success;
+            w.trainLabel.text = Loc.T("heroes.train");
+            w.levelUpLabel.text = Loc.T("heroes.levelup");
+
+            string reasonKey = ReasonKey(levelUp, train);
+            w.reasonText.text = string.IsNullOrEmpty(reasonKey) ? string.Empty : Loc.T(reasonKey);
+            w.reasonText.color = levelUp == HeroActionResult.Success ? UIColors.Success : UIColors.Danger;
+        }
+
+        private static string ReasonKey(HeroActionResult levelUp, HeroActionResult train)
+        {
+            switch (levelUp)
+            {
+                case HeroActionResult.Success: return "heroes.reason.xpfull";
+                case HeroActionResult.MaxLevel: return "heroes.reason.max";
+                case HeroActionResult.NotEnoughResources: return "heroes.reason.resources";
+                case HeroActionResult.NotEnoughExperience:
+                    return train == HeroActionResult.NotEnoughResources ? "heroes.reason.resources" : "heroes.reason.xp";
+                default: return string.Empty;
+            }
+        }
+
+        private static string BuildStats(HeroDefinition definition, HeroInstanceData hero, bool max)
+        {
+            HeroStats now = definition.GetStats(hero.level, hero.stars);
+            HeroStats next = max ? now : definition.GetStats(hero.level + 1, hero.stars);
+            var sb = new StringBuilder();
+            AppendStat(sb, "heroes.stat.attack", now.attack, next.attack);
+            AppendStat(sb, "heroes.stat.defense", now.defense, next.defense);
+            AppendStat(sb, "heroes.stat.health", now.health, next.health);
+            AppendStat(sb, "heroes.stat.leadership", now.leadership, next.leadership);
+            return sb.ToString().TrimEnd();
+        }
+
+        private static void AppendStat(StringBuilder sb, string key, int now, int next)
+        {
+            sb.Append(Loc.T(key)).Append(": <b>").Append(NumberFormatter.Compact(now)).Append("</b>");
+            if (next > now) sb.Append("  <color=").Append(Green).Append(">(+").Append(next - now).Append(")</color>");
+            sb.Append('\n');
+        }
+
+        private static string BuildAbilities(HeroDefinition definition, HeroInstanceData hero)
+        {
+            var sb = new StringBuilder();
+            sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(UIColors.Gold)).Append("><b>").Append(Loc.T("heroes.abilities")).Append("</b></color>\n");
+            foreach (HeroAbility ability in definition.abilities)
+            {
+                bool unlocked = ability.IsUnlocked(hero.stars);
+                string kind = Loc.T(ability.kind == HeroAbilityKind.Active ? "heroes.ability.active" : "heroes.ability.passive");
+                sb.Append(unlocked ? "<b>" : "<color=#9AA7B5><b>").Append(Loc.T(ability.nameKey)).Append("</b> [").Append(kind).Append(']');
+                if (ability.kind == HeroAbilityKind.Active) sb.Append("  ").Append(string.Format(Loc.T("heroes.ability.cooldown"), ability.cooldownSeconds.ToString("0")));
+                sb.Append('\n').Append(string.Format(Loc.T(ability.descKey), ability.value.ToString("0")));
+                if (!unlocked) sb.Append("  (").Append(string.Format(Loc.T("heroes.ability.locked"), ability.requiredStars)).Append(")</color>");
+                sb.Append('\n');
+            }
+            return sb.ToString().TrimEnd();
+        }
+
+        private static string BuildCosts(HeroInstanceData hero, bool max)
+        {
+            if (max) return Loc.T("heroes.maxlevel");
+            string levelUp = string.Format(Loc.T("heroes.cost.levelup"), FormatCost(HeroRules.LevelUpCost(hero.level)));
+            string train = string.Format(Loc.T("heroes.cost.train"), HeroRules.TrainXp(hero.level), FormatCost(HeroRules.TrainCost(hero.level)));
+            return levelUp + "\n" + train;
+        }
+
+        private static string FormatCost(List<ResourceAmount> cost)
+        {
+            var sb = new StringBuilder();
+            foreach (ResourceAmount line in cost)
+            {
+                bool enough = Game.Wallet.Get(line.type) >= line.amount;
+                if (sb.Length > 0) sb.Append("  ");
+                sb.Append("<color=").Append(enough ? Green : Red).Append('>')
+                  .Append(Loc.T("res." + line.type.ToString().ToLowerInvariant())).Append(' ').Append(NumberFormatter.Compact(line.amount)).Append("</color>");
+            }
+            return sb.ToString();
+        }
+
+        // ------------------------------------------------------------------ actions
+
+        private void OnTrain()
+        {
+            if (!Game.IsInitialized || string.IsNullOrEmpty(selectedId)) return;
+            HeroInstanceData hero = Game.Heroes.Get(selectedId);
+            long before = hero != null ? hero.experience : 0;
+            HeroActionResult result = Game.Heroes.TryTrain(selectedId);
+            if (result == HeroActionResult.Success)
+            {
+                long gained = Game.Heroes.Get(selectedId).experience - before;
+                ToastView.Show(string.Format(Loc.T("heroes.toast.trained"), Loc.T(Game.Heroes.GetDefinition(selectedId).nameKey), gained));
+            }
+            else ShowFailure(result);
+        }
+
+        private void OnLevelUp()
+        {
+            if (!Game.IsInitialized || string.IsNullOrEmpty(selectedId)) return;
+            HeroActionResult result = Game.Heroes.TryLevelUp(selectedId);
+            if (result == HeroActionResult.Success)
+            {
+                HeroInstanceData hero = Game.Heroes.Get(selectedId);
+                ToastView.Show(string.Format(Loc.T("heroes.toast.levelup"), Loc.T(Game.Heroes.GetDefinition(selectedId).nameKey), hero.level));
+            }
+            else ShowFailure(result);
+        }
+
+        private static void ShowFailure(HeroActionResult result)
+        {
+            string key = ReasonKey(result, HeroActionResult.Success);
+            if (result == HeroActionResult.ExperienceFull) key = "heroes.reason.xpfull";
+            if (!string.IsNullOrEmpty(key)) ToastView.Show(Loc.T(key));
+        }
+    }
+}

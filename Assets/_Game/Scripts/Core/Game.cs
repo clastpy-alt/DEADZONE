@@ -4,6 +4,7 @@ using System.IO;
 using Deadzone.Buildings;
 using Deadzone.Data;
 using Deadzone.Economy;
+using Deadzone.Heroes;
 using Deadzone.SaveSystem;
 using UnityEngine;
 
@@ -24,6 +25,8 @@ namespace Deadzone.Core
         public static BuildingDatabase BuildingDb { get; private set; }
         public static BuildingManager Buildings { get; private set; }
         public static BuildingUpgradeService Upgrades { get; private set; }
+        public static HeroDatabase HeroDb { get; private set; }
+        public static HeroManager Heroes { get; private set; }
         /// <summary>Time source for production and construction. Replace with a server clock for multiplayer.</summary>
         public static IGameClock Clock { get; set; } = new SystemGameClock();
         public static GameState State { get; private set; } = GameState.Booting;
@@ -63,6 +66,8 @@ namespace Deadzone.Core
             BuildingDb = null;
             Buildings = null;
             Upgrades = null;
+            HeroDb = null;
+            Heroes = null;
             Clock = new SystemGameClock();
             State = GameState.Booting;
             PlayerPower.ClearSources();
@@ -78,6 +83,7 @@ namespace Deadzone.Core
 
             Config = GameConfig.Load();
             BuildingDb = BuildingDatabase.Load();
+            HeroDb = HeroDatabase.Load();
             Application.targetFrameRate = Config.targetFrameRate;
 
             Saves = new SaveService(string.IsNullOrEmpty(SaveDirectoryOverride) ? Path.Combine(Application.persistentDataPath, "saves") : SaveDirectoryOverride) { Clock = Clock };
@@ -87,6 +93,7 @@ namespace Deadzone.Core
 
             // Buildings that became part of the starting base after this save was created are added once (existing ones are never touched).
             PlayerData.AddStartingBuildings(Player, Config.startingBuildings, Buildings.Now());
+            HeroManager.AddStartingHeroes(Player, HeroDb);
 
             // Offline catch-up: finish constructions and credit capped production exactly once, then record the login.
             // The HUD does not exist yet, so the completions are remembered and shown by the HUD when it starts.
@@ -172,6 +179,11 @@ namespace Deadzone.Core
             Wallet.Changed += GameEvents.RaiseResourceChanged;
             Buildings = new BuildingManager(Player, BuildingDb, Wallet, Clock, Config);
             Upgrades = new BuildingUpgradeService(Player, Buildings, Wallet, Config, () => Save(false));
+
+            if (Heroes != null) PlayerPower.Unregister(Heroes);
+            Heroes = new HeroManager(Player, HeroDb, Wallet, () => { Buildings.RecalculatePower(); Save(false); });
+            HeroManager.AddStartingHeroes(Player, HeroDb);
+            PlayerPower.Register(Heroes);
             Loc.SetLanguage(Player.language);
         }
     }

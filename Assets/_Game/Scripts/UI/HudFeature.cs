@@ -17,7 +17,7 @@ namespace Deadzone.UI
     {
         public static bool IsAvailable(HudFeature feature)
         {
-            return feature == HudFeature.Base || feature == HudFeature.ConstructionQueue;
+            return feature == HudFeature.Base || feature == HudFeature.ConstructionQueue || feature == HudFeature.Heroes;
         }
 
         public static string NameKey(HudFeature feature)
@@ -61,6 +61,9 @@ namespace Deadzone.UI
                     break;
                 case HudFeature.ConstructionQueue:
                     ConstructionQueuePanel.Open();
+                    break;
+                case HudFeature.Heroes:
+                    HeroesPanel.Open();
                     break;
             }
         }
