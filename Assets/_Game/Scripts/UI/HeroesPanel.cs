@@ -3,6 +3,7 @@ using System.Text;
 using Deadzone.Core;
 using Deadzone.Data;
 using Deadzone.Heroes;
+using Deadzone.Inventory;
 using Deadzone.SaveSystem;
 using TMPro;
 using UnityEngine;
@@ -20,6 +21,7 @@ namespace Deadzone.UI
         public sealed class Widgets
         {
             public UIPanel panel;
+            // trainButton / trainLabel keep their names because the prefab refers to them; since PHASE 03.2 the button uses an XP book.
             public Button closeButton, dimButton, backButton, trainButton, levelUpButton;
             public GameObject listView, detailView;
             public RectTransform rowContainer;
@@ -59,24 +61,26 @@ namespace Deadzone.UI
         private void OnEnable()
         {
             GameEvents.HeroChanged += OnHeroChanged;
+            GameEvents.InventoryChanged += RefreshAll;
             GameEvents.ResourceChanged += OnResourceChanged;
             GameEvents.LanguageChanged += RefreshAll;
             if (w.closeButton != null) w.closeButton.onClick.AddListener(Hide);
             if (w.dimButton != null) w.dimButton.onClick.AddListener(Hide);
             if (w.backButton != null) w.backButton.onClick.AddListener(ShowList);
-            if (w.trainButton != null) w.trainButton.onClick.AddListener(OnTrain);
+            if (w.trainButton != null) w.trainButton.onClick.AddListener(OnUseBook);
             if (w.levelUpButton != null) w.levelUpButton.onClick.AddListener(OnLevelUp);
         }
 
         private void OnDisable()
         {
             GameEvents.HeroChanged -= OnHeroChanged;
+            GameEvents.InventoryChanged -= RefreshAll;
             GameEvents.ResourceChanged -= OnResourceChanged;
             GameEvents.LanguageChanged -= RefreshAll;
             if (w.closeButton != null) w.closeButton.onClick.RemoveListener(Hide);
             if (w.dimButton != null) w.dimButton.onClick.RemoveListener(Hide);
             if (w.backButton != null) w.backButton.onClick.RemoveListener(ShowList);
-            if (w.trainButton != null) w.trainButton.onClick.RemoveListener(OnTrain);
+            if (w.trainButton != null) w.trainButton.onClick.RemoveListener(OnUseBook);
             if (w.levelUpButton != null) w.levelUpButton.onClick.RemoveListener(OnLevelUp);
         }
 
@@ -160,27 +164,26 @@ namespace Deadzone.UI
             w.abilitiesText.text = BuildAbilities(definition, hero);
             w.costText.text = BuildCosts(hero, max);
 
-            HeroActionResult train = Game.Heroes.CanTrain(selectedId);
+            ItemDefinition book = Game.Inventory.GetBestXpBook(selectedId);
             HeroActionResult levelUp = Game.Heroes.CanLevelUp(selectedId);
-            w.trainButton.interactable = train == HeroActionResult.Success;
+            w.trainButton.interactable = book != null;
             w.levelUpButton.interactable = levelUp == HeroActionResult.Success;
-            w.trainLabel.text = Loc.T("heroes.train");
+            w.trainLabel.text = Loc.T("heroes.xpbook");
             w.levelUpLabel.text = Loc.T("heroes.levelup");
 
-            string reasonKey = ReasonKey(levelUp, train);
+            string reasonKey = ReasonKey(levelUp, book != null);
             w.reasonText.text = string.IsNullOrEmpty(reasonKey) ? string.Empty : Loc.T(reasonKey);
             w.reasonText.color = levelUp == HeroActionResult.Success ? UIColors.Success : UIColors.Danger;
         }
 
-        private static string ReasonKey(HeroActionResult levelUp, HeroActionResult train)
+        private static string ReasonKey(HeroActionResult levelUp, bool hasBook)
         {
             switch (levelUp)
             {
                 case HeroActionResult.Success: return "heroes.reason.xpfull";
                 case HeroActionResult.MaxLevel: return "heroes.reason.max";
                 case HeroActionResult.NotEnoughResources: return "heroes.reason.resources";
-                case HeroActionResult.NotEnoughExperience:
-                    return train == HeroActionResult.NotEnoughResources ? "heroes.reason.resources" : "heroes.reason.xp";
+                case HeroActionResult.NotEnoughExperience: return hasBook ? "heroes.reason.xp" : "heroes.reason.nobook";
                 default: return string.Empty;
             }
         }
@@ -225,8 +228,8 @@ namespace Deadzone.UI
         {
             if (max) return Loc.T("heroes.maxlevel");
             string levelUp = string.Format(Loc.T("heroes.cost.levelup"), FormatCost(HeroRules.LevelUpCost(hero.level)));
-            string train = string.Format(Loc.T("heroes.cost.train"), HeroRules.TrainXp(hero.level), FormatCost(HeroRules.TrainCost(hero.level)));
-            return levelUp + "\n" + train;
+            string books = string.Format(Loc.T("heroes.cost.books"), NumberFormatter.Compact(Game.Inventory.TotalXpBooksValue()));
+            return levelUp + "\n" + books;
         }
 
         private static string FormatCost(List<ResourceAmount> cost)
@@ -244,18 +247,14 @@ namespace Deadzone.UI
 
         // ------------------------------------------------------------------ actions
 
-        private void OnTrain()
+        private void OnUseBook()
         {
             if (!Game.IsInitialized || string.IsNullOrEmpty(selectedId)) return;
-            HeroInstanceData hero = Game.Heroes.Get(selectedId);
-            long before = hero != null ? hero.experience : 0;
-            HeroActionResult result = Game.Heroes.TryTrain(selectedId);
-            if (result == HeroActionResult.Success)
-            {
-                long gained = Game.Heroes.Get(selectedId).experience - before;
-                ToastView.Show(string.Format(Loc.T("heroes.toast.trained"), Loc.T(Game.Heroes.GetDefinition(selectedId).nameKey), gained));
-            }
-            else ShowFailure(result);
+            ItemUseOutcome outcome = Game.Inventory.UseBestXpBook(selectedId);
+            if (outcome.Success)
+                ToastView.Show(string.Format(Loc.T("heroes.toast.trained"), Loc.T(Game.Heroes.GetDefinition(selectedId).nameKey), outcome.effect));
+            else
+                ToastView.Show(Loc.T(outcome.result == ItemUseResult.NotOwned ? "heroes.reason.nobook" : "inventory.reason.herofull"));
         }
 
         private void OnLevelUp()
@@ -272,7 +271,7 @@ namespace Deadzone.UI
 
         private static void ShowFailure(HeroActionResult result)
         {
-            string key = ReasonKey(result, HeroActionResult.Success);
+            string key = ReasonKey(result, true);
             if (result == HeroActionResult.ExperienceFull) key = "heroes.reason.xpfull";
             if (!string.IsNullOrEmpty(key)) ToastView.Show(Loc.T(key));
         }

@@ -40,23 +40,6 @@ namespace Deadzone.Heroes
             };
         }
 
-        /// <summary>Temporary experience source until missions/combat exist: pay resources, get a quarter of the current bar.</summary>
-        public static List<ResourceAmount> TrainCost(int level)
-        {
-            level = Math.Max(1, level);
-            return new List<ResourceAmount>
-            {
-                new ResourceAmount { type = ResourceType.Food, amount = 100 + 20L * level },
-                new ResourceAmount { type = ResourceType.Gold, amount = 10 + 2L * level }
-            };
-        }
-
-        public static long TrainXp(int level)
-        {
-            long need = XpToNext(level);
-            return need <= 0 ? 0 : Math.Max(25, (need + 3) / 4);
-        }
-
         public static HeroStats StatsFor(HeroDefinition definition, int level, int stars)
         {
             level = Math.Max(1, Math.Min(MaxLevel, level));

@@ -175,8 +175,7 @@ namespace Deadzone.UI
                 BuildingDefinition definition = Game.Buildings.GetDefinition(job.buildingId);
                 if (definition != null)
                 {
-                    if (row.icon != null) row.icon.color = definition.accentColor;
-                    if (row.iconLabel != null) row.iconLabel.text = definition.iconLabel;
+                    BuildingInfoPanel.ApplyBuildingIcon(row.icon, row.iconLabel, definition);
                     if (row.nameText != null) row.nameText.text = Loc.T(definition.nameKey);
                 }
                 if (row.levelText != null) row.levelText.text = $"{Loc.T("building.level")} {job.fromLevel} > {job.targetLevel}";

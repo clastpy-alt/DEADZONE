@@ -239,8 +239,7 @@ namespace Deadzone.UI
             Set(nameText, Loc.T(definition.nameKey));
             Set(levelText, $"{Loc.T("building.level")} {level}/{definition.maxLevel}");
             Set(descriptionText, Loc.T(definition.descriptionKey));
-            if (iconImage != null) iconImage.color = definition.accentColor;
-            Set(iconLabel, definition.iconLabel);
+            ApplyBuildingIcon(iconImage, iconLabel, definition);
 
             Set(currentText, $"<color=#{GoldHex}><b>{Loc.T("bi.current")}</b></color>\n{DescribeLevel(definition, now, null)}");
             if (target != null)
@@ -276,6 +275,37 @@ namespace Deadzone.UI
             }
 
             RefreshCollect(definition, level);
+        }
+
+        internal static void ApplyBuildingIcon(Image image, TMP_Text label, BuildingDefinition definition)
+        {
+            Sprite sprite = definition.icon;
+            if (sprite == null)
+            {
+                string packIcon = definition.type switch
+                {
+                    BuildingType.Headquarters => "headquarters",
+                    BuildingType.Barracks => "barracks",
+                    BuildingType.MilitaryHospital => "hospital",
+                    BuildingType.ResearchLaboratory => "research_lab",
+                    BuildingType.FoodFarm => "food_farm",
+                    BuildingType.SteelFactory => "steel_factory",
+                    _ => null
+                };
+                if (packIcon != null) sprite = UiIcons.GetFromPack("buildings", packIcon);
+            }
+
+            if (image != null)
+            {
+                image.sprite = sprite;
+                image.preserveAspect = true;
+                image.color = sprite != null ? Color.white : definition.accentColor;
+            }
+            if (label != null)
+            {
+                label.gameObject.SetActive(sprite == null || image == null);
+                label.text = definition.iconLabel;
+            }
         }
 
         private void RefreshCollect(BuildingDefinition definition, int level)

@@ -1,0 +1,284 @@
+using System;
+using System.Collections.Generic;
+using Deadzone.Buildings;
+using Deadzone.Core;
+using Deadzone.Data;
+using Deadzone.Economy;
+using Deadzone.Heroes;
+using Deadzone.SaveSystem;
+
+namespace Deadzone.Inventory
+{
+    /// <summary>
+    /// Owns the player's items and the rules for using them. Every use is validated first, then the items are removed, then the
+    /// effect is applied; if the effect cannot be applied the items are given back. So a failed or repeated call never loses,
+    /// duplicates or creates items or resources, and amounts can never become negative.
+    /// </summary>
+    public sealed class InventoryService
+    {
+        private readonly PlayerData data;
+        private readonly ItemDatabase database;
+        private readonly ResourceWallet wallet;
+        private readonly HeroManager heroes;
+        private readonly BuildingUpgradeService upgrades;
+        private readonly Action onChanged;
+        private bool busy;
+
+        /// <param name="onChanged">Called after a successful change (the game saves).</param>
+        public InventoryService(PlayerData data, ItemDatabase database, ResourceWallet wallet, HeroManager heroes, BuildingUpgradeService upgrades, Action onChanged)
+        {
+            this.data = data;
+            this.database = database;
+            this.wallet = wallet;
+            this.heroes = heroes;
+            this.upgrades = upgrades;
+            this.onChanged = onChanged;
+            if (this.data.inventory == null) this.data.inventory = new List<InventoryItemData>();
+        }
+
+        public IReadOnlyList<InventoryItemData> Items => data.inventory;
+        public ItemDatabase Database => database;
+
+        public ItemDefinition GetDefinition(string itemId) => database.Get(itemId);
+
+        public int Count(string itemId)
+        {
+            InventoryItemData stack = Find(itemId);
+            return stack == null ? 0 : Math.Max(0, stack.amount);
+        }
+
+        private InventoryItemData Find(string itemId) => string.IsNullOrEmpty(itemId) ? null : data.inventory.Find(s => s.itemId == itemId);
+
+        // ------------------------------------------------------------------ add / remove
+
+        /// <summary>
+        /// Gives the starting test items exactly once per save (the flag is stored in the save). Returns how many item kinds were
+        /// given. Existing saves from before the inventory existed receive them once, too.
+        /// </summary>
+        public static int AddStarterItems(PlayerData data, ItemDatabase database)
+        {
+            if (data.inventory == null) data.inventory = new List<InventoryItemData>();
+            if (data.starterItemsReceived) return 0;
+            // A missing or empty database must not use up the one-time grant (the items would never arrive once the data exists).
+            if (database == null || database.definitions.Count == 0) return 0;
+
+            int given = 0;
+            foreach (ItemDefinition item in database.definitions)
+            {
+                if (item == null || string.IsNullOrEmpty(item.itemId) || item.starterAmount <= 0) continue;
+                InventoryItemData stack = data.inventory.Find(s => s.itemId == item.itemId);
+                if (stack == null) { stack = new InventoryItemData { itemId = item.itemId }; data.inventory.Add(stack); }
+                stack.amount = Math.Min(item.maxStack, Math.Max(0, stack.amount) + item.starterAmount);
+                given++;
+            }
+            data.starterItemsReceived = true;
+            return given;
+        }
+
+        /// <summary>Adds up to <paramref name="amount"/> items (capped by the stack limit). Returns the number actually added.</summary>
+        public int Add(string itemId, int amount)
+        {
+            int added = AddInternal(itemId, amount);
+            if (added > 0) Changed();
+            return added;
+        }
+
+        private int AddInternal(string itemId, int amount)
+        {
+            ItemDefinition item = database.Get(itemId);
+            if (item == null || amount <= 0) return 0;
+
+            InventoryItemData stack = Find(itemId);
+            int current = stack == null ? 0 : Math.Max(0, stack.amount);
+            int added = Math.Min(amount, Math.Max(0, item.maxStack - current));
+            if (added <= 0) return 0;
+
+            if (stack == null) { stack = new InventoryItemData { itemId = itemId }; data.inventory.Add(stack); }
+            stack.amount = current + added;
+            return added;
+        }
+
+        private bool RemoveInternal(string itemId, int amount)
+        {
+            if (amount <= 0) return false;
+            InventoryItemData stack = Find(itemId);
+            if (stack == null || stack.amount < amount) return false;
+            stack.amount -= amount;
+            if (stack.amount <= 0) data.inventory.Remove(stack);
+            return true;
+        }
+
+        /// <summary>Removes exactly <paramref name="amount"/> items or nothing.</summary>
+        public bool TryRemove(string itemId, int amount)
+        {
+            if (!RemoveInternal(itemId, amount)) return false;
+            Changed();
+            return true;
+        }
+
+        // ------------------------------------------------------------------ use
+
+        /// <summary>The largest quantity that can be used on this target without wasting items (0 = cannot be used now).</summary>
+        public int MaxUsable(string itemId, string targetId)
+        {
+            ItemDefinition item = database.Get(itemId);
+            if (item == null || !item.IsUsable) return 0;
+            int have = Count(itemId);
+            if (have <= 0) return 0;
+            long value = item.effectValue;
+            if (value <= 0) return 0;
+
+            switch (item.effect)
+            {
+                case ItemEffect.GrantResource:
+                {
+                    long room = Math.Max(0, wallet.GetCapacity(item.effectResource) - wallet.Get(item.effectResource));
+                    return (int)Math.Min(have, room / value);
+                }
+                case ItemEffect.HeroExperience:
+                {
+                    long remaining = HeroXpRemaining(targetId);
+                    return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
+                }
+                case ItemEffect.ConstructionSpeedup:
+                {
+                    long remaining = upgrades.RemainingSeconds(upgrades.GetJob(targetId));
+                    return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
+                }
+                default:
+                    return 0;
+            }
+        }
+
+        private long HeroXpRemaining(string heroId)
+        {
+            HeroInstanceData hero = heroes.Get(heroId);
+            if (hero == null || hero.level >= HeroRules.MaxLevel) return 0;
+            return Math.Max(0, HeroRules.XpToNext(hero.level) - hero.experience);
+        }
+
+        public ItemUseResult CanUse(string itemId, int quantity, string targetId)
+        {
+            ItemDefinition item = database.Get(itemId);
+            if (item == null) return ItemUseResult.UnknownItem;
+            if (quantity <= 0) return ItemUseResult.InvalidQuantity;
+            int have = Count(itemId);
+            if (have <= 0) return ItemUseResult.NotOwned;
+            if (!item.IsUsable) return ItemUseResult.NotUsable;
+            if (have < quantity) return ItemUseResult.NotEnoughItems;
+
+            switch (item.TargetKind)
+            {
+                case ItemTargetKind.Hero:
+                    if (string.IsNullOrEmpty(targetId)) return ItemUseResult.NoTarget;
+                    if (heroes.Get(targetId) == null || heroes.GetDefinition(targetId) == null) return ItemUseResult.InvalidTarget;
+                    break;
+                case ItemTargetKind.Construction:
+                    if (string.IsNullOrEmpty(targetId)) return ItemUseResult.NoTarget;
+                    if (upgrades.GetJob(targetId) == null) return ItemUseResult.InvalidTarget;
+                    break;
+            }
+
+            int max = MaxUsable(itemId, targetId);
+            if (max <= 0) return item.effect == ItemEffect.GrantResource ? ItemUseResult.StorageFull : ItemUseResult.TargetFull;
+            return quantity > max ? ItemUseResult.QuantityTooHigh : ItemUseResult.Success;
+        }
+
+        public ItemUseOutcome TryUse(string itemId, int quantity, string targetId)
+        {
+            if (busy) return new ItemUseOutcome(ItemUseResult.Busy);
+            busy = true;
+            try
+            {
+                ItemUseResult check = CanUse(itemId, quantity, targetId);
+                if (check != ItemUseResult.Success) return new ItemUseOutcome(check);
+
+                ItemDefinition item = database.Get(itemId);
+                long total = item.effectValue * quantity;
+
+                // Items first (so a second call cannot use the same items), effect second, give back if the effect did not happen.
+                if (!RemoveInternal(itemId, quantity)) return new ItemUseOutcome(ItemUseResult.NotEnoughItems);
+
+                long applied = ApplyEffect(item, total, targetId);
+                if (applied <= 0)
+                {
+                    AddInternal(itemId, quantity);
+                    return new ItemUseOutcome(item.effect == ItemEffect.GrantResource ? ItemUseResult.StorageFull : ItemUseResult.TargetFull);
+                }
+
+                Changed();
+                return new ItemUseOutcome(ItemUseResult.Success, quantity, applied);
+            }
+            finally { busy = false; }
+        }
+
+        private long ApplyEffect(ItemDefinition item, long total, string targetId)
+        {
+            switch (item.effect)
+            {
+                case ItemEffect.GrantResource:
+                {
+                    long added = wallet.Add(item.effectResource, total);
+                    if (added == total) return added;
+                    if (added > 0) wallet.TrySpend(item.effectResource, added); // undo the partial grant, the items are given back by the caller
+                    return 0;
+                }
+                case ItemEffect.HeroExperience:
+                    return heroes.AddExperience(targetId, total);
+                case ItemEffect.ConstructionSpeedup:
+                    return upgrades.ApplySpeedup(targetId, total) ? total : 0;
+                default:
+                    return 0;
+            }
+        }
+
+        // ------------------------------------------------------------------ hero XP books ("Train" button)
+
+        /// <summary>
+        /// The XP book the hero screen uses: the smallest owned book that fills the missing experience, otherwise the biggest owned book.
+        /// Null when the hero cannot take experience or no book is owned.
+        /// </summary>
+        public ItemDefinition GetBestXpBook(string heroId)
+        {
+            long remaining = HeroXpRemaining(heroId);
+            if (remaining <= 0) return null;
+
+            ItemDefinition smallestEnough = null;
+            ItemDefinition biggest = null;
+            foreach (InventoryItemData stack in data.inventory)
+            {
+                ItemDefinition item = database.Get(stack.itemId);
+                if (item == null || item.effect != ItemEffect.HeroExperience || stack.amount <= 0) continue;
+                if (item.effectValue >= remaining && (smallestEnough == null || item.effectValue < smallestEnough.effectValue)) smallestEnough = item;
+                if (biggest == null || item.effectValue > biggest.effectValue) biggest = item;
+            }
+            return smallestEnough != null ? smallestEnough : biggest;
+        }
+
+        /// <summary>Total experience of all owned XP books (for the hero screen).</summary>
+        public long TotalXpBooksValue()
+        {
+            long total = 0;
+            foreach (InventoryItemData stack in data.inventory)
+            {
+                ItemDefinition item = database.Get(stack.itemId);
+                if (item != null && item.effect == ItemEffect.HeroExperience && stack.amount > 0) total += item.effectValue * stack.amount;
+            }
+            return total;
+        }
+
+        /// <summary>Uses one best-fitting XP book on the hero.</summary>
+        public ItemUseOutcome UseBestXpBook(string heroId)
+        {
+            ItemDefinition book = GetBestXpBook(heroId);
+            if (book == null) return new ItemUseOutcome(HeroXpRemaining(heroId) <= 0 ? ItemUseResult.TargetFull : ItemUseResult.NotOwned);
+            return TryUse(book.itemId, 1, heroId);
+        }
+
+        private void Changed()
+        {
+            GameEvents.RaiseInventoryChanged();
+            onChanged?.Invoke();
+        }
+    }
+}

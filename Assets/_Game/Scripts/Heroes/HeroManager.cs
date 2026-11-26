@@ -8,7 +8,7 @@ using Deadzone.SaveSystem;
 namespace Deadzone.Heroes
 {
     /// <summary>
-    /// Owns hero progress rules: experience, level-ups and their resource costs. Every action validates first, charges through
+    /// Owns hero progress rules: experience (from XP books via InventoryService, later missions/combat), level-ups and their resource costs. Every action validates first, charges through
     /// ResourceWallet.TrySpendAll (all-or-nothing) and only then changes the hero, so a failed or repeated call can never
     /// duplicate resources or levels. Also supplies the heroes' share of the player's combat power.
     /// </summary>
@@ -89,15 +89,6 @@ namespace Deadzone.Heroes
             return granted;
         }
 
-        public HeroActionResult CanTrain(string heroId)
-        {
-            HeroActionResult state = CheckOwned(heroId, out HeroInstanceData hero);
-            if (state != HeroActionResult.Success) return state;
-            if (hero.level >= HeroRules.MaxLevel) return HeroActionResult.MaxLevel;
-            if (hero.experience >= HeroRules.XpToNext(hero.level)) return HeroActionResult.ExperienceFull;
-            return wallet.CanAffordAll(HeroRules.TrainCost(hero.level)) ? HeroActionResult.Success : HeroActionResult.NotEnoughResources;
-        }
-
         public HeroActionResult CanLevelUp(string heroId)
         {
             HeroActionResult state = CheckOwned(heroId, out HeroInstanceData hero);
@@ -105,27 +96,6 @@ namespace Deadzone.Heroes
             if (hero.level >= HeroRules.MaxLevel) return HeroActionResult.MaxLevel;
             if (hero.experience < HeroRules.XpToNext(hero.level)) return HeroActionResult.NotEnoughExperience;
             return wallet.CanAffordAll(HeroRules.LevelUpCost(hero.level)) ? HeroActionResult.Success : HeroActionResult.NotEnoughResources;
-        }
-
-        /// <summary>Pays the training cost and grants experience (temporary source). Fails without side effects.</summary>
-        public HeroActionResult TryTrain(string heroId)
-        {
-            if (busy) return HeroActionResult.Busy;
-            busy = true;
-            try
-            {
-                HeroActionResult check = CanTrain(heroId);
-                if (check != HeroActionResult.Success) return check;
-
-                HeroInstanceData hero = Get(heroId);
-                if (!wallet.TrySpendAll(HeroRules.TrainCost(hero.level))) return HeroActionResult.NotEnoughResources;
-
-                long need = HeroRules.XpToNext(hero.level);
-                hero.experience = Math.Min(need, hero.experience + HeroRules.TrainXp(hero.level));
-                Changed(heroId);
-                return HeroActionResult.Success;
-            }
-            finally { busy = false; }
         }
 
         /// <summary>Needs a full experience bar and the resources. Charges once, raises the level by exactly one, empties the bar.</summary>

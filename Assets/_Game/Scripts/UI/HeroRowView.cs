@@ -43,17 +43,30 @@ namespace Deadzone.UI
         }
     }
 
-    /// <summary>Shared temporary-portrait helpers (no art yet: coloured block + initials, or the sprite once a hero has one).</summary>
+    /// <summary>Shared portrait and star rendering for the hero list and detail screen.</summary>
     public static class HeroPortrait
     {
         public static void Apply(Image image, TMP_Text initials, HeroDefinition definition, string heroName)
         {
-            bool hasSprite = definition.portrait != null;
-            image.sprite = hasSprite ? definition.portrait : null;
-            image.color = hasSprite ? Color.white : definition.portraitColor;
+            Sprite sprite = definition.portrait;
+            if (sprite == null)
+            {
+                string packIcon = definition.heroClass switch
+                {
+                    HeroClass.InfantryCommander => "infantry",
+                    HeroClass.Sniper => "sniper",
+                    HeroClass.HeavyWeapons => "heavy",
+                    _ => null
+                };
+                if (packIcon != null) sprite = UiIcons.GetFromPack("classes", packIcon);
+            }
+
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.color = sprite != null ? Color.white : definition.portraitColor;
             if (initials != null)
             {
-                initials.gameObject.SetActive(!hasSprite);
+                initials.gameObject.SetActive(sprite == null);
                 initials.text = string.IsNullOrEmpty(heroName) ? "?" : heroName.Substring(0, 1).ToUpperInvariant();
             }
         }

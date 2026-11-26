@@ -359,10 +359,7 @@ namespace Deadzone.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static Sprite Icon(string name)
-        {
-            return string.IsNullOrEmpty(name) ? null : AssetDatabase.LoadAssetAtPath<Sprite>($"{UiIconGenerator.Folder}/{name}.png");
-        }
+        private static Sprite Icon(string name) => UiIcons.Get(name);
 
         private static Transform Find(Scene scene, string name)
         {

@@ -4,6 +4,7 @@ using System.Globalization;
 using Deadzone.Buildings;
 using Deadzone.Data;
 using Deadzone.Heroes;
+using Deadzone.Inventory;
 
 namespace Deadzone.SaveSystem
 {
@@ -38,6 +39,9 @@ namespace Deadzone.SaveSystem
 
         // ---- Save version 3
         public List<HeroInstanceData> heroes = new List<HeroInstanceData>();
+        /// <summary>PHASE 03.2: item stacks and the one-time flag for the starting test items.</summary>
+        public List<InventoryItemData> inventory = new List<InventoryItemData>();
+        public bool starterItemsReceived;
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 

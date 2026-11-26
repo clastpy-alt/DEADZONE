@@ -1,8 +1,8 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 03.1 (Kahraman Sistemi, v0.3.1) TAMAM (yerel commit, push yok) · PHASE 03.2'ye kullanıcı komutu olmadan geçilmez
+Aktif faz: PHASE 03.2 (Envanter Sistemi, v0.3.2) TAMAM (yerel commit, push yok) · PHASE 03.3'e kullanıcı komutu olmadan geçilmez
 Son güncelleme: 2026-11-26
 
-Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 0 hata. **EditMode: 162/162, PlayMode: 19/19 geçti** (ölçüldü, Test Runner, 2026-11-26; hiçbir test silinmedi/devre dışı bırakılmadı). Console: 0 hata/0 uyarı.
+Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 0 hata. **EditMode: 185/185, PlayMode: 25/25 geçti (+1 Explicit çalıştırılmadı)** (ölçüldü, Test Runner, 2026-11-26; hiçbir test silinmedi/devre dışı bırakılmadı). Console: 0 hata/0 uyarı.
 
 ## PHASE 02 görevleri
 - COMPLETED      02.00 Cila: bilgi sayfası yerleşimi, toast konumu, kamera yakınlığı, TMP taşma
@@ -46,6 +46,14 @@ Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 
 - COMPLETED      03.13 Testler: HeroTests (22) + SaveV2 sürüm güncellemesi (gevşetme değil); Phase031PlayModeTests (5)
 - TEST_REQUIRED  Eğit = geçici XP kaynağı; yıldız yükseltme ve yetenek kullanımı sonraki fazlarda; EN dilde ekran elle görülmedi
 
+## PHASE 03.2 görevleri
+- COMPLETED      03.20 Envanter altyapısı: ItemDefinition/ItemDatabase (SO), InventoryItemData, InventoryService; 8 kategori, ID/isim/açıklama/ikon/nadirlik/miktar/maks. yığın; Validate Items
+- COMPLETED      03.21 İşlevsel eşyalar: kaynak paketleri → ResourceWallet, XP kitapları → kahraman XP, inşaat hızlandırma → inşaat kuyruğu; "Eğit" artık XP kitabı kullanır; geliştirilmemiş sistem eşyaları kullanılamaz (`_PH`)
+- COMPLETED      03.22 Envanter UI: kategori filtresi, kart ızgarası, miktar, detay, hedef seçici, Kullan, çoklu kullanım, nadirlik renkleri; Unity Play'de elle denendi (paketler, XP kitabı, seviye atlama)
+- COMPLETED      03.23 Kayıt/güvenlik: Save V4 (v3→v4 geriye uyumlu, SanitizeInventory), negatif/çift kullanım/çoğaltma/kayıp korumaları, başlangıç eşyaları bir kez
+- COMPLETED      03.24 Testler: InventoryTests (24) + HeroTests/SaveV2 güncellemesi (gevşetme yok) + Phase032PlayModeTests (6)
+- TEST_REQUIRED  Tost mesajları, yer tutucu eşya detayı ve EN dil elle görülmedi; araştırma/eğitim hızlandırma, ekipman, parça, özel eşya sonraki fazlarda
+
 ## Unity'de elle doğrulananlar (Play, Portrait 1080x1920 Game görünümü)
 Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, güç artar), HQ gereksinimi uyarısı, Bilgi penceresi, İnşaat penceresi, İptal (onay+iade), Hızlandır (onay, 1 Elmas, seviye arttı), Topla (cüzdan arttı), kayıt kalıcılığı.
 
@@ -55,9 +63,9 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - TEST_REQUIRED  EN dil, Yeni Oyun onayı (kullanıcının kaydı silinmesin diye denenmedi), UIGallery
 
 ## Önemli tasarım kararları (tekrar sorgulamadan devam et)
-- Statik oyun verisi = ScriptableObject (GameConfig, BuildingDefinition/Database), oyuncu verisi = PlayerData (JSON, v2). Kaynaklar yalnız `ResourceWallet` ile değişir.
+- Statik oyun verisi = ScriptableObject (GameConfig, BuildingDefinition/Database, HeroDatabase, ItemDatabase), oyuncu verisi = PlayerData (JSON, v4). Kaynaklar yalnız `ResourceWallet` ile değişir.
 - Zaman tek kaynaktan: `IGameClock` (UTC saniye); `BuildingManager.Now()` geri gitmez.
-- Servisler `Game` statik tutucusunda: Config, Saves, Player, Wallet, BuildingDb, Buildings, Upgrades, Clock. Tek GameManager yok.
+- Servisler `Game` statik tutucusunda: Config, Saves, Player, Wallet, BuildingDb, Buildings, Upgrades, HeroDb, Heroes, ItemDb, Inventory, Clock. Tek GameManager yok.
 - Hangi HUD butonunun çalıştığı tek yerde: `FeatureRouter.IsAvailable` (HudFeature.cs).
 - Sahneler/prefablar/SO'lar Editor araçlarıyla üretilir; var olan üzerine yazılmaz. Eski sahneler `Setup Phase 02` ile yamalanır (info paneli layoutVersion).
 - Placeholder geometri/ikon adlarında `_PH` / `[PLACEHOLDER]`.

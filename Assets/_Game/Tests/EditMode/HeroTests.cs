@@ -78,7 +78,6 @@ namespace Deadzone.Tests
                 Assert.Greater(HeroRules.LevelUpCost(level + 1)[0].amount, HeroRules.LevelUpCost(level)[0].amount, "cost level " + level);
             }
             Assert.AreEqual(0, HeroRules.XpToNext(HeroRules.MaxLevel));
-            Assert.AreEqual(0, HeroRules.TrainXp(HeroRules.MaxLevel));
             foreach (ResourceAmount line in HeroRules.LevelUpCost(50)) Assert.Greater(line.amount, 0);
         }
 
@@ -198,7 +197,7 @@ namespace Deadzone.Tests
             extra.startsOwned = false;
             database.definitions.Add(extra);
             Assert.AreEqual(HeroActionResult.NotOwned, heroes.TryLevelUp("extra"));
-            Assert.AreEqual(HeroActionResult.NotOwned, heroes.TryTrain("extra"));
+            Assert.AreEqual(0, heroes.AddExperience("extra", 50), "no experience for a hero that is not owned");
         }
 
         [Test]
@@ -207,48 +206,30 @@ namespace Deadzone.Tests
             HeroInstanceData hero = heroes.Get("marcus");
             hero.level = HeroRules.MaxLevel;
             Assert.AreEqual(HeroActionResult.MaxLevel, heroes.TryLevelUp("marcus"));
-            Assert.AreEqual(HeroActionResult.MaxLevel, heroes.TryTrain("marcus"));
             Assert.AreEqual(0, heroes.AddExperience("marcus", 500));
             Assert.AreEqual(HeroRules.MaxLevel, hero.level);
         }
 
-        // ---------------------------------------------------------------- training (temporary experience source)
+        // ---------------------------------------------------------------- experience (XP books arrive in PHASE 03.2; here the manager API)
 
         [Test]
-        public void Train_PaysCost_GrantsExperience_AndStopsWhenTheBarIsFull()
+        public void AddExperience_FillsTheBar_NeverOverflows_AndReportsWhatWasGranted()
         {
-            long food = world.Get(ResourceType.Food);
-            Assert.AreEqual(HeroActionResult.Success, heroes.TryTrain("marcus"));
-            Assert.AreEqual(HeroRules.TrainXp(1), heroes.Get("marcus").experience);
-            Assert.AreEqual(food - HeroRules.TrainCost(1)[0].amount, world.Get(ResourceType.Food));
-
-            for (int i = 0; i < 10; i++) heroes.TryTrain("marcus");
-            Assert.AreEqual(HeroRules.XpToNext(1), heroes.Get("marcus").experience, "the bar never overflows");
-
-            long afterFull = world.Get(ResourceType.Food);
-            Assert.AreEqual(HeroActionResult.ExperienceFull, heroes.TryTrain("marcus"));
-            Assert.AreEqual(afterFull, world.Get(ResourceType.Food), "a full bar is not charged");
+            long need = HeroRules.XpToNext(1);
+            Assert.AreEqual(40, heroes.AddExperience("marcus", 40));
+            Assert.AreEqual(need - 40, heroes.AddExperience("marcus", 5000), "only the missing part is granted");
+            Assert.AreEqual(need, heroes.Get("marcus").experience);
+            Assert.AreEqual(0, heroes.AddExperience("marcus", 10), "a full bar takes nothing");
+            Assert.AreEqual(0, heroes.AddExperience("marcus", -5));
         }
 
         [Test]
-        public void Train_WithoutResources_ChangesNothing()
+        public void FullLoop_ExperienceThenLevelUp_ReachesLevelTwo()
         {
-            world.Set(ResourceType.Food, 10);
-            Assert.AreEqual(HeroActionResult.NotEnoughResources, heroes.TryTrain("marcus"));
-            Assert.AreEqual(0, heroes.Get("marcus").experience);
-            Assert.AreEqual(10, world.Get(ResourceType.Food));
-        }
-
-        [Test]
-        public void FullLoop_TrainThenLevelUp_ReachesLevelTwo()
-        {
-            int guard = 0;
-            while (heroes.CanLevelUp("marcus") == HeroActionResult.NotEnoughExperience && guard++ < 20)
-            {
-                Assert.AreEqual(HeroActionResult.Success, heroes.TryTrain("marcus"));
-            }
+            heroes.AddExperience("marcus", HeroRules.XpToNext(1));
             Assert.AreEqual(HeroActionResult.Success, heroes.TryLevelUp("marcus"));
             Assert.AreEqual(2, heroes.Get("marcus").level);
+            Assert.AreEqual(0, heroes.Get("marcus").experience);
         }
 
         // ---------------------------------------------------------------- power
@@ -373,7 +354,7 @@ namespace Deadzone.Tests
         public void HeroTexts_ExistInBothLanguages()
         {
             foreach (string key in new[] { "hero.marcus", "hero.raven", "hero.viktor", "hero.class.infantry", "hero.class.sniper", "hero.class.heavy",
-                "heroes.title", "heroes.levelup", "heroes.train", "ability.rally_cry", "ability.headshot.desc", "ability.armor_plating.desc" })
+                "heroes.title", "heroes.levelup", "heroes.xpbook", "ability.rally_cry", "ability.headshot.desc", "ability.armor_plating.desc" })
             {
                 Assert.IsTrue(Loc.Has(key), key);
             }

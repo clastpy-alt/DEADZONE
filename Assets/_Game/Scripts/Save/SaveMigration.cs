@@ -10,6 +10,7 @@ namespace Deadzone.SaveSystem
         {
             if (fromVersion < 2) MigrateV1ToV2(data, nowUtc);
             if (fromVersion < 3) MigrateV2ToV3(data);
+            if (fromVersion < 4) MigrateV3ToV4(data);
         }
 
         /// <summary>
@@ -33,6 +34,15 @@ namespace Deadzone.SaveSystem
         private static void MigrateV2ToV3(PlayerData data)
         {
             if (data.heroes == null) data.heroes = new System.Collections.Generic.List<Heroes.HeroInstanceData>();
+        }
+
+        /// <summary>
+        /// Version 4 added the inventory. Older saves get an empty list and starterItemsReceived = false; the game then gives the
+        /// starting test items exactly once at start-up (InventoryService.AddStarterItems).
+        /// </summary>
+        private static void MigrateV3ToV4(PlayerData data)
+        {
+            if (data.inventory == null) data.inventory = new System.Collections.Generic.List<Inventory.InventoryItemData>();
         }
 
         /// <summary>Repairs impossible values instead of rejecting the whole save.</summary>
@@ -62,6 +72,7 @@ namespace Deadzone.SaveSystem
             }
 
             SanitizeHeroes(data);
+            SanitizeInventory(data);
 
             if (data.lastLoginUtc < 0) data.lastLoginUtc = 0;
             if (data.lastSeenUtc < 0) data.lastSeenUtc = 0;
@@ -80,6 +91,29 @@ namespace Deadzone.SaveSystem
                 hero.stars = Math.Max(1, Math.Min(Heroes.HeroRules.MaxStars, hero.stars));
                 hero.experience = Math.Max(0, Math.Min(Heroes.HeroRules.XpToNext(hero.level), hero.experience));
             }
+        }
+
+        /// <summary>Unknown item ids are kept (an item may come back in a later version); impossible amounts are repaired.</summary>
+        private static void SanitizeInventory(PlayerData data)
+        {
+            if (data.inventory == null) data.inventory = new System.Collections.Generic.List<Inventory.InventoryItemData>();
+            data.inventory.RemoveAll(i => i == null || string.IsNullOrEmpty(i.itemId));
+
+            // Duplicate stacks of one item are merged instead of dropped, so no item is lost.
+            var merged = new System.Collections.Generic.Dictionary<string, Inventory.InventoryItemData>();
+            foreach (Inventory.InventoryItemData stack in data.inventory)
+            {
+                if (merged.TryGetValue(stack.itemId, out Inventory.InventoryItemData first))
+                    first.amount = (int)Math.Min((long)int.MaxValue, (long)Math.Max(0, first.amount) + Math.Max(0, stack.amount));
+                else
+                {
+                    stack.amount = Math.Max(0, stack.amount);
+                    merged[stack.itemId] = stack;
+                }
+            }
+            data.inventory.Clear();
+            data.inventory.AddRange(merged.Values);
+            data.inventory.RemoveAll(i => i.amount <= 0);
         }
     }
 }

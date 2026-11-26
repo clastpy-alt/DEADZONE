@@ -151,7 +151,7 @@ namespace Deadzone.EditorTools
             w.reasonText = Body(detail, "Reason", 28f, 18f, TextAlignmentOptions.Center, UIColors.Danger, FontStyles.Bold);
             Strip(w.reasonText.rectTransform, 28f, 28f, 1186f, 44f);
 
-            w.trainButton = UIFactory.CreateButton("TrainButton", detail, UIColors.Panel, UIColors.Silver, "heroes.train", 34f, out TextMeshProUGUI trainLabel);
+            w.trainButton = UIFactory.CreateButton("TrainButton", detail, UIColors.Panel, UIColors.Silver, "heroes.xpbook", 34f, out TextMeshProUGUI trainLabel);
             w.trainLabel = trainLabel;
             Column((RectTransform)w.trainButton.transform, 0f, 0.4f, 28f, 8f, 1240f, 100f);
             StaticLabel(w.trainButton);
