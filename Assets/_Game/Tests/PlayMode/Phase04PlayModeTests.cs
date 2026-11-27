@@ -1,0 +1,105 @@
+using System;
+using System.Collections;
+using System.IO;
+using Deadzone.Buildings;
+using Deadzone.Combat;
+using Deadzone.Core;
+using Deadzone.Data;
+using Deadzone.Troops;
+using Deadzone.UI;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Deadzone.Tests.PlayMode
+{
+    /// <summary>PHASE 04: troops, squad, battle and hospital in the real Base scene, including the code-built military panel.</summary>
+    public sealed class Phase04PlayModeTests
+    {
+        private sealed class TestClock : IGameClock
+        {
+            public long Now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            public long UtcNowSeconds => Now;
+        }
+
+        private string saveDirectory;
+        private TestClock clock;
+
+        [SetUp]
+        public void SetUp()
+        {
+            saveDirectory = Path.Combine(Path.GetTempPath(), "deadzone-playmode04-" + Guid.NewGuid().ToString("N"));
+            clock = new TestClock();
+            Game.ResetForTests(saveDirectory, clock);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            MilitaryPanel.Close();
+            Game.ResetForTests(null, null);
+            if (Directory.Exists(saveDirectory)) Directory.Delete(saveDirectory, true);
+        }
+
+        private static IEnumerator LoadBase()
+        {
+            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            while (!load.isDone) yield return null;
+            yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TroopsButtons_AreUnlockedAndOpenThePanelWithEveryTab()
+        {
+            yield return LoadBase();
+            Assert.IsTrue(FeatureRouter.IsAvailable(HudFeature.Troops));
+            Assert.IsTrue(FeatureRouter.IsAvailable(HudFeature.TroopTraining));
+
+            foreach (MilitaryPanel.Tab tab in Enum.GetValues(typeof(MilitaryPanel.Tab)))
+            {
+                MilitaryPanel.Open(tab);
+                yield return null;
+                var panel = UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>();
+                Assert.IsNotNull(panel, tab.ToString());
+                Assert.IsTrue(panel.gameObject.activeInHierarchy, tab.ToString());
+                Assert.Greater(panel.GetComponentsInChildren<TMP_Text>().Length, 5, tab + " draws content");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TrainSquadFightAndHeal_WorkEndToEndAndSurviveASaveLoad()
+        {
+            yield return LoadBase();
+            Game.Wallet.Add(ResourceType.Food, 5000);
+            Game.Wallet.Add(ResourceType.Steel, 5000);
+            Game.Wallet.Add(ResourceType.Energy, 100);
+
+            Assert.AreEqual(TrainBlockReason.None, Game.Troops.Train("recruit_t1", 20));
+            clock.Now += 10_000;
+            Game.Tick();
+            Assert.AreEqual(20, Game.Troops.GetCount("recruit_t1"));
+            Assert.Greater(Game.Player.combatPower, 0);
+
+            Assert.AreEqual(SquadResult.Success, Game.Squad.AddHero("marcus"));
+            Assert.AreEqual(SquadResult.Success, Game.Squad.SetTroops("recruit_t1", 20, CombatRow.Front));
+            Assert.AreEqual(BattleBlockReason.None, Game.Battles.FightStage(1, out BattleReportData report));
+            Assert.IsTrue(report.victory);
+            Assert.AreEqual(1, Game.Battles.Progress.clearedStage);
+
+            MilitaryPanel.Open(MilitaryPanel.Tab.Battle);
+            yield return null;
+            MilitaryPanel.Open(MilitaryPanel.Tab.Hospital);
+            yield return null;
+
+            Game.Save(true);
+            Game.ResetForTests(saveDirectory, clock);
+            Game.EnsureInitialized();
+            Assert.AreEqual(1, Game.Battles.Progress.clearedStage);
+            Assert.AreEqual(1, Game.Battles.Reports.Count);
+            Assert.Contains("marcus", Game.Squad.Squad.heroIds);
+        }
+    }
+}

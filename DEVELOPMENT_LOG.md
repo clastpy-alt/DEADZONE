@@ -239,3 +239,5 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## PHASE 04.2–04.4 — Takım, zombi, savaş (v0.4.4)
 - `Scripts/Combat`: SquadService, ZombieCatalog/ZombieBrain, CombatEngine, HospitalService, BattleService (bölümler + üs savunma). Save V8, Loc.Combat. EditMode 267/267. UI ve sahne bağlantısı bekliyor; cihaz ölçümü yok.
+
+- PHASE 04 UI: `MilitaryPanel` (4 sekme) + FeatureRouter açıldı; PlayMode 36/36, EditMode 267/267. Görsel ekran doğrulaması yapılmadı.

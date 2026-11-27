@@ -1,0 +1,416 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Deadzone.Buildings;
+using Deadzone.Combat;
+using Deadzone.Core;
+using Deadzone.Data;
+using Deadzone.Heroes;
+using Deadzone.SaveSystem;
+using Deadzone.Troops;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Deadzone.UI
+{
+    /// <summary>
+    /// PHASE 04 screen (HUD "Birlikler"): training, squad, battle/base defense and hospital. Built from code on first use so it needs
+    /// no scene edits. It only shows state and forwards button presses; all rules live in TroopService, SquadService, BattleService
+    /// and HospitalService.
+    /// </summary>
+    public sealed class MilitaryPanel : MonoBehaviour
+    {
+        public enum Tab { Troops, Squad, Battle, Hospital }
+
+        private static MilitaryPanel instance;
+
+        private Tab tab = Tab.Troops;
+        private int tier = 1;
+        private RectTransform content;
+        private TMP_Text header;
+        private float refreshTimer;
+        private BattleReportData lastReport;
+        private readonly Dictionary<Tab, Image> tabImages = new Dictionary<Tab, Image>();
+
+        public static void Open(Tab start = Tab.Troops)
+        {
+            if (!Game.IsInitialized) return;
+            if (instance == null) instance = Build();
+            instance.tab = start;
+            instance.gameObject.SetActive(true);
+            instance.Refresh();
+        }
+
+        public static void Close()
+        {
+            if (instance != null) instance.gameObject.SetActive(false);
+        }
+
+        private void OnDestroy() { if (instance == this) instance = null; }
+
+        private void OnEnable()
+        {
+            GameEvents.LanguageChanged += Refresh;
+            GameEvents.ResourceChanged += OnResource;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.LanguageChanged -= Refresh;
+            GameEvents.ResourceChanged -= OnResource;
+        }
+
+        private void OnResource(ResourceType type, long amount) => refreshTimer = 0f;
+
+        private void Update()
+        {
+            refreshTimer -= Time.unscaledDeltaTime;
+            if (refreshTimer > 0f) return;
+            refreshTimer = 1f;
+            Game.Tick();
+            Refresh();
+        }
+
+        // ------------------------------------------------------------------ construction
+
+        private static MilitaryPanel Build()
+        {
+            var root = new GameObject("MilitaryPanel", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 60;
+            var scaler = root.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.matchWidthOrHeight = 0.5f;
+            DontDestroyOnLoad(root);
+            var panel = root.AddComponent<MilitaryPanel>();
+            panel.BuildLayout();
+            return panel;
+        }
+
+        private void BuildLayout()
+        {
+            Image background = NewImage("Background", transform, UIColors.WithAlpha(UIColors.Background, 0.97f));
+            Stretch(background.rectTransform, 0, 0, 0, 0);
+
+            var safe = new GameObject("Safe", typeof(RectTransform)).GetComponent<RectTransform>();
+            safe.SetParent(transform, false);
+            Stretch(safe, 24, 60, 24, 24);
+            var column = safe.gameObject.AddComponent<VerticalLayoutGroup>();
+            column.spacing = 12;
+            column.childControlHeight = true; column.childControlWidth = true;
+            column.childForceExpandHeight = false; column.childForceExpandWidth = true;
+
+            RectTransform top = NewRow(safe, 90);
+            header = NewText(top, "", 40, UIColors.Gold, TextAlignmentOptions.MidlineLeft);
+            header.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            NewButton(top, "X", Close, 90, UIColors.Danger);
+
+            RectTransform tabs = NewRow(safe, 90);
+            AddTab(tabs, Tab.Troops, "troop.title");
+            AddTab(tabs, Tab.Squad, "combat.squad");
+            AddTab(tabs, Tab.Battle, "combat.title");
+            AddTab(tabs, Tab.Hospital, "combat.hospital");
+
+            var scroll = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
+            scroll.transform.SetParent(safe, false);
+            scroll.GetComponent<Image>().color = UIColors.WithAlpha(UIColors.Panel, 0.6f);
+            scroll.AddComponent<LayoutElement>().flexibleHeight = 1;
+            var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D)).GetComponent<RectTransform>();
+            viewport.SetParent(scroll.transform, false);
+            Stretch(viewport, 8, 8, 8, 8);
+            content = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter)).GetComponent<RectTransform>();
+            content.SetParent(viewport, false);
+            content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1); content.pivot = new Vector2(0.5f, 1);
+            content.offsetMin = content.offsetMax = Vector2.zero;
+            var list = content.GetComponent<VerticalLayoutGroup>();
+            list.spacing = 10; list.childControlHeight = true; list.childControlWidth = true; list.childForceExpandHeight = false;
+            content.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var rect = scroll.GetComponent<ScrollRect>();
+            rect.viewport = viewport; rect.content = content; rect.horizontal = false; rect.movementType = ScrollRect.MovementType.Elastic;
+        }
+
+        private void AddTab(RectTransform parent, Tab value, string key)
+        {
+            Button button = NewButton(parent, Loc.T(key), () => { tab = value; Refresh(); }, 0, UIColors.MilitaryGreen);
+            button.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            tabImages[value] = button.GetComponent<Image>();
+            button.GetComponentInChildren<TMP_Text>().gameObject.AddComponent<LocalizedText>().SetKey(key);
+        }
+
+        // ------------------------------------------------------------------ refresh
+
+        private void Refresh()
+        {
+            if (content == null || !Game.IsInitialized) return;
+            header.text = Loc.T("troop.title") + "  ·  " + Loc.T("hud.power") + " " + NumberFormatter.Compact(Game.Player.combatPower);
+            foreach (KeyValuePair<Tab, Image> pair in tabImages)
+                pair.Value.color = pair.Key == tab ? UIColors.Gold : UIColors.MilitaryGreen;
+
+            for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
+            switch (tab)
+            {
+                case Tab.Troops: DrawTroops(); break;
+                case Tab.Squad: DrawSquad(); break;
+                case Tab.Battle: DrawBattle(); break;
+                default: DrawHospital(); break;
+            }
+        }
+
+        private static string L(string key, params object[] args) => string.Format(Loc.T(key), args);
+
+        private void Act(Action action) { action(); refreshTimer = 0f; Refresh(); }
+
+        private void Block(TrainBlockReason reason) { if (reason != TrainBlockReason.None) ToastView.Show(Loc.T("troop.block." + reason)); }
+
+        private static string CostText(TroopDefinition d, int quantity)
+        {
+            var sb = new StringBuilder();
+            foreach (ResourceAmount c in d.cost) sb.Append(NumberFormatter.Compact(c.amount * quantity)).Append(' ').Append(c.type).Append("  ");
+            return sb.ToString().TrimEnd();
+        }
+
+        // ------------------------------------------------------------------ troops tab
+
+        private void DrawTroops()
+        {
+            RectTransform tiers = NewRow(content, 80);
+            for (int t = 1; t <= TroopCatalog.ActiveTiers; t++)
+            {
+                int captured = t;
+                Button b = NewButton(tiers, L("troop.tier", t), () => { tier = captured; Refresh(); }, 0, tier == t ? UIColors.Gold : UIColors.MilitaryGreen);
+                b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            }
+
+            NewText(content, Loc.T("troop.queue"), 34, UIColors.Gold);
+            bool any = false;
+            foreach (TrainingJobData job in new List<TrainingJobData>(Game.Troops.Queue))
+            {
+                any = true;
+                TroopDefinition d = TroopCatalog.Get(job.troopId);
+                RectTransform row = NewRow(content, 90);
+                var label = NewText(row, $"{Loc.T(d.nameKey)} T{d.tier} x{job.quantity}  {NumberFormatter.Duration(TimeSpan.FromSeconds(Game.Troops.RemainingSeconds(job)))}", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft);
+                label.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = job.jobId;
+                long gem = Game.Troops.GetInstantFinishCost(id);
+                NewButton(row, gem + " ◆", () => Act(() => { if (!Game.Troops.TryInstantFinish(id)) ToastView.Show(Loc.T("troop.block.CannotAfford")); }), 150, UIColors.Info);
+                NewButton(row, Loc.T("mil.cancel"), () => Act(() => Game.Troops.Cancel(id)), 170, UIColors.Danger);
+            }
+            if (!any) NewText(content, Loc.T("troop.queue.empty"), 26, UIColors.TextSecondary);
+
+            foreach (TroopDefinition d in TroopCatalog.All)
+            {
+                if (d.tier != tier || !d.active) continue;
+                long count = Game.Troops.GetCount(d.troopId);
+                RectTransform card = NewCard(content, 150);
+                NewText(card, $"{Loc.T(d.nameKey)}  {L("troop.count", count)}\n<size=24><color=#8C97A3>{Loc.T("troop.stat.attack")} {d.attack} · {Loc.T("troop.stat.defense")} {d.defense} · {Loc.T("troop.stat.health")} {d.health}\n{CostText(d, 1)} · {NumberFormatter.Duration(TimeSpan.FromSeconds(d.trainSeconds))}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                    .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string troopId = d.troopId;
+                bool ok = Game.Troops.CanTrain(troopId, 1) == TrainBlockReason.None;
+                NewButton(card, "x1", () => Act(() => Block(Game.Troops.Train(troopId, 1))), 100, ok ? UIColors.Success : UIColors.TextSecondary);
+                NewButton(card, "x10", () => Act(() => Block(Game.Troops.Train(troopId, 10))), 110, UIColors.Success);
+                if (d.tier > 1)
+                {
+                    string lower = TroopCatalog.IdFor(d.unitId, d.tier - 1);
+                    NewButton(card, "▲", () => Act(() => Block(Game.Troops.Promote(lower, 1))), 80, UIColors.Gold);
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------ squad tab
+
+        private void DrawSquad()
+        {
+            SquadService squad = Game.Squad;
+            NewText(content, $"{L("combat.capacity", squad.TroopCount, squad.Capacity)} · {Loc.T("hud.power")} {NumberFormatter.Compact(squad.GetPower())} · {L("combat.synergy", squad.SynergyPercent.ToString("0.#"))}", 28, UIColors.TextPrimary);
+
+            RectTransform presets = NewRow(content, 80);
+            foreach (FormationPreset p in Enum.GetValues(typeof(FormationPreset)))
+            {
+                FormationPreset captured = p;
+                Button b = NewButton(presets, Loc.T("combat.preset." + p.ToString().ToLowerInvariant()), () => Act(() => squad.SetPreset(captured)), 0, squad.Squad.preset == p ? UIColors.Gold : UIColors.MilitaryGreen);
+                b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            }
+
+            foreach (HeroInstanceData hero in Game.Heroes.Owned)
+            {
+                HeroDefinition def = Game.Heroes.GetDefinition(hero.heroId);
+                if (def == null) continue;
+                bool inSquad = squad.Squad.heroIds.Contains(hero.heroId);
+                RectTransform card = NewCard(content, 100);
+                NewText(card, $"{Loc.T(def.nameKey)}  Lv.{hero.level}  ★{hero.stars}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = hero.heroId;
+                NewButton(card, Loc.T(inSquad ? "mil.hero.remove" : "mil.hero.add"), () => Act(() => { if (inSquad) squad.RemoveHero(id); else if (squad.AddHero(id) != SquadResult.Success) ToastView.Show(Loc.T("combat.block.EmptySquad")); }), 220, inSquad ? UIColors.Danger : UIColors.Success);
+            }
+
+            foreach (TroopStackData stack in Game.Troops.Stock)
+            {
+                TroopDefinition d = TroopCatalog.Get(stack.troopId);
+                if (d == null || stack.count <= 0) continue;
+                SquadSlotData slot = squad.Squad.slots.Find(s => s.troopId == stack.troopId);
+                long inSquad = slot?.count ?? 0;
+                CombatRow row = slot?.row ?? SquadService.DefaultRow(d.branch);
+                RectTransform card = NewCard(content, 110);
+                NewText(card, $"{Loc.T(d.nameKey)} T{d.tier}  {inSquad}/{stack.count}", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = stack.troopId;
+                long total = stack.count;
+                NewButton(card, row == CombatRow.Front ? Loc.T("combat.front") : Loc.T("combat.back"), () => Act(() => squad.SetTroops(id, inSquad, row == CombatRow.Front ? CombatRow.Back : CombatRow.Front)), 150, UIColors.Info);
+                NewButton(card, "-10", () => Act(() => squad.SetTroops(id, Math.Max(0, inSquad - 10), row)), 90, UIColors.Danger);
+                NewButton(card, "+10", () => Act(() => { if (squad.SetTroops(id, Math.Min(total, inSquad + 10), row) == SquadResult.OverCapacity) ToastView.Show(Loc.T("troop.block.QuantityTooHigh")); }), 90, UIColors.Success);
+            }
+        }
+
+        // ------------------------------------------------------------------ battle tab
+
+        private void DrawBattle()
+        {
+            BattleService battles = Game.Battles;
+            NewText(content, L("combat.energy", Game.Wallet.Get(ResourceType.Energy)), 28, UIColors.TextSecondary);
+
+            int start = Math.Max(1, battles.NextStage - 2);
+            for (int stage = battles.NextStage; stage >= start; stage--)
+            {
+                int captured = stage;
+                StageDefinition def = StageCatalog.Get(stage);
+                RectTransform card = NewCard(content, 110);
+                NewText(card, $"{L("combat.stage", stage)}{(def.isBoss ? "  ☠" : "")}  ·  {L("combat.energy", def.energyCost)}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                NewButton(card, Loc.T("combat.fight"), () => Act(() => ShowResult(battles.FightStage(captured, out lastReport))), 200, UIColors.Success);
+            }
+
+            RectTransform defense = NewCard(content, 140);
+            NewText(defense, $"{L("combat.wave", battles.Progress.defenseWave)}\n<size=24><color=#8C97A3>{L("combat.basehealth", battles.BaseHealth, battles.MaxBaseHealth)}</color></size>", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            NewButton(defense, Loc.T("combat.defend"), () => Act(() => ShowResult(battles.DefendWave(out lastReport))), 190, UIColors.Success);
+            NewButton(defense, Loc.T("combat.repair"), () => Act(() => battles.RepairBase()), 150, UIColors.Info);
+
+            if (lastReport != null) DrawReport(lastReport, Loc.T("combat.reports"));
+            for (int i = 0; i < battles.Reports.Count && i < 5; i++)
+            {
+                if (battles.Reports[i] == lastReport) continue;
+                DrawReport(battles.Reports[i], battles.Reports[i].title);
+            }
+        }
+
+        private void ShowResult(BattleBlockReason reason)
+        {
+            if (reason != BattleBlockReason.None) { lastReport = null; ToastView.Show(Loc.T("combat.block." + reason)); }
+        }
+
+        private void DrawReport(BattleReportData report, string title)
+        {
+            var sb = new StringBuilder();
+            sb.Append(report.victory ? "<color=#4CAF72>" + Loc.T("combat.victory") : "<color=#D94B4B>" + Loc.T("combat.defeat")).Append("</color>  ")
+              .Append(title).Append("  ").Append(L("combat.rounds", report.rounds)).Append('\n');
+            sb.Append("<size=24><color=#8C97A3>");
+            long lost = 0; foreach (TroopStackData c in report.casualties) lost += c.count;
+            long hurt = 0; foreach (TroopStackData c in report.injured) hurt += c.count;
+            sb.Append(Loc.T("combat.casualties")).Append(": ").Append(lost).Append(" · ").Append(Loc.T("combat.injured")).Append(": ").Append(hurt);
+            if (report.rewards.Count > 0)
+            {
+                sb.Append('\n').Append(Loc.T("combat.rewards")).Append(": ");
+                foreach (ResourceAmount r in report.rewards) sb.Append(NumberFormatter.Compact(r.amount)).Append(' ').Append(r.type).Append("  ");
+            }
+            sb.Append("</color></size>");
+            NewText(NewCard(content, 130), sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+        }
+
+        // ------------------------------------------------------------------ hospital tab
+
+        private void DrawHospital()
+        {
+            HospitalService hospital = Game.Hospital;
+            NewText(content, $"{Loc.T("combat.injured")}: {hospital.TotalInjured} / {hospital.Capacity}", 32, UIColors.Gold);
+
+            foreach (HealingJobData job in new List<HealingJobData>(hospital.Queue))
+            {
+                TroopDefinition d = TroopCatalog.Get(job.troopId);
+                RectTransform row = NewRow(content, 90);
+                NewText(row, $"{Loc.T(d.nameKey)} T{d.tier} x{job.quantity}  {NumberFormatter.Duration(TimeSpan.FromSeconds(hospital.RemainingSeconds(job)))}", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = job.jobId;
+                NewButton(row, hospital.GetInstantFinishCost(id) + " ◆", () => Act(() => hospital.TryInstantFinish(id)), 150, UIColors.Info);
+                NewButton(row, Loc.T("mil.cancel"), () => Act(() => hospital.Cancel(id)), 170, UIColors.Danger);
+            }
+
+            if (hospital.TotalInjured == 0) NewText(content, Loc.T("mil.none"), 26, UIColors.TextSecondary);
+            foreach (TroopStackData stack in new List<TroopStackData>(hospital.Injured))
+            {
+                TroopDefinition d = TroopCatalog.Get(stack.troopId);
+                if (d == null) continue;
+                RectTransform card = NewCard(content, 110);
+                NewText(card, $"{Loc.T(d.nameKey)} T{d.tier}  x{stack.count}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = stack.troopId;
+                long n = stack.count;
+                NewButton(card, Loc.T("combat.heal"), () => Act(() =>
+                {
+                    HealResult r = hospital.Heal(id, n);
+                    if (r != HealResult.Success) ToastView.Show(Loc.T(r == HealResult.CannotAfford ? "troop.block.CannotAfford" : "troop.block.QueueBusy"));
+                }), 200, UIColors.Success);
+            }
+        }
+
+        // ------------------------------------------------------------------ small uGUI helpers
+
+        private static void Stretch(RectTransform rt, float left, float top, float right, float bottom)
+        {
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = new Vector2(left, bottom); rt.offsetMax = new Vector2(-right, -top);
+        }
+
+        private static Image NewImage(string name, Transform parent, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var image = go.GetComponent<Image>();
+            image.color = color;
+            return image;
+        }
+
+        private static RectTransform NewRow(Transform parent, float height)
+        {
+            var go = new GameObject("Row", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            var layout = go.GetComponent<HorizontalLayoutGroup>();
+            layout.spacing = 10; layout.childControlHeight = true; layout.childControlWidth = true;
+            layout.childForceExpandWidth = false; layout.childForceExpandHeight = true; layout.childAlignment = TextAnchor.MiddleCenter;
+            go.GetComponent<LayoutElement>().minHeight = height;
+            go.GetComponent<LayoutElement>().preferredHeight = height;
+            return (RectTransform)go.transform;
+        }
+
+        private static RectTransform NewCard(Transform parent, float height)
+        {
+            RectTransform row = NewRow(parent, height);
+            row.gameObject.AddComponent<Image>().color = UIColors.WithAlpha(UIColors.Panel, 0.95f);
+            row.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(16, 16, 8, 8);
+            return row;
+        }
+
+        private static TMP_Text NewText(Transform parent, string text, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft)
+        {
+            var go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            var tmp = go.GetComponent<TextMeshProUGUI>();
+            tmp.text = text; tmp.fontSize = size; tmp.color = color; tmp.alignment = align;
+            tmp.textWrappingMode = TextWrappingModes.Normal; tmp.overflowMode = TextOverflowModes.Ellipsis; tmp.richText = true;
+            return tmp;
+        }
+
+        private static Button NewButton(Transform parent, string label, Action onClick, float width, Color color)
+        {
+            var go = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<Image>().color = color;
+            if (width > 0)
+            {
+                var layout = go.AddComponent<LayoutElement>();
+                layout.minWidth = width; layout.preferredWidth = width;
+            }
+            var button = go.GetComponent<Button>();
+            button.onClick.AddListener(() => onClick());
+            TMP_Text text = NewText(go.transform, label, 28, UIColors.TextPrimary, TextAlignmentOptions.Center);
+            Stretch(text.rectTransform, 4, 4, 4, 4);
+            return button;
+        }
+    }
+}

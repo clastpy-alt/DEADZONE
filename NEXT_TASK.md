@@ -12,6 +12,6 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
-Animasyon testi düzeltildi (PlayMode 34/34). Sıradaki: PHASE 04 UI (birlik eğitimi, takım, savaş, hastane panelleri), sonra PHASE 05.
+Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04 tamam. Sıradaki: PHASE 05 (dünya haritası, kaynak toplama, radar, araştırma).
 
 Sonraki faz için kullanıcı talimatını bekle. PHASE 04.1 onay olmadan başlatılmaz.

@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 04 (Asker/Zombi/Savaş) — 04.1 tamam, UI bekliyor
+Aktif faz: PHASE 04 tamam; sıradaki PHASE 05
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -99,4 +99,4 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - COMPLETED  04.2 Takım: 3 kahraman, ön/arka hat, kapasite (liderlik), formasyon ön ayarları, sinerji
 - COMPLETED  04.3 9 zombi türü (3 aktif), ZombieBrain durum makinesi
 - COMPLETED  04.4 Deterministik savaş motoru (karşıtlıklar, kritik, buff/debuff, kahraman yetenekleri), 30 bölüm, ödül, kayıp, hastane (yaralı/tedavi), üs savunma dalgaları, savaş raporları. Save V8. EditMode 267/267
-- PENDING    04 UI: takım, savaş, hastane, birlik eğitimi panelleri
+- COMPLETED  04 UI: MilitaryPanel (kodla kurulur; Birlikler/Eğitim düğmeleri açık): eğitim+terfi, takım, savaş/savunma/raporlar, hastane. PlayMode 36/36 (+1 isteğe bağlı), EditMode 267/267
