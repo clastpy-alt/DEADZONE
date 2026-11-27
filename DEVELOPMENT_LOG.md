@@ -271,3 +271,5 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## PHASE 11 — Sezonluk Fetih (SIMULATED, v0.10.0)
 - `Scripts/Season/SeasonalService`: Black Cargo konvoyları, haftalık cephe, karantina avı, sezon mağazası/kilometre taşı, simüle sunucu sıralaması; Sezon sekmesi. Save V14. EditMode 475/475, PlayMode 41/41. Sunucu yok; sezon geçişi kalıcı ilerlemeyi korur (test).
+
+- Windows playtest v0.10.0 derlendi (Builds/Windows/_Staging); oyun açık olduğu için Playtest klasörüne alınamadı (önceki v0.9.5 yerinde). Oyun kapanınca `build_windows.ps1` bekleyen sürümü kurar.
