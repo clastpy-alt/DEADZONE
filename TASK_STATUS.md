@@ -116,4 +116,16 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - COMPLETED  06.4 Komutan profili (güç kategorileri, istatistikler, unvan, çerçeve); Save V10; arayüz sekmeleri. EditMode 325/325, PlayMode 38/38 (+1 isteğe bağlı)
 - COMPLETED  Windows playtest: Builds/Windows/Playtest/DEADZONE.exe, WindowsBuildTools, build_windows.ps1, masaüstü kısayolu, sürüm etiketi
 
+## PHASE 07 görevleri
+- COMPLETED  07.1 VIP 0–20 (puan: giriş/görev/etkinlik/paket; avantaj: günlük sandık, inşaat -%10, toplama +%15, +1 sefer, çerçeveler), mağaza kataloğu (22 ürün, sınır/sıfırlama), sahte ödeme sağlayıcı (başarı/iptal/hata/beklemede/mükerrer/geri yükleme/iade), üyelik, Savaş Bileti (30 gün, 50 seviye). Save V11. EditMode 361/361
+- IN_PROGRESS 07.2 Arayüz sekmeleri (VIP/Mağaza/Bilet) yazıldı; PlayMode testi, commit, Windows build bekliyor
+- NOT_STARTED 07 Gerçek IAP: kullanıcı onayı gerekir (yapılmayacak)
+
+## Stratejik genişleme V2 (STRATEGIC_EXPANSION.md)
+- PENDING  05.5 Gelişmiş İlerleme (HQ 35, bina gereksinimleri, T1–T10 açma, 30 araştırma/10 kategori)
+- PENDING  06-E Arms Race, Red Alert, radar ödül tabloları (veri tabanlı)
+- PENDING  08 İttifak R1–R5, yardım, teknoloji, bağış, mağaza, Rally, garnizon, Titan Hunt — SIMULATED (sunucu yok)
+- PENDING  08.5 Bölge Kontrolü — SIMULATED
+- PENDING  11 Sezonluk Fetih / Black Cargo — SIMULATED
+
 Obsidian: [[OBSIDIAN_TEST]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]

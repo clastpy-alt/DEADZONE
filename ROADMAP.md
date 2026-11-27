@@ -2,3 +2,9 @@
 01 Temel (bu paket) · 02 Üs & Ekonomi · 03 Kahramanlar/Envanter · 04 Asker/Zombi/Savaş · 05 Dünya haritası · 06 Görev/Etkinlik · 07 VIP/Mağaza (mock IAP) · 08 Multiplayer/İttifak (onayla) · 09 Profesyonel grafik/ses · 10 Optimizasyon/Admin/Yayın
 
 Öncelik: önce çalışan dikey dilim (vertical slice), sonra genişlik.
+
+## Güncel yol haritası (2026-11-27, ayrıntı: STRATEGIC_EXPANSION.md)
+- TAMAM: 01 · 02/02.5 · 03 · 04 · 05 · 06 çekirdek (görev, günlük ödül, veri tabanlı etkinlik, profil)
+- DEVAM: 07 VIP/Mağaza/Savaş Bileti (sahte IAP; arayüz testte)
+- SIRADA (bağımlılık sırası): 05.5 Gelişmiş İlerleme (HQ 35, bina gereksinimleri, T1–T10, 30 araştırma) → 06-Etkinlikler (Arms Race, Red Alert, radar tabloları) → 08 İttifak (SIMULATED) → 08.5 Bölge Kontrolü (SIMULATED) → 11 Sezonluk Fetih (SIMULATED) → 09 Grafik/ses → 10 Optimizasyon/Yayın
+- Çok oyunculu fazlar gerçek sunucu otoritesi olmadan "tamamlandı" sayılmaz; çevrimdışı test simülasyonu olarak etiketlenir.
