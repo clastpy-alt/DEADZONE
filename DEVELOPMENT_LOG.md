@@ -265,3 +265,6 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 ## PHASE 08 — İttifak (SIMULATED, v0.9.0)
 - `Scripts/Alliance`: AllianceService (R1–R5, aid, teknoloji/bağış, mağaza, rally, garnizon, takviye, Titan Hunt, rekabet) + MilitaryPanel İttifak sekmesi. Diğer üyeler saate bağlı deterministik simülasyon; ekranda ve kodda `IsSimulated` etiketi. Save V12. EditMode 429/429, PlayMode 40/40.
 - Sunucu otoritesi olmadan tamamlanmış sayılmaz.
+
+## PHASE 08.5 — Bölge Kontrolü (SIMULATED, v0.9.5)
+- `TerritoryService`: 12 bölge, işgal, ileri üs, garnizon, rakip baskını, puan/haftalık ödül; İttifak sekmesinde Bölge bölümü. Save V13. EditMode 451/451, PlayMode 40/40. Sunucu yok.

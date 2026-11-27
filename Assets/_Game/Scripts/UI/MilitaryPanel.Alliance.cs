@@ -59,13 +59,13 @@ namespace Deadzone.UI
             }
 
             NewText(content, $"[{alliance.State.tag}] {alliance.State.name}  ·  " + L("alliance.rank", (int)alliance.PlayerRank), 32, UIColors.Gold);
-            string[] sections = { "alliance.members", "alliance.aid", "alliance.shop", "alliance.rally", "alliance.titan", "alliance.competition" };
+            string[] sections = { "alliance.members", "alliance.aid", "alliance.shop", "alliance.rally", "alliance.titan", "alliance.competition", "territory.title" };
             RectTransform rowA = NewRow(content, 70);
             RectTransform rowB = NewRow(content, 70);
             for (int i = 0; i < sections.Length; i++)
             {
                 int captured = i;
-                Choice(i < 3 ? rowA : rowB, Loc.T(sections[i]), () => { allianceSection = captured; Refresh(); }, allianceSection == i ? UIColors.Gold : UIColors.MilitaryGreen);
+                Choice(i < 4 ? rowA : rowB, Loc.T(sections[i]), () => { allianceSection = captured; Refresh(); }, allianceSection == i ? UIColors.Gold : UIColors.MilitaryGreen);
             }
 
             switch (allianceSection)
@@ -75,7 +75,8 @@ namespace Deadzone.UI
                 case 2: DrawAllianceShop(alliance); break;
                 case 3: DrawAllianceRally(alliance); break;
                 case 4: DrawAllianceTitan(alliance); break;
-                default: DrawAllianceCompetition(alliance); break;
+                case 5: DrawAllianceCompetition(alliance); break;
+                default: DrawTerritory(alliance); break;
             }
         }
 
@@ -232,6 +233,54 @@ namespace Deadzone.UI
             {
                 AllianceMemberData m = alliance.Member(d.memberId);
                 NewText(content, $"{(m != null ? m.name : d.memberId)}: {NumberFormatter.Compact(d.damage)}", 22, UIColors.TextSecondary);
+            }
+        }
+
+        private static void ShowTerritory(TerritoryResult result)
+        {
+            if (result != TerritoryResult.Success) ToastView.Show(Loc.T("territory.result." + result));
+        }
+
+        private void DrawTerritory(AllianceService alliance)
+        {
+            TerritoryService territory = Game.Territory;
+            territory.Process();
+            NewText(content, L("territory.points", NumberFormatter.Compact(territory.State.weekPoints), territory.PointsPerHour()), 28, UIColors.Gold);
+            if (territory.CanClaimWeekly)
+            {
+                RectTransform claim = NewRow(content, 80);
+                Choice(claim, L("territory.weekly.claim", territory.PreviousRank), () => Act(() => ShowTerritory(territory.ClaimWeekly())), UIColors.Success);
+            }
+
+            foreach (TerritoryZoneData zone in territory.State.zones)
+            {
+                int level = TerritoryService.Level(zone.zoneId);
+                string id = zone.zoneId;
+                bool ours = zone.owner == TerritoryService.Ours;
+                string owner = ours ? Loc.T("territory.owner.ours") : zone.owner == "" ? Loc.T("territory.owner.none") : zone.owner;
+                var sb = new System.Text.StringBuilder();
+                sb.Append(L("territory.zone", TerritoryService.Index(id) + 1, level)).Append("  ·  ").Append(owner);
+                if (territory.IsShielded(zone)) sb.Append("  ·  ").Append(L("territory.shield", Rem(zone.shieldUntil - Game.Clock.UtcNowSeconds)));
+                FobData fob = territory.Fob(id);
+                if (fob != null) sb.Append("\n<size=22><color=#8C97A3>").Append(Loc.T("territory.fob")).Append(": ").Append(L("territory.fob.progress", NumberFormatter.Compact(fob.progress), NumberFormatter.Compact(fob.required))).Append("</color></size>");
+                if (ours) sb.Append("\n<size=22><color=#8C97A3>").Append(L("territory.garrison", territory.GarrisonCount(id), territory.GarrisonCapacity(id))).Append("</color></size>");
+
+                RectTransform card = NewCard(content, ours ? 150 : 110);
+                NewText(card, sb.ToString(), 24, ours ? UIColors.Gold : UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                if (!ours)
+                {
+                    NewButton(card, Loc.T("territory.occupy"), () => Act(() =>
+                    {
+                        TerritoryResult r = territory.Occupy(id, out BattleReportData report);
+                        if (report != null) lastReport = report;
+                        ShowTerritory(r);
+                    }), 190, territory.CanReach(id) ? UIColors.Success : UIColors.TextSecondary);
+                    continue;
+                }
+                NewButton(card, "G", () => Act(() => ShowTerritory(territory.Station(id, SquadArmy()))), 70, UIColors.Info);
+                NewButton(card, "R", () => Act(() => { territory.Recall(id); }), 70, UIColors.Info);
+                if (fob == null) NewButton(card, "FOB", () => Act(() => ShowTerritory(territory.BuildFob(id))), 100, UIColors.Gold);
+                else if (!fob.completed) NewButton(card, "+", () => Act(() => ShowTerritory(territory.Contribute(id, ResourceType.Steel, 1000))), 80, UIColors.Success);
             }
         }
 

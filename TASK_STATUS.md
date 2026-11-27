@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 08 İttifak SIMULATED bitti (v0.9.0); sıradaki PHASE 08.5 Bölge Kontrolü (SIMULATED)
+Aktif faz: PHASE 08.5 SIMULATED bitti (v0.9.5); sıradaki PHASE 11 Sezonluk Fetih (SIMULATED)
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -125,7 +125,7 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - COMPLETED  05.5 Gelişmiş İlerleme: HQ kuralları (1–3 yok, 4–9 Çelik Fab.+dönüşümlü 2. bina, 10–35 Lab+dönüşümlü 2. bina, seviye hedef−1), kilitlenme simülasyon testi (tüm işlevsel binalar azami seviyeye ulaşır), T1–T10 açma tablosu (T10: HQ30+, Kışla 34, Elit Doktrin), 30 araştırma/10 kategori; etkiler ekonomi (üretim, depo, toplama, ödül), inşaat/eğitim/tedavi hızı, savaş (saldırı/savunma/can, branşa özel, kritik, biyolojik savunma) ve etkinlik puanına bağlı. EditMode 379/379, PlayMode 39/39 (+1 isteğe bağlı). v0.7.5
 - COMPLETED  06-E Günlük Arms Race (6 dilimli, Resources/ArmsRace.json), Red Alert zombi dalga savunması (Events.json'da red_alert + RedAlertService, üs savunması savaşı), radar düşman/ödül tabloları veriye taşındı (RadarTables.json). EditMode 393/393, PlayMode 39/39 (+1 isteğe bağlı). v0.8.0
 - SIMULATED  08 İttifak (çevrimdışı test simülasyonu, GERÇEK SUNUCU YOK; tamamlandı sayılmaz): R1–R5 yetkiler, yardım (simüle üyeler), teknoloji ve bağış, mağaza, Rally, garnizon/takviye, Titan Hunt, haftalık rekabet, raporlar. Save V12. EditMode 429/429, PlayMode 40/40 (+1 isteğe bağlı). v0.9.0. Gerçek sürüm için yetkili sunucu gerekir.
-- PENDING  08.5 Bölge Kontrolü — SIMULATED
+- SIMULATED  08.5 Bölge Kontrolü (çevrimdışı simülasyon, sunucu yok; tamamlandı sayılmaz): 12 bölge (4x3), işgal (komşuluk, kalkan, savaş), ileri operasyon üsleri (ortak inşaat + simüle üyeler), garnizon, simüle rakip baskınları (ev bölgesi korumalı), bölge puanları ve haftalık sıra ödülü. Save V13. EditMode 451/451, PlayMode 40/40 (+1 isteğe bağlı). v0.9.5
 - PENDING  11 Sezonluk Fetih / Black Cargo — SIMULATED
 
 Obsidian: [[OBSIDIAN_TEST]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]

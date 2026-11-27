@@ -209,7 +209,8 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(Deadzone.Alliance.AllianceResult.Success, Game.Alliance.Donate("gather", ResourceType.Gold, 1000));
             Assert.Greater(Game.Wallet.Get(ResourceType.AllianceCredits), 0);
 
-            for (int section = 0; section < 6; section++)
+            Assert.IsTrue(Game.Territory.State.initialized || Game.Alliance.Joined);
+            for (int section = 0; section < 7; section++)
             {
                 MilitaryPanel.Open(MilitaryPanel.Tab.Alliance);
                 yield return null;
