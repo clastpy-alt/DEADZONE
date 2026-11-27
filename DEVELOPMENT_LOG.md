@@ -256,3 +256,8 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 ## PHASE 05.5 — Gelişmiş İlerleme (v0.7.5)
 - `HeadquartersRules` (dinamik HQ gereksinimleri, mevcut kayıt/asset değişmez), T1–T10 açma tablosu, 30 teknolojili araştırma kataloğu (10 kategori, eski 12 kimlik korundu) ve `ResearchEffects`; etkiler Game.Bind'de ekonomi/savaş/etkinlik sistemlerine bağlandı.
 - Kilitlenme yok: simülasyon testi tüm işlevsel binaların azami seviyeye ulaşabildiğini doğrular. EditMode 379/379, PlayMode 39/39.
+
+- Windows playtest v0.7.5 üretildi (217 MB, Builds/Windows/Playtest/DEADZONE.exe). Not: kullanıcının Unity oturumu ProjectSettings'i eski sürüme (0.7.0) çevirmişti; geri alındı. Kullanıcı oturumunun Packages/manifest.json (unity-mcp paketi) ve Settings değişikliklerine dokunulmadı, commit'lenmedi. 1eb06bd içindeki MilitaryPanel satır sonu hatası 490901e ile düzeltildi.
+
+## PHASE 06-Etkinlikler (v0.8.0)
+- `ArmsRaceService` (+ArmsRace.json), `RedAlertService` (+Events.json red_alert; BattleService.FightCustom savunma kipi), radar tabloları `RadarTables.json`. Arayüz: Etkinlikler sekmesinde Arms Race ve Red Alert. EditMode 393/393, PlayMode 39/39.

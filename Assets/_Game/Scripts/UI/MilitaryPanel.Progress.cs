@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Deadzone.Combat;
 using Deadzone.Core;
 using Deadzone.Progress;
 using Deadzone.SaveSystem;
@@ -106,6 +107,7 @@ namespace Deadzone.UI
         private void DrawEvents()
         {
             EventService events = Game.Events;
+            DrawArmsRace();
             RectTransform filters = NewRow(content, 70);
             string[] keys = { "events.active", "events.upcoming", "events.completed" };
             for (int i = 0; i < keys.Length; i++)
@@ -127,7 +129,15 @@ namespace Deadzone.UI
                   .Append(DateText(e.start)).Append(" → ").Append(DateText(e.end));
                 if (e.status != EventStatus.Completed && e.status != EventStatus.Expired) sb.Append("  ·  ").Append(L("events.countdown", Rem(events.SecondsUntil(e))));
                 sb.Append('\n').Append(L("events.points", NumberFormatter.Compact(e.points))).Append("</color></size>");
-                NewText(NewCard(content, 200), sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                RectTransform eventCard = NewCard(content, 200);
+                NewText(eventCard, sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                if (d.id == RedAlertService.EventId && e.status == EventStatus.Active)
+                    NewButton(eventCard, L("redalert.wave", Game.RedAlert.CurrentWave) + "\n" + Loc.T("redalert.defend"), () => Act(() =>
+                    {
+                        RedAlertResult r = Game.RedAlert.Defend(out BattleReportData report);
+                        if (r == RedAlertResult.Started) { lastReport = report; ToastView.Show(Loc.T(report.victory ? "redalert.won" : "redalert.lost")); }
+                        else ToastView.Show(Loc.T(r == RedAlertResult.NoActiveAlert ? "redalert.inactive" : "combat.block.EmptySquad"));
+                    }), 230, UIColors.Danger);
 
                 for (int i = 0; i < d.milestones.Count; i++)
                 {
@@ -144,6 +154,27 @@ namespace Deadzone.UI
                         NewButton(row, Loc.T("daily.claim"), () => Act(() => { if (Game.Events.Claim(instanceId, index) == EventClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 170, UIColors.Success);
                 }
                 NewText(content, Loc.T("events.rankings"), 20, UIColors.TextSecondary);
+            }
+        }
+
+        private void DrawArmsRace()
+        {
+            ArmsRaceService arms = Game.ArmsRace;
+            if (!arms.Enabled) return;
+            long total = arms.TotalPoints;
+            string theme = Loc.T("armsrace.theme." + arms.CurrentTheme.themeKey);
+            NewText(content, Loc.T("armsrace.title") + "\n<size=24><color=#8C97A3>" + L("armsrace.slice", arms.CurrentSlice + 1, arms.SliceCount, theme) + " · " + L("armsrace.next", Rem(arms.SecondsToSliceEnd))
+                + "\n" + L("armsrace.points", NumberFormatter.Compact(total)) + "</color></size>", 30, UIColors.Gold);
+            for (int i = 0; i < arms.Definition.milestones.Count; i++)
+            {
+                EventMilestoneDef m = arms.Definition.milestones[i];
+                bool reached = total >= m.points;
+                RectTransform row = NewRow(content, 80);
+                NewText(row, NumberFormatter.Compact(m.points) + "  ·  " + RewardText(EventService.RewardsOf(m)), 24, reached ? UIColors.TextPrimary : UIColors.TextSecondary, TextAlignmentOptions.MidlineLeft)
+                    .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                int index = i;
+                if (arms.IsClaimed(i)) NewText(row, Loc.T("daily.done"), 22, UIColors.TextSecondary, TextAlignmentOptions.Center);
+                else if (reached) NewButton(row, Loc.T("daily.claim"), () => Act(() => { if (Game.ArmsRace.Claim(index) == ArmsClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 170, UIColors.Success);
             }
         }
 

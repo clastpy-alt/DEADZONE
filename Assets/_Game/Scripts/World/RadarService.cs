@@ -34,9 +34,12 @@ namespace Deadzone.World
         private readonly Func<ResearchEffect, double> research;
         private readonly Action onChanged;
 
+        private readonly RadarTables tables;
+
         public RadarService(PlayerData data, BattleService battles, ResourceWallet wallet, IGameClock clock, Func<int> radarLevel,
-            Func<ResearchEffect, double> researchMultiplier, Action onChanged)
+            Func<ResearchEffect, double> researchMultiplier, Action onChanged, RadarTables tables = null)
         {
+            this.tables = tables ?? RadarTables.Load();
             this.data = data;
             this.battles = battles;
             this.wallet = wallet;
@@ -119,6 +122,14 @@ namespace Deadzone.World
 
         public List<CombatGroup> Enemies(RadarMissionKind kind, int difficulty)
         {
+            RadarMissionDef table = tables.Get(kind);
+            if (table != null && table.enemies.Count > 0)
+            {
+                var fromData = new List<KeyValuePair<ZombieKind, long>>();
+                foreach (RadarEnemyDef e in table.enemies)
+                    if (Enum.TryParse(e.zombie, out ZombieKind zombie)) fromData.Add(new KeyValuePair<ZombieKind, long>(zombie, e.baseCount + e.perDifficulty * difficulty));
+                if (fromData.Count > 0) return StageCatalog.BuildZombies(fromData, difficulty * tables.zombieLevelPerDifficulty);
+            }
             long d = difficulty;
             var list = new List<System.Collections.Generic.KeyValuePair<ZombieKind, long>>();
             switch (kind)
@@ -144,6 +155,16 @@ namespace Deadzone.World
 
         public List<ResourceAmount> Rewards(RadarMissionKind kind, int difficulty)
         {
+            RadarMissionDef table = tables.Get(kind);
+            if (table != null && table.rewards.Count > 0)
+            {
+                double dataBonus = research(ResearchEffect.RewardBonus);
+                var fromData = new List<ResourceAmount>();
+                foreach (RadarRewardDef r in table.rewards)
+                    if (Enum.TryParse(r.resource, out ResourceType type) && r.perDifficulty > 0)
+                        fromData.Add(new ResourceAmount { type = type, amount = Math.Max(1, (long)(r.perDifficulty * difficulty * dataBonus)) });
+                if (fromData.Count > 0) return fromData;
+            }
             long d = difficulty;
             double bonus = research(ResearchEffect.RewardBonus);
             var list = new List<ResourceAmount>();

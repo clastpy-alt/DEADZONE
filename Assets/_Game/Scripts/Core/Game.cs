@@ -52,6 +52,8 @@ namespace Deadzone.Core
         public static DailyRewardService Daily { get; private set; }
         public static EventService Events { get; private set; }
         public static ProfileService Profile { get; private set; }
+        public static ArmsRaceService ArmsRace { get; private set; }
+        public static RedAlertService RedAlert { get; private set; }
         public static VipService Vip { get; private set; }
         public static PurchaseService Purchases { get; private set; }
         public static BattlePassService Pass { get; private set; }
@@ -116,6 +118,8 @@ namespace Deadzone.Core
             Daily = null;
             Events = null;
             Profile = null;
+            ArmsRace = null;
+            RedAlert = null;
             Vip?.Dispose();
             Vip = null;
             Purchases = null;
@@ -208,6 +212,7 @@ namespace Deadzone.Core
             Marches.Process();
             Pass.EnsureSeason();
             Events.Observe();
+            ArmsRace.Observe();
             Quests.Refresh();
             Profile.Refresh();
             Buildings.AccrueAll();
@@ -298,6 +303,8 @@ namespace Deadzone.Core
             Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Research.Multiplier(ResearchEffect.EventPoints) };
             Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
             Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Research.Multiplier, SaveCombatChange);
+            ArmsRace = new ArmsRaceService(Player, Progress, ArmsRaceDef.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Research.Multiplier(ResearchEffect.EventPoints) };
+            RedAlert = new RedAlertService(Player, Battles, Events, () => Clock.UtcNowSeconds, () => Save(false));
             Pass = new BattlePassService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             MockStore = new MockPurchaseProvider();
             Purchases = new PurchaseService(Player, Wallet, Progress, () => Clock.UtcNowSeconds, MockStore, () => Save(false))

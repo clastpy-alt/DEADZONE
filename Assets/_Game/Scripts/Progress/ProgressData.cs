@@ -18,6 +18,7 @@ namespace Deadzone.Progress
         public const string PowerPeak = "power_peak";
         public const string LoginDays = "login_days";
         public const string MarchesSent = "marches_sent";
+        public const string RedAlertWaves = "red_alert_waves";
     }
 
     /// <summary>
@@ -98,5 +99,14 @@ namespace Deadzone.Progress
         public List<EventProgressData> events = new List<EventProgressData>();
         public DailyRewardData daily = new DailyRewardData();
         public ProfileSettingsData profile = new ProfileSettingsData();
+        public ArmsRaceStateData armsRace = new ArmsRaceStateData();
+        public RedAlertStateData redAlert = new RedAlertStateData();
+    }
+
+    [Serializable]
+    public sealed class RedAlertStateData
+    {
+        public string instanceId = "";
+        public int wave = 1;
     }
 }

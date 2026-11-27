@@ -1,0 +1,189 @@
+{
+ "zombieLevelPerDifficulty": 2,
+ "missions": [
+  {
+   "kind": "ZombieHunt",
+   "enemies": [
+    {
+     "zombie": "Walker",
+     "baseCount": 8,
+     "perDifficulty": 4
+    },
+    {
+     "zombie": "Runner",
+     "baseCount": 2,
+     "perDifficulty": 1
+    }
+   ],
+   "rewards": [
+    {
+     "resource": "Gold",
+     "perDifficulty": 300
+    },
+    {
+     "resource": "Steel",
+     "perDifficulty": 150
+    }
+   ]
+  },
+  {
+   "kind": "RescueSurvivors",
+   "enemies": [
+    {
+     "zombie": "Walker",
+     "baseCount": 10,
+     "perDifficulty": 4
+    },
+    {
+     "zombie": "Runner",
+     "baseCount": 4,
+     "perDifficulty": 2
+    }
+   ],
+   "rewards": [
+    {
+     "resource": "Food",
+     "perDifficulty": 500
+    },
+    {
+     "resource": "Gold",
+     "perDifficulty": 200
+    }
+   ]
+  },
+  {
+   "kind": "HospitalExploration",
+   "enemies": [
+    {
+     "zombie": "Walker",
+     "baseCount": 8,
+     "perDifficulty": 3
+    },
+    {
+     "zombie": "ArmoredInfected",
+     "baseCount": 2,
+     "perDifficulty": 1
+    }
+   ],
+   "rewards": [
+    {
+     "resource": "Gold",
+     "perDifficulty": 400
+    },
+    {
+     "resource": "Food",
+     "perDifficulty": 200
+    }
+   ]
+  },
+  {
+   "kind": "LaboratoryExploration",
+   "enemies": [
+    {
+     "zombie": "Walker",
+     "baseCount": 8,
+     "perDifficulty": 3
+    },
+    {
+     "zombie": "ArmoredInfected",
+     "baseCount": 2,
+     "perDifficulty": 1
+    }
+   ],
+   "rewards": [
+    {
+     "resource": "Gold",
+     "perDifficulty": 500
+    },
+    {
+     "resource": "Diamonds",
+     "perDifficulty": 1
+    }
+   ]
+  },
+  {
+   "kind": "ResourceGathering",
+   "enemies": [
+    {
+     "zombie": "Walker",
+     "baseCount": 8,
+     "perDifficulty": 4
+    },
+    {
+     "zombie": "Runner",
+     "baseCount": 2,
+     "perDifficulty": 1
+    }
+   ],
+   "rewards": [
+    {
+     "resource": "Wood",
+     "perDifficulty": 600
+    },
+    {
+     "resource": "Fuel",
+     "perDifficulty": 300
+    }
+   ]
+  },
+  {
+   "kind": "MutantHunt",
+   "enemies": [
+    {
+     "zombie": "Walker",
+     "baseCount": 8,
+     "perDifficulty": 3
+    },
+    {
+     "zombie": "ArmoredInfected",
+     "baseCount": 3,
+     "perDifficulty": 1
+    },
+    {
+     "zombie": "AlphaMutant",
+     "baseCount": 1,
+     "perDifficulty": 0
+    }
+   ],
+   "rewards": [
+    {
+     "resource": "Gold",
+     "perDifficulty": 800
+    },
+    {
+     "resource": "Diamonds",
+     "perDifficulty": 2
+    }
+   ]
+  },
+  {
+   "kind": "EquipmentRecovery",
+   "enemies": [
+    {
+     "zombie": "Walker",
+     "baseCount": 8,
+     "perDifficulty": 4
+    },
+    {
+     "zombie": "Runner",
+     "baseCount": 2,
+     "perDifficulty": 1
+    }
+   ],
+   "rewards": [
+    {
+     "resource": "Steel",
+     "perDifficulty": 500
+    },
+    {
+     "resource": "Fuel",
+     "perDifficulty": 250
+    },
+    {
+     "resource": "Gold",
+     "perDifficulty": 200
+    }
+   ]
+  }
+ ]
+}

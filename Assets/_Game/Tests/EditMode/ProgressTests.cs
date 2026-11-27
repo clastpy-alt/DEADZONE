@@ -322,10 +322,11 @@ namespace Deadzone.Tests
         }
 
         [Test]
-        public void ShippedEventFile_HasElevenEventsOfEveryKind()
+        public void ShippedEventFile_HasTwelveEventsIncludingRedAlert()
         {
             List<EventDefinition> shipped = EventCatalog.Load();
-            Assert.AreEqual(11, shipped.Count);
+            Assert.AreEqual(12, shipped.Count);
+            Assert.IsTrue(shipped.Any(d => d.id == "red_alert" && d.counter == StatKeys.RedAlertWaves));
             Assert.IsTrue(shipped.All(d => d.milestones.Count >= 3 && !string.IsNullOrEmpty(d.nameTr) && !string.IsNullOrEmpty(d.nameEn)));
             Assert.IsTrue(shipped.All(d => d.counter != null));
         }

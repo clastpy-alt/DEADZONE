@@ -505,6 +505,52 @@
      ]
     }
    ]
+  },
+  {
+   "id": "red_alert",
+   "kind": "redalert",
+   "nameTr": "Kırmızı Alarm",
+   "nameEn": "Red Alert",
+   "descTr": "Zombi dalgalarına karşı üssü savun; her savunulan dalga puan kazandırır.",
+   "descEn": "Defend the base against zombie waves; every defended wave earns points.",
+   "rulesTr": "Alarm süresince dalgaları savun. Kayıplar hastaneye gider. Ödüller bir kez alınır.",
+   "rulesEn": "Defend waves while the alert lasts. Losses go to the hospital. Rewards are claimed once.",
+   "banner": "redalert",
+   "counter": "red_alert_waves",
+   "pointsPerUnit": 100,
+   "anchorUtc": 1795435200,
+   "durationHours": 6,
+   "claimHours": 18,
+   "repeatDays": 2,
+   "milestones": [
+    {
+     "points": 300,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 600,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "points": 1000,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 40
+      }
+     ]
+    }
+   ]
   }
  ]
 }

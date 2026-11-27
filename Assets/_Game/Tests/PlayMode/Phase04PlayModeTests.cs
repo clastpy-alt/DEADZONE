@@ -9,6 +9,7 @@ using Deadzone.Troops;
 using Deadzone.UI;
 using Deadzone.World;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using TMPro;
 using UnityEngine;
@@ -149,6 +150,9 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(Deadzone.Progress.DailyClaimResult.AlreadyClaimed, Game.Daily.ClaimLogin());
             Assert.GreaterOrEqual(Game.Progress.Get(Deadzone.Progress.StatKeys.LoginDays), 1);
             Assert.IsNotEmpty(Game.Events.Definitions, "Resources/Events.json is part of the build");
+            Assert.IsTrue(Game.ArmsRace.Enabled, "Resources/ArmsRace.json is part of the build");
+            Assert.IsTrue(Game.Events.Definitions.Any(d => d.id == "red_alert"));
+            Assert.AreEqual(Deadzone.Progress.RedAlertResult.NoActiveAlert == Game.RedAlert.Defend(out _) ? 1 : 0, Game.RedAlert.ActiveAlert() == null ? 1 : 0, "Defend agrees with the alert window");
 
             foreach (MilitaryPanel.Tab tab in new[] { MilitaryPanel.Tab.Quests, MilitaryPanel.Tab.Daily, MilitaryPanel.Tab.Events, MilitaryPanel.Tab.Calendar, MilitaryPanel.Tab.Profile })
             {

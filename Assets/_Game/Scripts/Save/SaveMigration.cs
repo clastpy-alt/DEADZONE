@@ -121,6 +121,10 @@ namespace Deadzone.SaveSystem
                 if (e.claimedMilestones == null) e.claimedMilestones = new System.Collections.Generic.List<int>();
                 e.claimedMilestones = new System.Collections.Generic.List<int>(new System.Collections.Generic.HashSet<int>(e.claimedMilestones));
             }
+            p.armsRace.slices.RemoveAll(s => s == null || s.slice < 0 || s.baseline < 0);
+            p.armsRace.claimed = new System.Collections.Generic.List<int>(new System.Collections.Generic.HashSet<int>(p.armsRace.claimed));
+            if (p.redAlert.wave < 1) p.redAlert.wave = 1;
+            if (p.redAlert.instanceId == null) p.redAlert.instanceId = "";
             if (p.daily.streak < 0) p.daily.streak = 0;
             if (p.daily.weeklyLogins < 0) p.daily.weeklyLogins = 0;
         }

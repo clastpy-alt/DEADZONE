@@ -12,7 +12,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
-Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04, 05, 05.5, 06 çekirdek ve 07 tamam (v0.7.5). Sıradaki: PHASE 06-Etkinlikler (Günlük Arms Race, Red Alert zombi dalga savunması, radar ödül tabloları; veri tabanlı) → 08 İttifak (SIMULATED) → 08.5 → 11. Oynatmak için masaüstü `DEADZONE - PLAY`.
+Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04–07, 05.5 ve 06-Etkinlikler tamam (v0.8.0). Sıradaki: PHASE 08 İttifak — YALNIZ SIMULATED (sunucu yok): R1–R5, yardım, teknoloji, bağış, mağaza, Rally, garnizon/takviye, Titan Hunt, rekabet, raporlar; sonra 08.5 Bölge Kontrolü → 11 Sezonluk Fetih. Oynatmak için masaüstü `DEADZONE - PLAY`.
 
 Sonraki faz için kullanıcı talimatını bekle. PHASE 04.1 onay olmadan başlatılmaz.
 

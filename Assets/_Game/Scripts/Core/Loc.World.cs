@@ -118,7 +118,24 @@ namespace Deadzone.Core
             { "research.cat.airandartillery", new[] { "Hava ve Topçu", "Air and Artillery" } },
             { "research.cat.alliancecompetition", new[] { "İttifak Rekabeti", "Alliance Competition" } },
             { "troop.block.HeadquartersTooLow", new[] { "Karargâh seviyesi yetersiz.", "Headquarters level too low." } },
-            { "troop.block.ResearchMissing", new[] { "Gerekli araştırma eksik (Elit Doktrin).", "Required research missing (Elite Doctrine)." } }
+            { "troop.block.ResearchMissing", new[] { "Gerekli araştırma eksik (Elit Doktrin).", "Required research missing (Elite Doctrine)." } },
+            { "armsrace.title", new[] { "Günlük Silahlanma Yarışı", "Daily Arms Race" } },
+            { "armsrace.slice", new[] { "Dilim {0}/{1}: {2}", "Slice {0}/{1}: {2}" } },
+            { "armsrace.points", new[] { "Toplam puan: {0}", "Total points: {0}" } },
+            { "armsrace.next", new[] { "Dilim bitimine: {0}", "Slice ends in: {0}" } },
+            { "armsrace.theme.build", new[] { "İnşaat", "Construction" } },
+            { "armsrace.theme.research", new[] { "Araştırma", "Research" } },
+            { "armsrace.theme.train", new[] { "Birlik Eğitimi", "Troop Training" } },
+            { "armsrace.theme.hero", new[] { "Kahraman Gelişimi", "Hero Growth" } },
+            { "armsrace.theme.gather", new[] { "Kaynak Toplama", "Gathering" } },
+            { "armsrace.theme.battle", new[] { "Savaş", "Battle" } },
+            { "redalert.title", new[] { "Kırmızı Alarm", "Red Alert" } },
+            { "redalert.defend", new[] { "Dalgayı Savun", "Defend Wave" } },
+            { "redalert.wave", new[] { "Dalga {0}", "Wave {0}" } },
+            { "redalert.inactive", new[] { "Şu an alarm yok.", "No alert right now." } },
+            { "redalert.won", new[] { "Dalga savunuldu!", "Wave defended!" } },
+            { "redalert.lost", new[] { "Dalga kaybedildi.", "Wave lost." } },
+            { "events.kind.redalert", new[] { "Kırmızı Alarm", "Red Alert" } }
         };
     }
 }

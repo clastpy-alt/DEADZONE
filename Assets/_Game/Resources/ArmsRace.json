@@ -1,0 +1,87 @@
+{
+ "sliceHours": 4,
+ "slices": [
+  {
+   "themeKey": "build",
+   "counter": "building_upgrades",
+   "pointsPerUnit": 300,
+   "unitDivisor": 1
+  },
+  {
+   "themeKey": "research",
+   "counter": "research_completed",
+   "pointsPerUnit": 400,
+   "unitDivisor": 1
+  },
+  {
+   "themeKey": "train",
+   "counter": "troops_trained",
+   "pointsPerUnit": 5,
+   "unitDivisor": 1
+  },
+  {
+   "themeKey": "hero",
+   "counter": "hero_level_ups",
+   "pointsPerUnit": 250,
+   "unitDivisor": 1
+  },
+  {
+   "themeKey": "gather",
+   "counter": "resources_gathered",
+   "pointsPerUnit": 1,
+   "unitDivisor": 50
+  },
+  {
+   "themeKey": "battle",
+   "counter": "battles_won",
+   "pointsPerUnit": 100,
+   "unitDivisor": 1
+  }
+ ],
+ "milestones": [
+  {
+   "points": 500,
+   "rewards": [
+    {
+     "resource": "Gold",
+     "amount": 1000
+    }
+   ]
+  },
+  {
+   "points": 1500,
+   "rewards": [
+    {
+     "resource": "Steel",
+     "amount": 2000
+    }
+   ]
+  },
+  {
+   "points": 3000,
+   "rewards": [
+    {
+     "resource": "Food",
+     "amount": 3000
+    },
+    {
+     "resource": "Diamonds",
+     "amount": 10
+    }
+   ]
+  },
+  {
+   "points": 5000,
+   "rewards": [
+    {
+     "resource": "Gold",
+     "amount": 4000
+    },
+    {
+     "resource": "Diamonds",
+     "amount": 25
+    }
+   ]
+  }
+ ]
+}
