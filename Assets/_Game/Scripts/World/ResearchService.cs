@@ -210,6 +210,16 @@ namespace Deadzone.World
             return true;
         }
 
+        /// <summary>Shortens the running research (alliance aid). False when nothing is being researched.</summary>
+        public bool ApplySpeedup(long seconds)
+        {
+            if (!HasJob || seconds <= 0) return false;
+            World.researchJob.endUtc = Math.Max(clock.UtcNowSeconds, World.researchJob.endUtc - seconds);
+            CompleteFinished();
+            Changed();
+            return HasJob;
+        }
+
         public long GetInstantFinishCost() => HasJob && RemainingSeconds > 0 ? (RemainingSeconds + 59) / 60 * diamondsPerMinute : 0;
 
         public bool TryInstantFinish()

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Deadzone.Buildings;
+using Deadzone.Alliance;
 using Deadzone.Combat;
 using Deadzone.Data;
 using Deadzone.Economy;
@@ -53,6 +54,7 @@ namespace Deadzone.Core
         public static EventService Events { get; private set; }
         public static ProfileService Profile { get; private set; }
         public static ArmsRaceService ArmsRace { get; private set; }
+        public static AllianceService Alliance { get; private set; }
         public static RedAlertService RedAlert { get; private set; }
         public static VipService Vip { get; private set; }
         public static PurchaseService Purchases { get; private set; }
@@ -119,6 +121,7 @@ namespace Deadzone.Core
             Events = null;
             Profile = null;
             ArmsRace = null;
+            Alliance = null;
             RedAlert = null;
             Vip?.Dispose();
             Vip = null;
@@ -213,6 +216,7 @@ namespace Deadzone.Core
             Pass.EnsureSeason();
             Events.Observe();
             ArmsRace.Observe();
+            Alliance.Process();
             Quests.Refresh();
             Profile.Refresh();
             Buildings.AccrueAll();
@@ -285,26 +289,34 @@ namespace Deadzone.Core
             Research = new ResearchService(Player, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.ResearchLaboratory),
                 Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
             PlayerPower.Register(Research);
-            Squad.Research = Research.Multiplier;
-            Buildings.ProductionMultiplier = () => Research.Multiplier(ResearchEffect.ProductionSpeed);
+            Squad.Research = Boost;
+            Buildings.ProductionMultiplier = () => Boost(ResearchEffect.ProductionSpeed);
             Troops.ResearchLevel = Research.GetLevel;
-            Troops.TrainingSpeed = () => Research.Multiplier(ResearchEffect.TrainingSpeed);
-            Hospital.HealingSpeed = () => Research.Multiplier(ResearchEffect.HealingSpeed);
-            Battles.RewardMultiplier = () => Research.Multiplier(ResearchEffect.RewardBonus);
+            Troops.TrainingSpeed = () => Boost(ResearchEffect.TrainingSpeed);
+            Hospital.HealingSpeed = () => Boost(ResearchEffect.HealingSpeed);
+            Battles.RewardMultiplier = () => Boost(ResearchEffect.RewardBonus);
             Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5 + Vip.ExtraMarches,
-                effect => Research.Multiplier(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange);
+                effect => Boost(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange);
             Progress?.Dispose();
             Progress = new ProgressTracker(Player, Wallet, () => Save(false));
             Vip?.Dispose();
             Vip = new VipService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
-            Upgrades.DurationMultiplier = () => Vip.ConstructionTimeMultiplier / Math.Max(0.1, Research.Multiplier(ResearchEffect.ConstructionSpeed));
+            Upgrades.DurationMultiplier = () => Vip.ConstructionTimeMultiplier / Math.Max(0.1, Boost(ResearchEffect.ConstructionSpeed));
             Quests = new QuestService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Daily = new DailyRewardService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
-            Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Research.Multiplier(ResearchEffect.EventPoints) };
+            Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
-            Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Research.Multiplier, SaveCombatChange);
-            ArmsRace = new ArmsRaceService(Player, Progress, ArmsRaceDef.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Research.Multiplier(ResearchEffect.EventPoints) };
+            Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Boost, SaveCombatChange);
+            ArmsRace = new ArmsRaceService(Player, Progress, ArmsRaceDef.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             RedAlert = new RedAlertService(Player, Battles, Events, () => Clock.UtcNowSeconds, () => Save(false));
+            Alliance = new AllianceService(new AllianceContext
+            {
+                data = Player, wallet = Wallet, tracker = Progress, now = () => Clock.UtcNowSeconds, onChanged = SaveCombatChange, battles = Battles,
+                addItem = (id, n) => Inventory.Add(id, n), troopCount = Troops.GetCount, changeTroops = Troops.AddTroops,
+                injure = Hospital.ReceiveCasualties, research = Boost,
+                applyAid = (kind, target, seconds) => kind == 0 ? Upgrades.ApplySpeedup(target, seconds) : Research.ApplySpeedup(seconds),
+                hasJob = (kind, target) => kind == 0 ? Upgrades.GetJob(target) != null : Research.HasJob && Research.Job.techId == target
+            });
             Pass = new BattlePassService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             MockStore = new MockPurchaseProvider();
             Purchases = new PurchaseService(Player, Wallet, Progress, () => Clock.UtcNowSeconds, MockStore, () => Save(false))
@@ -318,7 +330,10 @@ namespace Deadzone.Core
 
         /// <summary>Research storage bonus applies to the base capacity of the bulk materials only.</summary>
         private static double StorageFactor(ResourceType type) =>
-            Research != null && (type == ResourceType.Food || type == ResourceType.Wood || type == ResourceType.Steel || type == ResourceType.Fuel) ? Research.Multiplier(ResearchEffect.StorageCapacity) : 1.0;
+            Research != null && (type == ResourceType.Food || type == ResourceType.Wood || type == ResourceType.Steel || type == ResourceType.Fuel) ? Boost(ResearchEffect.StorageCapacity) : 1.0;
+
+        /// <summary>Research bonus times the alliance technology bonus: what every game system reads.</summary>
+        private static double Boost(ResearchEffect effect) => Research.Multiplier(effect) * (Alliance != null ? Alliance.Multiplier(effect) : 1.0);
 
         private static long EquipmentPower()
         {

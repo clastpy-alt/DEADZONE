@@ -17,7 +17,7 @@ namespace Deadzone.SaveSystem
     /// </summary>
     public sealed class SaveService
     {
-        public const int CurrentVersion = 11;
+        public const int CurrentVersion = 12;
 
         public enum LoadOutcome
         {

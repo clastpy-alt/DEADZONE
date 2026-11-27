@@ -18,6 +18,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 9) EnsureWorldData(data);
             if (fromVersion < 10) Progress.ProgressTracker.Ensure(data);
             if (fromVersion < 11) EnsureShopData(data);
+            if (fromVersion < 12) EnsureAllianceData(data);
         }
 
         /// <summary>
@@ -69,6 +70,42 @@ namespace Deadzone.SaveSystem
         private static void MigrateV7ToV8(PlayerData data)
         {
             EnsureCombatData(data);
+        }
+
+        private static void EnsureAllianceData(PlayerData data)
+        {
+            if (data.alliance == null) data.alliance = new Alliance.AllianceSaveData();
+            Alliance.AllianceSaveData a = data.alliance;
+            if (a.members == null) a.members = new System.Collections.Generic.List<Alliance.AllianceMemberData>();
+            if (a.aidRequests == null) a.aidRequests = new System.Collections.Generic.List<Alliance.AidRequestData>();
+            if (a.helpedOthers == null) a.helpedOthers = new System.Collections.Generic.List<string>();
+            if (a.techs == null) a.techs = new System.Collections.Generic.List<Alliance.AllianceTechData>();
+            if (a.shop == null) a.shop = new System.Collections.Generic.List<Alliance.AllianceShopPurchaseData>();
+            if (a.rally == null) a.rally = new Alliance.RallyData();
+            if (a.rally.joined == null) a.rally.joined = new System.Collections.Generic.List<Troops.TroopStackData>();
+            if (a.garrison == null) a.garrison = new System.Collections.Generic.List<Troops.TroopStackData>();
+            if (a.reinforcements == null) a.reinforcements = new System.Collections.Generic.List<Alliance.ReinforcementData>();
+            if (a.titan == null) a.titan = new Alliance.TitanHuntData();
+            if (a.titan.damage == null) a.titan.damage = new System.Collections.Generic.List<Alliance.TitanDamageData>();
+            if (a.reports == null) a.reports = new System.Collections.Generic.List<Alliance.AllianceReportData>();
+        }
+
+        private static void SanitizeAlliance(PlayerData data)
+        {
+            EnsureAllianceData(data);
+            Alliance.AllianceSaveData a = data.alliance;
+            a.members.RemoveAll(m => m == null || string.IsNullOrEmpty(m.memberId));
+            var ids = new System.Collections.Generic.HashSet<string>();
+            a.members.RemoveAll(m => !ids.Add(m.memberId));
+            foreach (Alliance.AllianceMemberData m in a.members) m.rank = Math.Max(1, Math.Min(5, m.rank));
+            if (a.joined && !a.members.Exists(m => m.isPlayer)) a.joined = false; // a broken membership is dropped, never half-kept
+            if (!a.joined) { a.members.Clear(); a.aidRequests.Clear(); }
+            a.techs.RemoveAll(t => t == null || t.level < 0 || Array.Find(Alliance.AllianceService.Techs, d => d.id == t.techId) == null);
+            foreach (Alliance.AllianceTechData t in a.techs) t.level = Math.Min(t.level, Alliance.AllianceService.MaxTechLevel);
+            a.garrison.RemoveAll(t => t == null || t.count <= 0 || Troops.TroopCatalog.Get(t.troopId) == null);
+            a.rally.joined.RemoveAll(t => t == null || t.count <= 0 || Troops.TroopCatalog.Get(t.troopId) == null);
+            a.reinforcements.RemoveAll(r => r == null || r.troops == null);
+            if (a.reports.Count > 30) a.reports.RemoveRange(30, a.reports.Count - 30);
         }
 
         private static void EnsureShopData(PlayerData data)
@@ -191,6 +228,7 @@ namespace Deadzone.SaveSystem
             EnsureWorldData(data);
             SanitizeProgress(data);
             SanitizeShop(data);
+            SanitizeAlliance(data);
             data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
             data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
             if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);

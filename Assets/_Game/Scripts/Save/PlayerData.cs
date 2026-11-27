@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Deadzone.Alliance;
 using Deadzone.Buildings;
 using Deadzone.Combat;
 using Deadzone.Data;
@@ -75,6 +76,9 @@ namespace Deadzone.SaveSystem
 
         // ---- Save version 11 (PHASE 07)
         public ShopSaveData shop = new ShopSaveData();
+
+        // ---- Save version 12 (PHASE 08, offline simulation)
+        public AllianceSaveData alliance = new AllianceSaveData();
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 
