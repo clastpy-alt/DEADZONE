@@ -64,3 +64,20 @@ Metinden/görselden 3D üretir; kredi/abonelik ücretlidir ve çıktı lisansı 
 
 ## 13. Boyut bütçesi
 Yeni varlıklar toplam ≈ 1 MB (Characters ≈ 1 MB, Effects < 0.1 MB). 3 GB sınırı korunur; doku/model bütçe kalemleri PERFORMANCE_BUDGET.md'dedir.
+
+## 14. PHASE 09.5 — kalite örneği (ONAY BEKLİYOR)
+Üç varlık Blender'da yeniden üretildi (`sh Tools/Blender/build_showcase.sh`; ortak kütüphane `dz_lib.py`): her parça palet anahtarıyla (yüzey türü) boyanır, tek atlasa UV paketlenir, Cycles ile **renk + prosedürel kirlenme/kenar aşınması + AO + emisyon** pişirilir → bina/karakter/harita başına **tek doku, tek materyal** (URP/Lit). Oyunun mevcut prefab/sahneleri DEĞİŞTİRİLMEDİ; örnek yan yana durur (`Prefabs/Showcase`, `Prefabs/Characters/Marcus_Q`, `Scenes/QualitySample`).
+
+| Varlık | Üçgen | Doku | Not |
+|---|---|---|---|
+| Headquarters_Q | 11.1k (Core 2.1k + 7 kademe) | 1K + emisyon | Core + Tier1–7 sözleşmesi korundu; ek kademeler: kum torbası, nöbet kuleleri, radar, anten, zırh, bayrak/projektör |
+| Marcus_Q | 5.8k | 1K | Mevcut iskelet ve 8 animasyon korundu; Humanoid avatar geçerli |
+| Tile_Q (22×22 m) | 13.8k | 2K + emisyon | Prosedürel zemin (toprak/ot/asfalt), kontrol noktası, harap bina, kamyon, çadır |
+
+**Ekran görüntüleri** (aynı kamera: oyunun izometrik ortografik açısı 35.26°/45°; `Docs/Screenshots/09.5/`): `hq_tier1|tier7_before|after`, `base_context_*`, `marcus_game_angle|front|back_*`, `tile_game_angle_*` (önce = Base sahnesinin mevcut ortam parçası, sonra = Tile_Q; aynı işlev değil, yer tutucu ortam ile karşılaştırma), `tile_close_after`, `sample_*_after`. Yeniden üretim: `QualityShots.Before/After` (Unity -batchmode, GPU gerekir).
+
+**Oynanabilir örnek:** `play_quality_sample.cmd` (Windows build, `-qualitysample`) veya Unity'de `QualitySample.unity`: sağ sürükle döndür, sol sürükle kaydır, tekerlek yakınlaştır, 1/2/3 odak, T = HQ kademesi, Boşluk = Marcus saldırısı; Marcus yolda devriye gezer.
+
+**Ölçümler** (Windows build v0.12.2, **PC**, RX 580, 540×960, 20 sn, vsync ~60 FPS): QualitySample p95 16.7 ms, en kötü 19.9 ms, ayrılan bellek 165 MB; Base p95 17.0 ms. **Mobil FPS/bellek/ısınma: ÖLÇÜLMEDİ** (Android modülü ve cihaz yok). Build boyutu 227 MB (örnek dahil).
+
+**Bulgular / sınırlar:** (1) Eski komutan prefab'larında 2 m'lik görünür bir `Icosphere` var (6 prefab; ArtValidator uyarı verir; dokunulmadı). (2) Marcus_Q hâlâ kutu parçalı stilize; yayın kalitesi için sanatçı elinde cilalama gerekir (yüz, kumaş kıvrımı, normal map). (3) Idle klibi silahı dik tutar (eski animasyon tasarımı). (4) Tile_Q 13.8k üçgen: harita ölçeğinde çoklu kullanım için LOD/instancing gerekir. (5) Oyuna geçiş (HQ prefab değişimi, hero modelleri) onaydan sonra ayrı adım.

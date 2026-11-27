@@ -30,3 +30,4 @@ PHASE 02.5 eklenenler (hepsi kendi üretimimiz, dış varlık yok): 34 prosedür
 - Art/Characters/Marcus/Marcus_Proto.fbx: marcus.fbx'ten Tools/Blender/clean_character.py ile temizlenmis (serseri Icosphere silindi) Humanoid prototip; kendi icerigimiz.
 
 - [PLACEHOLDER] Art/Effects/SoftDot_PH.png, Fx_Additive_PH.mat ve Prefabs/Effects/Fx_*_PH.prefab: MobileEffectsTools ile uretilen mobil parcacik efektleri; kendi icerigimiz. Harici doku/model/animasyon (Mixamo, Poly Haven, ambientCG, Meshy) henuz EKLENMEDI.
+- PHASE 09.5 kalite ornegi (kendi uretimimiz, harici varlik/lisansli doku YOK; Tools/Blender/build_*.py ile Blender 5.3'te uretilir, dokular Cycles ile pisirilir): Art/Showcase/HQ/Headquarters_Q.fbx (+ _BaseMap/_Emission.png), Art/Showcase/Tile/Tile_Q.fbx (+ dokular), Art/Characters/Marcus_Q/Marcus_Q.fbx (+ _BaseMap.png; mevcut Marcus iskeleti ve animasyonlari korunur). Durum: ONAY BEKLIYOR; oyundaki prefab/sahneler degistirilmedi.

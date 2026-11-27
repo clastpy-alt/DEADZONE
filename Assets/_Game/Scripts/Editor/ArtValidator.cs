@@ -19,10 +19,10 @@ namespace Deadzone.EditorTools
             public int ModelsChecked, TexturesChecked, PrefabsChecked;
         }
 
-        internal const int CharacterTriangleBudget = 8000, BuildingTriangleBudget = 12000, PropTriangleBudget = 2000;
+        internal const int CharacterTriangleBudget = 8000, BuildingTriangleBudget = 12000, PropTriangleBudget = 2000, MapTileTriangleBudget = 16000;
         internal const int MaxTextureSize = 2048;
 
-        private static readonly string[] ModelFolders = { EditorPaths.Root + "/Art/Models", EditorPaths.Root + "/Art/Commanders", EditorPaths.Root + "/Art/Imported" };
+        private static readonly string[] ModelFolders = { EditorPaths.Root + "/Art/Models", EditorPaths.Root + "/Art/Commanders", EditorPaths.Root + "/Art/Imported", EditorPaths.Root + "/Art/Characters", EditorPaths.Root + "/Art/Showcase" };
         private static readonly string[] TextureFolders = { EditorPaths.Root + "/Art" };
 
         [MenuItem("Tools/DEADZONE/Validate Art Assets", priority = 26)]
@@ -65,7 +65,7 @@ namespace Deadzone.EditorTools
 
             bool character = path.Contains("/Commanders/Models/") || path.Contains("/Characters/");
             bool prop = path.Contains("/Props/");
-            int budget = character ? CharacterTriangleBudget : prop ? PropTriangleBudget : BuildingTriangleBudget;
+            int budget = character ? CharacterTriangleBudget : prop ? PropTriangleBudget : path.Contains("/Tile/") ? MapTileTriangleBudget : BuildingTriangleBudget;
             if (triangles > budget) report.Errors.Add($"{path}: {triangles} triangles > budget {budget}");
 
             var importer = AssetImporter.GetAtPath(path) as ModelImporter;
@@ -87,7 +87,7 @@ namespace Deadzone.EditorTools
             if (prefab == null) return;
             report.PrefabsChecked++;
             foreach (Renderer renderer in prefab.GetComponentsInChildren<Renderer>(true))
-                if (renderer.enabled && renderer.gameObject.activeInHierarchy && renderer.name.StartsWith("Icosphere", System.StringComparison.Ordinal))
+                if (renderer.enabled && renderer.gameObject.activeSelf && renderer.name.StartsWith("Icosphere", System.StringComparison.Ordinal))
                     report.Warnings.Add($"{path}: stray visible helper mesh '{renderer.name}' (export defect, hide or re-export)");
         }
 

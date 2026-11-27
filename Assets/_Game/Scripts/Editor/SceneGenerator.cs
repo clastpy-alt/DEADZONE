@@ -46,6 +46,8 @@ namespace Deadzone.EditorTools
                 string path = EditorPaths.ScenePath(name);
                 if (File.Exists(path)) scenes.Add(new EditorBuildSettingsScene(path, true));
             }
+            string sample = EditorPaths.ScenePath("QualitySample"); // PHASE 09.5 sample scene stays registered
+            if (File.Exists(sample)) scenes.Add(new EditorBuildSettingsScene(sample, true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
 

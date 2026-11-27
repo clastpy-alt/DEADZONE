@@ -1,6 +1,6 @@
 # NEXT_TASK — Sıradaki görev
 
-Güncelleme 2026-11-27 · v0.12.1 · grafik üretim hattı kuruldu (ART_PRODUCTION_PIPELINE.md); sonraki: kalite turu; model kalitesi için sanatçı/Meshy onayı
+Güncelleme 2026-11-27 · v0.12.2 · PHASE 09.5 kalite örneği hazır, kullanıcı ONAYI BEKLENİYOR (toplu üretim yok)
 
 Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 

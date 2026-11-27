@@ -286,3 +286,6 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## Grafik uretim hatti (2026-11-27)
 Blender 5.3 + Blender MCP dogrulandi (guvenli soket testi). ART_PRODUCTION_PIPELINE.md; Tools/Blender (inspect/LOD/clean/export), ArtValidator + ArtImportPostprocessor, Humanoid_Shared controller, Marcus_Proto (Humanoid, serseri Icosphere temizlendi), CharacterPreview sahnesi, mobil VFX, PBR materyal araci. Kalite: prototip teknik olarak calisiyor, gorsel kalite dusuk -> toplu uretim baslatilmadi. Meshy entegre edilmedi, kredi harcanmadi.
+
+## PHASE 09.5 kalite örneği (2026-11-27, v0.12.2)
+HQ_Q, Marcus_Q, Tile_Q (Blender, pişirilmiş tek atlas), QualitySample sahnesi + kontrolcü, önce/sonra ekran görüntüleri, ArtValidator genişletildi (Icosphere uyarısı), testler: EditMode 530/530, PlayMode 44/44 (+1 isteğe bağlı). PC ölçümü ~60 FPS; mobil ölçülmedi. Oyun prefab/sahneleri değişmedi; onay bekleniyor.
