@@ -67,3 +67,9 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - Kayıt dosyaları kullanıcı profilinde (persistentDataPath) durur; build güncellemesi ilerlemeyi silmez. Build klasörü GitHub'a yüklenmez (.gitignore: /Builds/).
 - Güncel sürüm HUD/ekranda küçük etiketle gösterilir (VersionOverlay, Application.version = ProjectSettings bundleVersion). Aşama bitince bundleVersion güncellenir.
 - 3 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
+
+
+## AI altyapısı (KALICI — ayrıntı: AI_TOOLCHAIN.md)
+- C# kod arama/düzenleme için önce Serena (sembol tabanlı), güncel API için Context7, Unity yöntemleri için `/unity:using-unity`, sahne/prefab için Unity MCP (yalnız Editor açıkken; Editor açıkken batch test/build çalışmaz).
+- `.claude/` altındaki beceriler/ajanlar yalnız gerektiğinde; paralel ajan açma. Hook koruması `git push`/force komutlarını reddeder.
+- OmniRoute/deadzone model yönlendirmesine, güvenlik izinlerine ve API anahtarlarına dokunma. Harici repolar: EXTERNAL_REFERENCES.md (ilgili aşamada, onayla).

@@ -31,3 +31,7 @@
 - Kayıt dosyaları kullanıcı profilinde (persistentDataPath) durur; build güncellemesi ilerlemeyi silmez. Build klasörü GitHub'a yüklenmez (.gitignore: /Builds/).
 - Güncel sürüm HUD/ekranda küçük etiketle gösterilir (VersionOverlay, Application.version = ProjectSettings bundleVersion). Aşama bitince bundleVersion güncellenir.
 - 3 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
+
+
+## AI altyapısı (KALICI — ayrıntı: AI_TOOLCHAIN.md)
+- Sembol tabanlı arama için Serena, güncel doküman için Context7, Unity becerileri için Unity Agent Plugin, sahne/prefab için Unity MCP (Editor açıkken). Aynı dosyayı tekrar okuma; kök neden araştır. OmniRoute ve güvenlik ayarlarına dokunma.

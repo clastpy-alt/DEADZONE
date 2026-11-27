@@ -25,3 +25,10 @@
 ## Bilinen riskler
 - Gerçek cihazda performans/dokunma hissi ölçülmedi.
 - Proje OneDrive içinde: Library/Temp senkron sorunu riski.
+
+
+## AI toolchain notları (2026-11-27)
+- **TOOL-001 (bilgi)** Hostinger MCP sunucuları (8 adet) `CONNECTION_CLOSED` ile bağlanamıyor. Önceden vardı, bu projeyle ilgisiz; dokunulmadı. Gerekirse kullanıcı Hostinger anahtarlarını/komutunu düzeltir.
+- **TOOL-002 (bilgi)** UnityMCP Unity Editor kapalıyken `ECONNREFUSED` verir; normal. Editor açıkken ✔ doğrulandı.
+- **TOOL-003 (çözüldü)** `serena project health-check` Türkçe konsolda emoji kodlama hatası verir (sonuç geçerli): `PYTHONUTF8=1` ile çalıştır.
+- **TOOL-004 (açık, düşük)** Context7 anahtarsız çalışıyor (düşük hız sınırı). Ücretsiz anahtar hesap girişi gerektirir: kullanıcı isterse `npx ctx7 setup --claude`.

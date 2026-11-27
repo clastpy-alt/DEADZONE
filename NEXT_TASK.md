@@ -23,3 +23,5 @@ Obsidian: [[OBSIDIAN_TEST]] · [[TASK_STATUS]] · [[DEVELOPMENT_LOG]] · [[00_DA
 Duraklatma noktası (kayıtlı, kod commit'li): v0.11.0 Windows build'i güncel; PlayMode 42/42 (+1 isteğe bağlı), EditMode 506/506.
 Tamamlanan: PHASE 04–07, 05.5, 06-Etkinlikler, 08/08.5/11 (SIMULATED), PHASE 09/10'un onay gerektirmeyen kısımları (ses yer tutucusu, Ultra/FPS, ObjectPool, PerformanceProbe, yerelleştirme paketleri, LiveDataValidator, ekonomi tabloları, ASSET_LIST.md, sekme kırmızı noktaları, yeni oyuncu ilk oturum PlayMode testi).
 Toolchain bitince dönülecek işler: (1) yeni oyuncu akışı hataları/dengesi için PlayMode ilk-oturum testini genişlet, (2) PHASE 10 kalan: Android ölçümü (cihaz yok), yönetim paneli (sunucu gerekir) — BUG_TRACKER'a işli, (3) PHASE 09 gerçek sanat/ses (harici araç/lisans), (4) sunucu mimarisi kararı (08/08.5/11), (5) kalite turu: boş durum metinleri, hata mesajları, performans.
+
+## ▶ TOOLCHAIN TAMAMLANDI (2026-11-27): Serena, Context7, Unity Agent Plugin, Unity MCP bağlı (bkz. AI_TOOLCHAIN.md). Oyun geliştirmeye dönüldü; yukarıdaki "Toolchain bitince dönülecek işler" listesi geçerli.
