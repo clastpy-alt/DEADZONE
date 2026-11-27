@@ -118,7 +118,7 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 
 ## PHASE 07 görevleri
 - COMPLETED  07.1 VIP 0–20 (puan: giriş/görev/etkinlik/paket; avantaj: günlük sandık, inşaat -%10, toplama +%15, +1 sefer, çerçeveler), mağaza kataloğu (22 ürün, sınır/sıfırlama), sahte ödeme sağlayıcı (başarı/iptal/hata/beklemede/mükerrer/geri yükleme/iade), üyelik, Savaş Bileti (30 gün, 50 seviye). Save V11. EditMode 361/361
-- IN_PROGRESS 07.2 Arayüz sekmeleri (VIP/Mağaza/Bilet) yazıldı; PlayMode testi, commit, Windows build bekliyor
+- COMPLETED  07.2 Arayüz sekmeleri (VIP/Mağaza/Bilet, sahte mağaza kontrolleri); PlayMode 39/39 (+1 isteğe bağlı), EditMode 361/361; v0.7.0
 - NOT_STARTED 07 Gerçek IAP: kullanıcı onayı gerekir (yapılmayacak)
 
 ## Stratejik genişleme V2 (STRATEGIC_EXPANSION.md)

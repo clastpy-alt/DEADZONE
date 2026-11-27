@@ -162,5 +162,36 @@ namespace Deadzone.Tests.PlayMode
             Game.EnsureInitialized();
             Assert.AreEqual(Deadzone.Progress.DailyClaimResult.AlreadyClaimed, Game.Daily.ClaimLogin(), "the daily claim survives a reload");
         }
+
+        [UnityTest]
+        public IEnumerator VipShopAndBattlePass_WorkInTheRealSceneWithTheMockStoreAndSurviveASaveLoad()
+        {
+            yield return LoadBase();
+            foreach (HudFeature f in new[] { HudFeature.Shop, HudFeature.Vip, HudFeature.BattlePass, HudFeature.SpecialOffers })
+                Assert.IsTrue(FeatureRouter.IsAvailable(f), f.ToString());
+
+            Assert.AreEqual(Deadzone.Shop.PurchaseResult.Success, Game.Purchases.Buy("free_gift"));
+            Assert.AreEqual(Deadzone.Shop.PurchaseResult.LimitReached, Game.Purchases.Buy("free_gift"));
+            Game.MockStore.NextStatus = Deadzone.Shop.ProviderStatus.Success;
+            long diamonds = Game.Wallet.Get(ResourceType.Diamonds);
+            Assert.AreEqual(Deadzone.Shop.PurchaseResult.Success, Game.Purchases.Buy("diamonds_400"));
+            Assert.AreEqual(diamonds + 400, Game.Wallet.Get(ResourceType.Diamonds));
+            Assert.GreaterOrEqual(Game.Vip.Level, 1, "a $4.99 pack gives VIP level 2");
+            Assert.AreEqual(Deadzone.Shop.VipClaimResult.Success, Game.Vip.ClaimChest());
+
+            foreach (MilitaryPanel.Tab tab in new[] { MilitaryPanel.Tab.Vip, MilitaryPanel.Tab.Shop, MilitaryPanel.Tab.Pass })
+            {
+                MilitaryPanel.Open(tab);
+                yield return null;
+                Assert.Greater(UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>().GetComponentsInChildren<TMP_Text>().Length, 10, tab.ToString());
+            }
+
+            Game.Save(true);
+            Game.ResetForTests(saveDirectory, clock);
+            Game.EnsureInitialized();
+            Assert.GreaterOrEqual(Game.Vip.Level, 1);
+            Assert.AreEqual(Deadzone.Shop.PurchaseResult.LimitReached, Game.Purchases.Buy("free_gift"), "limits survive a reload");
+            Assert.AreEqual(1, Game.Purchases.Ledger.Count);
+        }
     }
 }

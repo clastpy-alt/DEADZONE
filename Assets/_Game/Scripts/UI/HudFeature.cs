@@ -20,7 +20,8 @@ namespace Deadzone.UI
             return feature == HudFeature.Base || feature == HudFeature.ConstructionQueue || feature == HudFeature.Heroes || feature == HudFeature.Inventory
                 || feature == HudFeature.Troops || feature == HudFeature.TroopTraining
                 || feature == HudFeature.World || feature == HudFeature.ResearchQueue
-                || feature == HudFeature.Missions || feature == HudFeature.Events || feature == HudFeature.EventCalendar || feature == HudFeature.DailyRewards;
+                || feature == HudFeature.Missions || feature == HudFeature.Events || feature == HudFeature.EventCalendar || feature == HudFeature.DailyRewards
+                || feature == HudFeature.Shop || feature == HudFeature.Vip || feature == HudFeature.BattlePass || feature == HudFeature.SpecialOffers;
         }
 
         public static string NameKey(HudFeature feature)
@@ -91,6 +92,16 @@ namespace Deadzone.UI
                     break;
                 case HudFeature.DailyRewards:
                     MilitaryPanel.Open(MilitaryPanel.Tab.Daily);
+                    break;
+                case HudFeature.Shop:
+                case HudFeature.SpecialOffers:
+                    MilitaryPanel.Open(MilitaryPanel.Tab.Shop);
+                    break;
+                case HudFeature.Vip:
+                    MilitaryPanel.Open(MilitaryPanel.Tab.Vip);
+                    break;
+                case HudFeature.BattlePass:
+                    MilitaryPanel.Open(MilitaryPanel.Tab.Pass);
                     break;
                 case HudFeature.TroopTraining:
                     MilitaryPanel.Open(MilitaryPanel.Tab.Troops);

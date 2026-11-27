@@ -248,3 +248,7 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 ## PHASE 06 — Görevler, etkinlikler, takvim, profil (v0.6.0)
 - `Scripts/Progress`: GameStats, ProgressTracker, QuestService, DailyRewardService, EventService (Events.json), ProfileService; MilitaryPanel 5 yeni sekme; Save V10.
 - Windows playtest build aracı (WindowsBuildTools, build_windows.ps1, VersionOverlay). EditMode 325/325, PlayMode 38/38.
+
+## PHASE 07 — VIP, mağaza, savaş bileti (v0.7.0)
+- `Scripts/Shop`: VipService, ShopCatalog (22 ürün), PurchaseService + MockPurchaseProvider, BattlePassService; Save V11. Gerçek IAP yok (kullanıcı onayı gerekir). EditMode 361/361, PlayMode 39/39.
+- Tasarım kararları: STRATEGIC_EXPANSION.md (Stratejik Genişleme V2).
