@@ -35,3 +35,6 @@ Kural: yalnız resmî kurulum yöntemleri kullanıldı; ücretli hizmet yok; API
 - Serena C# dil sunucusu Unity'ye özgü API bilgisi taşımaz (Unity DLL'leri çözümlenmemiş uyarısı normal); sembol arama proje kodu için çalışır.
 - Context7 anahtarsız hız sınırlıdır.
 - Serena GPL-3.0 (uygulama) / MIT (SolidLSP): yalnız geliştirme aracıdır, oyuna girmez.
+
+## Blender MCP (2026-11-27)
+`blender` MCP (mcp-for-blender, yerel kullanici yapilandirmasi, DISABLE_TELEMETRY=true, BLENDER_MCP_SAFE_MODE=1) + Blender 5.3 eklentisi kuruldu; soket testi (ping/get_scene_info) basarili. Claude Code yeniden baslatilinca gorunur. Ayrinti ve uretim hatti: ART_PRODUCTION_PIPELINE.md.

@@ -23,3 +23,10 @@ PHASE 02.5 eklenenler (hepsi kendi üretimimiz, dış varlık yok): 34 prosedür
 - [PLACEHOLDER] Assets/_Game/Art/UI/AppIcon_PH.png: ureticilen Windows uygulama ikonu (DEADZONE logosu yok); kendi uretimimiz, lisans sorunu yok. Logo gelince degistirilir.
 
 - [PLACEHOLDER] Scripts/Core/ProceduralAudio.cs: sentezlenmis ses efektleri ve dongu muzikleri (dosya yok, kurulum boyutuna etki etmez); lisans sorunu yok. Yayin surumunde lisansli muzik/ses ile degistirilecek.
+
+## Blender uretimi (kendi icerigimiz, harici/lisansli dis varlik yok)
+- Art/Models/BlenderBuildings/ (Barracks, FoodFarm, Headquarters, Hospital, ResearchLab, SteelFactory, Warehouse .fbx): ArtSource/Blender/build_base_buildings.py ile uretildi; sahibi proje. Durum: PROTOTIP (kalite dogrulama ART_PRODUCTION_PIPELINE.md).
+- Art/Commanders/Models/ (marcus, mira, nyx, raven, viktor, engineer .fbx) ve Art/Commanders/Props/ (fictional_rocket.fbx, recon_drone.fbx): kendi uretimimiz, kurgusal tasarim; Generic rig (eski). Portreler Art/Commanders/Portraits/.
+- Art/Characters/Marcus/Marcus_Proto.fbx: marcus.fbx'ten Tools/Blender/clean_character.py ile temizlenmis (serseri Icosphere silindi) Humanoid prototip; kendi icerigimiz.
+
+- [PLACEHOLDER] Art/Effects/SoftDot_PH.png, Fx_Additive_PH.mat ve Prefabs/Effects/Fx_*_PH.prefab: MobileEffectsTools ile uretilen mobil parcacik efektleri; kendi icerigimiz. Harici doku/model/animasyon (Mixamo, Poly Haven, ambientCG, Meshy) henuz EKLENMEDI.

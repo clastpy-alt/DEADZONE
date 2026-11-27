@@ -20,7 +20,7 @@ namespace Deadzone.EditorTools
                 string modelPath = $"{ModelFolder}/{spec.FileName}.fbx";
                 var importer = AssetImporter.GetAtPath(modelPath) as ModelImporter;
                 var model = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
-                if (importer == null || model == null) throw new InvalidOperationException($"Missing building model: {modelPath}");
+                if (importer == null || model == null) { Debug.Log($"[DEADZONE] No Blender model yet for {spec.FileName}: placeholder kept."); continue; }
 
                 foreach (Material material in model.GetComponentsInChildren<MeshRenderer>(true)
                              .SelectMany(renderer => renderer.sharedMaterials).Distinct())

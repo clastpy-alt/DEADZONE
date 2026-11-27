@@ -283,3 +283,6 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 ## v0.12.1 — Planlı binalar işlevsel (2026-11-27)
 - Odun Kesimhanesi, Petrol Rafinerisi, Altın Madeni, Radar, Tank Fabrikası, Hava Üssü, Savunma Kulesi ve Duvarı artık Functional: prefab (_PH), başlangıç üssü ve Base sahnesi (Phase026Setup, idempotent; Tools > DEADZONE > Activate Functional Buildings).
 - Odun/yakıt/altın üreticileri açılış HQ ≤ 2; radar/tank/hava artık kullanılabilir. Testler: EditMode 526/526, PlayMode 42/42 (+1 isteğe bağlı). Windows build v0.12.1.
+
+## Grafik uretim hatti (2026-11-27)
+Blender 5.3 + Blender MCP dogrulandi (guvenli soket testi). ART_PRODUCTION_PIPELINE.md; Tools/Blender (inspect/LOD/clean/export), ArtValidator + ArtImportPostprocessor, Humanoid_Shared controller, Marcus_Proto (Humanoid, serseri Icosphere temizlendi), CharacterPreview sahnesi, mobil VFX, PBR materyal araci. Kalite: prototip teknik olarak calisiyor, gorsel kalite dusuk -> toplu uretim baslatilmadi. Meshy entegre edilmedi, kredi harcanmadi.
