@@ -230,3 +230,5 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 - EditMode 219/219 geçti.
 - PlayMode 35 testten 33 geçti, 1 atlandı, 1 BAŞARISIZ: `CommanderPackPlayModeTests.AllCommandersAnimateThroughEveryState` (marcus/Idle "pose did not animate"). Commit'lenmemiş izlenen değişiklikler geçici kaldırılınca da aynı hata sürdü; neden henüz bulunmadı. Test gevşetilmedi.
 - Yeni özellik eklenmedi. PHASE 04.1 başlatılmadı.
+
+- Düzeltme: `AllCommandersAnimateThroughEveryState` kök neden = kameraya görünmeyen Animator `CullUpdateTransforms` ile pozu güncellemiyordu; test örneğinde `AlwaysAnimate` ayarlandı. PlayMode 34/34 geçti.

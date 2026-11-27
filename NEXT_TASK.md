@@ -12,6 +12,6 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
-AÇIK: PlayMode `AllCommandersAnimateThroughEveryState` (marcus/Idle) başarısız; PHASE 04.1'den önce incelenmeli.
+Animasyon testi düzeltildi (PlayMode 34/34). Sıradaki: PHASE 04.1 (ROADMAP: Asker/Zombi/Savaş).
 
 Sonraki faz için kullanıcı talimatını bekle. PHASE 04.1 onay olmadan başlatılmaz.

@@ -42,3 +42,13 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - DEVELOPMENT_LOG.md ve NEXT_TASK.md kısa ve güncel tutulur.
 - Her görev sonunda en fazla 200 kelimelik sonuç raporu ver.
 - 3 GB toplam oyun boyutu sınırı korunur.
+
+## Tam otonom geliştirme modu (KALICI)
+- Kullanıcıya teknik soru sorma, numaralı seçenek sunma, rutin kararlarda onay bekleme; en uygun çözümü kendin uygula.
+- Kod yaz, derle, test et, hataları kendin düzelt; yöntem çalışmazsa alternatif dene. Geri döndürülebilir kararları bağımsız al.
+- Çözülemeyen engelleri BUG_TRACKER.md'ye yaz ve bağımsız görevlere devam et.
+- Tamamlanan görevlerden sonra yerel Git commit; Obsidian/proje belgelerini güncel tut.
+- NEXT_TASK.md ve ROADMAP.md sırasıyla sıradaki göreve otomatik geç; aşama sonunda devam komutu bekleme.
+- Testleri silme/gevşetme; çalışan sistemi, kullanıcı dosyalarını ve Git geçmişini koru; 3 GB sınırı korunur.
+- Ücretli satın alma, yayınlama, push, force push ve geri döndürülemez işlemleri kendiliğinden yapma; atla ve devam et.
+- Kota veya zorunlu güvenlik izni engellemedikçe devam et. Gereksiz konuşma yok.

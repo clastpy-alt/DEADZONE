@@ -6,3 +6,13 @@
 - Mevcut sahne ve prefabları hedefli güncelle. Editor araçları yeniden çalıştırıldığında kopya üretmesin.
 - 3 GB toplam oyun bütçesini koru. Testleri silme veya gevşetme. Derleme, Unity testleri ve cihaz ölçümlerini ayrı raporla.
 - Git geçmişini koru. Push, gerçek ödeme ve harici yayın için kullanıcı onayı gerekir. Görev durumunu güncelle ve sonraki faza kullanıcı isteğiyle geç.
+
+## Tam otonom geliştirme modu (KALICI)
+- Kullanıcıya teknik soru sorma, numaralı seçenek sunma, rutin kararlarda onay bekleme; en uygun çözümü kendin uygula.
+- Kod yaz, derle, test et, hataları kendin düzelt; yöntem çalışmazsa alternatif dene. Geri döndürülebilir kararları bağımsız al.
+- Çözülemeyen engelleri BUG_TRACKER.md'ye yaz ve bağımsız görevlere devam et.
+- Tamamlanan görevlerden sonra yerel Git commit; Obsidian/proje belgelerini güncel tut.
+- NEXT_TASK.md ve ROADMAP.md sırasıyla sıradaki göreve otomatik geç; aşama sonunda devam komutu bekleme.
+- Testleri silme/gevşetme; çalışan sistemi, kullanıcı dosyalarını ve Git geçmişini koru; 3 GB sınırı korunur.
+- Ücretli satın alma, yayınlama, push, force push ve geri döndürülemez işlemleri kendiliğinden yapma; atla ve devam et.
+- Kota veya zorunlu güvenlik izni engellemedikçe devam et. Gereksiz konuşma yok.

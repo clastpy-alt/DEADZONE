@@ -36,6 +36,8 @@ namespace Deadzone.Tests.PlayMode
                 instances.Add(instance);
                 Animator animator = instance.GetComponent<Animator>();
                 Assert.IsNotNull(animator, id);
+                // Headless runs have no camera, so offscreen culling would freeze the pose being asserted.
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 Assert.IsTrue(animator.avatar.isValid && !animator.avatar.isHuman, id);
                 Assert.IsFalse(animator.applyRootMotion, id);
 
