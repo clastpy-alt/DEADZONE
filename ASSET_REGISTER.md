@@ -21,3 +21,5 @@ PHASE 02.5: Blender tespit edilemedi → modeller Unity içinde prosedürel üre
 PHASE 02.5 eklenenler (hepsi kendi üretimimiz, dış varlık yok): 34 prosedürel SDF ikon PNG'si (`Resources/Icons`, `UiIconGenerator`); 25 `Mil_*` materyal; 7 bina için `Mil_Visual` prosedürel modeller (Unity içinde); URP_Low/Medium/High varlıkları; `GraphicsProfiles`; LOD1 kutu vekilleri (`Mil_LOD1`). Dış lisanslı varlık: yok.
 
 - [PLACEHOLDER] Assets/_Game/Art/UI/AppIcon_PH.png: ureticilen Windows uygulama ikonu (DEADZONE logosu yok); kendi uretimimiz, lisans sorunu yok. Logo gelince degistirilir.
+
+- [PLACEHOLDER] Scripts/Core/ProceduralAudio.cs: sentezlenmis ses efektleri ve dongu muzikleri (dosya yok, kurulum boyutuna etki etmez); lisans sorunu yok. Yayin surumunde lisansli muzik/ses ile degistirilecek.

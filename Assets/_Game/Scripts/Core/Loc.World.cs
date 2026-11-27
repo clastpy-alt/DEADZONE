@@ -293,7 +293,12 @@ namespace Deadzone.Core
             { "profile.quality.high", new[] { "Yüksek", "High" } },
             { "profile.quality.ultra", new[] { "Ultra", "Ultra" } },
             { "profile.fps.auto", new[] { "Otomatik", "Auto" } },
-            { "profile.fps.note", new[] { "Hedefler ölçülmedi: gerçek cihaz performansı doğrulanmadı.", "Targets are unmeasured: real device performance is not verified." } }
+            { "profile.fps.note", new[] { "Hedefler ölçülmedi: gerçek cihaz performansı doğrulanmadı.", "Targets are unmeasured: real device performance is not verified." } },
+            { "profile.music", new[] { "Müzik", "Music" } },
+            { "profile.sfx", new[] { "Efekt", "Effects" } },
+            { "profile.on", new[] { "Açık", "On" } },
+            { "profile.off", new[] { "Kapalı", "Off" } },
+            { "profile.audio.note", new[] { "Sesler yer tutucudur (sentezlenmiş); lisanslı müzik ve ses tasarımı PHASE 09'da gelecek.", "Sounds are synthesized placeholders; licensed music and sound design arrive in PHASE 09." } }
         };
     }
 }

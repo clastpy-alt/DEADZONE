@@ -246,6 +246,11 @@ namespace Deadzone.UI
                     Deadzone.Visuals.GraphicsSettingsService.FrameRateChoice == option ? UIColors.Gold : UIColors.MilitaryGreen);
             }
             NewText(content, Loc.T("profile.fps.note"), 20, UIColors.TextSecondary);
+
+            RectTransform audio = NewRow(content, 70);
+            Choice(audio, Loc.T("profile.music") + ": " + Loc.T(AudioDirector.MusicVolume > 0f ? "profile.on" : "profile.off"), () => Act(() => AudioDirector.MusicVolume = AudioDirector.MusicVolume > 0f ? 0f : AudioDirector.DefaultMusic), UIColors.Info);
+            Choice(audio, Loc.T("profile.sfx") + ": " + Loc.T(AudioDirector.SfxVolume > 0f ? "profile.on" : "profile.off"), () => Act(() => AudioDirector.SfxVolume = AudioDirector.SfxVolume > 0f ? 0f : AudioDirector.DefaultSfx), UIColors.Info);
+            NewText(content, Loc.T("profile.audio.note"), 20, UIColors.TextSecondary);
         }
     }
 }
