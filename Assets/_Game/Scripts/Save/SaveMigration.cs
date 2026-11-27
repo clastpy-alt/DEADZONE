@@ -15,6 +15,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 6) data.lastFreeRecruitmentDay = 0;
             if (fromVersion < 7) MigrateV6ToV7(data);
             if (fromVersion < 8) MigrateV7ToV8(data);
+            if (fromVersion < 9) EnsureWorldData(data);
         }
 
         /// <summary>
@@ -68,6 +69,34 @@ namespace Deadzone.SaveSystem
             EnsureCombatData(data);
         }
 
+        private static void EnsureWorldData(PlayerData data)
+        {
+            if (data.world == null) data.world = new World.WorldProgressData();
+            if (data.world.nodes == null) data.world.nodes = new System.Collections.Generic.List<World.WorldNodeState>();
+            if (data.world.marches == null) data.world.marches = new System.Collections.Generic.List<World.MarchData>();
+            if (data.world.radarMissions == null) data.world.radarMissions = new System.Collections.Generic.List<World.RadarMissionData>();
+            if (data.world.research == null) data.world.research = new System.Collections.Generic.List<World.ResearchLevelData>();
+            data.world.exploredRadius = Math.Max(World.WorldMap.StartRadius, Math.Min(World.WorldMap.MaxRadius, data.world.exploredRadius));
+            data.world.nodes.RemoveAll(n => n == null || World.WorldMap.Get(n.nodeId) == null);
+            data.world.research.RemoveAll(r => r == null || World.ResearchCatalog.Get(r.techId) == null || r.level <= 0);
+            foreach (World.ResearchLevelData r in data.world.research) r.level = Math.Min(r.level, World.ResearchCatalog.Get(r.techId).maxLevel);
+            data.world.radarMissions.RemoveAll(m => m == null);
+            if (data.world.hasResearchJob && (data.world.researchJob == null || World.ResearchCatalog.Get(data.world.researchJob.techId) == null))
+            {
+                data.world.hasResearchJob = false;
+                data.world.researchJob = null;
+            }
+            var targeted = new System.Collections.Generic.HashSet<string>();
+            data.world.marches.RemoveAll(m => m == null || World.WorldMap.Get(m.nodeId) == null || !targeted.Add(m.nodeId));
+            foreach (World.MarchData m in data.world.marches)
+            {
+                if (string.IsNullOrEmpty(m.marchId)) m.marchId = Guid.NewGuid().ToString("N");
+                if (m.troops == null) m.troops = new System.Collections.Generic.List<Troops.TroopStackData>();
+                m.troops.RemoveAll(t => t == null || t.count <= 0 || Troops.TroopCatalog.Get(t.troopId) == null);
+                if (m.loot == null) m.loot = new System.Collections.Generic.List<ResourceAmount>();
+            }
+        }
+
         private static void EnsureCombatData(PlayerData data)
         {
             if (data.squad == null) data.squad = new Combat.SquadData();
@@ -99,6 +128,7 @@ namespace Deadzone.SaveSystem
             if (data.troops == null) data.troops = new System.Collections.Generic.List<Troops.TroopStackData>();
             if (data.trainingQueue == null) data.trainingQueue = new System.Collections.Generic.List<Troops.TrainingJobData>();
             EnsureCombatData(data);
+            EnsureWorldData(data);
             data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
             data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
             if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);

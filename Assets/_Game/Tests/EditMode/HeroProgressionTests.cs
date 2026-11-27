@@ -212,8 +212,8 @@ namespace Deadzone.Tests
                 inventory.Add("shard_marcus", 90);
                 saves.Save(player);
                 string json = File.ReadAllText(saves.MainPath);
-                StringAssert.Contains("\"version\":8", json);
-                File.WriteAllText(saves.MainPath, json.Replace("\"version\":8", "\"version\":5"));
+                StringAssert.Contains("\"version\":9", json);
+                File.WriteAllText(saves.MainPath, json.Replace("\"version\":9", "\"version\":5"));
                 SaveService.LoadResult read = saves.Load(gameConfig);
                 Assert.AreEqual(SaveService.LoadOutcome.Loaded, read.Outcome);
                 Bind(read.Data);

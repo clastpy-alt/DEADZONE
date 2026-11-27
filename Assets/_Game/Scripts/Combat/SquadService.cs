@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Deadzone.Heroes;
 using Deadzone.SaveSystem;
 using Deadzone.Troops;
+using Deadzone.World;
 
 namespace Deadzone.Combat
 {
@@ -32,6 +33,9 @@ namespace Deadzone.Combat
             this.onChanged = onChanged;
             if (data.squad == null) data.squad = new SquadData();
         }
+
+        /// <summary>Research bonuses (multipliers, 1 = none). Set by Game once the research service exists.</summary>
+        public Func<ResearchEffect, double> Research { get; set; }
 
         public SquadData Squad => data.squad;
 
@@ -175,7 +179,13 @@ namespace Deadzone.Combat
                 long count = Effective(slot);
                 TroopDefinition d = TroopCatalog.Get(slot.troopId);
                 if (d == null || count <= 0) continue;
-                groups.Add(CombatGroup.FromTroop(d, count, slot.row, presetAttack * synergy, presetDefense * synergy));
+                double rAttack = Research?.Invoke(ResearchEffect.TroopAttack) ?? 1.0;
+                double rDefense = Research?.Invoke(ResearchEffect.TroopDefense) ?? 1.0;
+                double rHealth = Research?.Invoke(ResearchEffect.TroopHealth) ?? 1.0;
+                CombatGroup troopGroup = CombatGroup.FromTroop(d, count, slot.row, presetAttack * synergy * rAttack, presetDefense * synergy * rDefense);
+                troopGroup.hpPerUnit *= rHealth;
+                troopGroup.totalHp *= rHealth;
+                groups.Add(troopGroup);
             }
             return groups;
         }

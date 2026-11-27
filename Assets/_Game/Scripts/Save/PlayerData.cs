@@ -8,6 +8,7 @@ using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.Troops;
+using Deadzone.World;
 
 namespace Deadzone.SaveSystem
 {
@@ -63,6 +64,9 @@ namespace Deadzone.SaveSystem
         public List<HealingJobData> healingQueue = new List<HealingJobData>();
         public List<BattleReportData> battleReports = new List<BattleReportData>();
         public CombatProgressData combat = new CombatProgressData();
+
+        // ---- Save version 9 (PHASE 05)
+        public WorldProgressData world = new WorldProgressData();
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 

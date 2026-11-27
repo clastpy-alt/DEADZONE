@@ -1,0 +1,100 @@
+using System;
+using System.Collections.Generic;
+using Deadzone.Data;
+using Deadzone.SaveSystem;
+using Deadzone.Troops;
+
+namespace Deadzone.World
+{
+    /// <summary>Explicit values: never renumber.</summary>
+    public enum WorldNodeKind
+    {
+        PlayerBase = 0, ResourceNode = 1, Forest = 2, OilField = 3, AbandonedCity = 4, AbandonedHospital = 5, MilitaryCamp = 6,
+        Laboratory = 7, ZombieHorde = 8, MutantBoss = 9, StrategicLocation = 10
+    }
+
+    /// <summary>Fixed definition of one map location (generated deterministically, never saved).</summary>
+    public sealed class WorldNode
+    {
+        public string id;
+        public WorldNodeKind kind;
+        public int x, y;
+        public int level;
+        public ResourceType resource;
+        public long capacity;   // resource nodes: total amount
+        public bool IsGatherable => kind == WorldNodeKind.ResourceNode || kind == WorldNodeKind.Forest || kind == WorldNodeKind.OilField;
+        public bool IsFightable => !IsGatherable && kind != WorldNodeKind.PlayerBase;
+    }
+
+    /// <summary>Saved state of a node that has been touched (remaining resources or a respawn timer).</summary>
+    [Serializable]
+    public sealed class WorldNodeState
+    {
+        public string nodeId;
+        public long remaining = -1;
+        public long respawnUtc;
+    }
+
+    public enum MarchPhase { Outbound = 0, Working = 1, Returning = 2 }
+
+    /// <summary>One army on the map. Its troops are taken from the stock while it is away.</summary>
+    [Serializable]
+    public sealed class MarchData
+    {
+        public string marchId;
+        public string nodeId;
+        public List<TroopStackData> troops = new List<TroopStackData>();
+        public MarchPhase phase;
+        public long startUtc;
+        public long arriveUtc;
+        public long workEndUtc;
+        public long returnUtc;
+        public ResourceType gatherType;
+        public long gatherAmount;
+        public bool fought;
+        public bool victory;
+        public List<ResourceAmount> loot = new List<ResourceAmount>();
+        public string reportId;
+    }
+
+    [Serializable]
+    public sealed class RadarMissionData
+    {
+        public string missionId;
+        public int kind;          // RadarMissionKind
+        public int difficulty;    // 1..5
+        public bool done;
+    }
+
+    [Serializable]
+    public sealed class ResearchLevelData
+    {
+        public string techId;
+        public int level;
+    }
+
+    [Serializable]
+    public sealed class ResearchJobData
+    {
+        public string techId;
+        public int targetLevel;
+        public long startUtc;
+        public long endUtc;
+        public List<ResourceAmount> paid = new List<ResourceAmount>();
+    }
+
+    /// <summary>Save-version-9 world progress.</summary>
+    [Serializable]
+    public sealed class WorldProgressData
+    {
+        public int exploredRadius = WorldMap.StartRadius;
+        public List<WorldNodeState> nodes = new List<WorldNodeState>();
+        public List<MarchData> marches = new List<MarchData>();
+        public List<RadarMissionData> radarMissions = new List<RadarMissionData>();
+        public long radarRefreshUtc;
+        public int radarMissionsDone;
+        public List<ResearchLevelData> research = new List<ResearchLevelData>();
+        public ResearchJobData researchJob;
+        public bool hasResearchJob;
+    }
+}

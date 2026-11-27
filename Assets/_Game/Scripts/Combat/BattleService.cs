@@ -129,6 +129,27 @@ namespace Deadzone.Combat
             finally { busy = false; }
         }
 
+        /// <summary>A fight with a custom enemy and reward list (radar missions). Same squad, casualties, hospital and report rules as stages.</summary>
+        public BattleBlockReason FightCustom(string title, int energyCost, int seedSalt, List<CombatGroup> zombies, List<ResourceAmount> rewards, out BattleReportData report)
+        {
+            report = null;
+            if (busy) return BattleBlockReason.EmptySquad;
+            busy = true;
+            try
+            {
+                if (squad.IsEmpty) return BattleBlockReason.EmptySquad;
+                if (wallet.Get(ResourceType.Energy) < energyCost) return BattleBlockReason.NotEnoughEnergy;
+                if (energyCost > 0 && !wallet.TrySpend(ResourceType.Energy, energyCost)) return BattleBlockReason.NotEnoughEnergy;
+
+                var player = squad.BuildCombatGroups();
+                CombatResult result = CombatEngine.Run(player, zombies, SeedFor(seedSalt));
+                report = Finish(title, result, player, zombies, rewards);
+                Complete(result.victory);
+                return BattleBlockReason.None;
+            }
+            finally { busy = false; }
+        }
+
         // ------------------------------------------------------------------ base defense
 
         public static StageDefinition WaveDefinition(int wave)

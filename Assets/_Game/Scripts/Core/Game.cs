@@ -10,6 +10,7 @@ using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.SaveSystem;
 using Deadzone.Troops;
+using Deadzone.World;
 using UnityEngine;
 
 namespace Deadzone.Core
@@ -41,6 +42,9 @@ namespace Deadzone.Core
         public static SquadService Squad { get; private set; }
         public static HospitalService Hospital { get; private set; }
         public static BattleService Battles { get; private set; }
+        public static ResearchService Research { get; private set; }
+        public static MarchService Marches { get; private set; }
+        public static RadarService Radar { get; private set; }
         /// <summary>Time source for production and construction. Replace with a server clock for multiplayer.</summary>
         public static IGameClock Clock { get; set; } = new SystemGameClock();
         public static GameState State { get; private set; } = GameState.Booting;
@@ -92,6 +96,9 @@ namespace Deadzone.Core
             Squad = null;
             Hospital = null;
             Battles = null;
+            Research = null;
+            Marches = null;
+            Radar = null;
             Clock = new SystemGameClock();
             State = GameState.Booting;
             PlayerPower.ClearSources();
@@ -131,6 +138,8 @@ namespace Deadzone.Core
             GameEvents.ConstructionCompleted += Remember;
             Troops.CompleteFinished();
             Hospital.CompleteFinished();
+            Research.CompleteFinished();
+            Marches.Process();
             try { LastOfflineCompletionCount = Upgrades.CompleteFinished(); }
             finally { GameEvents.ConstructionCompleted -= Remember; }
             Buildings.AccrueAll();
@@ -168,6 +177,8 @@ namespace Deadzone.Core
             Upgrades.CompleteFinished();
             Troops.CompleteFinished();
             Hospital.CompleteFinished();
+            Research.CompleteFinished();
+            Marches.Process();
             Buildings.AccrueAll();
         }
 
@@ -233,6 +244,13 @@ namespace Deadzone.Core
             Hospital = new HospitalService(Player, Troops, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.MilitaryHospital),
                 Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
             Battles = new BattleService(Player, Squad, Troops, Hospital, Heroes, Wallet, Clock, TrainingBuildingLevel, SaveCombatChange);
+            if (Research != null) PlayerPower.Unregister(Research);
+            Research = new ResearchService(Player, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.ResearchLaboratory),
+                Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
+            PlayerPower.Register(Research);
+            Squad.Research = Research.Multiplier;
+            Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5, Research.Multiplier, SaveCombatChange);
+            Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Research.Multiplier, SaveCombatChange);
             Loc.SetLanguage(Player.language);
         }
 
