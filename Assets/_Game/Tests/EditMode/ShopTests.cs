@@ -555,7 +555,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(0, world.Data.shop.ledger.Count);
             Assert.AreEqual(-1, world.Data.shop.passSeason);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(13, SaveService.CurrentVersion);
+            Assert.AreEqual(14, SaveService.CurrentVersion);
         }
 
         [Test]

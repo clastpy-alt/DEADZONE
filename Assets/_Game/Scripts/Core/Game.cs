@@ -11,6 +11,7 @@ using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.Progress;
 using Deadzone.SaveSystem;
+using Deadzone.Season;
 using Deadzone.Shop;
 using Deadzone.Troops;
 using Deadzone.World;
@@ -56,6 +57,7 @@ namespace Deadzone.Core
         public static ArmsRaceService ArmsRace { get; private set; }
         public static AllianceService Alliance { get; private set; }
         public static TerritoryService Territory { get; private set; }
+        public static SeasonalService Season { get; private set; }
         public static RedAlertService RedAlert { get; private set; }
         public static VipService Vip { get; private set; }
         public static PurchaseService Purchases { get; private set; }
@@ -124,6 +126,7 @@ namespace Deadzone.Core
             ArmsRace = null;
             Alliance = null;
             Territory = null;
+            Season = null;
             RedAlert = null;
             Vip?.Dispose();
             Vip = null;
@@ -220,6 +223,7 @@ namespace Deadzone.Core
             ArmsRace.Observe();
             Alliance.Process();
             Territory.Process();
+            Season.Process();
             Quests.Refresh();
             Profile.Refresh();
             Buildings.AccrueAll();
@@ -322,6 +326,7 @@ namespace Deadzone.Core
             };
             Alliance = new AllianceService(allianceContext);
             Territory = new TerritoryService(Alliance, allianceContext);
+            Season = new SeasonalService(allianceContext) { GrantCosmetic = id => Profile.UnlockFrame(id) };
             Pass = new BattlePassService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             MockStore = new MockPurchaseProvider();
             Purchases = new PurchaseService(Player, Wallet, Progress, () => Clock.UtcNowSeconds, MockStore, () => Save(false))

@@ -20,6 +20,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 11) EnsureShopData(data);
             if (fromVersion < 12) EnsureAllianceData(data);
             if (fromVersion < 13) EnsureTerritoryData(data);
+            if (fromVersion < 14) EnsureSeasonData(data);
         }
 
         /// <summary>
@@ -71,6 +72,37 @@ namespace Deadzone.SaveSystem
         private static void MigrateV7ToV8(PlayerData data)
         {
             EnsureCombatData(data);
+        }
+
+        private static void EnsureSeasonData(PlayerData data)
+        {
+            if (data.season == null) data.season = new Season.SeasonSaveData();
+            Season.SeasonSaveData s = data.season;
+            if (s.convoys == null) s.convoys = new System.Collections.Generic.List<Season.ConvoyData>();
+            if (s.front == null) s.front = new Season.SeasonFrontData();
+            if (s.shop == null) s.shop = new System.Collections.Generic.List<Season.SeasonShopData>();
+            if (s.milestonesClaimed == null) s.milestonesClaimed = new System.Collections.Generic.List<int>();
+        }
+
+        private static void SanitizeSeason(PlayerData data)
+        {
+            EnsureSeasonData(data);
+            Season.SeasonSaveData s = data.season;
+            if (s.points < 0) s.points = 0;
+            if (s.crystals < 0) s.crystals = 0;
+            s.convoys.RemoveAll(c => c == null || string.IsNullOrEmpty(c.convoyId) || c.troops == null);
+            foreach (Season.ConvoyData c in s.convoys)
+            {
+                c.risk = Math.Max(0, Math.Min(2, c.risk));
+                c.troops.RemoveAll(t => t == null || t.count <= 0 || Troops.TroopCatalog.Get(t.troopId) == null);
+            }
+            s.shop.RemoveAll(i => i == null || Array.Find(Season.SeasonalService.Shop, x => x.id == i.itemId) == null || i.count < 0);
+            var shopIds = new System.Collections.Generic.HashSet<string>();
+            s.shop.RemoveAll(i => !shopIds.Add(i.itemId));
+            s.milestonesClaimed = new System.Collections.Generic.List<int>(new System.Collections.Generic.HashSet<int>(s.milestonesClaimed));
+            s.milestonesClaimed.RemoveAll(i => i < 0 || i >= Season.SeasonalService.MilestonePoints.Length);
+            if (s.front.hp < 0) s.front.hp = 0;
+            if (s.front.hp > s.front.maxHp) s.front.hp = s.front.maxHp;
         }
 
         private static void EnsureTerritoryData(PlayerData data)
@@ -259,6 +291,7 @@ namespace Deadzone.SaveSystem
             SanitizeShop(data);
             SanitizeAlliance(data);
             SanitizeTerritory(data);
+            SanitizeSeason(data);
             data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
             data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
             if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);

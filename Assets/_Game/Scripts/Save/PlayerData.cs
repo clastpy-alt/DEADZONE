@@ -9,6 +9,7 @@ using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.Progress;
+using Deadzone.Season;
 using Deadzone.Shop;
 using Deadzone.Troops;
 using Deadzone.World;
@@ -82,6 +83,9 @@ namespace Deadzone.SaveSystem
 
         // ---- Save version 13 (PHASE 08.5, offline simulation)
         public TerritorySaveData territory = new TerritorySaveData();
+
+        // ---- Save version 14 (PHASE 11, offline simulation)
+        public SeasonSaveData season = new SeasonSaveData();
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 
