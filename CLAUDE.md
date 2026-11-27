@@ -59,3 +59,11 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - Çalışan kodu yeniden yazma; görev başına minimum gerekli değişikliği yap.
 - Gereksiz düşünme ve açıklamadan kaçın; kullanıcıya soru sormadan geliştirmeye devam et.
 - Test kalitesinden ödün verme.
+
+## Windows oynanabilir test sürümü (KALICI)
+- Windows x64 development build: Builds/Windows/Playtest/DEADZONE.exe (Bootstrap sahnesinden başlar, 540x960 portre pencere). Araç: Tools > DEADZONE > Build Windows Playtest veya `build_windows.ps1` (Unity kapalıyken).
+- Her başarılı ana geliştirme aşamasından sonra test build'i otomatik güncellenir; build önce _Staging'e alınır, başarısızsa önceki çalışan sürüm korunur.
+- Masaüstünde `DEADZONE - PLAY` kısayolu bulunur (exe ikonu). Uygulama ikonu: Assets/_Game/Art/UI/AppIcon_PH.png (logo gelince değiştirilir).
+- Kayıt dosyaları kullanıcı profilinde (persistentDataPath) durur; build güncellemesi ilerlemeyi silmez. Build klasörü GitHub'a yüklenmez (.gitignore: /Builds/).
+- Güncel sürüm HUD/ekranda küçük etiketle gösterilir (VersionOverlay, Application.version = ProjectSettings bundleVersion). Aşama bitince bundleVersion güncellenir.
+- 3 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
