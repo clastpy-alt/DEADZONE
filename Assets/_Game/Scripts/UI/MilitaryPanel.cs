@@ -107,7 +107,7 @@ namespace Deadzone.UI
 
         private void BuildLayout()
         {
-            Image background = NewImage("Background", transform, UIColors.WithAlpha(UIColors.Background, 0.97f));
+            Image background = NewImage("Background", transform, UIColors.Background);
             Stretch(background.rectTransform, 0, 0, 0, 0);
 
             var safe = new GameObject("Safe", typeof(RectTransform)).GetComponent<RectTransform>();
@@ -204,7 +204,7 @@ namespace Deadzone.UI
         private void Refresh()
         {
             if (content == null || !Game.IsInitialized) return;
-            header.text = Loc.T("troop.title") + "  ·  " + Loc.T("hud.power") + " " + NumberFormatter.Compact(Game.Player.combatPower);
+            header.text = Loc.T("panel.command") + "  ·  " + Loc.T("hud.power") + " " + NumberFormatter.Compact(Game.Player.combatPower);
             Progress.QuestView? goal = Game.Quests.NextGoal();
             if (goal.HasValue)
                 header.text += "\n<size=22><color=#D4AF63>" + Loc.T("goal.next") + ": " + Loc.T(goal.Value.definition.nameKey) + " (" + NumberFormatter.Compact(goal.Value.progress) + "/" + NumberFormatter.Compact(goal.Value.definition.target) + ")" + (goal.Value.Claimable ? " ✔" : "") + "</color></size>";
@@ -486,6 +486,7 @@ namespace Deadzone.UI
             layout.childForceExpandWidth = false; layout.childForceExpandHeight = true; layout.childAlignment = TextAnchor.MiddleCenter;
             go.GetComponent<LayoutElement>().minHeight = height;
             go.GetComponent<LayoutElement>().preferredHeight = height;
+            go.GetComponent<LayoutElement>().flexibleHeight = 0; // a layout group would otherwise ask for all free height (its children force-expand)
             return (RectTransform)go.transform;
         }
 

@@ -302,7 +302,8 @@ namespace Deadzone.Core
             { "profile.language", new[] { "Dil", "Language" } },
             { "goal.next", new[] { "Hedef", "Next goal" } },
             { "battle.replay", new[] { "İzle", "Replay" } },
-            { "battle.round", new[] { "Tur {0}/{1}", "Round {0}/{1}" } }
+            { "battle.round", new[] { "Tur {0}/{1}", "Round {0}/{1}" } },
+            { "panel.command", new[] { "Komuta Merkezi", "Command Center" } }
         };
     }
 }

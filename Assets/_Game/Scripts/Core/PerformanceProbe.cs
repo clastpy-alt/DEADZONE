@@ -87,14 +87,14 @@ namespace Deadzone.Core
 
             var go = new GameObject("[PerformanceProbe]");
             UnityEngine.Object.DontDestroyOnLoad(go);
-            go.AddComponent<Runner>().Begin(duration, ArgumentValue(args, "-perfscene"), HasFlag(args, "-perfquit"), ArgumentValue(args, "-perftab"));
+            go.AddComponent<Runner>().Begin(duration, ArgumentValue(args, "-perfscene"), HasFlag(args, "-perfquit"), ArgumentValue(args, "-perftab"), ArgumentValue(args, "-perfshot"));
         }
 
         private sealed class Runner : MonoBehaviour
         {
-            public void Begin(float duration, string scene, bool quit, string tab) => StartCoroutine(Run(duration, scene, quit, tab));
+            public void Begin(float duration, string scene, bool quit, string tab, string shot) => StartCoroutine(Run(duration, scene, quit, tab, shot));
 
-            private IEnumerator Run(float duration, string scene, bool quit, string tab)
+            private IEnumerator Run(float duration, string scene, bool quit, string tab, string shot)
             {
                 yield return new WaitForSecondsRealtime(3f); // let the first scene settle
                 if (!string.IsNullOrEmpty(scene))
@@ -119,6 +119,14 @@ namespace Deadzone.Core
                     float ms = Time.unscaledDeltaTime * 1000f;
                     frames.Add(ms);
                     elapsed += Time.unscaledDeltaTime;
+                }
+
+                if (!string.IsNullOrEmpty(shot))
+                {
+                    // Screenshot of what the player sees (used to check layouts without a person at the screen).
+                    yield return new WaitForEndOfFrame();
+                    ScreenCapture.CaptureScreenshot(shot);
+                    yield return new WaitForSecondsRealtime(1f);
                 }
 
                 PerformanceReport report = PerformanceReport.FromFrameTimes(frames);
