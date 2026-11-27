@@ -223,3 +223,10 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 - Yıldız geliştirme savaş gücüne yansır. Aktif ve pasif yetenek gelişimi kayıt altına alınır.
 - Save V6 eski ilerlemeyi korur. 219 EditMode ve 34 PlayMode testi geçti.
 - Windows oyuncu derlemesi başarılı. BuildReport 127.592.728 bayt, 0 hata. Android kurulu boyutu ölçülmedi.
+
+## 2026-11-27 — PHASE 03.4 doğrulama oturumu
+
+- Codex'ten kalan yarım 03.4 işi bulunmadı; alım, yıldız ve yetenek sistemleri `2b43e92` içinde tamam.
+- EditMode 219/219 geçti.
+- PlayMode 35 testten 33 geçti, 1 atlandı, 1 BAŞARISIZ: `CommanderPackPlayModeTests.AllCommandersAnimateThroughEveryState` (marcus/Idle "pose did not animate"). Commit'lenmemiş izlenen değişiklikler geçici kaldırılınca da aynı hata sürdü; neden henüz bulunmadı. Test gevşetilmedi.
+- Yeni özellik eklenmedi. PHASE 04.1 başlatılmadı.

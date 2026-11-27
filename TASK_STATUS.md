@@ -71,6 +71,7 @@ Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 
 - COMPLETED  03.4.3 Merkezi parça maliyetleri ve yıldız bonusu, 1–5 yıldız, istatistik ve güç önizlemesi.
 - COMPLETED  03.4.4 Aktif/pasif yetenekler için 1–10 seviye, altın maliyeti, yıldız ve kahraman seviyesi gereksinimleri.
 - COMPLETED  03.4.5 Mevcut kahraman panelinde TR/EN alım, sonuç, kilitli kadro, parça ilerlemesi, yıldız ve yetenek ekranları.
+- TEST_REQUIRED  03.4.7 PlayMode: AllCommandersAnimateThroughEveryState (marcus/Idle) başarısız; 03.4 mantığıyla ilgisi görünmüyor, neden açık. EditMode 219/219.
 - COMPLETED  03.4.6 Save V6, V5 göçü, çift işlem ve kaynak kaybı testleri. 219 EditMode, 34 PlayMode başarılı.
 - COMPLETED  Windows derlemesi 127,6 MB ve 0 hata.
 - TEST_REQUIRED  Android kurulu boyutu ve cihaz performansı ölçülmedi.
