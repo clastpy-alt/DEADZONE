@@ -57,6 +57,8 @@ namespace Deadzone.EditorTools
             seeds.Add(new Seed { Id = "training_speedup_5m", NameKey = "item.name.training", Category = ItemCategory.TrainingSpeedup, Rarity = Rarity.Uncommon, Value = 300, Starter = 3, Placeholder = true });
             seeds.Add(new Seed { Id = "equip_rifle", NameKey = "item.name.equip_rifle", Category = ItemCategory.Equipment, Rarity = Rarity.Rare, Starter = 1, Placeholder = true });
             seeds.Add(new Seed { Id = "special_crate", NameKey = "item.name.special_crate", Category = ItemCategory.Special, Rarity = Rarity.Legendary, Starter = 1, Placeholder = true });
+            seeds.Add(new Seed { Id = "scrap_metal", NameKey = "item.name.scrap_metal", Category = ItemCategory.Special, Rarity = Rarity.Common });
+            seeds.Add(new Seed { Id = "vehicle_part", NameKey = "item.name.vehicle_part", Category = ItemCategory.Special, Rarity = Rarity.Uncommon });
             seeds.Add(new Seed { Id = HeroProgressionService.TicketId, NameKey = "recruit.ticket", Category = ItemCategory.RecruitmentTicket, Rarity = Rarity.Rare });
             var heroes = AssetDatabase.LoadAssetAtPath<HeroDatabase>(HeroDataGenerator.DatabaseAsset);
             if (heroes != null)

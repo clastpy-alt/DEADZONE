@@ -289,3 +289,6 @@ Blender 5.3 + Blender MCP dogrulandi (guvenli soket testi). ART_PRODUCTION_PIPEL
 
 ## PHASE 09.5 kalite örneği (2026-11-27, v0.12.2)
 HQ_Q, Marcus_Q, Tile_Q (Blender, pişirilmiş tek atlas), QualitySample sahnesi + kontrolcü, önce/sonra ekran görüntüleri, ArtValidator genişletildi (Icosphere uyarısı), testler: EditMode 530/530, PlayMode 44/44 (+1 isteğe bağlı). PC ölçümü ~60 FPS; mobil ölçülmedi. Oyun prefab/sahneleri değişmedi; onay bekleniyor.
+
+## ⏱ Uzun oturum (10 saat, yerel) — başlangıç 2026-11-27 20:55 (+03:00) · en geç bitiş 2026-11-28 06:55 · son 30 dk (06:25) test/Windows build/rapor
+Öncelik: 05.08+02.11 yakıt seferi + Konvoy Garajı → 04.3.4 üs tehdidi → 02.12 Hurda Atölyesi → 04.4.6 savaş raporu → 09.17 / 01.8 / arayüz. Başkasının yarım işi (Komutan Profili: HudController, Loc.Progress, CommanderProfilePanel*, CommanderProfilePlayModeTests) korunuyor, commit edilmiyor.

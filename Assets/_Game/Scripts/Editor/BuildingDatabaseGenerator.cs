@@ -45,6 +45,9 @@ namespace Deadzone.EditorTools
             new Seed { Id = "hospital", FileName = "Hospital", NameKey = "building.hospital", DescKey = "building.hospital.desc", Label = "HS", Color = "#8A9199", PrefabFile = "Hospital",
                 Type = BuildingType.MilitaryHospital, Category = BuildingCategory.Military, Functional = true, Power = 50,
                 Cost = new[] { (ResourceType.Food, 200L), (ResourceType.Wood, 150L), (ResourceType.Steel, 150L) } },
+            new Seed { Id = "convoy_garage", FileName = "ConvoyGarage", PrefabFile = "ConvoyGarage", Functional = true, NameKey = "building.convoy_garage", DescKey = "building.convoy_garage.desc", Label = "CG", Color = "#5B5E48",
+                Type = BuildingType.ConvoyGarage, Category = BuildingCategory.Military, UnlockHq = 3, Power = 55,
+                Cost = new[] { (ResourceType.Steel, 300L), (ResourceType.Wood, 200L), (ResourceType.Fuel, 100L) } },
             new Seed { Id = "training_ground", FileName = "TrainingGround", NameKey = "building.training_ground", DescKey = "building.training_ground.desc", Label = "TG", Color = "#5B6B4B",
                 Type = BuildingType.TrainingGround, Category = BuildingCategory.Military, UnlockHq = 2, Power = 45 },
 

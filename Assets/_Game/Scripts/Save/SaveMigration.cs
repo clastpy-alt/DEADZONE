@@ -21,6 +21,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 12) EnsureAllianceData(data);
             if (fromVersion < 13) EnsureTerritoryData(data);
             if (fromVersion < 14) EnsureSeasonData(data);
+            if (fromVersion < 15) EnsureFuelRunData(data);
         }
 
         /// <summary>
@@ -72,6 +73,31 @@ namespace Deadzone.SaveSystem
         private static void MigrateV7ToV8(PlayerData data)
         {
             EnsureCombatData(data);
+        }
+
+        private static void EnsureFuelRunData(PlayerData data)
+        {
+            if (data.world == null) data.world = new World.WorldProgressData();
+            if (data.world.fuelRun == null) data.world.fuelRun = new World.FuelRunProgressData();
+            World.FuelRunProgressData f = data.world.fuelRun;
+            if (f.run == null) f.run = new World.FuelRunData();
+            if (f.threat == null) f.threat = new World.FuelThreatData();
+            if (f.result == null) f.result = new World.FuelRunResultData();
+            if (f.parts == null) f.parts = new System.Collections.Generic.List<World.VehiclePartData>();
+        }
+
+        private static void SanitizeFuelRun(PlayerData data)
+        {
+            EnsureFuelRunData(data);
+            World.FuelRunProgressData f = data.world.fuelRun;
+            if (f.hasRun && (World.FuelRunCatalog.Route(f.run.routeId) == null || World.FuelRunCatalog.Vehicle(f.run.vehicleId) == null || f.run.delivered)) f.hasRun = false;
+            if (f.hasRun) { f.run.fuelReward = Math.Max(0, f.run.fuelReward); f.run.scrapReward = Math.Max(0, f.run.scrapReward); }
+            if (f.hasThreat && (f.threat.wave < 1 || string.IsNullOrEmpty(f.threat.threatId))) f.hasThreat = false;
+            if (f.hasThreat) f.threat.outcome = Math.Max(0, Math.Min(3, f.threat.outcome));
+            f.runsDelivered = Math.Max(0, f.runsDelivered);
+            f.threatsDefended = Math.Max(0, f.threatsDefended);
+            f.parts.RemoveAll(p => p == null || World.FuelRunCatalog.Vehicle(p.vehicleId) == null || p.count <= 0);
+            foreach (World.VehiclePartData p in f.parts) p.count = Math.Min(World.FuelRunCatalog.MaxPartsPerVehicle, p.count);
         }
 
         private static void EnsureSeasonData(PlayerData data)
@@ -292,6 +318,7 @@ namespace Deadzone.SaveSystem
             SanitizeAlliance(data);
             SanitizeTerritory(data);
             SanitizeSeason(data);
+            SanitizeFuelRun(data);
             data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
             data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
             if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);

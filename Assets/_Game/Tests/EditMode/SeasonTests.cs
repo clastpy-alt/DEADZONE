@@ -474,7 +474,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(world.Data.season);
             Assert.AreEqual(-1, world.Data.season.season);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(14, SaveService.CurrentVersion);
+            Assert.AreEqual(15, SaveService.CurrentVersion);
         }
 
         [Test]

@@ -7,7 +7,8 @@ namespace Deadzone.Buildings
         FoodFarm = 6, LumberMill = 7, SteelFactory = 8, OilRefinery = 9, GoldMine = 10, PowerPlant = 11, Warehouse = 12,
         ResearchLaboratory = 13, RadarStation = 14, IntelligenceCenter = 15,
         AllianceCenter = 16, RecruitmentCenter = 17, TradingCenter = 18,
-        Watchtower = 19, DefenseTurret = 20, DefensiveWall = 21
+        Watchtower = 19, DefenseTurret = 20, DefensiveWall = 21,
+        ConvoyGarage = 22
     }
 
     public enum BuildingCategory { Military = 0, Economy = 1, Technology = 2, Social = 3, Defense = 4 }

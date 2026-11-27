@@ -19,6 +19,10 @@ namespace Deadzone.Progress
         public const string LoginDays = "login_days";
         public const string MarchesSent = "marches_sent";
         public const string RedAlertWaves = "red_alert_waves";
+        public const string FuelRunsSent = "fuel_runs_sent";
+        public const string FuelRunsDelivered = "fuel_runs_delivered";
+        public const string FuelThreatsDefended = "fuel_threats_defended";
+        public const string VehiclePartsCrafted = "vehicle_parts_crafted";
     }
 
     /// <summary>

@@ -96,5 +96,7 @@ namespace Deadzone.World
         public List<ResearchLevelData> research = new List<ResearchLevelData>();
         public ResearchJobData researchJob;
         public bool hasResearchJob;
+        /// <summary>Save version 15: fuel runs, the base threat they cause and the vehicle parts.</summary>
+        public FuelRunProgressData fuelRun = new FuelRunProgressData();
     }
 }

@@ -24,7 +24,8 @@ namespace Deadzone.EditorTools
             ("tank_factory", "TankFactory", new Vector3(-20f, 0f, -12f)),
             ("air_base", "AirBase", new Vector3(20f, 0f, -12f)),
             ("defense_turret", "DefenseTurret", new Vector3(-6f, 0f, -5f)),
-            ("defensive_wall", "DefensiveWall", new Vector3(-5.5f, 0f, -9f))
+            ("defensive_wall", "DefensiveWall", new Vector3(-5.5f, 0f, -9f)),
+            ("convoy_garage", "ConvoyGarage", new Vector3(-21f, 0f, 7f))
         };
 
         [MenuItem("Tools/DEADZONE/Activate Functional Buildings", priority = 3)]
@@ -36,6 +37,7 @@ namespace Deadzone.EditorTools
 
         public static string PatchData()
         {
+            ItemDataGenerator.Generate();
             BuildingPrefabGenerator.GenerateAll(false);
             BuildingDatabaseGenerator.GenerateDefinitions();
             int activated = BuildingDatabaseGenerator.ActivateFunctionalSeeds();

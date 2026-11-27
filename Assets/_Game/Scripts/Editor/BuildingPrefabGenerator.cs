@@ -34,7 +34,8 @@ namespace Deadzone.EditorTools
             new Spec { Id = "gold_mine", NameKey = "building.gold_mine", FileName = "GoldMine", Width = 5f, Height = 2.8f, Depth = 4.5f, ColorHex = "#8A7A3A" },
             new Spec { Id = "radar_station", NameKey = "building.radar_station", FileName = "RadarStation", Width = 4f, Height = 4f, Depth = 4f, ColorHex = "#4F6B6B" },
             new Spec { Id = "defense_turret", NameKey = "building.defense_turret", FileName = "DefenseTurret", Width = 2.5f, Height = 3f, Depth = 2.5f, ColorHex = "#5E4A4A" },
-            new Spec { Id = "defensive_wall", NameKey = "building.defensive_wall", FileName = "DefensiveWall", Width = 8f, Height = 1.8f, Depth = 1.2f, ColorHex = "#6B6B66" }
+            new Spec { Id = "defensive_wall", NameKey = "building.defensive_wall", FileName = "DefensiveWall", Width = 8f, Height = 1.8f, Depth = 1.2f, ColorHex = "#6B6B66" },
+            new Spec { Id = "convoy_garage", NameKey = "building.convoy_garage", FileName = "ConvoyGarage", Width = 7f, Height = 2.6f, Depth = 5f, ColorHex = "#5B5E48" }
         };
 
         public static string PrefabPath(Spec spec) => EditorPaths.PrefabsBuildings + "/" + spec.FileName + ".prefab";

@@ -55,7 +55,8 @@ namespace Deadzone.Data
                 new StartingBuilding("tank_factory", 1),
                 new StartingBuilding("air_base", 1),
                 new StartingBuilding("defense_turret", 1),
-                new StartingBuilding("defensive_wall", 1)
+                new StartingBuilding("defensive_wall", 1),
+                new StartingBuilding("convoy_garage", 1)
             };
         }
 

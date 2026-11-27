@@ -187,6 +187,7 @@ namespace Deadzone.UI
             RadarService radar = Game.Radar;
             if (radar.Level <= 0) { NewText(content, Loc.T("radar.none"), 28, UIColors.TextSecondary); return; }
             radar.EnsureMissions();
+            if (Game.FuelRuns != null && Game.FuelRuns.CurrentDepot().available) NewText(content, Loc.T("radar.depot.hint"), 24, UIColors.Gold);
 
             RectTransform top = NewRow(content, 90);
             NewText(top, L("radar.level", radar.Level) + "  ·  " + NumberFormatter.Duration(TimeSpan.FromSeconds(radar.SecondsToRefresh)), 28, UIColors.Gold).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;

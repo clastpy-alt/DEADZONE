@@ -405,7 +405,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(world.Data.territory);
             Assert.IsFalse(world.Data.territory.initialized);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(14, SaveService.CurrentVersion);
+            Assert.AreEqual(15, SaveService.CurrentVersion);
         }
 
         [Test]

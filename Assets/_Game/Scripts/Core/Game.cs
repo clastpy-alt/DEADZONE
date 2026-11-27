@@ -49,6 +49,7 @@ namespace Deadzone.Core
         public static ResearchService Research { get; private set; }
         public static MarchService Marches { get; private set; }
         public static RadarService Radar { get; private set; }
+        public static FuelRunService FuelRuns { get; private set; }
         public static ProgressTracker Progress { get; private set; }
         public static QuestService Quests { get; private set; }
         public static DailyRewardService Daily { get; private set; }
@@ -117,6 +118,7 @@ namespace Deadzone.Core
             Research = null;
             Marches = null;
             Radar = null;
+            FuelRuns = null;
             Progress?.Dispose();
             Progress = null;
             Quests = null;
@@ -176,6 +178,7 @@ namespace Deadzone.Core
             Hospital.CompleteFinished();
             Research.CompleteFinished();
             Marches.Process();
+            FuelRuns.Process();
             try { LastOfflineCompletionCount = Upgrades.CompleteFinished(); }
             finally { GameEvents.ConstructionCompleted -= Remember; }
             Buildings.AccrueAll();
@@ -219,6 +222,7 @@ namespace Deadzone.Core
             Hospital.CompleteFinished();
             Research.CompleteFinished();
             Marches.Process();
+            FuelRuns.Process();
             Pass.EnsureSeason();
             Events.Observe();
             ArmsRace.Observe();
@@ -316,6 +320,8 @@ namespace Deadzone.Core
             Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
             Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Boost, SaveCombatChange);
+            FuelRuns = new FuelRunService(Player, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.ConvoyGarage), () => TrainingBuildingLevel(BuildingType.RadarStation), Boost, Battles,
+                Inventory.Count, Inventory.TryRemove, Inventory.Add, SaveCombatChange);
             ArmsRace = new ArmsRaceService(Player, Progress, ArmsRaceDef.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             RedAlert = new RedAlertService(Player, Battles, Events, () => Clock.UtcNowSeconds, () => Save(false));
             var allianceContext = new AllianceContext

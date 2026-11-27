@@ -259,7 +259,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(data.trainingQueue);
             Assert.AreEqual(0, data.troops.Count);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(14, SaveService.CurrentVersion);
+            Assert.AreEqual(15, SaveService.CurrentVersion);
         }
 
         [Test]

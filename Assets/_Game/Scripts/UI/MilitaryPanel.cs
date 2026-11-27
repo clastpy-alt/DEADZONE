@@ -21,7 +21,7 @@ namespace Deadzone.UI
     /// </summary>
     public sealed partial class MilitaryPanel : MonoBehaviour
     {
-        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Vip, Shop, Pass, Alliance, Season }
+        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Vip, Shop, Pass, Alliance, Season, Convoy }
 
         private static MilitaryPanel instance;
 
@@ -85,7 +85,7 @@ namespace Deadzone.UI
         }
 
         private static bool HasLiveTimers(Tab t) =>
-            t == Tab.Troops || t == Tab.Hospital || t == Tab.Marches || t == Tab.Research || t == Tab.Events || t == Tab.Alliance || t == Tab.Season || t == Tab.Radar;
+            t == Tab.Troops || t == Tab.Hospital || t == Tab.Marches || t == Tab.Research || t == Tab.Events || t == Tab.Alliance || t == Tab.Season || t == Tab.Radar || t == Tab.Convoy;
 
         // ------------------------------------------------------------------ construction
 
@@ -132,6 +132,7 @@ namespace Deadzone.UI
             AddTab(tabs2, Tab.Map, "world.title");
             AddTab(tabs2, Tab.Marches, "world.marches");
             AddTab(tabs2, Tab.Radar, "radar.title");
+            AddTab(tabs2, Tab.Convoy, "fuelrun.title");
             AddTab(tabs2, Tab.Research, "research.title");
             RectTransform tabs3 = NewRow(safe, 90);
             AddTab(tabs3, Tab.Quests, "quests.title");
@@ -195,6 +196,7 @@ namespace Deadzone.UI
                 case Tab.Shop: return Game.Purchases.CanClaimMembership;
                 case Tab.Alliance: return Game.Alliance.Joined && (Game.Alliance.CanClaimTitan || Game.Alliance.CanClaimCompetition || Game.Territory.CanClaimWeekly);
                 case Tab.Season: return Game.Season.CanClaimFront || Game.Season.CanClaimServerReward;
+                case Tab.Convoy: return ConvoyNeedsAttention();
                 default: return false;
             }
         }
@@ -233,6 +235,7 @@ namespace Deadzone.UI
                 case Tab.Pass: DrawPass(); break;
                 case Tab.Alliance: DrawAlliance(); break;
                 case Tab.Season: DrawSeason(); break;
+                case Tab.Convoy: DrawConvoy(); break;
                 default: DrawHospital(); break;
             }
         }

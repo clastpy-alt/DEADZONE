@@ -134,7 +134,7 @@ namespace Deadzone.Combat
         }
 
         /// <summary>A fight with a custom enemy and reward list (radar missions). Same squad, casualties, hospital and report rules as stages.</summary>
-        public BattleBlockReason FightCustom(string title, int energyCost, int seedSalt, List<CombatGroup> zombies, List<ResourceAmount> rewards, out BattleReportData report, bool defense = false)
+        public BattleBlockReason FightCustom(string title, int energyCost, int seedSalt, List<CombatGroup> zombies, List<ResourceAmount> rewards, out BattleReportData report, bool defense = false, List<CombatGroup> extraDefenders = null)
         {
             report = null;
             if (busy) return BattleBlockReason.EmptySquad;
@@ -146,6 +146,7 @@ namespace Deadzone.Combat
                 if (energyCost > 0 && !wallet.TrySpend(ResourceType.Energy, energyCost)) return BattleBlockReason.NotEnoughEnergy;
 
                 var player = defense ? BuildDefenders() : squad.BuildCombatGroups();
+                if (defense && extraDefenders != null) player.AddRange(extraDefenders);
                 CombatResult result = CombatEngine.Run(player, zombies, SeedFor(seedSalt));
                 report = Finish(title, result, player, zombies, rewards);
                 Complete(result.victory);
