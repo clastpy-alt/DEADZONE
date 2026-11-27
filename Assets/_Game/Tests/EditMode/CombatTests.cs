@@ -606,5 +606,35 @@ namespace Deadzone.Tests
             Assert.AreEqual(1, world.Data.combat.defenseWave);
             Assert.AreEqual(0, world.Data.combat.clearedStage);
         }
+
+        [Test]
+        public void Timeline_RecordsEveryRoundForTheReplay()
+        {
+            CombatResult result = CombatEngine.Run(Recruits(40), StageCatalog.BuildZombies(StageCatalog.Get(3)), 42);
+            Assert.AreEqual(result.rounds + 1, result.timeline.Count, "the start plus one snapshot per round");
+            Assert.IsTrue(result.timeline.All(t => t.Length == result.groups.Count));
+            for (int i = 0; i < result.groups.Count; i++)
+            {
+                Assert.AreEqual(result.groups[i].initialCount, result.timeline[0][i], "the first snapshot is the start");
+                Assert.AreEqual(result.groups[i].survivors, result.timeline[result.timeline.Count - 1][i], "the last snapshot is the end");
+            }
+            for (int round = 1; round < result.timeline.Count; round++)
+                for (int i = 0; i < result.groups.Count; i++)
+                    if (result.groups[i].side == CombatSide.Zombie) Assert.LessOrEqual(result.timeline[round][i], result.timeline[round - 1][i], "zombies never come back");
+        }
+
+        [Test]
+        public void BattleReports_CarryTheTimelineOfTheFightJustPlayedButDoNotSaveIt()
+        {
+            Arm("recruit_t1", 50);
+            battles.FightStage(1, out BattleReportData report);
+            Assert.IsNotNull(report.timeline);
+            Assert.AreEqual(report.rounds + 1, report.timeline.Count);
+            Assert.AreEqual(report.lines.Count, report.timeline[0].Length);
+
+            PlayerData copy = JsonUtility.FromJson<PlayerData>(JsonUtility.ToJson(world.Data));
+            Assert.IsNull(copy.battleReports[0].timeline, "the replay is not part of the save file");
+            Assert.AreEqual(report.lines.Count, copy.battleReports[0].lines.Count);
+        }
     }
 }

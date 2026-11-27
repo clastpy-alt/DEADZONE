@@ -300,7 +300,9 @@ namespace Deadzone.Core
             { "profile.off", new[] { "Kapalı", "Off" } },
             { "profile.audio.note", new[] { "Sesler yer tutucudur (sentezlenmiş); lisanslı müzik ve ses tasarımı PHASE 09'da gelecek.", "Sounds are synthesized placeholders; licensed music and sound design arrive in PHASE 09." } },
             { "profile.language", new[] { "Dil", "Language" } },
-            { "goal.next", new[] { "Hedef", "Next goal" } }
+            { "goal.next", new[] { "Hedef", "Next goal" } },
+            { "battle.replay", new[] { "İzle", "Replay" } },
+            { "battle.round", new[] { "Tur {0}/{1}", "Round {0}/{1}" } }
         };
     }
 }

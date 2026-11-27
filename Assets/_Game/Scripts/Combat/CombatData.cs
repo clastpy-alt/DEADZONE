@@ -62,6 +62,8 @@ namespace Deadzone.Combat
         public List<TroopStackData> injured = new List<TroopStackData>();
         public List<ResourceAmount> rewards = new List<ResourceAmount>();
         public long heroExperience;
+        /// <summary>Replay data of the fight that was just played (not saved): alive counts per round, same order as lines.</summary>
+        [NonSerialized] public List<long[]> timeline;
     }
 
     /// <summary>Save-version-8 combat progress.</summary>

@@ -30,6 +30,10 @@ namespace Deadzone.UI
         private RectTransform content;
         private TMP_Text header;
         private float refreshTimer;
+        private BattleReportData replayReport;
+        private float replayTime;
+        private int replayShownRound = -1;
+        private const float ReplaySecondsPerRound = 0.6f;
         private BattleReportData lastReport;
         private readonly Dictionary<Tab, Image> tabImages = new Dictionary<Tab, Image>();
         private readonly Dictionary<Tab, GameObject> tabDots = new Dictionary<Tab, GameObject>();
@@ -66,6 +70,13 @@ namespace Deadzone.UI
 
         private void Update()
         {
+            if (replayReport != null && tab == Tab.Battle)
+            {
+                replayTime += Time.unscaledDeltaTime;
+                int round = Mathf.Min((int)(replayTime / ReplaySecondsPerRound), replayReport.timeline.Count - 1);
+                if (round != replayShownRound) { replayShownRound = round; Refresh(); }
+                if (replayTime > (replayReport.timeline.Count + 2) * ReplaySecondsPerRound) { replayReport = null; replayShownRound = -1; Refresh(); }
+            }
             refreshTimer -= Time.unscaledDeltaTime;
             if (refreshTimer > 0f) return;
             refreshTimer = HasLiveTimers(tab) ? 1f : 5f; // tabs without countdowns are redrawn less often
@@ -366,6 +377,31 @@ namespace Deadzone.UI
             if (reason != BattleBlockReason.None) { lastReport = null; ToastView.Show(Loc.T("combat.block." + reason)); }
         }
 
+        private static string Bar(long alive, long initial)
+        {
+            const int width = 14;
+            int filled = initial <= 0 ? 0 : (int)System.Math.Ceiling(width * (double)alive / initial);
+            filled = Mathf.Clamp(filled, alive > 0 ? 1 : 0, width);
+            return new string((char)0x25A0, filled) + new string((char)0x25A1, width - filled);
+        }
+
+        /// <summary>Replay of a fight: one bar per group, advancing round by round.</summary>
+        private void DrawReplay(BattleReportData report)
+        {
+            int round = Mathf.Clamp(replayShownRound, 0, report.timeline.Count - 1);
+            long[] alive = report.timeline[round];
+            var sb = new System.Text.StringBuilder();
+            sb.Append(L("battle.round", round, report.timeline.Count - 1)).Append('\n');
+            for (int i = 0; i < report.lines.Count && i < alive.Length; i++)
+            {
+                BattleReportLine line = report.lines[i];
+                string color = line.side == CombatSide.Player ? "#4CAF72" : "#D94B4B";
+                string name = line.nameKey != null && Loc.Has(line.nameKey) ? Loc.T(line.nameKey) : line.nameKey;
+                sb.Append("<color=").Append(color).Append('>').Append(Bar(alive[i], line.initial)).Append("</color> ").Append(name).Append(' ').Append(alive[i]).Append('/').Append(line.initial).Append('\n');
+            }
+            NewText(NewCard(content, 60 + 34 * report.lines.Count), sb.ToString().TrimEnd(), 22, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+        }
+
         private void DrawReport(BattleReportData report, string title)
         {
             var sb = new StringBuilder();
@@ -381,7 +417,13 @@ namespace Deadzone.UI
                 foreach (ResourceAmount r in report.rewards) sb.Append(NumberFormatter.Compact(r.amount)).Append(' ').Append(r.type).Append("  ");
             }
             sb.Append("</color></size>");
-            NewText(NewCard(content, 130), sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            RectTransform reportCard = NewCard(content, 130);
+            NewText(reportCard, sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            if (report.timeline != null && report.timeline.Count > 1)
+            {
+                NewButton(reportCard, Loc.T("battle.replay"), () => { replayReport = report; replayTime = 0f; replayShownRound = 0; Refresh(); }, 190, UIColors.Info);
+                if (replayReport == report) DrawReplay(report);
+            }
         }
 
         // ------------------------------------------------------------------ hospital tab

@@ -267,6 +267,7 @@ namespace Deadzone.Combat
                 damageDealt = (long)result.totalDamageDealt, damageTaken = (long)result.totalDamageTaken
             };
 
+            report.timeline = result.timeline;
             foreach (CombatGroupReport g in result.groups)
             {
                 report.lines.Add(new BattleReportLine { nameKey = g.nameKey, side = g.side, isHero = g.isHero, initial = g.initialCount, lost = g.lost, damage = (long)g.damageDealt });

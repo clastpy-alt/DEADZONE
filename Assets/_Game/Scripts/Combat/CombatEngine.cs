@@ -117,6 +117,8 @@ namespace Deadzone.Combat
         public bool victory;
         public int rounds;
         public List<CombatGroupReport> groups = new List<CombatGroupReport>();
+        /// <summary>Alive count of every group (same order as groups) at the start and after every round; used to replay the fight.</summary>
+        public List<long[]> timeline = new List<long[]>();
         public double totalDamageDealt;
         public double totalDamageTaken;
 
@@ -148,6 +150,7 @@ namespace Deadzone.Combat
             all.AddRange(zombies);
             ApplyPassives(player);
 
+            var timeline = new List<long[]> { Snapshot(all) };
             int round = 0;
             while (round < MaxRounds && AnyAlive(player) && AnyAlive(zombies))
             {
@@ -162,9 +165,10 @@ namespace Deadzone.Combat
                         if (--group.buffs[i].roundsLeft <= 0) group.buffs.RemoveAt(i);
                     }
                 }
+                timeline.Add(Snapshot(all));
             }
 
-            var result = new CombatResult { victory = AnyAlive(player) && !AnyAlive(zombies), rounds = round };
+            var result = new CombatResult { victory = AnyAlive(player) && !AnyAlive(zombies), rounds = round, timeline = timeline };
             foreach (CombatGroup group in all)
             {
                 result.groups.Add(new CombatGroupReport
@@ -176,6 +180,13 @@ namespace Deadzone.Combat
                 if (group.side == CombatSide.Player) result.totalDamageDealt += group.damageDealt; else result.totalDamageTaken += group.damageDealt;
             }
             return result;
+        }
+
+        private static long[] Snapshot(IList<CombatGroup> groups)
+        {
+            var alive = new long[groups.Count];
+            for (int i = 0; i < alive.Length; i++) alive[i] = groups[i].Alive;
+            return alive;
         }
 
         private static bool AnyAlive(IList<CombatGroup> groups)
