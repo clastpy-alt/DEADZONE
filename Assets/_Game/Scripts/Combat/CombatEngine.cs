@@ -105,6 +105,7 @@ namespace Deadzone.Combat
         public CombatSide side;
         public bool isHero;
         public bool isStructure;
+        public CombatRow row;
         public long initialCount;
         public long survivors;
         public long lost;
@@ -173,7 +174,7 @@ namespace Deadzone.Combat
             {
                 result.groups.Add(new CombatGroupReport
                 {
-                    id = group.id, nameKey = group.nameKey, side = group.side, isHero = group.isHero, isStructure = group.isStructure,
+                    id = group.id, nameKey = group.nameKey, side = group.side, isHero = group.isHero, isStructure = group.isStructure, row = group.row,
                     initialCount = group.initialCount, survivors = group.Alive, lost = group.Lost,
                     damageDealt = group.damageDealt, damageTaken = group.damageTaken
                 });

@@ -243,8 +243,9 @@ namespace Deadzone.World
                 reportId = Guid.NewGuid().ToString("N"), title = "map:" + WorldMap.Coordinates(node), utc = m.arriveUtc, victory = result.victory, rounds = result.rounds,
                 damageDealt = (long)result.totalDamageDealt, damageTaken = (long)result.totalDamageTaken
             };
+            report.frontFellRound = BattleAdvisor.FrontFellRound(result.groups, result.timeline);
             foreach (CombatGroupReport g in result.groups)
-                report.lines.Add(new BattleReportLine { nameKey = g.nameKey, side = g.side, initial = g.initialCount, lost = g.lost, damage = (long)g.damageDealt });
+                report.lines.Add(new BattleReportLine { nameKey = g.nameKey, side = g.side, isHero = g.isHero, isStructure = g.isStructure, row = (int)g.row, initial = g.initialCount, lost = g.lost, damage = (long)g.damageDealt });
 
             foreach (CombatGroup g in player)
             {

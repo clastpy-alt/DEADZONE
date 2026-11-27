@@ -371,6 +371,14 @@ namespace Deadzone.Core
             { "fuelrun.workshop.MaxParts", new[] { "Bu araçta parça sınırına ulaşıldı", "This vehicle reached its part limit" } },
             { "fuelrun.workshop.NoPart", new[] { "Takılacak parça yok", "No part to install" } },
             { "fuelrun.workshop.UnknownVehicle", new[] { "Bilinmeyen araç", "Unknown vehicle" } },
+            { "advice.title", new[] { "Neden:", "Why:" } },
+            { "advice.frontcollapse", new[] { "Ön hat {0}. turda düştü; arka hat korumasız kaldı. Ön hatta dayanıklı birlik (tank/piyade) koy ya da sırayı değiştir.", "The front line fell in round {0} and the back line was left unprotected. Put sturdy troops (tanks/infantry) in front or reorder." } },
+            { "advice.outnumbered", new[] { "Düşmanın %{0}'i ayakta kaldı. Daha fazla birlik eğit, kahraman ekle ya da araştırmaları geliştir.", "{0}% of the enemy was still standing. Train more troops, add a hero or improve research." } },
+            { "advice.closedefeat", new[] { "Çok az farkla kaybettin (düşmanın %{0}'i kaldı). Yaralıları tedavi etmek ya da küçük bir takviye yeter.", "A narrow defeat ({0}% of the enemy left). Healing the wounded or a small reinforcement is enough." } },
+            { "advice.notroops", new[] { "Takımda hiç birlik yoktu. Birlik eğit ve takıma ekle.", "The squad had no troops. Train troops and add them to the squad." } },
+            { "advice.heavylosses", new[] { "Zafer, ama birliklerin %{0}'ini kaybettin. Daha sağlam bir ön hat kayıpları azaltır.", "Victory, but you lost {0}% of your troops. A sturdier front line reduces losses." } },
+            { "advice.replay", new[] { "{0}. turu izle", "Watch round {0}" } },
+            { "advice.squad", new[] { "Takımı düzenle", "Edit squad" } },
             { "radar.depot.hint", new[] { "Yakıt deposu bulundu: Konvoy sekmesinden sefer planla.", "Fuel depot found: plan a run in the Convoy tab." } }
         };
     }

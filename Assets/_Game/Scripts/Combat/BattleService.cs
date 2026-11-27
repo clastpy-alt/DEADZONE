@@ -269,9 +269,10 @@ namespace Deadzone.Combat
             };
 
             report.timeline = result.timeline;
+            report.frontFellRound = BattleAdvisor.FrontFellRound(result.groups, result.timeline);
             foreach (CombatGroupReport g in result.groups)
             {
-                report.lines.Add(new BattleReportLine { nameKey = g.nameKey, side = g.side, isHero = g.isHero, initial = g.initialCount, lost = g.lost, damage = (long)g.damageDealt });
+                report.lines.Add(new BattleReportLine { nameKey = g.nameKey, side = g.side, isHero = g.isHero, isStructure = g.isStructure, row = (int)g.row, initial = g.initialCount, lost = g.lost, damage = (long)g.damageDealt });
             }
 
             // Casualties come only from troop groups (heroes and structures are never lost).

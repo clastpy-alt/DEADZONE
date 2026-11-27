@@ -42,6 +42,8 @@ namespace Deadzone.Combat
         public string nameKey;
         public CombatSide side;
         public bool isHero;
+        public bool isStructure;
+        public int row;          // CombatRow
         public long initial;
         public long lost;
         public long damage;
@@ -62,6 +64,8 @@ namespace Deadzone.Combat
         public List<TroopStackData> injured = new List<TroopStackData>();
         public List<ResourceAmount> rewards = new List<ResourceAmount>();
         public long heroExperience;
+        /// <summary>Timeline round in which the front line fell while the back line still stood (-1 = never / unknown). Computed while the fight is fresh, saved with the report.</summary>
+        public int frontFellRound = -1;
         /// <summary>Replay data of the fight that was just played (not saved): alive counts per round, same order as lines.</summary>
         [NonSerialized] public List<long[]> timeline;
     }

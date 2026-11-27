@@ -422,6 +422,8 @@ namespace Deadzone.UI
             sb.Append("</color></size>");
             RectTransform reportCard = NewCard(content, 130);
             NewText(reportCard, sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            BattleAdvice advice = BattleAdvisor.Analyze(report);
+            if (advice.kind != BattleAdviceKind.None) DrawAdvice(report, advice);
             if (report.timeline != null && report.timeline.Count > 1)
             {
                 NewButton(reportCard, Loc.T("battle.replay"), () => { replayReport = report; replayTime = 0f; replayShownRound = 0; Refresh(); }, 190, UIColors.Info);
