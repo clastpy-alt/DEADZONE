@@ -5,7 +5,7 @@
 **Motor:** Unity 6 URP  
 **Platform:** Android / iOS  
 **Maksimum oyun boyutu:** 3 GB  
-**Aktif görev:** PHASE 08 İttifak SIMULATED (06-Etkinlikler tamam) (bkz. [[STRATEGIC_EXPANSION]])
+**Aktif görev:** PHASE 08.5 Bölge Kontrolü SIMULATED (08 simülasyon bitti) (bkz. [[STRATEGIC_EXPANSION]])
 
 ## 🎮 Geliştirme durumu
 

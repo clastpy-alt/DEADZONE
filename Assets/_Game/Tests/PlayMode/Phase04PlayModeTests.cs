@@ -197,5 +197,31 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(Deadzone.Shop.PurchaseResult.LimitReached, Game.Purchases.Buy("free_gift"), "limits survive a reload");
             Assert.AreEqual(1, Game.Purchases.Ledger.Count);
         }
+
+        [UnityTest]
+        public IEnumerator AllianceSimulation_WorksInTheRealSceneAndSurvivesASaveLoad()
+        {
+            yield return LoadBase();
+            Assert.IsTrue(FeatureRouter.IsAvailable(HudFeature.Alliance));
+            Assert.IsTrue(Deadzone.Alliance.AllianceService.IsSimulated);
+            Assert.AreEqual(Deadzone.Alliance.AllianceResult.Success, Game.Alliance.Join("sim-iron"));
+            Game.Wallet.Add(ResourceType.Gold, 5000);
+            Assert.AreEqual(Deadzone.Alliance.AllianceResult.Success, Game.Alliance.Donate("gather", ResourceType.Gold, 1000));
+            Assert.Greater(Game.Wallet.Get(ResourceType.AllianceCredits), 0);
+
+            for (int section = 0; section < 6; section++)
+            {
+                MilitaryPanel.Open(MilitaryPanel.Tab.Alliance);
+                yield return null;
+                Assert.Greater(UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>().GetComponentsInChildren<TMP_Text>().Length, 12);
+            }
+
+            Game.Save(true);
+            Game.ResetForTests(saveDirectory, clock);
+            Game.EnsureInitialized();
+            Assert.IsTrue(Game.Alliance.Joined);
+            Assert.AreEqual("IRV", Game.Alliance.State.tag);
+            Assert.AreEqual(1, Game.Alliance.State.techs.Count);
+        }
     }
 }

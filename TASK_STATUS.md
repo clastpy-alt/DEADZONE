@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 06-Etkinlikler tamam (v0.8.0); sıradaki PHASE 08 İttifak (SIMULATED)
+Aktif faz: PHASE 08 İttifak SIMULATED bitti (v0.9.0); sıradaki PHASE 08.5 Bölge Kontrolü (SIMULATED)
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -124,7 +124,7 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 ## Stratejik genişleme V2 (STRATEGIC_EXPANSION.md)
 - COMPLETED  05.5 Gelişmiş İlerleme: HQ kuralları (1–3 yok, 4–9 Çelik Fab.+dönüşümlü 2. bina, 10–35 Lab+dönüşümlü 2. bina, seviye hedef−1), kilitlenme simülasyon testi (tüm işlevsel binalar azami seviyeye ulaşır), T1–T10 açma tablosu (T10: HQ30+, Kışla 34, Elit Doktrin), 30 araştırma/10 kategori; etkiler ekonomi (üretim, depo, toplama, ödül), inşaat/eğitim/tedavi hızı, savaş (saldırı/savunma/can, branşa özel, kritik, biyolojik savunma) ve etkinlik puanına bağlı. EditMode 379/379, PlayMode 39/39 (+1 isteğe bağlı). v0.7.5
 - COMPLETED  06-E Günlük Arms Race (6 dilimli, Resources/ArmsRace.json), Red Alert zombi dalga savunması (Events.json'da red_alert + RedAlertService, üs savunması savaşı), radar düşman/ödül tabloları veriye taşındı (RadarTables.json). EditMode 393/393, PlayMode 39/39 (+1 isteğe bağlı). v0.8.0
-- PENDING  08 İttifak R1–R5, yardım, teknoloji, bağış, mağaza, Rally, garnizon, Titan Hunt — SIMULATED (sunucu yok)
+- SIMULATED  08 İttifak (çevrimdışı test simülasyonu, GERÇEK SUNUCU YOK; tamamlandı sayılmaz): R1–R5 yetkiler, yardım (simüle üyeler), teknoloji ve bağış, mağaza, Rally, garnizon/takviye, Titan Hunt, haftalık rekabet, raporlar. Save V12. EditMode 429/429, PlayMode 40/40 (+1 isteğe bağlı). v0.9.0. Gerçek sürüm için yetkili sunucu gerekir.
 - PENDING  08.5 Bölge Kontrolü — SIMULATED
 - PENDING  11 Sezonluk Fetih / Black Cargo — SIMULATED
 

@@ -261,3 +261,7 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## PHASE 06-Etkinlikler (v0.8.0)
 - `ArmsRaceService` (+ArmsRace.json), `RedAlertService` (+Events.json red_alert; BattleService.FightCustom savunma kipi), radar tabloları `RadarTables.json`. Arayüz: Etkinlikler sekmesinde Arms Race ve Red Alert. EditMode 393/393, PlayMode 39/39.
+
+## PHASE 08 — İttifak (SIMULATED, v0.9.0)
+- `Scripts/Alliance`: AllianceService (R1–R5, aid, teknoloji/bağış, mağaza, rally, garnizon, takviye, Titan Hunt, rekabet) + MilitaryPanel İttifak sekmesi. Diğer üyeler saate bağlı deterministik simülasyon; ekranda ve kodda `IsSimulated` etiketi. Save V12. EditMode 429/429, PlayMode 40/40.
+- Sunucu otoritesi olmadan tamamlanmış sayılmaz.
