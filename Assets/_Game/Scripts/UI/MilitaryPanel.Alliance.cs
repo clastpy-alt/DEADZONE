@@ -85,7 +85,7 @@ namespace Deadzone.UI
             foreach (AllianceMemberData m in alliance.State.members.OrderByDescending(x => x.rank).ThenByDescending(x => x.power))
             {
                 RectTransform row = NewCard(content, 100);
-                NewText(row, $"{L("alliance.rank", m.rank)}  {m.name}{(m.isPlayer ? " ★" : "")}\n<size=22><color=#8C97A3>{NumberFormatter.Compact(m.power)} {Loc.T("hud.power")} · {NumberFormatter.Compact(m.contribution)}</color></size>", 26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                NewText(row, $"{L("alliance.rank", m.rank)}  {m.name}{(m.isPlayer ? " *" : "")}\n<size=22><color=#8C97A3>{NumberFormatter.Compact(m.power)} {Loc.T("hud.power")} · {NumberFormatter.Compact(m.contribution)}</color></size>", 26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 if (m.isPlayer) continue;
                 string id = m.memberId;
@@ -140,10 +140,10 @@ namespace Deadzone.UI
                 long exp = data?.exp ?? 0;
                 int level = alliance.TechLevel(id);
                 RectTransform row = NewCard(content, 100);
-                NewText(row, $"{Loc.T("alliance.tech." + id)} {level}/{AllianceService.MaxTechLevel}{(alliance.State.recommendedTech == id ? "  ★" : "")}\n<size=22><color=#8C97A3>{exp}/{AllianceService.ExpForNext(level)}</color></size>", 26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                NewText(row, $"{Loc.T("alliance.tech." + id)} {level}/{AllianceService.MaxTechLevel}{(alliance.State.recommendedTech == id ? "  *" : "")}\n<size=22><color=#8C97A3>{exp}/{AllianceService.ExpForNext(level)}</color></size>", 26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 NewButton(row, Loc.T("alliance.tech.donate"), () => Act(() => ShowAlliance(alliance.Donate(id, ResourceType.Gold, 1000))), 170, UIColors.Success);
-                if (alliance.PlayerCan(AllianceAction.SetRecommendedTech)) NewButton(row, "★", () => Act(() => ShowAlliance(alliance.SetRecommendedTech(id))), 70, UIColors.Gold);
+                if (alliance.PlayerCan(AllianceAction.SetRecommendedTech)) NewButton(row, "*", () => Act(() => ShowAlliance(alliance.SetRecommendedTech(id))), 70, UIColors.Gold);
             }
         }
 

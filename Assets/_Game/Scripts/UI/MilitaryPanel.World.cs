@@ -224,7 +224,7 @@ namespace Deadzone.UI
                 RectTransform card = NewCard(content, 110);
                 NewText(card, $"{Loc.T(job.nameKey)} → {research.Job.targetLevel}  {NumberFormatter.Duration(TimeSpan.FromSeconds(research.RemainingSeconds))}", 28, UIColors.Gold, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
-                NewButton(card, research.GetInstantFinishCost() + " ◆", () => Act(() => research.TryInstantFinish()), 150, UIColors.Info);
+                NewButton(card, research.GetInstantFinishCost() + " " + Loc.T("res.diamonds"), () => Act(() => research.TryInstantFinish()), 150, UIColors.Info);
                 NewButton(card, Loc.T("mil.cancel"), () => Act(() => research.Cancel()), 170, UIColors.Danger);
             }
 

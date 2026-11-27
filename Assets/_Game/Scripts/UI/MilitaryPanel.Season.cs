@@ -72,7 +72,7 @@ namespace Deadzone.UI
                 RectTransform row = NewCard(content, 90);
                 NewText(row, $"{id.ToUpperInvariant()} · {L("world.level", zone.level)} · {SeasonalService.HuntFuel} {ResourceType.Fuel}", 26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
-                NewButton(row, "⚔", () => Act(() =>
+                NewButton(row, Loc.T("combat.fight"), () => Act(() =>
                 {
                     SeasonResult r = season.HuntMutants(id, out BattleReportData report);
                     ShowSeason(r);

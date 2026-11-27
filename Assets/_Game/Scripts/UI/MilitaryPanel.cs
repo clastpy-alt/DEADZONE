@@ -207,7 +207,7 @@ namespace Deadzone.UI
             header.text = Loc.T("panel.command") + "  ·  " + Loc.T("hud.power") + " " + NumberFormatter.Compact(Game.Player.combatPower);
             Progress.QuestView? goal = Game.Quests.NextGoal();
             if (goal.HasValue)
-                header.text += "\n<size=22><color=#D4AF63>" + Loc.T("goal.next") + ": " + Loc.T(goal.Value.definition.nameKey) + " (" + NumberFormatter.Compact(goal.Value.progress) + "/" + NumberFormatter.Compact(goal.Value.definition.target) + ")" + (goal.Value.Claimable ? " ✔" : "") + "</color></size>";
+                header.text += "\n<size=22><color=#D4AF63>" + Loc.T("goal.next") + ": " + Loc.T(goal.Value.definition.nameKey) + " (" + NumberFormatter.Compact(goal.Value.progress) + "/" + NumberFormatter.Compact(goal.Value.definition.target) + ")" + (goal.Value.Claimable ? " OK" : "") + "</color></size>";
             foreach (KeyValuePair<Tab, Image> pair in tabImages)
                 pair.Value.color = pair.Key == tab ? UIColors.Gold : UIColors.MilitaryGreen;
             foreach (KeyValuePair<Tab, GameObject> pair in tabDots) pair.Value.SetActive(HasClaimable(pair.Key));
@@ -273,7 +273,7 @@ namespace Deadzone.UI
                 label.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = job.jobId;
                 long gem = Game.Troops.GetInstantFinishCost(id);
-                NewButton(row, gem + " ◆", () => Act(() => { if (!Game.Troops.TryInstantFinish(id)) ToastView.Show(Loc.T("troop.block.CannotAfford")); }), 150, UIColors.Info);
+                NewButton(row, gem + " " + Loc.T("res.diamonds"), () => Act(() => { if (!Game.Troops.TryInstantFinish(id)) ToastView.Show(Loc.T("troop.block.CannotAfford")); }), 150, UIColors.Info);
                 NewButton(row, Loc.T("mil.cancel"), () => Act(() => Game.Troops.Cancel(id)), 170, UIColors.Danger);
             }
             if (!any) NewText(content, Loc.T("troop.queue.empty"), 26, UIColors.TextSecondary);
@@ -294,7 +294,7 @@ namespace Deadzone.UI
                 if (d.tier > 1)
                 {
                     string lower = TroopCatalog.IdFor(d.unitId, d.tier - 1);
-                    NewButton(card, "▲", () => Act(() => Block(Game.Troops.Promote(lower, 1))), 80, UIColors.Gold);
+                    NewButton(card, "UP", () => Act(() => Block(Game.Troops.Promote(lower, 1))), 80, UIColors.Gold);
                 }
             }
         }
@@ -320,7 +320,7 @@ namespace Deadzone.UI
                 if (def == null) continue;
                 bool inSquad = squad.Squad.heroIds.Contains(hero.heroId);
                 RectTransform card = NewCard(content, 100);
-                NewText(card, $"{Loc.T(def.nameKey)}  Lv.{hero.level}  ★{hero.stars}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                NewText(card, $"{Loc.T(def.nameKey)}  Lv.{hero.level}  *{hero.stars}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = hero.heroId;
                 NewButton(card, Loc.T(inSquad ? "mil.hero.remove" : "mil.hero.add"), () => Act(() => { if (inSquad) squad.RemoveHero(id); else if (squad.AddHero(id) != SquadResult.Success) ToastView.Show(Loc.T("combat.block.EmptySquad")); }), 220, inSquad ? UIColors.Danger : UIColors.Success);
             }
@@ -355,7 +355,7 @@ namespace Deadzone.UI
                 int captured = stage;
                 StageDefinition def = StageCatalog.Get(stage);
                 RectTransform card = NewCard(content, 110);
-                NewText(card, $"{L("combat.stage", stage)}{(def.isBoss ? "  ☠" : "")}  ·  {L("combat.energy", def.energyCost)}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                NewText(card, $"{L("combat.stage", stage)}{(def.isBoss ? "  [B]" : "")}  ·  {L("combat.energy", def.energyCost)}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 NewButton(card, Loc.T("combat.fight"), () => Act(() => ShowResult(battles.FightStage(captured, out lastReport))), 200, UIColors.Success);
             }
 
@@ -382,7 +382,7 @@ namespace Deadzone.UI
             const int width = 14;
             int filled = initial <= 0 ? 0 : (int)System.Math.Ceiling(width * (double)alive / initial);
             filled = Mathf.Clamp(filled, alive > 0 ? 1 : 0, width);
-            return new string((char)0x25A0, filled) + new string((char)0x25A1, width - filled);
+            return new string('#', filled) + new string('-', width - filled);
         }
 
         /// <summary>Replay of a fight: one bar per group, advancing round by round.</summary>
@@ -439,7 +439,7 @@ namespace Deadzone.UI
                 RectTransform row = NewRow(content, 90);
                 NewText(row, $"{Loc.T(d.nameKey)} T{d.tier} x{job.quantity}  {NumberFormatter.Duration(TimeSpan.FromSeconds(hospital.RemainingSeconds(job)))}", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = job.jobId;
-                NewButton(row, hospital.GetInstantFinishCost(id) + " ◆", () => Act(() => hospital.TryInstantFinish(id)), 150, UIColors.Info);
+                NewButton(row, hospital.GetInstantFinishCost(id) + " " + Loc.T("res.diamonds"), () => Act(() => hospital.TryInstantFinish(id)), 150, UIColors.Info);
                 NewButton(row, Loc.T("mil.cancel"), () => Act(() => hospital.Cancel(id)), 170, UIColors.Danger);
             }
 

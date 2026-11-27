@@ -36,7 +36,7 @@ namespace Deadzone.UI
 
             NewText(content, Loc.T("vip.current"), 30, UIColors.Gold);
             bool any = false;
-            foreach (VipBenefit b in vip.Current()) { any = true; NewText(content, "• " + Loc.T(b.key), 26, UIColors.TextPrimary); }
+            foreach (VipBenefit b in vip.Current()) { any = true; NewText(content, "- " + Loc.T(b.key), 26, UIColors.TextPrimary); }
             if (!any) NewText(content, Loc.T("mil.none"), 24, UIColors.TextSecondary);
             NewText(content, Loc.T("vip.upcoming"), 30, UIColors.Gold);
             foreach (VipBenefit b in vip.Upcoming()) NewText(content, L("vip.from", b.level) + ": " + Loc.T(b.key), 24, UIColors.TextSecondary);
@@ -185,7 +185,7 @@ namespace Deadzone.UI
         private void PassButton(RectTransform card, BattlePassService pass, int level, bool premium)
         {
             string label = premium ? "P" : "F";
-            if (pass.IsClaimed(level, premium)) { NewText(card, label + "✓", 24, UIColors.TextSecondary, TextAlignmentOptions.Center); return; }
+            if (pass.IsClaimed(level, premium)) { NewText(card, label + "OK", 24, UIColors.TextSecondary, TextAlignmentOptions.Center); return; }
             bool can = level <= pass.Level && (!premium || pass.Premium);
             NewButton(card, label, () => Act(() =>
             {
