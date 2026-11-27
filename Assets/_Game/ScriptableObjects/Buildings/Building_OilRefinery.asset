@@ -15,18 +15,18 @@ MonoBehaviour:
   buildingId: oil_refinery
   type: 9
   category: 1
-  availability: 1
+  availability: 0
   nameKey: building.oil_refinery
   descriptionKey: building.oil_refinery.desc
   iconLabel: FU
   accentColor: {r: 0.4862745, g: 0.41568628, b: 0.18039216, a: 1}
   maxLevel: 35
-  unlockHeadquartersLevel: 3
+  unlockHeadquartersLevel: 2
   production:
     producesResource: 1
     resource: 3
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 7762858188946034334, guid: 40f2b62603068374fa5b2b0276e99350, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:

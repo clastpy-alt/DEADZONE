@@ -1,6 +1,6 @@
 # NEXT_TASK — Sıradaki görev
 
-Güncelleme 2026-11-27 · PHASE 03.4 · v0.3.4
+Güncelleme 2026-11-27 · v0.12.1 · planlı binalar işlevsel; sonraki: ilk oturum denge testi, kalite turu
 
 Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 

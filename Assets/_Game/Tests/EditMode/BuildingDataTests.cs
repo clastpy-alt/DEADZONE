@@ -13,7 +13,9 @@ namespace Deadzone.Tests
         private static readonly BuildingType[] FunctionalTypes =
         {
             BuildingType.Headquarters, BuildingType.Barracks, BuildingType.MilitaryHospital,
-            BuildingType.ResearchLaboratory, BuildingType.FoodFarm, BuildingType.SteelFactory, BuildingType.Warehouse
+            BuildingType.ResearchLaboratory, BuildingType.FoodFarm, BuildingType.SteelFactory, BuildingType.Warehouse,
+            BuildingType.LumberMill, BuildingType.OilRefinery, BuildingType.GoldMine, BuildingType.RadarStation,
+            BuildingType.TankFactory, BuildingType.AirBase, BuildingType.DefenseTurret, BuildingType.DefensiveWall
         };
 
         private BuildingDatabase database;
@@ -48,6 +50,30 @@ namespace Deadzone.Tests
             {
                 bool expected = System.Array.IndexOf(FunctionalTypes, definition.type) >= 0;
                 Assert.AreEqual(expected, definition.IsFunctional, definition.buildingId + " availability");
+            }
+        }
+
+        [TestCase("lumber_mill", ResourceType.Wood)]
+        [TestCase("oil_refinery", ResourceType.Fuel)]
+        [TestCase("gold_mine", ResourceType.Gold)]
+        public void ActivatedProducers_ProduceTheirResourceAndAreBuildableEarly(string id, ResourceType resource)
+        {
+            BuildingDefinition definition = database.Get(id);
+            Assert.IsTrue(definition.IsFunctional);
+            Assert.IsTrue(definition.production.producesResource);
+            Assert.AreEqual(resource, definition.production.resource);
+            Assert.Greater(definition.levels[0].productionPerHour, 0);
+            Assert.LessOrEqual(definition.unlockHeadquartersLevel, 2);
+            Assert.IsNotNull(definition.prefab, id + " prefab");
+        }
+
+        [Test]
+        public void ActivatedBuildings_AreInTheStartingBase()
+        {
+            foreach (string id in new[] { "lumber_mill", "oil_refinery", "gold_mine", "radar_station", "tank_factory", "air_base", "defense_turret", "defensive_wall" })
+            {
+                Assert.IsTrue(GameConfig.DefaultStartingBuildings().Exists(b => b.buildingId == id), id);
+                Assert.IsNotNull(database.Get(id).prefab, id + " prefab");
             }
         }
 

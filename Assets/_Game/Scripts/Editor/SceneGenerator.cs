@@ -143,6 +143,7 @@ namespace Deadzone.EditorTools
             PlaceBuilding(buildings, "FoodFarm", new Vector3(-14, 0, 17));
             PlaceBuilding(buildings, "SteelFactory", new Vector3(10, 0, -12));
             PlaceBuilding(buildings, "Warehouse", Phase025Setup.WarehousePosition);
+            foreach ((string id, string file, Vector3 position) p in Phase026Setup.Placements) PlaceBuilding(buildings, p.file, p.position);
 
             BuildHud();
             CreateOverlay();

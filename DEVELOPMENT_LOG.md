@@ -279,3 +279,7 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## AI toolchain + hedef ipucu (v0.12.0)
 - Serena/Context7/Unity plugin/Unity MCP kuruldu ve doğrulandı; `.claude/` yapılandırıldı; yeni oyuncu hedef ipucu; panel açıkken PC ölçümü (hepsi ~60 FPS).
+
+## v0.12.1 — Planlı binalar işlevsel (2026-11-27)
+- Odun Kesimhanesi, Petrol Rafinerisi, Altın Madeni, Radar, Tank Fabrikası, Hava Üssü, Savunma Kulesi ve Duvarı artık Functional: prefab (_PH), başlangıç üssü ve Base sahnesi (Phase026Setup, idempotent; Tools > DEADZONE > Activate Functional Buildings).
+- Odun/yakıt/altın üreticileri açılış HQ ≤ 2; radar/tank/hava artık kullanılabilir. Testler: EditMode 526/526, PlayMode 42/42 (+1 isteğe bağlı). Windows build v0.12.1.

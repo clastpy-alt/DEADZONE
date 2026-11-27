@@ -15,18 +15,18 @@ MonoBehaviour:
   buildingId: radar_station
   type: 14
   category: 2
-  availability: 1
+  availability: 0
   nameKey: building.radar_station
   descriptionKey: building.radar_station.desc
   iconLabel: RD
   accentColor: {r: 0.30980393, g: 0.41960785, b: 0.41960785, a: 1}
   maxLevel: 35
-  unlockHeadquartersLevel: 4
+  unlockHeadquartersLevel: 2
   production:
     producesResource: 0
     resource: 0
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 2992626909941753655, guid: 98eb0990c7af3bd4fabcdf375f321fa2, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:

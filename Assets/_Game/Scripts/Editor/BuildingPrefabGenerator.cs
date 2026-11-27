@@ -26,7 +26,15 @@ namespace Deadzone.EditorTools
             new Spec { Id = "research_lab", NameKey = "building.lab", FileName = "ResearchLab", Width = 5f, Height = 3.4f, Depth = 5f, ColorHex = "#4E5E6E" },
             new Spec { Id = "food_farm", NameKey = "building.farm", FileName = "FoodFarm", Width = 6f, Height = 2f, Depth = 4.5f, ColorHex = "#6B5B3E" },
             new Spec { Id = "steel_factory", NameKey = "building.steel", FileName = "SteelFactory", Width = 6f, Height = 3f, Depth = 5f, ColorHex = "#5A5F66" },
-            new Spec { Id = "warehouse", NameKey = "building.warehouse", FileName = "Warehouse", Width = 6f, Height = 2.4f, Depth = 4.5f, ColorHex = "#59626B" }
+            new Spec { Id = "warehouse", NameKey = "building.warehouse", FileName = "Warehouse", Width = 6f, Height = 2.4f, Depth = 4.5f, ColorHex = "#59626B" },
+            new Spec { Id = "tank_factory", NameKey = "building.tank_factory", FileName = "TankFactory", Width = 6.5f, Height = 2.8f, Depth = 5f, ColorHex = "#4A5148" },
+            new Spec { Id = "air_base", NameKey = "building.air_base", FileName = "AirBase", Width = 7f, Height = 2.4f, Depth = 5.5f, ColorHex = "#56606B" },
+            new Spec { Id = "lumber_mill", NameKey = "building.lumber_mill", FileName = "LumberMill", Width = 5.5f, Height = 2.4f, Depth = 4.5f, ColorHex = "#7A5A36" },
+            new Spec { Id = "oil_refinery", NameKey = "building.oil_refinery", FileName = "OilRefinery", Width = 5.5f, Height = 3.4f, Depth = 4.5f, ColorHex = "#7C6A2E" },
+            new Spec { Id = "gold_mine", NameKey = "building.gold_mine", FileName = "GoldMine", Width = 5f, Height = 2.8f, Depth = 4.5f, ColorHex = "#8A7A3A" },
+            new Spec { Id = "radar_station", NameKey = "building.radar_station", FileName = "RadarStation", Width = 4f, Height = 4f, Depth = 4f, ColorHex = "#4F6B6B" },
+            new Spec { Id = "defense_turret", NameKey = "building.defense_turret", FileName = "DefenseTurret", Width = 2.5f, Height = 3f, Depth = 2.5f, ColorHex = "#5E4A4A" },
+            new Spec { Id = "defensive_wall", NameKey = "building.defensive_wall", FileName = "DefensiveWall", Width = 8f, Height = 1.8f, Depth = 1.2f, ColorHex = "#6B6B66" }
         };
 
         public static string PrefabPath(Spec spec) => EditorPaths.PrefabsBuildings + "/" + spec.FileName + ".prefab";

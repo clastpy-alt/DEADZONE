@@ -47,6 +47,22 @@ MonoBehaviour:
     level: 1
   - buildingId: warehouse
     level: 1
+  - buildingId: lumber_mill
+    level: 1
+  - buildingId: oil_refinery
+    level: 1
+  - buildingId: gold_mine
+    level: 1
+  - buildingId: radar_station
+    level: 1
+  - buildingId: tank_factory
+    level: 1
+  - buildingId: air_base
+    level: 1
+  - buildingId: defense_turret
+    level: 1
+  - buildingId: defensive_wall
+    level: 1
   maxOfflineHours: 8
   constructionQueueSlots: 1
   cancelRefundPercent: 80

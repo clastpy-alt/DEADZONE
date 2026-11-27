@@ -15,7 +15,7 @@ MonoBehaviour:
   buildingId: defensive_wall
   type: 21
   category: 4
-  availability: 1
+  availability: 0
   nameKey: building.defensive_wall
   descriptionKey: building.defensive_wall.desc
   iconLabel: DW
@@ -26,7 +26,7 @@ MonoBehaviour:
     producesResource: 0
     resource: 0
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 3640526043672676876, guid: 2d99fca1099093a46ae874664b25208b, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:

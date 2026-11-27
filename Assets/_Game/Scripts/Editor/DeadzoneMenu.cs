@@ -148,6 +148,8 @@ namespace Deadzone.EditorTools
             Debug.Log("[DEADZONE] Warehouse data: " + Phase025Setup.PatchWarehouseData());
             Debug.Log("[DEADZONE] Base scene: " + BuildingUiTools.PatchBaseScene());
             Debug.Log("[DEADZONE] Warehouse scene: " + Phase025Setup.PatchWarehouseScene());
+            Debug.Log("[DEADZONE] Functional buildings data: " + Phase026Setup.PatchData());
+            Debug.Log("[DEADZONE] Functional buildings scene: " + Phase026Setup.PatchScene());
             Debug.Log("[DEADZONE] Military base: " + MilitaryBaseGenerator.Generate());
             AssetDatabase.SaveAssets();
 

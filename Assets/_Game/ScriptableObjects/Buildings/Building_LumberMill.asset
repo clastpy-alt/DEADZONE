@@ -15,27 +15,25 @@ MonoBehaviour:
   buildingId: lumber_mill
   type: 7
   category: 1
-  availability: 1
+  availability: 0
   nameKey: building.lumber_mill
   descriptionKey: building.lumber_mill.desc
   iconLabel: WD
   accentColor: {r: 0.47843137, g: 0.3529412, b: 0.21176471, a: 1}
   maxLevel: 35
-  unlockHeadquartersLevel: 2
+  unlockHeadquartersLevel: 1
   production:
     producesResource: 1
     resource: 1
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 6026906913093293975, guid: b767eaf0df034a34c805842355345d7e, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:
     - type: 0
-      amount: 300
-    - type: 1
-      amount: 300
-    - type: 2
       amount: 200
+    - type: 2
+      amount: 150
     costGrowth: 1.4
     firstDurationsSeconds: 1e000000780000002c01000084030000i
     durationGrowth: 1.25
@@ -58,11 +56,9 @@ MonoBehaviour:
   - level: 2
     upgradeCost:
     - type: 0
-      amount: 300
-    - type: 1
-      amount: 300
-    - type: 2
       amount: 200
+    - type: 2
+      amount: 150
     upgradeDurationSeconds: 30
     powerContribution: 53
     productionPerHour: 1416
@@ -73,11 +69,9 @@ MonoBehaviour:
   - level: 3
     upgradeCost:
     - type: 0
-      amount: 420
-    - type: 1
-      amount: 420
-    - type: 2
       amount: 280
+    - type: 2
+      amount: 210
     upgradeDurationSeconds: 120
     powerContribution: 93
     productionPerHour: 1671
@@ -88,11 +82,9 @@ MonoBehaviour:
   - level: 4
     upgradeCost:
     - type: 0
-      amount: 590
-    - type: 1
-      amount: 590
-    - type: 2
       amount: 390
+    - type: 2
+      amount: 290
     upgradeDurationSeconds: 300
     powerContribution: 139
     productionPerHour: 1972
@@ -103,11 +95,9 @@ MonoBehaviour:
   - level: 5
     upgradeCost:
     - type: 0
-      amount: 820
-    - type: 1
-      amount: 820
-    - type: 2
       amount: 550
+    - type: 2
+      amount: 410
     upgradeDurationSeconds: 900
     powerContribution: 190
     productionPerHour: 2327
@@ -118,11 +108,9 @@ MonoBehaviour:
   - level: 6
     upgradeCost:
     - type: 0
-      amount: 1150
-    - type: 1
-      amount: 1150
-    - type: 2
       amount: 770
+    - type: 2
+      amount: 580
     upgradeDurationSeconds: 1125
     powerContribution: 246
     productionPerHour: 2745
@@ -133,11 +121,9 @@ MonoBehaviour:
   - level: 7
     upgradeCost:
     - type: 0
-      amount: 1610
-    - type: 1
-      amount: 1610
-    - type: 2
       amount: 1080
+    - type: 2
+      amount: 810
     upgradeDurationSeconds: 1406
     powerContribution: 305
     productionPerHour: 3239
@@ -148,11 +134,9 @@ MonoBehaviour:
   - level: 8
     upgradeCost:
     - type: 0
-      amount: 2260
-    - type: 1
-      amount: 2260
-    - type: 2
       amount: 1510
+    - type: 2
+      amount: 1130
     upgradeDurationSeconds: 1758
     powerContribution: 368
     productionPerHour: 3823
@@ -163,11 +147,9 @@ MonoBehaviour:
   - level: 9
     upgradeCost:
     - type: 0
-      amount: 3160
-    - type: 1
-      amount: 3160
-    - type: 2
       amount: 2110
+    - type: 2
+      amount: 1580
     upgradeDurationSeconds: 2197
     powerContribution: 433
     productionPerHour: 4511
@@ -178,11 +160,9 @@ MonoBehaviour:
   - level: 10
     upgradeCost:
     - type: 0
-      amount: 4430
-    - type: 1
-      amount: 4430
-    - type: 2
       amount: 2950
+    - type: 2
+      amount: 2210
     upgradeDurationSeconds: 2747
     powerContribution: 502
     productionPerHour: 5323
@@ -193,11 +173,9 @@ MonoBehaviour:
   - level: 11
     upgradeCost:
     - type: 0
-      amount: 6200
-    - type: 1
-      amount: 6200
-    - type: 2
       amount: 4130
+    - type: 2
+      amount: 3100
     upgradeDurationSeconds: 3433
     powerContribution: 574
     productionPerHour: 6281
@@ -208,11 +186,9 @@ MonoBehaviour:
   - level: 12
     upgradeCost:
     - type: 0
-      amount: 8680
-    - type: 1
-      amount: 8680
-    - type: 2
       amount: 5790
+    - type: 2
+      amount: 4340
     upgradeDurationSeconds: 4292
     powerContribution: 648
     productionPerHour: 7411
@@ -223,11 +199,9 @@ MonoBehaviour:
   - level: 13
     upgradeCost:
     - type: 0
-      amount: 12150
-    - type: 1
-      amount: 12150
-    - type: 2
       amount: 8100
+    - type: 2
+      amount: 6070
     upgradeDurationSeconds: 5364
     powerContribution: 725
     productionPerHour: 8745
@@ -238,11 +212,9 @@ MonoBehaviour:
   - level: 14
     upgradeCost:
     - type: 0
-      amount: 17010
-    - type: 1
-      amount: 17010
-    - type: 2
       amount: 11340
+    - type: 2
+      amount: 8500
     upgradeDurationSeconds: 6706
     powerContribution: 805
     productionPerHour: 10319
@@ -253,11 +225,9 @@ MonoBehaviour:
   - level: 15
     upgradeCost:
     - type: 0
-      amount: 23810
-    - type: 1
-      amount: 23810
-    - type: 2
       amount: 15870
+    - type: 2
+      amount: 11910
     upgradeDurationSeconds: 8382
     powerContribution: 886
     productionPerHour: 12177
@@ -268,11 +238,9 @@ MonoBehaviour:
   - level: 16
     upgradeCost:
     - type: 0
-      amount: 33340
-    - type: 1
-      amount: 33340
-    - type: 2
       amount: 22220
+    - type: 2
+      amount: 16670
     upgradeDurationSeconds: 10477
     powerContribution: 970
     productionPerHour: 14368
@@ -283,11 +251,9 @@ MonoBehaviour:
   - level: 17
     upgradeCost:
     - type: 0
-      amount: 46670
-    - type: 1
-      amount: 46670
-    - type: 2
       amount: 31110
+    - type: 2
+      amount: 23340
     upgradeDurationSeconds: 13097
     powerContribution: 1056
     productionPerHour: 16955
@@ -298,11 +264,9 @@ MonoBehaviour:
   - level: 18
     upgradeCost:
     - type: 0
-      amount: 65340
-    - type: 1
-      amount: 65340
-    - type: 2
       amount: 43560
+    - type: 2
+      amount: 32670
     upgradeDurationSeconds: 16371
     powerContribution: 1144
     productionPerHour: 20007
@@ -313,11 +277,9 @@ MonoBehaviour:
   - level: 19
     upgradeCost:
     - type: 0
-      amount: 91470
-    - type: 1
-      amount: 91470
-    - type: 2
       amount: 60980
+    - type: 2
+      amount: 45740
     upgradeDurationSeconds: 20464
     powerContribution: 1234
     productionPerHour: 23608
@@ -328,11 +290,9 @@ MonoBehaviour:
   - level: 20
     upgradeCost:
     - type: 0
-      amount: 128060
-    - type: 1
-      amount: 128060
-    - type: 2
       amount: 85380
+    - type: 2
+      amount: 64030
     upgradeDurationSeconds: 25580
     powerContribution: 1326
     productionPerHour: 27857
@@ -343,11 +303,9 @@ MonoBehaviour:
   - level: 21
     upgradeCost:
     - type: 0
-      amount: 179290
-    - type: 1
-      amount: 179290
-    - type: 2
       amount: 119530
+    - type: 2
+      amount: 89650
     upgradeDurationSeconds: 31974
     powerContribution: 1420
     productionPerHour: 32872
@@ -358,11 +316,9 @@ MonoBehaviour:
   - level: 22
     upgradeCost:
     - type: 0
-      amount: 251010
-    - type: 1
-      amount: 251010
-    - type: 2
       amount: 167340
+    - type: 2
+      amount: 125500
     upgradeDurationSeconds: 39968
     powerContribution: 1515
     productionPerHour: 38789
@@ -373,11 +329,9 @@ MonoBehaviour:
   - level: 23
     upgradeCost:
     - type: 0
-      amount: 351410
-    - type: 1
-      amount: 351410
-    - type: 2
       amount: 234270
+    - type: 2
+      amount: 175700
     upgradeDurationSeconds: 49960
     powerContribution: 1612
     productionPerHour: 45770
@@ -388,11 +342,9 @@ MonoBehaviour:
   - level: 24
     upgradeCost:
     - type: 0
-      amount: 491970
-    - type: 1
-      amount: 491970
-    - type: 2
       amount: 327980
+    - type: 2
+      amount: 245990
     upgradeDurationSeconds: 62450
     powerContribution: 1711
     productionPerHour: 54009
@@ -403,11 +355,9 @@ MonoBehaviour:
   - level: 25
     upgradeCost:
     - type: 0
-      amount: 688760
-    - type: 1
-      amount: 688760
-    - type: 2
       amount: 459170
+    - type: 2
+      amount: 344380
     upgradeDurationSeconds: 78063
     powerContribution: 1812
     productionPerHour: 63731
@@ -418,11 +368,9 @@ MonoBehaviour:
   - level: 26
     upgradeCost:
     - type: 0
-      amount: 964260
-    - type: 1
-      amount: 964260
-    - type: 2
       amount: 642840
+    - type: 2
+      amount: 482130
     upgradeDurationSeconds: 97578
     powerContribution: 1914
     productionPerHour: 75202
@@ -433,11 +381,9 @@ MonoBehaviour:
   - level: 27
     upgradeCost:
     - type: 0
-      amount: 1349960
-    - type: 1
-      amount: 1349960
-    - type: 2
       amount: 899980
+    - type: 2
+      amount: 674980
     upgradeDurationSeconds: 121973
     powerContribution: 2018
     productionPerHour: 88739
@@ -448,11 +394,9 @@ MonoBehaviour:
   - level: 28
     upgradeCost:
     - type: 0
-      amount: 1889950
-    - type: 1
-      amount: 1889950
-    - type: 2
       amount: 1259970
+    - type: 2
+      amount: 944970
     upgradeDurationSeconds: 152466
     powerContribution: 2123
     productionPerHour: 104712
@@ -463,11 +407,9 @@ MonoBehaviour:
   - level: 29
     upgradeCost:
     - type: 0
-      amount: 2645930
-    - type: 1
-      amount: 2645930
-    - type: 2
       amount: 1763950
+    - type: 2
+      amount: 1322960
     upgradeDurationSeconds: 190582
     powerContribution: 2230
     productionPerHour: 123560
@@ -478,11 +420,9 @@ MonoBehaviour:
   - level: 30
     upgradeCost:
     - type: 0
-      amount: 3704300
-    - type: 1
-      amount: 3704300
-    - type: 2
       amount: 2469530
+    - type: 2
+      amount: 1852150
     upgradeDurationSeconds: 238228
     powerContribution: 2339
     productionPerHour: 145800
@@ -493,11 +433,9 @@ MonoBehaviour:
   - level: 31
     upgradeCost:
     - type: 0
-      amount: 5186020
-    - type: 1
-      amount: 5186020
-    - type: 2
       amount: 3457350
+    - type: 2
+      amount: 2593010
     upgradeDurationSeconds: 297785
     powerContribution: 2449
     productionPerHour: 172045
@@ -508,11 +446,9 @@ MonoBehaviour:
   - level: 32
     upgradeCost:
     - type: 0
-      amount: 7260430
-    - type: 1
-      amount: 7260430
-    - type: 2
       amount: 4840280
+    - type: 2
+      amount: 3630210
     upgradeDurationSeconds: 372231
     powerContribution: 2560
     productionPerHour: 203013
@@ -523,11 +459,9 @@ MonoBehaviour:
   - level: 33
     upgradeCost:
     - type: 0
-      amount: 10164600
-    - type: 1
-      amount: 10164600
-    - type: 2
       amount: 6776400
+    - type: 2
+      amount: 5082300
     upgradeDurationSeconds: 465289
     powerContribution: 2673
     productionPerHour: 239555
@@ -538,11 +472,9 @@ MonoBehaviour:
   - level: 34
     upgradeCost:
     - type: 0
-      amount: 14230430
-    - type: 1
-      amount: 14230430
-    - type: 2
       amount: 9486960
+    - type: 2
+      amount: 7115220
     upgradeDurationSeconds: 581611
     powerContribution: 2787
     productionPerHour: 282675
@@ -553,11 +485,9 @@ MonoBehaviour:
   - level: 35
     upgradeCost:
     - type: 0
-      amount: 19922610
-    - type: 1
-      amount: 19922610
-    - type: 2
       amount: 13281740
+    - type: 2
+      amount: 9961300
     upgradeDurationSeconds: 727014
     powerContribution: 2902
     productionPerHour: 333556

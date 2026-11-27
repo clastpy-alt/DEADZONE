@@ -15,18 +15,18 @@ MonoBehaviour:
   buildingId: air_base
   type: 3
   category: 0
-  availability: 1
+  availability: 0
   nameKey: building.air_base
   descriptionKey: building.air_base.desc
   iconLabel: AB
   accentColor: {r: 0.3372549, g: 0.3764706, b: 0.41960785, a: 1}
   maxLevel: 35
-  unlockHeadquartersLevel: 5
+  unlockHeadquartersLevel: 3
   production:
     producesResource: 0
     resource: 0
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 3868276210049924658, guid: e3e46ea03bbd62d42acd6d82a9295f7b, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:

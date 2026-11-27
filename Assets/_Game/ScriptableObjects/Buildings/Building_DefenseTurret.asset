@@ -15,18 +15,18 @@ MonoBehaviour:
   buildingId: defense_turret
   type: 20
   category: 4
-  availability: 1
+  availability: 0
   nameKey: building.defense_turret
   descriptionKey: building.defense_turret.desc
   iconLabel: DT
   accentColor: {r: 0.36862746, g: 0.2901961, b: 0.2901961, a: 1}
   maxLevel: 35
-  unlockHeadquartersLevel: 3
+  unlockHeadquartersLevel: 2
   production:
     producesResource: 0
     resource: 0
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 6620754744831673113, guid: 220199f7cb456154d9c2bdd11532e5b1, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:

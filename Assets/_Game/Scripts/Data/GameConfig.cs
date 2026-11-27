@@ -47,7 +47,15 @@ namespace Deadzone.Data
                 new StartingBuilding("research_lab", 1),
                 new StartingBuilding("food_farm", 1),
                 new StartingBuilding("steel_factory", 1),
-                new StartingBuilding("warehouse", 1)
+                new StartingBuilding("warehouse", 1),
+                new StartingBuilding("lumber_mill", 1),
+                new StartingBuilding("oil_refinery", 1),
+                new StartingBuilding("gold_mine", 1),
+                new StartingBuilding("radar_station", 1),
+                new StartingBuilding("tank_factory", 1),
+                new StartingBuilding("air_base", 1),
+                new StartingBuilding("defense_turret", 1),
+                new StartingBuilding("defensive_wall", 1)
             };
         }
 

@@ -15,18 +15,18 @@ MonoBehaviour:
   buildingId: tank_factory
   type: 2
   category: 0
-  availability: 1
+  availability: 0
   nameKey: building.tank_factory
   descriptionKey: building.tank_factory.desc
   iconLabel: TF
   accentColor: {r: 0.2901961, g: 0.31764707, b: 0.28235295, a: 1}
   maxLevel: 35
-  unlockHeadquartersLevel: 3
+  unlockHeadquartersLevel: 2
   production:
     producesResource: 0
     resource: 0
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 2620148632002918400, guid: ffcd1ef21369f9b428e53fd496977a5f, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:
