@@ -13,6 +13,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 4) MigrateV3ToV4(data);
             if (fromVersion < 5) MigrateV4ToV5(data);
             if (fromVersion < 6) data.lastFreeRecruitmentDay = 0;
+            if (fromVersion < 7) MigrateV6ToV7(data);
         }
 
         /// <summary>
@@ -53,6 +54,13 @@ namespace Deadzone.SaveSystem
             if (data.equipment == null) data.equipment = new System.Collections.Generic.List<Equipment.EquipmentInstanceData>();
         }
 
+        /// <summary>Version 7 added troops and the training queue. Older saves start with none; nothing is invented or lost.</summary>
+        private static void MigrateV6ToV7(PlayerData data)
+        {
+            if (data.troops == null) data.troops = new System.Collections.Generic.List<Troops.TroopStackData>();
+            if (data.trainingQueue == null) data.trainingQueue = new System.Collections.Generic.List<Troops.TrainingJobData>();
+        }
+
         /// <summary>Repairs impossible values instead of rejecting the whole save.</summary>
         public static void Sanitize(PlayerData data, long nowUtc)
         {
@@ -68,6 +76,20 @@ namespace Deadzone.SaveSystem
                 b.level = Math.Max(0, Math.Min(Buildings.BuildingDefinition.AbsoluteMaxLevel, b.level));
                 if (b.storedAmount < 0) b.storedAmount = 0;
                 if (b.productionAnchorUtc <= 0) b.productionAnchorUtc = nowUtc;
+            }
+
+            if (data.troops == null) data.troops = new System.Collections.Generic.List<Troops.TroopStackData>();
+            if (data.trainingQueue == null) data.trainingQueue = new System.Collections.Generic.List<Troops.TrainingJobData>();
+            data.troops.RemoveAll(t => t == null || Troops.TroopCatalog.Get(t.troopId) == null || t.count <= 0);
+            var troopSeen = new System.Collections.Generic.HashSet<string>();
+            data.troops.RemoveAll(t => !troopSeen.Add(t.troopId));
+            var trainBuildings = new System.Collections.Generic.HashSet<Buildings.BuildingType>();
+            data.trainingQueue.RemoveAll(j => j == null || j.quantity <= 0 || Troops.TroopCatalog.Get(j.troopId) == null
+                || !trainBuildings.Add(Troops.TroopCatalog.Get(j.troopId).TrainingBuilding));
+            foreach (Troops.TrainingJobData job in data.trainingQueue)
+            {
+                if (string.IsNullOrEmpty(job.jobId)) job.jobId = Guid.NewGuid().ToString("N");
+                if (job.paid == null) job.paid = new System.Collections.Generic.List<ResourceAmount>();
             }
 
             // At most one job per building; broken jobs are dropped (their cost is not refunded: a corrupt job has no trustworthy price).

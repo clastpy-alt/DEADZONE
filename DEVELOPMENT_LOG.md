@@ -232,3 +232,7 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 - Yeni özellik eklenmedi. PHASE 04.1 başlatılmadı.
 
 - Düzeltme: `AllCommandersAnimateThroughEveryState` kök neden = kameraya görünmeyen Animator `CullUpdateTransforms` ile pozu güncellemiyordu; test örneğinde `AlwaysAnimate` ayarlandı. PlayMode 34/34 geçti.
+
+## PHASE 04.1 — Birlikler ve eğitim (v0.4.1)
+- `Scripts/Troops`: TroopCatalog (160 tanım, formülle üretilir), TroopService (eğitim, iptal, hızlandırma, terfi, güç). Save V7. Loc.Troops.cs TR/EN.
+- EditMode 236/236. Android/cihaz ölçümü yok. UI paneli sonraki adım.

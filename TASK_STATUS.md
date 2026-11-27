@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 03.4 (Kahraman Alımı ve Yıldız Sistemi, v0.3.4)
+Aktif faz: PHASE 04 (Asker/Zombi/Savaş) — 04.1 tamam, UI bekliyor
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -92,3 +92,10 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - Sahneler/prefablar/SO'lar Editor araçlarıyla üretilir; var olan üzerine yazılmaz. Eski sahneler `Setup Phase 02` ile yamalanır (info paneli layoutVersion).
 - Placeholder geometri/ikon adlarında `_PH` / `[PLACEHOLDER]`.
 - Kod İngilizce, dokümanlar Türkçe. Yalnız yeni Input System.
+
+## PHASE 04 görevleri
+- COMPLETED  04.1 Birlik verisi (16 tür x T1-T10, yalnız T1-T3 aktif), eğitim kuyruğu (bina başına tek parti, iptal %80, elmasla bitirme, çevrimdışı teslim), terfi, birlik gücü (PowerCategory.Troop). Save V7 + V6 göçü. EditMode 236/236.
+- PENDING    04.1-UI Birlik eğitim paneli (Kışla bilgi sayfasından)
+- PENDING    04.2 Takım (squad) sistemi
+- PENDING    04.3 Zombi verisi ve yapay zekâ
+- PENDING    04.4 Savaş simülasyonu

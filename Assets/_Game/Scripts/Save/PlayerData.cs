@@ -6,6 +6,7 @@ using Deadzone.Data;
 using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
+using Deadzone.Troops;
 
 namespace Deadzone.SaveSystem
 {
@@ -50,6 +51,10 @@ namespace Deadzone.SaveSystem
 
         // ---- Save version 6 (PHASE 03.4)
         public long lastFreeRecruitmentDay;
+
+        // ---- Save version 7 (PHASE 04.1)
+        public List<TroopStackData> troops = new List<TroopStackData>();
+        public List<TrainingJobData> trainingQueue = new List<TrainingJobData>();
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 

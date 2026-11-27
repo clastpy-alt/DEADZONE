@@ -8,6 +8,7 @@ using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.SaveSystem;
+using Deadzone.Troops;
 using UnityEngine;
 
 namespace Deadzone.Core
@@ -35,6 +36,7 @@ namespace Deadzone.Core
         public static InventoryService Inventory { get; private set; }
         public static EquipmentDatabase EquipDb { get; private set; }
         public static EquipmentService Equipment { get; private set; }
+        public static TroopService Troops { get; private set; }
         /// <summary>Time source for production and construction. Replace with a server clock for multiplayer.</summary>
         public static IGameClock Clock { get; set; } = new SystemGameClock();
         public static GameState State { get; private set; } = GameState.Booting;
@@ -82,6 +84,7 @@ namespace Deadzone.Core
             Inventory = null;
             EquipDb = null;
             Equipment = null;
+            Troops = null;
             Clock = new SystemGameClock();
             State = GameState.Booting;
             PlayerPower.ClearSources();
@@ -119,6 +122,7 @@ namespace Deadzone.Core
             OfflineCompletions.Clear();
             void Remember(string buildingId, int level) => OfflineCompletions.Add(new KeyValuePair<string, int>(buildingId, level));
             GameEvents.ConstructionCompleted += Remember;
+            Troops.CompleteFinished();
             try { LastOfflineCompletionCount = Upgrades.CompleteFinished(); }
             finally { GameEvents.ConstructionCompleted -= Remember; }
             Buildings.AccrueAll();
@@ -154,6 +158,7 @@ namespace Deadzone.Core
         {
             if (!IsInitialized) return;
             Upgrades.CompleteFinished();
+            Troops.CompleteFinished();
             Buildings.AccrueAll();
         }
 
@@ -210,7 +215,22 @@ namespace Deadzone.Core
             EquipmentService.AddStarterEquipment(Player, EquipDb);
             Equipment = new EquipmentService(Player, EquipDb, Heroes, Wallet, () => { Buildings.RecalculatePower(); Save(false); });
             Heroes.Equipment = Equipment;
+            if (Troops != null) PlayerPower.Unregister(Troops);
+            Troops = new TroopService(Player, Wallet, Clock, TrainingBuildingLevel, Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute,
+                () => { Buildings.RecalculatePower(); Save(false); });
+            PlayerPower.Register(Troops);
             Loc.SetLanguage(Player.language);
+        }
+
+        private static int TrainingBuildingLevel(BuildingType type)
+        {
+            int best = 0;
+            foreach (BuildingInstanceData instance in Buildings.Instances)
+            {
+                BuildingDefinition definition = Buildings.GetDefinition(instance.buildingId);
+                if (definition != null && definition.type == type && instance.level > best) best = instance.level;
+            }
+            return best;
         }
     }
 }
