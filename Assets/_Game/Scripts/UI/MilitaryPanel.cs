@@ -32,6 +32,7 @@ namespace Deadzone.UI
         private float refreshTimer;
         private BattleReportData lastReport;
         private readonly Dictionary<Tab, Image> tabImages = new Dictionary<Tab, Image>();
+        private readonly Dictionary<Tab, GameObject> tabDots = new Dictionary<Tab, GameObject>();
 
         public static void Open(Tab start = Tab.Troops)
         {
@@ -158,6 +159,33 @@ namespace Deadzone.UI
             button.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             tabImages[value] = button.GetComponent<Image>();
             button.GetComponentInChildren<TMP_Text>().gameObject.AddComponent<LocalizedText>().SetKey(key);
+
+            // Red dot: something is waiting to be claimed in this tab.
+            Image dot = NewImage("Dot", button.transform, UIColors.Danger);
+            dot.raycastTarget = false;
+            RectTransform dotRect = dot.rectTransform;
+            dotRect.anchorMin = dotRect.anchorMax = new Vector2(1f, 1f);
+            dotRect.pivot = new Vector2(1f, 1f);
+            dotRect.anchoredPosition = new Vector2(-6f, -6f);
+            dotRect.sizeDelta = new Vector2(20f, 20f);
+            dot.gameObject.SetActive(false);
+            tabDots[value] = dot.gameObject;
+        }
+
+        /// <summary>True when the tab has a reward waiting. Cheap checks only: it runs on every refresh.</summary>
+        private static bool HasClaimable(Tab t)
+        {
+            switch (t)
+            {
+                case Tab.Quests: return Game.Quests.ClaimableCount() > 0;
+                case Tab.Daily: return Game.Daily.CanClaimLogin || Game.Daily.CanClaimChest || Game.Daily.CanClaimWeekly || Game.Daily.CanClaimNewPlayer || Game.Daily.CanClaimReturn;
+                case Tab.Events: return Game.Events.ClaimableCount() > 0 || Game.ArmsRace.ClaimableCount() > 0;
+                case Tab.Vip: return Game.Vip.CanClaimChest;
+                case Tab.Shop: return Game.Purchases.CanClaimMembership;
+                case Tab.Alliance: return Game.Alliance.Joined && (Game.Alliance.CanClaimTitan || Game.Alliance.CanClaimCompetition || Game.Territory.CanClaimWeekly);
+                case Tab.Season: return Game.Season.CanClaimFront || Game.Season.CanClaimServerReward;
+                default: return false;
+            }
         }
 
         // ------------------------------------------------------------------ refresh
@@ -168,6 +196,7 @@ namespace Deadzone.UI
             header.text = Loc.T("troop.title") + "  ·  " + Loc.T("hud.power") + " " + NumberFormatter.Compact(Game.Player.combatPower);
             foreach (KeyValuePair<Tab, Image> pair in tabImages)
                 pair.Value.color = pair.Key == tab ? UIColors.Gold : UIColors.MilitaryGreen;
+            foreach (KeyValuePair<Tab, GameObject> pair in tabDots) pair.Value.SetActive(HasClaimable(pair.Key));
 
             ReleaseTiles(); // pooled map tiles go back before their parent is destroyed
             for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);

@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 11 SIMULATED bitti (v0.10.0); sıradaki PHASE 09 grafik/ses ve PHASE 10 optimizasyon/yayın
+Aktif faz: PHASE 09/10 kullanıcı onayı gerektirmeyen kısımlar bitti (v0.11.0); kalan işler harici araç/cihaz/sunucu/izin ister
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -127,5 +127,14 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - SIMULATED  08 İttifak (çevrimdışı test simülasyonu, GERÇEK SUNUCU YOK; tamamlandı sayılmaz): R1–R5 yetkiler, yardım (simüle üyeler), teknoloji ve bağış, mağaza, Rally, garnizon/takviye, Titan Hunt, haftalık rekabet, raporlar. Save V12. EditMode 429/429, PlayMode 40/40 (+1 isteğe bağlı). v0.9.0. Gerçek sürüm için yetkili sunucu gerekir.
 - SIMULATED  08.5 Bölge Kontrolü (çevrimdışı simülasyon, sunucu yok; tamamlandı sayılmaz): 12 bölge (4x3), işgal (komşuluk, kalkan, savaş), ileri operasyon üsleri (ortak inşaat + simüle üyeler), garnizon, simüle rakip baskınları (ev bölgesi korumalı), bölge puanları ve haftalık sıra ödülü. Save V13. EditMode 451/451, PlayMode 40/40 (+1 isteğe bağlı). v0.9.5
 - SIMULATED  11 Sezonluk Fetih (çevrimdışı simülasyon, sunucu yok; tamamlandı sayılmaz): 28 günlük sezon, Operation Black Cargo (3 risk seviyesi), haftalık cephe (simüle müttefikler), karantina bölgeleri ve mutant avı, sezon kristali/mağazası/kilometre taşları, simüle sunucu sıralaması; sezon geçişi yalnız sezon verisini sıfırlar, kalıcı ilerleme (bina, kahraman, araştırma, birlik, kozmetik) korunur ve testle doğrulanır. Save V14. EditMode 475/475, PlayMode 41/41 (+1 isteğe bağlı). v0.10.0
+
+## PHASE 09/10 görevleri (kullanıcı onayı gerektirmeyen kısımlar)
+- COMPLETED  09 ASSET_LIST.md: 35 varlık, İngilizce Meshy/Tripo/Blender promptları, bütçe/collider/rig/LOD alanları. Gerçek model ÜRETİLMEDİ (harici araç erişimi yok)
+- COMPLETED  09 Yer tutucu ses: ProceduralAudio + AudioDirector (sahne müziği, buton tıkı, ödül/hata sesi, müzik/efekt ayarı). Lisanslı müzik/ses PENDING
+- COMPLETED  10 Ultra kalite + 30/60 FPS seçeneği; ObjectPool + harita karo havuzu; panel yenileme azaltıldı
+- COMPLETED  10 PerformanceProbe + `measure_windows.ps1`: Windows PC ölçümü 60 FPS (RX 580, 540x960, 164 MB). MOBİL ÖLÇÜM YOK
+- COMPLETED  10 Yerelleştirme paketleri (Resources/Localization/*.json, yeni dil kod gerektirmez); LiveDataValidator; ECONOMY_TABLES.md + denge testi (ücretsiz oyuncu ödeyenin %71'ini kazanır)
+- COMPLETED  UI: sekme kırmızı noktaları (alınabilir ödül)
+- PENDING   09 gerçek 3D/animasyon/VFX/ses (harici araç ve lisans gerekir) · 10 Android cihaz ölçümü · yönetim paneli (sunucu gerekir) · yayın (onay gerekir)
 
 Obsidian: [[OBSIDIAN_TEST]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]
