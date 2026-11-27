@@ -48,6 +48,9 @@ namespace Deadzone.SaveSystem
         public List<EquipmentInstanceData> equipment = new List<EquipmentInstanceData>();
         public bool starterEquipmentReceived;
 
+        // ---- Save version 6 (PHASE 03.4)
+        public long lastFreeRecruitmentDay;
+
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 
         /// <summary>'nowUtc' comes from the game clock so a new save and the production anchors share one time source.</summary>

@@ -167,6 +167,7 @@ namespace Deadzone.EditorTools
 
             var view = root.AddComponent<HeroesPanel>();
             view.Bind(w);
+            view.BindProgression(BuildHeroProgression(window, list, detail));
             return root;
         }
     }

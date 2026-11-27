@@ -29,6 +29,8 @@ namespace Deadzone.Core
         public static BuildingUpgradeService Upgrades { get; private set; }
         public static HeroDatabase HeroDb { get; private set; }
         public static HeroManager Heroes { get; private set; }
+        public static HeroProgressionService HeroProgression { get; private set; }
+        private static HeroProgressionConfig heroProgressionConfig;
         public static ItemDatabase ItemDb { get; private set; }
         public static InventoryService Inventory { get; private set; }
         public static EquipmentDatabase EquipDb { get; private set; }
@@ -74,6 +76,8 @@ namespace Deadzone.Core
             Upgrades = null;
             HeroDb = null;
             Heroes = null;
+            HeroProgression = null;
+            heroProgressionConfig = null;
             ItemDb = null;
             Inventory = null;
             EquipDb = null;
@@ -94,6 +98,7 @@ namespace Deadzone.Core
             Config = GameConfig.Load();
             BuildingDb = BuildingDatabase.Load();
             HeroDb = HeroDatabase.Load();
+            heroProgressionConfig = HeroProgressionConfig.Load();
             ItemDb = ItemDatabase.Load();
             EquipDb = EquipmentDatabase.Load();
             Application.targetFrameRate = Config.targetFrameRate;
@@ -195,10 +200,12 @@ namespace Deadzone.Core
             Upgrades = new BuildingUpgradeService(Player, Buildings, Wallet, Config, () => Save(false));
 
             if (Heroes != null) PlayerPower.Unregister(Heroes);
-            Heroes = new HeroManager(Player, HeroDb, Wallet, () => { Buildings.RecalculatePower(); Save(false); });
+            void SaveHeroChange() { Buildings.RecalculatePower(); Save(false); }
+            Heroes = new HeroManager(Player, HeroDb, Wallet, SaveHeroChange) { ProgressionConfig = heroProgressionConfig };
             HeroManager.AddStartingHeroes(Player, HeroDb);
             PlayerPower.Register(Heroes);
             Inventory = new InventoryService(Player, ItemDb, Wallet, Heroes, Upgrades, () => Save(false));
+            HeroProgression = new HeroProgressionService(Player, Heroes, Inventory, Wallet, Clock, heroProgressionConfig, SaveHeroChange);
             InventoryService.AddStarterItems(Player, ItemDb);
             EquipmentService.AddStarterEquipment(Player, EquipDb);
             Equipment = new EquipmentService(Player, EquipDb, Heroes, Wallet, () => { Buildings.RecalculatePower(); Save(false); });

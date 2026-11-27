@@ -116,6 +116,27 @@ namespace Deadzone.Inventory
             return true;
         }
 
+        // Hero progression publishes its inventory event after the roster and all item stacks are updated.
+        internal bool TryExchange(string itemId, int amount, IReadOnlyDictionary<string, int> rewards = null)
+        {
+            if (busy || amount < 0 || (amount > 0 && Count(itemId) < amount)) return false;
+            if (rewards != null)
+            {
+                foreach (var reward in rewards)
+                {
+                    ItemDefinition item = database.Get(reward.Key);
+                    int remaining = Count(reward.Key) - (reward.Key == itemId ? amount : 0);
+                    if (item == null || reward.Value <= 0 || (long)remaining + reward.Value > item.maxStack)
+                        return false;
+                }
+            }
+
+            if (amount > 0) RemoveInternal(itemId, amount);
+            if (rewards != null)
+                foreach (var reward in rewards) AddInternal(reward.Key, reward.Value);
+            return true;
+        }
+
         // ------------------------------------------------------------------ use
 
         /// <summary>The largest quantity that can be used on this target without wasting items (0 = cannot be used now).</summary>

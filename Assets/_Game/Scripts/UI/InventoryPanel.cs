@@ -170,6 +170,7 @@ namespace Deadzone.UI
                 case ItemCategory.TrainingSpeedup: return "item.cat.training";
                 case ItemCategory.Equipment: return "item.cat.equipment";
                 case ItemCategory.HeroShard: return "item.cat.shard";
+                case ItemCategory.RecruitmentTicket: return "recruit.ticket";
                 default: return "item.cat.special";
             }
         }
@@ -287,9 +288,10 @@ namespace Deadzone.UI
             w.quantityText.transform.parent.gameObject.SetActive(item.IsUsable);
 
             ItemUseResult result = needsTarget && list.Count == 0 ? ItemUseResult.InvalidTarget : Game.Inventory.CanUse(selectedItemId, quantity, selectedTargetId);
+            w.useButton.gameObject.SetActive(!item.IsHeroProgressionCurrency);
             w.useButton.interactable = result == ItemUseResult.Success;
             w.useLabel.text = item.IsUsable ? (quantity > 1 ? string.Format(Loc.T("inventory.use.multi"), quantity) : Loc.T("inventory.use")) : Loc.T("inventory.locked");
-            w.reasonText.text = Loc.T(ReasonKey(result, item));
+            w.reasonText.text = item.IsHeroProgressionCurrency ? string.Empty : Loc.T(ReasonKey(result, item));
             w.reasonText.color = result == ItemUseResult.Success ? UIColors.Success : UIColors.Danger;
         }
 

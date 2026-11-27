@@ -40,11 +40,14 @@ namespace Deadzone.Heroes
             };
         }
 
-        public static HeroStats StatsFor(HeroDefinition definition, int level, int stars)
+        public static HeroStats StatsFor(HeroDefinition definition, int level, int stars) =>
+            StatsFor(definition, level, stars, definition.starBonus);
+
+        internal static HeroStats StatsFor(HeroDefinition definition, int level, int stars, float starBonus)
         {
             level = Math.Max(1, Math.Min(MaxLevel, level));
             stars = Math.Max(1, Math.Min(MaxStars, stars));
-            double multiplier = (1.0 + definition.levelGrowth * (level - 1)) * (1.0 + definition.starBonus * (stars - 1));
+            double multiplier = (1.0 + definition.levelGrowth * (level - 1)) * (1.0 + starBonus * (stars - 1));
             return new HeroStats
             {
                 attack = (int)Math.Round(definition.baseAttack * multiplier),

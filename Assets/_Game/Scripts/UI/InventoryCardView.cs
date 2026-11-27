@@ -42,7 +42,7 @@ namespace Deadzone.UI
             amountText.text = "×" + NumberFormatter.Compact(amount);
             stripe.color = rarity;
             if (frame != null) frame.effectColor = UIColors.WithAlpha(rarity, 0.85f);
-            if (group != null) group.alpha = item.IsUsable ? 1f : 0.55f;
+            if (group != null) group.alpha = item.IsUsable || item.IsHeroProgressionCurrency ? 1f : 0.55f;
         }
     }
 
@@ -76,6 +76,10 @@ namespace Deadzone.UI
                 case ItemCategory.Equipment: packIcon = "equipment"; break;
                 case ItemCategory.HeroShard: packIcon = "hero_fragment"; break;
                 case ItemCategory.Special: packIcon = "special_chest"; break;
+                case ItemCategory.RecruitmentTicket:
+                    Sprite ticket = UiIcons.GetFromPack("system", "battle_pass");
+                    if (ticket != null) return ticket;
+                    break;
             }
 
             if (packIcon != null)

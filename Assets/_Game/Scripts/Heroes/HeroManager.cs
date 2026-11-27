@@ -35,6 +35,7 @@ namespace Deadzone.Heroes
         public HeroDatabase Database => database;
         /// <summary>Worn-equipment bonuses (null = none). Set by Game once the equipment service exists.</summary>
         public IHeroEquipmentBonus Equipment { get; set; }
+        public HeroProgressionConfig ProgressionConfig { get; set; }
 
         public HeroInstanceData Get(string heroId) => string.IsNullOrEmpty(heroId) ? null : data.heroes.Find(h => h.heroId == heroId);
         public HeroDefinition GetDefinition(string heroId) => database.Get(heroId);
@@ -51,8 +52,11 @@ namespace Deadzone.Heroes
         {
             HeroInstanceData hero = Get(heroId);
             HeroDefinition definition = database.Get(heroId);
-            return hero == null || definition == null ? default : definition.GetStats(hero.level, hero.stars);
+            return hero == null || definition == null ? default : GetStatsAt(definition, hero.level, hero.stars);
         }
+
+        public HeroStats GetStatsAt(HeroDefinition definition, int level, int stars) =>
+            HeroRules.StatsFor(definition, level, stars, ProgressionConfig != null ? ProgressionConfig.starBonus : definition.starBonus);
 
         /// <summary>Stats including the worn equipment.</summary>
         public HeroStats GetStats(string heroId) => HeroRules.Add(GetBaseStats(heroId), Equipment != null ? Equipment.GetBonusStats(heroId) : default);

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe8c0fe8a30dd141b810507d8660665, type: 3}
+  m_Name: Hero_mira
+  m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Heroes.HeroDefinition
+  heroId: mira
+  nameKey: hero.mira
+  descKey: hero.mira.desc
+  heroClass: 5
+  rarity: 5
+  portrait: {fileID: 21300000, guid: 9c1048b2364efd04caed2861d643de48, type: 3}
+  avatar: {fileID: 21300000, guid: 425c73f3eb6327e4fb3983bb251d463c, type: 3}
+  modelPrefab: {fileID: 5239609462954977039, guid: 5bde29e15e74fde4c953634c2f169f87, type: 3}
+  portraitColor: {r: 0.3019608, g: 0.3882353, b: 0.4509804, a: 1}
+  startsOwned: 0
+  baseAttack: 50
+  baseDefense: 50
+  baseHealth: 800
+  baseLeadership: 30
+  levelGrowth: 0.05
+  starBonus: 0.2
+  abilities:
+  - abilityId: mira_scan
+    nameKey: ability.mira_scan
+    descKey: ability.mira_scan.desc
+    kind: 0
+    effect: 1
+    value: 20
+    durationSeconds: 25
+    cooldownSeconds: 75
+    requiredStars: 1
+  - abilityId: mira_watch
+    nameKey: ability.mira_watch
+    descKey: ability.mira_watch.desc
+    kind: 1
+    effect: 7
+    value: 12
+    durationSeconds: 0
+    cooldownSeconds: 0
+    requiredStars: 2

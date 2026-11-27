@@ -30,6 +30,8 @@ namespace Deadzone.Inventory
         public bool placeholder;
 
         public bool IsUsable => effect != ItemEffect.None;
+        public bool IsHeroProgressionCurrency => !placeholder &&
+            (category == ItemCategory.HeroShard || category == ItemCategory.RecruitmentTicket);
 
         public ItemTargetKind TargetKind
         {
@@ -57,6 +59,7 @@ namespace Deadzone.Inventory
                     case ItemCategory.TrainingSpeedup: return "item.cat.training";
                     case ItemCategory.Equipment: return "item.cat.equipment";
                     case ItemCategory.HeroShard: return "item.cat.shard";
+                    case ItemCategory.RecruitmentTicket: return "recruit.ticket";
                     default: return "item.cat.special";
                 }
             }
@@ -85,6 +88,8 @@ namespace Deadzone.Inventory
 
         public string GetDescription()
         {
+            if (category == ItemCategory.HeroShard && !placeholder) return Loc.T("recruit.shard.help");
+            if (category == ItemCategory.RecruitmentTicket) return Loc.T("recruit.ticket.help");
             switch (effect)
             {
                 case ItemEffect.GrantResource:

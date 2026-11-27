@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Deadzone.UI
 {
-    /// <summary>One entry of the hero list: temporary portrait (colour block + initials), name, class, rank, level, power, stars.</summary>
+    /// <summary>One entry of the hero list: avatar, name, class, rank, level, power and stars.</summary>
     public sealed class HeroRowView : MonoBehaviour
     {
         [SerializeField] private Button button;
@@ -33,22 +33,24 @@ namespace Deadzone.UI
         public void Set(HeroDefinition definition, HeroInstanceData hero, long power)
         {
             string heroName = Loc.T(definition.nameKey);
-            HeroPortrait.Apply(portrait, initials, definition, heroName);
+            HeroPortrait.Apply(portrait, initials, definition, heroName, useAvatar: true);
             nameText.text = heroName;
             string code = RarityStyle.HeroCode(definition.rarity);
             Color rank = RarityStyle.ColorOf(definition.rarity);
             classText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(rank)}><b>{code}</b></color>  {Loc.T(definition.ClassKey)}";
-            levelText.text = string.Format(Loc.T("heroes.level"), hero.level, HeroRules.MaxLevel) + "   " + string.Format(Loc.T("heroes.power"), NumberFormatter.Compact(power));
-            HeroPortrait.SetStars(starPips, hero.stars);
+            levelText.text = hero != null
+                ? string.Format(Loc.T("heroes.level"), hero.level, HeroRules.MaxLevel) + "   " + string.Format(Loc.T("heroes.power"), NumberFormatter.Compact(power))
+                : Loc.T("common.locked") + "   " + string.Format(Loc.T("recruit.shards"), Game.HeroProgression.Shards(definition.heroId), Game.HeroProgression.UnlockCost(definition));
+            HeroPortrait.SetStars(starPips, hero?.stars ?? 0);
         }
     }
 
     /// <summary>Shared portrait and star rendering for the hero list and detail screen.</summary>
     public static class HeroPortrait
     {
-        public static void Apply(Image image, TMP_Text initials, HeroDefinition definition, string heroName)
+        public static void Apply(Image image, TMP_Text initials, HeroDefinition definition, string heroName, bool useAvatar = false)
         {
-            Sprite sprite = definition.portrait;
+            Sprite sprite = useAvatar && definition.avatar != null ? definition.avatar : definition.portrait;
             if (sprite == null)
             {
                 string packIcon = definition.heroClass switch

@@ -15,15 +15,17 @@ namespace Deadzone.EditorTools
     {
         public const string HeroFolder = EditorPaths.Root + "/ScriptableObjects/Heroes";
         public const string DatabaseAsset = EditorPaths.Resources + "/HeroDatabase.asset";
+        private const string PortraitFolder = EditorPaths.Root + "/Art/Commanders/Portraits";
 
         private sealed class Seed
         {
-            public string Id, Class, Color;
+            public string Id, Color;
             public HeroClass HeroClass;
             public Rarity Rarity;
             public int Attack, Defense, Health, Leadership;
             public float Growth;
-            public HeroAbility[] Abilities;
+            public bool StartsOwned = true;
+            public HeroAbility[] Abilities = System.Array.Empty<HeroAbility>();
         }
 
         private static HeroAbility Active(string id, HeroAbilityEffect effect, float value, float duration, float cooldown, int stars = 1) =>
@@ -43,6 +45,15 @@ namespace Deadzone.EditorTools
             new Seed { Id = "viktor", HeroClass = HeroClass.HeavyWeapons, Rarity = Rarity.Legendary, Color = "#7A5A3A",
                 Attack = 85, Defense = 70, Health = 1100, Leadership = 38, Growth = 0.06f,
                 Abilities = new[] { Active("barrage", HeroAbilityEffect.AreaDamage, 180f, 0f, 75f), Passive("armor_plating", HeroAbilityEffect.DefenseBoost, 12f, 2) } },
+            new Seed { Id = "nyx", HeroClass = HeroClass.Medic, Rarity = Rarity.Epic, Color = "#526650",
+                Attack = 50, Defense = 50, Health = 800, Leadership = 30, Growth = 0.05f, StartsOwned = false,
+                Abilities = new[] { Active("nyx_triage", HeroAbilityEffect.HealthBoost, 15f, 20f, 70f), Passive("nyx_resolve", HeroAbilityEffect.DefenseBoost, 8f, 2) } },
+            new Seed { Id = "engineer", HeroClass = HeroClass.Engineer, Rarity = Rarity.Legendary, Color = "#6F5D3F",
+                Attack = 50, Defense = 50, Health = 800, Leadership = 30, Growth = 0.05f, StartsOwned = false,
+                Abilities = new[] { Active("engineer_reinforce", HeroAbilityEffect.DefenseBoost, 18f, 25f, 75f), Passive("engineer_support", HeroAbilityEffect.LeadershipBoost, 10f, 2) } },
+            new Seed { Id = "mira", HeroClass = HeroClass.DroneOperator, Rarity = Rarity.Mythic, Color = "#4D6373",
+                Attack = 50, Defense = 50, Health = 800, Leadership = 30, Growth = 0.05f, StartsOwned = false,
+                Abilities = new[] { Active("mira_scan", HeroAbilityEffect.AttackBoost, 20f, 25f, 75f), Passive("mira_watch", HeroAbilityEffect.CriticalChance, 12f, 2) } },
         };
 
         public static string Generate()
@@ -78,12 +89,32 @@ namespace Deadzone.EditorTools
                     hero.baseLeadership = seed.Leadership;
                     hero.levelGrowth = seed.Growth;
                     hero.starBonus = 0.2f;
-                    hero.startsOwned = true;
+                    hero.startsOwned = seed.StartsOwned;
                     ColorUtility.TryParseHtmlString(seed.Color, out Color color);
                     hero.portraitColor = color;
                     hero.abilities = new List<HeroAbility>(seed.Abilities);
                     AssetDatabase.CreateAsset(hero, path);
                     created++;
+                }
+                if (hero.portrait == null)
+                {
+                    hero.portrait = AssetDatabase.LoadAssetAtPath<Sprite>($"{PortraitFolder}/{seed.Id}_portrait.png");
+                    if (hero.portrait != null) EditorUtility.SetDirty(hero);
+                }
+                if (hero.avatar == null)
+                {
+                    hero.avatar = AssetDatabase.LoadAssetAtPath<Sprite>($"{PortraitFolder}/{seed.Id}_avatar.png");
+                    if (hero.avatar != null) EditorUtility.SetDirty(hero);
+                }
+                if (hero.modelPrefab == null)
+                {
+                    hero.modelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{EditorPaths.Root}/Prefabs/Commanders/{seed.Id}.prefab");
+                    if (hero.modelPrefab != null) EditorUtility.SetDirty(hero);
+                }
+                if (!seed.StartsOwned && hero.abilities.Count == 0)
+                {
+                    hero.abilities.AddRange(seed.Abilities);
+                    EditorUtility.SetDirty(hero);
                 }
                 if (!database.definitions.Contains(hero))
                 {

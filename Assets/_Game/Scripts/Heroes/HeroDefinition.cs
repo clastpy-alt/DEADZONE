@@ -14,8 +14,11 @@ namespace Deadzone.Heroes
         public HeroClass heroClass;
         /// <summary>Hero ranks: Rare = R, Epic = SR, Legendary = SSR, Mythic = UR (see RarityStyle.HeroCode).</summary>
         public Rarity rarity = Rarity.Rare;
-        /// <summary>Null = temporary portrait (coloured block with initials, no art yet).</summary>
+        /// <summary>Portrait shown in the hero detail panel.</summary>
         public Sprite portrait;
+        /// <summary>Square avatar for the hero list. Falls back to the portrait.</summary>
+        public Sprite avatar;
+        public GameObject modelPrefab;
         public Color portraitColor = new Color(0.27f, 0.34f, 0.27f, 1f);
         public bool startsOwned = true;
 
@@ -41,6 +44,9 @@ namespace Deadzone.Heroes
                 {
                     case HeroClass.Sniper: return "hero.class.sniper";
                     case HeroClass.HeavyWeapons: return "hero.class.heavy";
+                    case HeroClass.Medic: return "hero.class.medic";
+                    case HeroClass.Engineer: return "hero.class.engineer";
+                    case HeroClass.DroneOperator: return "hero.class.drone";
                     default: return "hero.class.infantry";
                 }
             }

@@ -12,6 +12,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 3) MigrateV2ToV3(data);
             if (fromVersion < 4) MigrateV3ToV4(data);
             if (fromVersion < 5) MigrateV4ToV5(data);
+            if (fromVersion < 6) data.lastFreeRecruitmentDay = 0;
         }
 
         /// <summary>
@@ -84,6 +85,7 @@ namespace Deadzone.SaveSystem
 
             if (data.lastLoginUtc < 0) data.lastLoginUtc = 0;
             if (data.lastSeenUtc < 0) data.lastSeenUtc = 0;
+            if (data.lastFreeRecruitmentDay < 0) data.lastFreeRecruitmentDay = 0;
         }
 
         /// <summary>Heroes keep unknown ids (a hero may come back in a later version) but impossible numbers are clamped.</summary>
@@ -98,6 +100,11 @@ namespace Deadzone.SaveSystem
                 hero.level = Math.Max(1, Math.Min(Heroes.HeroRules.MaxLevel, hero.level));
                 hero.stars = Math.Max(1, Math.Min(Heroes.HeroRules.MaxStars, hero.stars));
                 hero.experience = Math.Max(0, Math.Min(Heroes.HeroRules.XpToNext(hero.level), hero.experience));
+                hero.skills ??= new System.Collections.Generic.List<Heroes.HeroSkillProgress>();
+                var abilities = new System.Collections.Generic.HashSet<string>();
+                hero.skills.RemoveAll(skill => skill == null || string.IsNullOrEmpty(skill.abilityId) || !abilities.Add(skill.abilityId));
+                foreach (Heroes.HeroSkillProgress skill in hero.skills)
+                    skill.level = Math.Max(1, Math.Min(Heroes.HeroProgressionConfig.MaxSkillLevel, skill.level));
             }
         }
 

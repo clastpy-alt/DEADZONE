@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Deadzone.Data;
 using Deadzone.Inventory;
+using Deadzone.Heroes;
 using UnityEditor;
 using UnityEngine;
 
@@ -55,8 +56,18 @@ namespace Deadzone.EditorTools
             seeds.Add(new Seed { Id = "research_speedup_5m", NameKey = "item.name.research", Category = ItemCategory.ResearchSpeedup, Rarity = Rarity.Uncommon, Value = 300, Starter = 3, Placeholder = true });
             seeds.Add(new Seed { Id = "training_speedup_5m", NameKey = "item.name.training", Category = ItemCategory.TrainingSpeedup, Rarity = Rarity.Uncommon, Value = 300, Starter = 3, Placeholder = true });
             seeds.Add(new Seed { Id = "equip_rifle", NameKey = "item.name.equip_rifle", Category = ItemCategory.Equipment, Rarity = Rarity.Rare, Starter = 1, Placeholder = true });
-            seeds.Add(new Seed { Id = "shard_marcus", NameKey = "item.name.shard_marcus", Category = ItemCategory.HeroShard, Rarity = Rarity.Epic, Starter = 5, Placeholder = true });
             seeds.Add(new Seed { Id = "special_crate", NameKey = "item.name.special_crate", Category = ItemCategory.Special, Rarity = Rarity.Legendary, Starter = 1, Placeholder = true });
+            seeds.Add(new Seed { Id = HeroProgressionService.TicketId, NameKey = "recruit.ticket", Category = ItemCategory.RecruitmentTicket, Rarity = Rarity.Rare });
+            var heroes = AssetDatabase.LoadAssetAtPath<HeroDatabase>(HeroDataGenerator.DatabaseAsset);
+            if (heroes != null)
+            {
+                foreach (HeroDefinition hero in heroes.definitions)
+                {
+                    if (hero == null) continue;
+                    seeds.Add(new Seed { Id = HeroProgressionService.ShardId(hero.heroId), NameKey = "recruit.shard." + hero.heroId,
+                        Category = ItemCategory.HeroShard, Rarity = hero.rarity, Starter = hero.heroId == "marcus" ? 5 : 0 });
+                }
+            }
             return seeds;
         }
 
@@ -79,6 +90,20 @@ namespace Deadzone.EditorTools
             {
                 string path = $"{ItemFolder}/Item_{seed.Id}{(seed.Placeholder ? "_PH" : string.Empty)}.asset";
                 var item = AssetDatabase.LoadAssetAtPath<ItemDefinition>(path);
+                if (item == null && seed.Id == "shard_marcus")
+                {
+                    string oldPath = $"{ItemFolder}/Item_shard_marcus_PH.asset";
+                    item = AssetDatabase.LoadAssetAtPath<ItemDefinition>(oldPath);
+                    if (item != null)
+                    {
+                        string moveError = AssetDatabase.MoveAsset(oldPath, path);
+                        if (!string.IsNullOrEmpty(moveError)) throw new System.InvalidOperationException(moveError);
+                        item.placeholder = false;
+                        item.rarity = seed.Rarity;
+                        item.nameKey = seed.NameKey;
+                        EditorUtility.SetDirty(item);
+                    }
+                }
                 if (item == null)
                 {
                     item = ScriptableObject.CreateInstance<ItemDefinition>();

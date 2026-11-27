@@ -35,6 +35,7 @@ namespace Deadzone.UI
             public TMP_Text slotsHeader;
             public EquipmentSlotView[] slotViews;
             public EquipmentWidgets equip = new EquipmentWidgets();
+            public ProgressionWidgets progression = new ProgressionWidgets();
         }
 
         private const string Green = "#6BE08F";
@@ -75,6 +76,7 @@ namespace Deadzone.UI
             if (w.trainButton != null) w.trainButton.onClick.AddListener(OnUseBook);
             if (w.levelUpButton != null) w.levelUpButton.onClick.AddListener(OnLevelUp);
             EquipOnEnable();
+            ProgressionOnEnable();
         }
 
         private void OnDisable()
@@ -90,14 +92,20 @@ namespace Deadzone.UI
             if (w.trainButton != null) w.trainButton.onClick.RemoveListener(OnUseBook);
             if (w.levelUpButton != null) w.levelUpButton.onClick.RemoveListener(OnLevelUp);
             EquipOnDisable();
+            ProgressionOnDisable();
         }
 
         private void OnHeroChanged(string heroId) => RefreshAll();
-        private void OnResourceChanged(ResourceType type, long amount) { RefreshAll(); }
+        private void OnResourceChanged(ResourceType type, long amount)
+        {
+            if (!ProgressionViewActive || (progressionPage == ProgressionPage.Skills && type == ResourceType.Gold))
+                RefreshAll();
+        }
 
         private void RefreshAll()
         {
-            if (EquipViewActive) RefreshEquip();
+            if (ProgressionViewActive) RefreshProgression();
+            else if (EquipViewActive) RefreshEquip();
             else if (w.detailView != null && w.detailView.activeSelf) RefreshDetail();
             else if (w.listView != null && w.listView.activeSelf) BuildList();
         }
@@ -107,6 +115,7 @@ namespace Deadzone.UI
         private void ShowList()
         {
             selectedId = null;
+            HideProgression();
             HideEquipView();
             w.detailView.SetActive(false);
             w.listView.SetActive(true);
@@ -115,7 +124,11 @@ namespace Deadzone.UI
 
         private void BuildList()
         {
-            foreach (GameObject row in rows) Destroy(row);
+            foreach (GameObject row in rows)
+            {
+                row.SetActive(false);
+                Destroy(row);
+            }
             rows.Clear();
             if (!Game.IsInitialized) return;
 
@@ -127,17 +140,32 @@ namespace Deadzone.UI
                 return byRank != 0 ? byRank : string.CompareOrdinal(a.heroId, b.heroId);
             });
 
-            w.emptyText.gameObject.SetActive(owned.Count == 0);
+            w.emptyText.gameObject.SetActive(owned.Count == 0 && (!HasProgressionView || Game.HeroDb.definitions.Count == 0));
             foreach (HeroInstanceData hero in owned)
             {
                 HeroDefinition definition = Game.Heroes.GetDefinition(hero.heroId);
-                HeroRowView row = Instantiate(w.rowTemplate, w.rowContainer);
-                row.gameObject.SetActive(true);
-                row.Set(definition, hero, Game.Heroes.GetPower(hero.heroId));
-                string id = hero.heroId;
-                row.Button.onClick.AddListener(() => ShowDetail(id));
-                rows.Add(row.gameObject);
+                AddHeroRow(definition, hero);
             }
+            if (HasProgressionView)
+                foreach (HeroDefinition definition in Game.HeroDb.definitions)
+                    if (definition != null && Game.Heroes.Get(definition.heroId) == null) AddHeroRow(definition, null);
+        }
+
+        private void AddHeroRow(HeroDefinition definition, HeroInstanceData hero)
+        {
+            HeroRowView row = Instantiate(w.rowTemplate, w.rowContainer);
+            row.Set(definition, hero, hero != null ? Game.Heroes.GetPower(hero.heroId) : 0);
+            row.Button.onClick.AddListener(() =>
+            {
+                if (Game.Heroes.Get(definition.heroId) != null) ShowDetail(definition.heroId);
+                else
+                {
+                    selectedId = definition.heroId;
+                    ShowProgression(ProgressionPage.Locked);
+                }
+            });
+            rows.Add(row.gameObject);
+            row.gameObject.SetActive(true);
         }
 
         // ------------------------------------------------------------------ detail
@@ -145,6 +173,7 @@ namespace Deadzone.UI
         private void ShowDetail(string heroId)
         {
             selectedId = heroId;
+            HideProgression();
             HideEquipView();
             w.listView.SetActive(false);
             w.detailView.SetActive(true);
@@ -206,7 +235,7 @@ namespace Deadzone.UI
             HeroStats now = Game.Heroes.GetStats(hero.heroId);
             HeroStats bonus = Game.Equipment != null ? Game.Equipment.GetBonusStats(hero.heroId) : default;
             // Next level's gain is shown on top of the worn equipment (equipment bonuses do not change with the hero level).
-            HeroStats next = max ? now : HeroRules.Add(definition.GetStats(hero.level + 1, hero.stars), bonus);
+            HeroStats next = max ? now : HeroRules.Add(Game.Heroes.GetStatsAt(definition, hero.level + 1, hero.stars), bonus);
             var sb = new StringBuilder();
             AppendStat(sb, "heroes.stat.attack", now.attack, next.attack);
             AppendStat(sb, "heroes.stat.defense", now.defense, next.defense);
@@ -232,7 +261,8 @@ namespace Deadzone.UI
                 string kind = Loc.T(ability.kind == HeroAbilityKind.Active ? "heroes.ability.active" : "heroes.ability.passive");
                 sb.Append(unlocked ? "<b>" : "<color=#9AA7B5><b>").Append(Loc.T(ability.nameKey)).Append("</b> [").Append(kind).Append(']');
                 if (ability.kind == HeroAbilityKind.Active) sb.Append("  ").Append(string.Format(Loc.T("heroes.ability.cooldown"), ability.cooldownSeconds.ToString("0")));
-                sb.Append('\n').Append(string.Format(Loc.T(ability.descKey), ability.value.ToString("0")));
+                float value = Game.HeroProgression.Config.SkillValue(ability, hero.SkillLevel(ability.abilityId));
+                sb.Append('\n').Append(string.Format(Loc.T(ability.descKey), value.ToString("0.#")));
                 if (!unlocked) sb.Append("  (").Append(string.Format(Loc.T("heroes.ability.locked"), ability.requiredStars)).Append(")</color>");
                 sb.Append('\n');
             }

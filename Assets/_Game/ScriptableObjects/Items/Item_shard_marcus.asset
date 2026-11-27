@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff08b17b90352914f8995767bd79265f, type: 3}
-  m_Name: Item_shard_marcus_PH
+  m_Name: Item_shard_marcus
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Inventory.ItemDefinition
   itemId: shard_marcus
-  nameKey: item.name.shard_marcus
+  nameKey: recruit.shard.marcus
   category: 6
-  rarity: 3
+  rarity: 2
   icon: {fileID: 0}
   maxStack: 999999
   effect: 0
   effectResource: 0
   effectValue: 0
   starterAmount: 5
-  placeholder: 1
+  placeholder: 0

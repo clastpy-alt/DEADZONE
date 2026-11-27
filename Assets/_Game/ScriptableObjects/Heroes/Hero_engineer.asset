@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe8c0fe8a30dd141b810507d8660665, type: 3}
+  m_Name: Hero_engineer
+  m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Heroes.HeroDefinition
+  heroId: engineer
+  nameKey: hero.engineer
+  descKey: hero.engineer.desc
+  heroClass: 4
+  rarity: 4
+  portrait: {fileID: 21300000, guid: 5da1bbedc0d80784a89f81fc3dd45253, type: 3}
+  avatar: {fileID: 21300000, guid: 09b1951caaf188943a1d63518e6241c4, type: 3}
+  modelPrefab: {fileID: 2915188943329973244, guid: 6d487fc426c73e94bb1efb6caf764eee, type: 3}
+  portraitColor: {r: 0.43529412, g: 0.3647059, b: 0.24705882, a: 1}
+  startsOwned: 0
+  baseAttack: 50
+  baseDefense: 50
+  baseHealth: 800
+  baseLeadership: 30
+  levelGrowth: 0.05
+  starBonus: 0.2
+  abilities:
+  - abilityId: engineer_reinforce
+    nameKey: ability.engineer_reinforce
+    descKey: ability.engineer_reinforce.desc
+    kind: 0
+    effect: 2
+    value: 18
+    durationSeconds: 25
+    cooldownSeconds: 75
+    requiredStars: 1
+  - abilityId: engineer_support
+    nameKey: ability.engineer_support
+    descKey: ability.engineer_support.desc
+    kind: 1
+    effect: 4
+    value: 10
+    durationSeconds: 0
+    cooldownSeconds: 0
+    requiredStars: 2

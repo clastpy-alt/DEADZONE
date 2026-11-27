@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a397120559e312d49948a8c5b18a56e7, type: 3}
+  m_Name: HeroProgressionConfig
+  m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Heroes.HeroProgressionConfig
+  ranks:
+  - rarity: 2
+    weight: 60
+    duplicateShards: 10
+    unlockShards: 20
+  - rarity: 3
+    weight: 30
+    duplicateShards: 15
+    unlockShards: 40
+  - rarity: 4
+    weight: 9
+    duplicateShards: 25
+    unlockShards: 60
+  - rarity: 5
+    weight: 1
+    duplicateShards: 40
+    unlockShards: 100
+  dailyTicketReward: 1
+  dailyLockedHeroShards: 5
+  starCosts: 14000000280000004100000064000000i
+  starBonus: 0.2
+  skillGoldPerLevel: 25
+  skillHeroLevelsPerUpgrade: 2
+  skillBonusPerLevel: 0.1

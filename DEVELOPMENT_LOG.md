@@ -216,3 +216,10 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 - Gerçek cihaz FPS/RAM/ısınma ÖLÇÜLMEDİ; hedefler (30/45/60) yalnız hedef. Statik rapor: 191.676 üçgen (LOD0, tüm katmanlar; Yüksek bütçesi ≤400 bin), 593 aktif MeshRenderer, 51 materyal; Low profili için üçgen bütçesi (≤150 bin) kamera kırpması olmadan aşılmış görünür — cihaz ölçümü şart.
 - "Önce/sonra" karşılaştırması: Faz 02 görüntüsü kayıtlı olmadığından üretilmedi.
 - Bina bilgi panelinde karşılaştırma ile maliyet arasında boş bir şerit var (kozmetik).
+
+## PHASE 03.4 — Kahraman alımı ve yıldız sistemi (v0.3.4)
+
+- Konfigürasyon tabanlı ücretsiz bilet, günlük ödül, altı kahraman ve parçayla açma mevcut envantere bağlandı.
+- Yıldız geliştirme savaş gücüne yansır. Aktif ve pasif yetenek gelişimi kayıt altına alınır.
+- Save V6 eski ilerlemeyi korur. 219 EditMode ve 34 PlayMode testi geçti.
+- Windows oyuncu derlemesi başarılı. BuildReport 127.592.728 bayt, 0 hata. Android kurulu boyutu ölçülmedi.

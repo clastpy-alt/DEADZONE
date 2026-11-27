@@ -14,9 +14,18 @@ namespace Deadzone.Core
             { "hero.raven.desc", new[] { "Uzak mesafeden tek atışla hedefi etkisiz hale getiren keskin nişancı.", "A sharpshooter who removes a target with a single shot from far away." } },
             { "hero.viktor", new[] { "Viktor", "Viktor" } },
             { "hero.viktor.desc", new[] { "Ağır silahlar ve top atışlarında uzmanlaşmış, zırhlı bir asker.", "An armoured soldier specialised in heavy weapons and barrages." } },
+            { "hero.nyx", new[] { "Nyx", "Nyx" } },
+            { "hero.nyx.desc", new[] { "Cephede birliklere tıbbi destek sağlayan saha sıhhiyecisi.", "A field medic who provides medical support on the front line." } },
+            { "hero.engineer", new[] { "Engineer", "Engineer" } },
+            { "hero.engineer.desc", new[] { "Birlik ekipmanlarının bakım ve onarımından sorumlu saha mühendisi.", "A field engineer responsible for maintaining and repairing squad equipment." } },
+            { "hero.mira", new[] { "Mira", "Mira" } },
+            { "hero.mira.desc", new[] { "Havadan keşif yapan ve birliğe bilgi aktaran dron operatörü.", "A drone operator who scouts from the air and relays information to the squad." } },
             { "hero.class.infantry", new[] { "Piyade Komutanı", "Infantry Commander" } },
             { "hero.class.sniper", new[] { "Keskin Nişancı", "Sniper" } },
             { "hero.class.heavy", new[] { "Ağır Silah Uzmanı", "Heavy Weapons Expert" } },
+            { "hero.class.medic", new[] { "Savaş Doktoru", "Combat Medic" } },
+            { "hero.class.engineer", new[] { "Askerî Mühendis", "Military Engineer" } },
+            { "hero.class.drone", new[] { "Drone Uzmanı", "Drone Specialist" } },
 
             // ---- abilities ({0} = percentage)
             { "ability.rally_cry", new[] { "Savaş Narası", "Rally Cry" } },

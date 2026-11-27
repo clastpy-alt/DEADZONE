@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe8c0fe8a30dd141b810507d8660665, type: 3}
+  m_Name: Hero_nyx
+  m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Heroes.HeroDefinition
+  heroId: nyx
+  nameKey: hero.nyx
+  descKey: hero.nyx.desc
+  heroClass: 3
+  rarity: 3
+  portrait: {fileID: 21300000, guid: 04b26e8eed890f745bdca8dc9ac60021, type: 3}
+  avatar: {fileID: 21300000, guid: 39f9afdc41c244b4c93a0cc61b66326c, type: 3}
+  modelPrefab: {fileID: 366831358305873552, guid: 3b61299f176dffa41a8a14fb50f69b81, type: 3}
+  portraitColor: {r: 0.32156864, g: 0.4, b: 0.3137255, a: 1}
+  startsOwned: 0
+  baseAttack: 50
+  baseDefense: 50
+  baseHealth: 800
+  baseLeadership: 30
+  levelGrowth: 0.05
+  starBonus: 0.2
+  abilities:
+  - abilityId: nyx_triage
+    nameKey: ability.nyx_triage
+    descKey: ability.nyx_triage.desc
+    kind: 0
+    effect: 3
+    value: 15
+    durationSeconds: 20
+    cooldownSeconds: 70
+    requiredStars: 1
+  - abilityId: nyx_resolve
+    nameKey: ability.nyx_resolve
+    descKey: ability.nyx_resolve.desc
+    kind: 1
+    effect: 2
+    value: 8
+    durationSeconds: 0
+    cooldownSeconds: 0
+    requiredStars: 2

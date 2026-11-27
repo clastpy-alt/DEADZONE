@@ -1,8 +1,8 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 03.3 (Kahraman Ekipman Sistemi, v0.3.3) TAMAM (yerel commit, push yok) · PHASE 03.4'e kullanıcı komutu olmadan geçilmez
-Son güncelleme: 2026-11-26
+Aktif faz: PHASE 03.4 (Kahraman Alımı ve Yıldız Sistemi, v0.3.4)
+Son güncelleme: 2026-11-27
 
-Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 0 hata. **EditMode: 208/208, PlayMode: 29/29 geçti (+1 Explicit çalıştırılmadı)** (ölçüldü, Test Runner, 2026-11-26; hiçbir test silinmedi/devre dışı bırakılmadı). Console: 0 hata/0 uyarı.
+Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
 
 ## PHASE 02 görevleri
 - COMPLETED      02.00 Cila: bilgi sayfası yerleşimi, toast konumu, kamera yakınlığı, TMP taşma
@@ -62,6 +62,18 @@ Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. Derleme: 
 - COMPLETED      03.34 XP kitabı düzeltmesi: israfsız seçim ve MaxUsable; azami seviyede kitap harcanmaz (testli)
 - COMPLETED      03.35 Testler: EquipmentTests (21), InventoryTests (XP kitabı, +2), SaveV2 sürüm güncellemesi (gevşetme yok), Phase033PlayModeTests (4)
 - TEST_REQUIRED  EN dilde ekipman ekranı elle görülmedi; ikonlar geçici; ekipman kaynağı (ganimet/mağaza) ve savaş etkisi sonraki fazlarda
+
+
+## PHASE 03.4 görevleri
+
+- COMPLETED  03.4.1 Tekli, 10’lu ve günlük ücretsiz alım, ağırlıklı nadirlik havuzu, alım bileti ve tekrar ödülü.
+- COMPLETED  03.4.2 Altı kahraman, mevcut kimlikler, portre/prefab bağlantıları ve parçayla açma.
+- COMPLETED  03.4.3 Merkezi parça maliyetleri ve yıldız bonusu, 1–5 yıldız, istatistik ve güç önizlemesi.
+- COMPLETED  03.4.4 Aktif/pasif yetenekler için 1–10 seviye, altın maliyeti, yıldız ve kahraman seviyesi gereksinimleri.
+- COMPLETED  03.4.5 Mevcut kahraman panelinde TR/EN alım, sonuç, kilitli kadro, parça ilerlemesi, yıldız ve yetenek ekranları.
+- COMPLETED  03.4.6 Save V6, V5 göçü, çift işlem ve kaynak kaybı testleri. 219 EditMode, 34 PlayMode başarılı.
+- COMPLETED  Windows derlemesi 127,6 MB ve 0 hata.
+- TEST_REQUIRED  Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
 ## Unity'de elle doğrulananlar (Play, Portrait 1080x1920 Game görünümü)
 Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, güç artar), HQ gereksinimi uyarısı, Bilgi penceresi, İnşaat penceresi, İptal (onay+iade), Hızlandır (onay, 1 Elmas, seviye arttı), Topla (cüzdan arttı), kayıt kalıcılığı.

@@ -5,7 +5,10 @@ namespace Deadzone.Heroes
     {
         InfantryCommander = 0,
         Sniper = 1,
-        HeavyWeapons = 2
+        HeavyWeapons = 2,
+        Medic = 3,
+        Engineer = 4,
+        DroneOperator = 5
     }
 
     public enum HeroAbilityKind { Active = 0, Passive = 1 }
