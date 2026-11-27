@@ -12,7 +12,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
-Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04 ve 05 tamam (v0.5.0). Sıradaki: PHASE 06 (görevler, etkinlikler, takvim, komutan profili).
+Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04, 05 ve 06 tamam (v0.6.0). Sıradaki: PHASE 07 (VIP, mağaza; gerçek ödeme YOK, yalnız sahte IAP). Oynatmak için masaüstündeki `DEADZONE - PLAY`.
 
 Sonraki faz için kullanıcı talimatını bekle. PHASE 04.1 onay olmadan başlatılmaz.
 

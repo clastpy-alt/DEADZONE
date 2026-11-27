@@ -244,3 +244,7 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## PHASE 05 — Dünya, radar, araştırma (v0.5.0)
 - `Scripts/World`: WorldMap, MarchService, RadarService, ResearchService; MilitaryPanel 4 yeni sekme. Save V9. EditMode 290/290, PlayMode 37/37. Görsel/cihaz doğrulaması yok.
+
+## PHASE 06 — Görevler, etkinlikler, takvim, profil (v0.6.0)
+- `Scripts/Progress`: GameStats, ProgressTracker, QuestService, DailyRewardService, EventService (Events.json), ProfileService; MilitaryPanel 5 yeni sekme; Save V10.
+- Windows playtest build aracı (WindowsBuildTools, build_windows.ps1, VersionOverlay). EditMode 325/325, PlayMode 38/38.

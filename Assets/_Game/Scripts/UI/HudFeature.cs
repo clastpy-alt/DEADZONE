@@ -19,7 +19,8 @@ namespace Deadzone.UI
         {
             return feature == HudFeature.Base || feature == HudFeature.ConstructionQueue || feature == HudFeature.Heroes || feature == HudFeature.Inventory
                 || feature == HudFeature.Troops || feature == HudFeature.TroopTraining
-                || feature == HudFeature.World || feature == HudFeature.ResearchQueue;
+                || feature == HudFeature.World || feature == HudFeature.ResearchQueue
+                || feature == HudFeature.Missions || feature == HudFeature.Events || feature == HudFeature.EventCalendar || feature == HudFeature.DailyRewards;
         }
 
         public static string NameKey(HudFeature feature)
@@ -78,6 +79,18 @@ namespace Deadzone.UI
                     break;
                 case HudFeature.ResearchQueue:
                     MilitaryPanel.Open(MilitaryPanel.Tab.Research);
+                    break;
+                case HudFeature.Missions:
+                    MilitaryPanel.Open(MilitaryPanel.Tab.Quests);
+                    break;
+                case HudFeature.Events:
+                    MilitaryPanel.Open(MilitaryPanel.Tab.Events);
+                    break;
+                case HudFeature.EventCalendar:
+                    MilitaryPanel.Open(MilitaryPanel.Tab.Calendar);
+                    break;
+                case HudFeature.DailyRewards:
+                    MilitaryPanel.Open(MilitaryPanel.Tab.Daily);
                     break;
                 case HudFeature.TroopTraining:
                     MilitaryPanel.Open(MilitaryPanel.Tab.Troops);

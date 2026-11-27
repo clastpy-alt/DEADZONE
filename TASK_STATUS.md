@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 05 tamam; sıradaki PHASE 06
+Aktif faz: PHASE 06 tamam (v0.6.0); sıradaki PHASE 07
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -108,5 +108,12 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - COMPLETED  05.3 Araştırma (6 kategori, 12 teknoloji, ön koşul, laboratuvar seviyesi, savaş/sefer etkileri, güç)
 - COMPLETED  05.4 Arayüz: MilitaryPanel Dünya/Seferler/Radar/Araştırma sekmeleri; Save V9. EditMode 290/290, PlayMode 37/37 (+1 isteğe bağlı)
 - TEST_REQUIRED  Gerçek cihaz performansı ve görsel doğrulama yapılmadı
+
+## PHASE 06 görevleri
+- COMPLETED  06.1 Gerçek oyun sayaçları (GameStats/ProgressTracker), 25 görev (ana hikâye, bölüm, günlük, haftalık, yan, başarım, eğitim), tek seferlik ödül, dönem sıfırlama
+- COMPLETED  06.2 Günlük ödüller: 7 günlük giriş, günlük sandık, haftalık, yeni oyuncu, geri dönüş
+- COMPLETED  06.3 Veri tabanlı etkinlikler (Resources/Events.json, 11 etkinlik), takvim, durumlar, geri sayım, kilometre taşı ödülleri; sıralama ödülleri sunucu gerektirir (yapılmadı)
+- COMPLETED  06.4 Komutan profili (güç kategorileri, istatistikler, unvan, çerçeve); Save V10; arayüz sekmeleri. EditMode 325/325, PlayMode 38/38 (+1 isteğe bağlı)
+- COMPLETED  Windows playtest: Builds/Windows/Playtest/DEADZONE.exe, WindowsBuildTools, build_windows.ps1, masaüstü kısayolu, sürüm etiketi
 
 Obsidian: [[OBSIDIAN_TEST]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]

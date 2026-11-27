@@ -137,5 +137,30 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(0, Game.Marches.Marches.Count);
             Assert.AreEqual(20, Game.Troops.GetCount("recruit_t1"));
         }
+
+        [UnityTest]
+        public IEnumerator QuestsDailyEventsAndProfile_WorkInTheRealSceneAndSurviveASaveLoad()
+        {
+            yield return LoadBase();
+            foreach (HudFeature f in new[] { HudFeature.Missions, HudFeature.Events, HudFeature.EventCalendar, HudFeature.DailyRewards })
+                Assert.IsTrue(FeatureRouter.IsAvailable(f), f.ToString());
+
+            Assert.AreEqual(Deadzone.Progress.DailyClaimResult.Success, Game.Daily.ClaimLogin());
+            Assert.AreEqual(Deadzone.Progress.DailyClaimResult.AlreadyClaimed, Game.Daily.ClaimLogin());
+            Assert.GreaterOrEqual(Game.Progress.Get(Deadzone.Progress.StatKeys.LoginDays), 1);
+            Assert.IsNotEmpty(Game.Events.Definitions, "Resources/Events.json is part of the build");
+
+            foreach (MilitaryPanel.Tab tab in new[] { MilitaryPanel.Tab.Quests, MilitaryPanel.Tab.Daily, MilitaryPanel.Tab.Events, MilitaryPanel.Tab.Calendar, MilitaryPanel.Tab.Profile })
+            {
+                MilitaryPanel.Open(tab);
+                yield return null;
+                Assert.Greater(UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>().GetComponentsInChildren<TMP_Text>().Length, 8, tab.ToString());
+            }
+
+            Game.Save(true);
+            Game.ResetForTests(saveDirectory, clock);
+            Game.EnsureInitialized();
+            Assert.AreEqual(Deadzone.Progress.DailyClaimResult.AlreadyClaimed, Game.Daily.ClaimLogin(), "the daily claim survives a reload");
+        }
     }
 }

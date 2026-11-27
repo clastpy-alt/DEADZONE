@@ -1,0 +1,203 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Deadzone.Core;
+using Deadzone.Progress;
+using Deadzone.SaveSystem;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Deadzone.UI
+{
+    /// <summary>PHASE 06 tabs: quests, daily rewards, events, calendar and the commander profile. Display and button forwarding only.</summary>
+    public sealed partial class MilitaryPanel
+    {
+        private QuestCategory questCategory = QuestCategory.Tutorial;
+        private int eventFilter;
+        private int calendarDays = 7;
+
+        private static string RewardText(IEnumerable<ResourceAmount> rewards)
+        {
+            var sb = new StringBuilder();
+            foreach (ResourceAmount r in rewards) sb.Append(NumberFormatter.Compact(r.amount)).Append(' ').Append(r.type).Append("  ");
+            return sb.ToString().TrimEnd();
+        }
+
+        private static string Rem(long seconds) => NumberFormatter.Duration(TimeSpan.FromSeconds(Math.Max(0, seconds)));
+
+        private static string DateText(long utc) => DateTimeOffset.FromUnixTimeSeconds(utc).ToString("dd.MM HH:mm") + " UTC";
+
+        private void Choice(RectTransform row, string label, Action action, Color color)
+        {
+            Button b = NewButton(row, label, action, 0, color);
+            b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            b.GetComponentInChildren<TMP_Text>().fontSize = 22;
+        }
+
+        // ------------------------------------------------------------------ quests
+
+        private void DrawQuests()
+        {
+            QuestService quests = Game.Quests;
+            quests.Refresh();
+            var categories = (QuestCategory[])Enum.GetValues(typeof(QuestCategory));
+            RectTransform rowA = NewRow(content, 70);
+            RectTransform rowB = NewRow(content, 70);
+            for (int i = 0; i < categories.Length; i++)
+            {
+                QuestCategory c = categories[i];
+                Choice(i < 4 ? rowA : rowB, Loc.T(CategoryKey(c)), () => { questCategory = c; Refresh(); }, questCategory == c ? UIColors.Gold : UIColors.MilitaryGreen);
+            }
+
+            foreach (QuestView view in quests.List(questCategory))
+            {
+                RectTransform card = NewCard(content, 130);
+                string state = view.claimed ? Loc.T("quest.claimed") : view.locked ? Loc.T("quest.locked") : L("quest.progress", NumberFormatter.Compact(view.progress), NumberFormatter.Compact(view.definition.target));
+                NewText(card, $"{Loc.T(view.definition.nameKey)}\n<size=24><color=#8C97A3>{state} · {RewardText(view.definition.rewards)}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                    .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = view.definition.id;
+                if (view.Claimable)
+                    NewButton(card, Loc.T("quest.claim"), () => Act(() => ShowQuestResult(Game.Quests.Claim(id))), 200, UIColors.Success);
+            }
+        }
+
+        private static string CategoryKey(QuestCategory c)
+        {
+            switch (c)
+            {
+                case QuestCategory.MainStory: return "quest.cat.maincat";
+                case QuestCategory.ChapterMission: return "quest.cat.chapter";
+                case QuestCategory.Daily: return "quest.cat.daily";
+                case QuestCategory.Weekly: return "quest.cat.weekly";
+                case QuestCategory.Side: return "quest.cat.side";
+                case QuestCategory.Achievement: return "quest.cat.achievement";
+                default: return "quest.cat.tutorial";
+            }
+        }
+
+        private static void ShowQuestResult(QuestClaimResult result)
+        {
+            if (result == QuestClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom"));
+        }
+
+        // ------------------------------------------------------------------ daily rewards
+
+        private void DrawDaily()
+        {
+            DailyRewardService daily = Game.Daily;
+            DailyCard(L("daily.login", daily.NextLoginDay), RewardText(DailyRewardService.LoginRewards(daily.NextLoginDay)), daily.CanClaimLogin, () => daily.ClaimLogin());
+            DailyCard(Loc.T("daily.chest"), RewardText(DailyRewardService.ChestRewards()), daily.CanClaimChest, () => daily.ClaimChest());
+            DailyCard(L("daily.weekly", daily.WeeklyLogins, DailyRewardService.WeeklyLoginsRequired), RewardText(DailyRewardService.WeeklyRewards()), daily.CanClaimWeekly, () => daily.ClaimWeekly());
+            if (daily.CanClaimNewPlayer) DailyCard(Loc.T("daily.newplayer"), RewardText(DailyRewardService.NewPlayerRewards()), true, () => daily.ClaimNewPlayer());
+            if (daily.CanClaimReturn) DailyCard(Loc.T("daily.return"), RewardText(DailyRewardService.ReturnRewards()), true, () => daily.ClaimReturn());
+        }
+
+        private void DailyCard(string title, string rewards, bool canClaim, Func<DailyClaimResult> claim)
+        {
+            RectTransform card = NewCard(content, 130);
+            NewText(card, $"{title}\n<size=24><color=#8C97A3>{rewards}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            if (canClaim) NewButton(card, Loc.T("daily.claim"), () => Act(() => { if (claim() == DailyClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 180, UIColors.Success);
+            else NewText(card, Loc.T("daily.done"), 24, UIColors.TextSecondary, TextAlignmentOptions.Center);
+        }
+
+        // ------------------------------------------------------------------ events and calendar
+
+        private void DrawEvents()
+        {
+            EventService events = Game.Events;
+            RectTransform filters = NewRow(content, 70);
+            string[] keys = { "events.active", "events.upcoming", "events.completed" };
+            for (int i = 0; i < keys.Length; i++)
+            {
+                int captured = i;
+                Choice(filters, Loc.T(keys[i]), () => { eventFilter = captured; Refresh(); }, eventFilter == i ? UIColors.Gold : UIColors.MilitaryGreen);
+            }
+
+            List<EventInstance> list = eventFilter == 0 ? events.GetByStatus(EventStatus.Active, EventStatus.RewardAvailable)
+                : eventFilter == 1 ? events.GetByStatus(EventStatus.Upcoming) : events.GetByStatus(EventStatus.Completed, EventStatus.Expired);
+            if (list.Count == 0) NewText(content, Loc.T("mil.none"), 26, UIColors.TextSecondary);
+
+            foreach (EventInstance e in list)
+            {
+                EventDefinition d = e.definition;
+                var sb = new StringBuilder();
+                sb.Append("<color=#D4AF63>").Append(d.Name(Loc.Current)).Append("</color>  ").Append(Loc.T("events.status." + (int)e.status)).Append('\n');
+                sb.Append("<size=24><color=#8C97A3>").Append(d.Description(Loc.Current)).Append('\n')
+                  .Append(DateText(e.start)).Append(" → ").Append(DateText(e.end));
+                if (e.status != EventStatus.Completed && e.status != EventStatus.Expired) sb.Append("  ·  ").Append(L("events.countdown", Rem(events.SecondsUntil(e))));
+                sb.Append('\n').Append(L("events.points", NumberFormatter.Compact(e.points))).Append("</color></size>");
+                NewText(NewCard(content, 200), sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+
+                for (int i = 0; i < d.milestones.Count; i++)
+                {
+                    EventMilestoneDef m = d.milestones[i];
+                    bool reached = e.points >= m.points;
+                    bool claimed = events.IsMilestoneClaimed(e, i);
+                    RectTransform row = NewRow(content, 80);
+                    NewText(row, $"{NumberFormatter.Compact(m.points)}  ·  {RewardText(EventService.RewardsOf(m))}", 24, reached ? UIColors.TextPrimary : UIColors.TextSecondary, TextAlignmentOptions.MidlineLeft)
+                        .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                    string instanceId = e.instanceId;
+                    int index = i;
+                    if (claimed) NewText(row, Loc.T("daily.done"), 22, UIColors.TextSecondary, TextAlignmentOptions.Center);
+                    else if (reached && e.status != EventStatus.Upcoming && e.status != EventStatus.Expired)
+                        NewButton(row, Loc.T("daily.claim"), () => Act(() => { if (Game.Events.Claim(instanceId, index) == EventClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 170, UIColors.Success);
+                }
+                NewText(content, Loc.T("events.rankings"), 20, UIColors.TextSecondary);
+            }
+        }
+
+        private void DrawCalendar()
+        {
+            RectTransform range = NewRow(content, 70);
+            Choice(range, Loc.T("calendar.daily"), () => { calendarDays = 1; Refresh(); }, calendarDays == 1 ? UIColors.Gold : UIColors.MilitaryGreen);
+            Choice(range, Loc.T("calendar.weekly"), () => { calendarDays = 7; Refresh(); }, calendarDays == 7 ? UIColors.Gold : UIColors.MilitaryGreen);
+            Choice(range, Loc.T("calendar.monthly"), () => { calendarDays = 30; Refresh(); }, calendarDays == 30 ? UIColors.Gold : UIColors.MilitaryGreen);
+
+            long now = Game.Clock.UtcNowSeconds;
+            List<EventInstance> list = Game.Events.GetCalendar(now, now + calendarDays * 86400L);
+            if (list.Count == 0) NewText(content, Loc.T("mil.none"), 26, UIColors.TextSecondary);
+            foreach (EventInstance e in list)
+            {
+                NewText(NewCard(content, 100), $"{e.definition.Name(Loc.Current)}  ·  {Loc.T("events.status." + (int)e.status)}\n<size=24><color=#8C97A3>{DateText(e.start)} → {DateText(e.end)}</color></size>",
+                    26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            }
+        }
+
+        // ------------------------------------------------------------------ profile
+
+        private void DrawProfile()
+        {
+            ProfileService profile = Game.Profile;
+            profile.Refresh();
+            NewText(content, $"{profile.Name}\n<size=24><color=#8C97A3>{L("profile.level", profile.Level)} · {L("profile.vip", profile.Vip)} · {NumberFormatter.Compact(Game.Player.combatPower)} {Loc.T("hud.power")}</color></size>", 32, UIColors.Gold);
+
+            ProfilePower p = profile.GetPower();
+            NewText(content, Loc.T("profile.power") + "\n<size=24><color=#8C97A3>"
+                + Loc.T("profile.power.buildings") + ": " + NumberFormatter.Compact(p.buildings) + "\n" + Loc.T("profile.power.heroes") + ": " + NumberFormatter.Compact(p.heroes) + "\n"
+                + Loc.T("profile.power.troops") + ": " + NumberFormatter.Compact(p.troops) + "\n" + Loc.T("profile.power.equipment") + ": " + NumberFormatter.Compact(p.equipment) + "\n"
+                + Loc.T("profile.power.research") + ": " + NumberFormatter.Compact(p.research) + "</color></size>", 28, UIColors.TextPrimary);
+
+            ProfileStats s = profile.GetStats();
+            NewText(content, Loc.T("profile.stats") + "\n<size=24><color=#8C97A3>" + L("profile.stat.battles", s.battlesWon) + "\n" + L("profile.stat.zombies", s.zombiesKilled) + "\n"
+                + L("profile.stat.troops", s.troopsTrained) + "\n" + L("profile.stat.days", s.loginDays) + "</color></size>", 28, UIColors.TextPrimary);
+
+            NewText(content, Loc.T("profile.titles"), 30, UIColors.Gold);
+            RectTransform titles = NewRow(content, 70);
+            Choice(titles, Loc.T("profile.none"), () => Act(() => profile.SetTitle("")), string.IsNullOrEmpty(profile.Title) ? UIColors.Gold : UIColors.MilitaryGreen);
+            foreach (string title in profile.UnlockedTitles)
+            {
+                string t = title;
+                Choice(titles, Loc.T("title." + title), () => Act(() => profile.SetTitle(t)), profile.Title == title ? UIColors.Gold : UIColors.MilitaryGreen);
+            }
+
+            NewText(content, Loc.T("profile.frames"), 30, UIColors.Gold);
+            RectTransform frames = NewRow(content, 70);
+            foreach (string frame in profile.UnlockedFrames)
+            {
+                string f = frame;
+                Choice(frames, Loc.T("frame." + frame), () => Act(() => profile.SetFrame(f)), profile.Frame == frame ? UIColors.Gold : UIColors.MilitaryGreen);
+            }
+        }
+    }
+}
