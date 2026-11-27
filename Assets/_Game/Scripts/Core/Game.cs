@@ -8,6 +8,7 @@ using Deadzone.Economy;
 using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
+using Deadzone.Progress;
 using Deadzone.SaveSystem;
 using Deadzone.Troops;
 using Deadzone.World;
@@ -45,6 +46,11 @@ namespace Deadzone.Core
         public static ResearchService Research { get; private set; }
         public static MarchService Marches { get; private set; }
         public static RadarService Radar { get; private set; }
+        public static ProgressTracker Progress { get; private set; }
+        public static QuestService Quests { get; private set; }
+        public static DailyRewardService Daily { get; private set; }
+        public static EventService Events { get; private set; }
+        public static ProfileService Profile { get; private set; }
         /// <summary>Time source for production and construction. Replace with a server clock for multiplayer.</summary>
         public static IGameClock Clock { get; set; } = new SystemGameClock();
         public static GameState State { get; private set; } = GameState.Booting;
@@ -99,6 +105,13 @@ namespace Deadzone.Core
             Research = null;
             Marches = null;
             Radar = null;
+            Progress?.Dispose();
+            Progress = null;
+            Quests = null;
+            Daily = null;
+            Events = null;
+            Profile = null;
+            GameStats.ClearAll();
             Clock = new SystemGameClock();
             State = GameState.Booting;
             PlayerPower.ClearSources();
@@ -144,6 +157,9 @@ namespace Deadzone.Core
             finally { GameEvents.ConstructionCompleted -= Remember; }
             Buildings.AccrueAll();
             Buildings.RecalculatePower();
+            Daily.RegisterLogin(Player.lastLoginUtc);
+            Quests.Refresh();
+            Profile.Refresh();
             Player.lastLoginUtc = Buildings.Now();
 
             if (result.Outcome != SaveService.LoadOutcome.Loaded)
@@ -179,6 +195,9 @@ namespace Deadzone.Core
             Hospital.CompleteFinished();
             Research.CompleteFinished();
             Marches.Process();
+            Events.Observe();
+            Quests.Refresh();
+            Profile.Refresh();
             Buildings.AccrueAll();
         }
 
@@ -187,6 +206,7 @@ namespace Deadzone.Core
             EnsureInitialized();
             Saves.DeleteAll();
             Bind(PlayerData.CreateNew(Config, Clock.UtcNowSeconds));
+            Daily.RegisterLogin(0);
             Save(false);
 
             Buildings.RecalculatePower();
@@ -250,8 +270,21 @@ namespace Deadzone.Core
             PlayerPower.Register(Research);
             Squad.Research = Research.Multiplier;
             Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5, Research.Multiplier, SaveCombatChange);
+            Progress?.Dispose();
+            Progress = new ProgressTracker(Player, Wallet, () => Save(false));
+            Quests = new QuestService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
+            Daily = new DailyRewardService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
+            Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false));
+            Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
             Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Research.Multiplier, SaveCombatChange);
             Loc.SetLanguage(Player.language);
+        }
+
+        private static long EquipmentPower()
+        {
+            long total = 0;
+            foreach (HeroInstanceData hero in Heroes.Owned) total += Equipment.GetBonusPower(hero.heroId);
+            return total;
         }
 
         private static int TrainingBuildingLevel(BuildingType type)

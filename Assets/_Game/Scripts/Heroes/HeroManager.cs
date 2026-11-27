@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Progress;
 using System.Collections.Generic;
 using Deadzone.Buildings;
 using Deadzone.Core;
@@ -127,6 +128,7 @@ namespace Deadzone.Heroes
 
                 hero.level++;
                 hero.experience = 0;
+                GameStats.Add(StatKeys.HeroLevelUps, 1);
                 Changed(heroId);
                 return HeroActionResult.Success;
             }

@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Progress;
 using System.Collections.Generic;
 using Deadzone.Buildings;
 using Deadzone.Core;
@@ -189,6 +190,7 @@ namespace Deadzone.World
             ResearchLevelData entry = World.research.Find(r => r.techId == job.techId);
             if (entry == null) World.research.Add(new ResearchLevelData { techId = job.techId, level = job.targetLevel });
             else entry.level = Math.Max(entry.level, job.targetLevel);
+            GameStats.Add(StatKeys.ResearchCompleted, 1);
             Changed();
             return true;
         }

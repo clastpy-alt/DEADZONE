@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Progress;
 using System.Collections.Generic;
 using Deadzone.Buildings;
 using Deadzone.Data;
@@ -299,6 +300,10 @@ namespace Deadzone.Combat
                 }
             }
 
+            long killed = 0;
+            foreach (CombatGroup z in zombies) killed += z.Lost;
+            GameStats.Add(StatKeys.ZombiesKilled, killed);
+
             data.battleReports.Insert(0, report);
             if (data.battleReports.Count > MaxReports) data.battleReports.RemoveRange(MaxReports, data.battleReports.Count - MaxReports);
             return report;
@@ -312,6 +317,7 @@ namespace Deadzone.Combat
 
         private void Complete(bool victory)
         {
+            if (victory) GameStats.Add(StatKeys.BattlesWon, 1);
             if (victory) data.combat.battlesWon++; else data.combat.battlesLost++;
             troops.NotifyChanged();
             onChanged?.Invoke();

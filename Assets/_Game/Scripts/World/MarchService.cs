@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Progress;
 using System.Collections.Generic;
 using Deadzone.Buildings;
 using Deadzone.Combat;
@@ -148,6 +149,7 @@ namespace Deadzone.World
                 startUtc = now, arriveUtc = now + travel, workEndUtc = now + travel, returnUtc = now + 2 * travel
             };
             World.marches.Add(march);
+            GameStats.Add(StatKeys.MarchesSent, 1);
             Changed();
             return MarchBlockReason.None;
         }
@@ -259,6 +261,11 @@ namespace Deadzone.World
             }
             m.troops.RemoveAll(s => s.count <= 0);
 
+            long killed = 0;
+            foreach (CombatGroup z in zombies) killed += z.Lost;
+            GameStats.Add(StatKeys.ZombiesKilled, killed);
+            if (result.victory) GameStats.Add(StatKeys.BattlesWon, 1);
+
             m.fought = true;
             m.victory = result.victory;
             m.reportId = report.reportId;
@@ -279,7 +286,7 @@ namespace Deadzone.World
         private void GoHome(MarchData m)
         {
             foreach (TroopStackData s in m.troops) troops.AddTroops(s.troopId, s.count);
-            if (m.gatherAmount > 0) wallet.Add(m.gatherType, m.gatherAmount);
+            if (m.gatherAmount > 0) { long gathered = wallet.Add(m.gatherType, m.gatherAmount); GameStats.Add(StatKeys.ResourcesGathered, gathered); }
             foreach (ResourceAmount loot in m.loot) wallet.Add(loot.type, loot.amount);
             bool success = m.gatherAmount > 0 || (m.fought && m.victory);
             if (success) World.exploredRadius = Math.Min(WorldMap.MaxRadius, World.exploredRadius + 1);

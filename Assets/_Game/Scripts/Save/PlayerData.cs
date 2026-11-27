@@ -7,6 +7,7 @@ using Deadzone.Data;
 using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
+using Deadzone.Progress;
 using Deadzone.Troops;
 using Deadzone.World;
 
@@ -67,6 +68,9 @@ namespace Deadzone.SaveSystem
 
         // ---- Save version 9 (PHASE 05)
         public WorldProgressData world = new WorldProgressData();
+
+        // ---- Save version 10 (PHASE 06)
+        public ProgressSaveData progress = new ProgressSaveData();
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 

@@ -16,6 +16,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 7) MigrateV6ToV7(data);
             if (fromVersion < 8) MigrateV7ToV8(data);
             if (fromVersion < 9) EnsureWorldData(data);
+            if (fromVersion < 10) Progress.ProgressTracker.Ensure(data);
         }
 
         /// <summary>
@@ -67,6 +68,28 @@ namespace Deadzone.SaveSystem
         private static void MigrateV7ToV8(PlayerData data)
         {
             EnsureCombatData(data);
+        }
+
+        private static void SanitizeProgress(PlayerData data)
+        {
+            Progress.ProgressTracker.Ensure(data);
+            Progress.ProgressSaveData p = data.progress;
+            p.counters.RemoveAll(c => c == null || string.IsNullOrEmpty(c.key) || c.value < 0);
+            var counterKeys = new System.Collections.Generic.HashSet<string>();
+            p.counters.RemoveAll(c => !counterKeys.Add(c.key));
+            p.quests.RemoveAll(q => q == null || Progress.QuestCatalog.Get(q.questId) == null);
+            var questIds = new System.Collections.Generic.HashSet<string>();
+            p.quests.RemoveAll(q => !questIds.Add(q.questId));
+            p.events.RemoveAll(e => e == null || string.IsNullOrEmpty(e.instanceId));
+            var eventIds = new System.Collections.Generic.HashSet<string>();
+            p.events.RemoveAll(e => !eventIds.Add(e.instanceId));
+            foreach (Progress.EventProgressData e in p.events)
+            {
+                if (e.claimedMilestones == null) e.claimedMilestones = new System.Collections.Generic.List<int>();
+                e.claimedMilestones = new System.Collections.Generic.List<int>(new System.Collections.Generic.HashSet<int>(e.claimedMilestones));
+            }
+            if (p.daily.streak < 0) p.daily.streak = 0;
+            if (p.daily.weeklyLogins < 0) p.daily.weeklyLogins = 0;
         }
 
         private static void EnsureWorldData(PlayerData data)
@@ -129,6 +152,7 @@ namespace Deadzone.SaveSystem
             if (data.trainingQueue == null) data.trainingQueue = new System.Collections.Generic.List<Troops.TrainingJobData>();
             EnsureCombatData(data);
             EnsureWorldData(data);
+            SanitizeProgress(data);
             data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
             data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
             if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);

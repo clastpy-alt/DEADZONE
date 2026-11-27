@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Progress;
 using System.Collections.Generic;
 using Deadzone.Buildings;
 using Deadzone.Core;
@@ -170,6 +171,7 @@ namespace Deadzone.Troops
                 if (job.endUtc > now) continue;
                 data.trainingQueue.RemoveAt(i); // removed before crediting: cannot be delivered twice
                 AddTroops(job.troopId, job.quantity);
+                GameStats.Add(StatKeys.TroopsTrained, job.quantity);
                 finished++;
             }
             if (finished > 0) Changed();

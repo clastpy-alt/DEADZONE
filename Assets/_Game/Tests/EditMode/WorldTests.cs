@@ -491,7 +491,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(0, data.world.marches.Count);
             Assert.IsFalse(data.world.hasResearchJob);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(9, SaveService.CurrentVersion);
+            Assert.AreEqual(10, SaveService.CurrentVersion);
         }
 
         [Test]

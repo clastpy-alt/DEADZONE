@@ -1,0 +1,510 @@
+{
+ "events": [
+  {
+   "id": "zombie_hunt",
+   "kind": "hunt",
+   "nameTr": "Zombi Avı",
+   "nameEn": "Zombie Hunt",
+   "descTr": "Zombi Avı: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Zombie Hunt: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "hunt",
+   "counter": "zombies_killed",
+   "pointsPerUnit": 1,
+   "anchorUtc": 1795392000,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 7,
+   "milestones": [
+    {
+     "points": 50,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 1000
+      }
+     ]
+    },
+    {
+     "points": 150,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 1500
+      }
+     ]
+    },
+    {
+     "points": 400,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mutant_invasion",
+   "kind": "hunt",
+   "nameTr": "Mutant İstilası",
+   "nameEn": "Mutant Invasion",
+   "descTr": "Mutant İstilası: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Mutant Invasion: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "hunt",
+   "counter": "battles_won",
+   "pointsPerUnit": 20,
+   "anchorUtc": 1795478400,
+   "durationHours": 72,
+   "claimHours": 24,
+   "repeatDays": 14,
+   "milestones": [
+    {
+     "points": 100,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 1500
+      }
+     ]
+    },
+    {
+     "points": 300,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 600,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_training",
+   "kind": "hero",
+   "nameTr": "Kahraman Eğitimi",
+   "nameEn": "Hero Training",
+   "descTr": "Kahraman Eğitimi: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Hero Training: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "hero",
+   "counter": "hero_level_ups",
+   "pointsPerUnit": 50,
+   "anchorUtc": 1795651200,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 7,
+   "milestones": [
+    {
+     "points": 150,
+     "rewards": [
+      {
+       "resource": "Food",
+       "amount": 1500
+      }
+     ]
+    },
+    {
+     "points": 300,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 500,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "troop_training",
+   "kind": "troop",
+   "nameTr": "Birlik Eğitimi",
+   "nameEn": "Troop Training",
+   "descTr": "Birlik Eğitimi: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Troop Training: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "troop",
+   "counter": "troops_trained",
+   "pointsPerUnit": 1,
+   "anchorUtc": 1795737600,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 7,
+   "milestones": [
+    {
+     "points": 100,
+     "rewards": [
+      {
+       "resource": "Food",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 300,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 2500
+      }
+     ]
+    },
+    {
+     "points": 800,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resource_gathering",
+   "kind": "gather",
+   "nameTr": "Kaynak Toplama",
+   "nameEn": "Resource Gathering",
+   "descTr": "Kaynak Toplama: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Resource Gathering: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "gather",
+   "counter": "resources_gathered",
+   "pointsPerUnit": 1,
+   "anchorUtc": 1795564800,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 7,
+   "milestones": [
+    {
+     "points": 5000,
+     "rewards": [
+      {
+       "resource": "Wood",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "points": 15000,
+     "rewards": [
+      {
+       "resource": "Fuel",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "points": 40000,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "building_development",
+   "kind": "build",
+   "nameTr": "Bina Geliştirme",
+   "nameEn": "Building Development",
+   "descTr": "Bina Geliştirme: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Building Development: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "build",
+   "counter": "building_upgrades",
+   "pointsPerUnit": 100,
+   "anchorUtc": 1795824000,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 7,
+   "milestones": [
+    {
+     "points": 200,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 1500
+      }
+     ]
+    },
+    {
+     "points": 500,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 2500
+      }
+     ]
+    },
+    {
+     "points": 1000,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "research_race",
+   "kind": "research",
+   "nameTr": "Araştırma Yarışı",
+   "nameEn": "Research Race",
+   "descTr": "Araştırma Yarışı: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Research Race: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "research",
+   "counter": "research_completed",
+   "pointsPerUnit": 100,
+   "anchorUtc": 1795910400,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 7,
+   "milestones": [
+    {
+     "points": 100,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 300,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 2500
+      }
+     ]
+    },
+    {
+     "points": 600,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_growth",
+   "kind": "power",
+   "nameTr": "Güç Artışı",
+   "nameEn": "Power Growth",
+   "descTr": "Güç Artışı: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Power Growth: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "power",
+   "counter": "power_peak",
+   "pointsPerUnit": 1,
+   "anchorUtc": 1795478400,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 7,
+   "milestones": [
+    {
+     "points": 1000,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 5000,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "points": 20000,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alliance_mobilization",
+   "kind": "alliance",
+   "nameTr": "İttifak Seferberliği",
+   "nameEn": "Alliance Mobilization",
+   "descTr": "İttifak Seferberliği: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Alliance Mobilization: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "alliance",
+   "counter": "marches_sent",
+   "pointsPerUnit": 10,
+   "anchorUtc": 1795392000,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 14,
+   "milestones": [
+    {
+     "points": 30,
+     "rewards": [
+      {
+       "resource": "Food",
+       "amount": 1500
+      }
+     ]
+    },
+    {
+     "points": 80,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 150,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "territory_war",
+   "kind": "war",
+   "nameTr": "Bölge Savaşı",
+   "nameEn": "Territory War",
+   "descTr": "Bölge Savaşı: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Territory War: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "war",
+   "counter": "radar_missions",
+   "pointsPerUnit": 10,
+   "anchorUtc": 1795651200,
+   "durationHours": 48,
+   "claimHours": 24,
+   "repeatDays": 14,
+   "milestones": [
+    {
+     "points": 30,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 2000
+      }
+     ]
+    },
+    {
+     "points": 80,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "points": 150,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "server_competition",
+   "kind": "server",
+   "nameTr": "Sunucu Yarışması",
+   "nameEn": "Server Competition",
+   "descTr": "Sunucu Yarışması: gerçek oyun ilerlemenle puan kazan, kilometre taşı ödüllerini topla.",
+   "descEn": "Server Competition: earn points from real gameplay and collect milestone rewards.",
+   "rulesTr": "Puanlar etkinlik başladıktan sonraki ilerlemeden hesaplanır. Ödüller bir kez alınır. Sıralama ödülleri sunucu gerektirir.",
+   "rulesEn": "Points count progress made after the event starts. Rewards are claimed once. Ranking rewards need a server.",
+   "banner": "server",
+   "counter": "zombies_killed",
+   "pointsPerUnit": 1,
+   "anchorUtc": 1795824000,
+   "durationHours": 72,
+   "claimHours": 24,
+   "repeatDays": 21,
+   "milestones": [
+    {
+     "points": 200,
+     "rewards": [
+      {
+       "resource": "Gold",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "points": 600,
+     "rewards": [
+      {
+       "resource": "Steel",
+       "amount": 4000
+      }
+     ]
+    },
+    {
+     "points": 1500,
+     "rewards": [
+      {
+       "resource": "Diamonds",
+       "amount": 80
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

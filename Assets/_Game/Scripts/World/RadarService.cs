@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Progress;
 using System.Collections.Generic;
 using Deadzone.Combat;
 using Deadzone.Data;
@@ -110,6 +111,7 @@ namespace Deadzone.World
             {
                 mission.done = true;
                 data.world.radarMissionsDone++;
+                GameStats.Add(StatKeys.RadarMissions, 1);
             }
             onChanged?.Invoke();
             return RadarBlockReason.None;
