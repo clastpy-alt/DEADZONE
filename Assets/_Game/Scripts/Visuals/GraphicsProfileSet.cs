@@ -34,6 +34,8 @@ namespace Deadzone.Visuals
                     return new GraphicsProfile { quality = quality, targetFrameRate = 30, lodBias = 0.7f, fog = false, postProcessing = false, softShadows = false };
                 case GraphicsQuality.Medium:
                     return new GraphicsProfile { quality = quality, targetFrameRate = 45, lodBias = 1f, fog = true, postProcessing = false, softShadows = false };
+                case GraphicsQuality.Ultra:
+                    return new GraphicsProfile { quality = quality, targetFrameRate = 60, lodBias = 2f, fog = true, postProcessing = false, softShadows = true };
                 default:
                     return new GraphicsProfile { quality = quality, targetFrameRate = 60, lodBias = 1.4f, fog = true, postProcessing = false, softShadows = true };
             }

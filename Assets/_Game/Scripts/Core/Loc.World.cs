@@ -286,7 +286,14 @@ namespace Deadzone.Core
             { "frame.season_2_hunter", new[] { "Sezon 2 Avcı Çerçevesi", "Season 2 Hunter Frame" } },
             { "frame.season_3_hunter", new[] { "Sezon 3 Avcı Çerçevesi", "Season 3 Hunter Frame" } },
             { "frame.season_4_hunter", new[] { "Sezon 4 Avcı Çerçevesi", "Season 4 Hunter Frame" } },
-            { "frame.season_5_hunter", new[] { "Sezon 5 Avcı Çerçevesi", "Season 5 Hunter Frame" } }
+            { "frame.season_5_hunter", new[] { "Sezon 5 Avcı Çerçevesi", "Season 5 Hunter Frame" } },
+            { "profile.settings", new[] { "Grafik ve Kare Hızı", "Graphics and Frame Rate" } },
+            { "profile.quality.low", new[] { "Düşük", "Low" } },
+            { "profile.quality.medium", new[] { "Orta", "Medium" } },
+            { "profile.quality.high", new[] { "Yüksek", "High" } },
+            { "profile.quality.ultra", new[] { "Ultra", "Ultra" } },
+            { "profile.fps.auto", new[] { "Otomatik", "Auto" } },
+            { "profile.fps.note", new[] { "Hedefler ölçülmedi: gerçek cihaz performansı doğrulanmadı.", "Targets are unmeasured: real device performance is not verified." } }
         };
     }
 }

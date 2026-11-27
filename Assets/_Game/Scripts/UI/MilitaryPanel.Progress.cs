@@ -229,6 +229,23 @@ namespace Deadzone.UI
                 string f = frame;
                 Choice(frames, Loc.T("frame." + frame), () => Act(() => profile.SetFrame(f)), profile.Frame == frame ? UIColors.Gold : UIColors.MilitaryGreen);
             }
+
+            NewText(content, Loc.T("profile.settings"), 30, UIColors.Gold);
+            RectTransform quality = NewRow(content, 70);
+            foreach (Deadzone.Visuals.GraphicsQuality q in Enum.GetValues(typeof(Deadzone.Visuals.GraphicsQuality)))
+            {
+                Deadzone.Visuals.GraphicsQuality captured = q;
+                Choice(quality, Loc.T("profile.quality." + q.ToString().ToLowerInvariant()), () => Act(() => Deadzone.Visuals.GraphicsSettingsService.Set(captured, true)),
+                    Deadzone.Visuals.GraphicsSettingsService.Current == q ? UIColors.Gold : UIColors.MilitaryGreen);
+            }
+            RectTransform fps = NewRow(content, 70);
+            foreach (int option in new[] { 0, 30, 60 })
+            {
+                int captured = option;
+                Choice(fps, option == 0 ? Loc.T("profile.fps.auto") : option + " FPS", () => Act(() => Deadzone.Visuals.GraphicsSettingsService.SetFrameRate(captured)),
+                    Deadzone.Visuals.GraphicsSettingsService.FrameRateChoice == option ? UIColors.Gold : UIColors.MilitaryGreen);
+            }
+            NewText(content, Loc.T("profile.fps.note"), 20, UIColors.TextSecondary);
         }
     }
 }

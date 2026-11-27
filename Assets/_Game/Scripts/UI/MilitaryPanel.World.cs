@@ -16,6 +16,41 @@ namespace Deadzone.UI
     public sealed partial class MilitaryPanel
     {
         private const float TileSize = 30f;
+
+        // The map has 1024 tiles and is redrawn on every selection: tiles are pooled instead of destroyed and created again.
+        private ObjectPool<Image> tilePool;
+        private Transform tilePoolRoot;
+        private readonly List<Image> activeTiles = new List<Image>();
+
+        private Image GetTile(Transform parent, Color color)
+        {
+            if (tilePool == null)
+            {
+                var root = new GameObject("TilePool", typeof(RectTransform));
+                root.transform.SetParent(transform, false);
+                root.SetActive(false);
+                tilePoolRoot = root.transform;
+                tilePool = new ObjectPool<Image>(() => NewImage("Tile", tilePoolRoot, Color.clear), null, ResetTile, tile => Destroy(tile.gameObject));
+            }
+            Image image = tilePool.Get();
+            image.transform.SetParent(parent, false);
+            image.color = color;
+            activeTiles.Add(image);
+            return image;
+        }
+
+        private void ResetTile(Image tile)
+        {
+            tile.transform.SetParent(tilePoolRoot, false);
+            Button button = tile.GetComponent<Button>();
+            if (button != null) { button.onClick.RemoveAllListeners(); button.enabled = false; }
+        }
+
+        private void ReleaseTiles()
+        {
+            foreach (Image tile in activeTiles) if (tile != null) tilePool.Release(tile);
+            activeTiles.Clear();
+        }
         private string selectedNodeId;
 
         // ------------------------------------------------------------------ map
@@ -77,11 +112,13 @@ namespace Deadzone.UI
                         : node == null ? UIColors.WithAlpha(UIColors.Panel, 1f) : NodeColor(node);
                     if (node != null && visible && node.id == selectedNodeId) color = Color.white;
 
-                    Image tile = NewImage("Tile", gridObject.transform, color);
+                    Image tile = GetTile(gridObject.transform, color);
                     if (node != null && visible && node.kind != WorldNodeKind.PlayerBase)
                     {
                         string id = node.id;
-                        tile.gameObject.AddComponent<Button>().onClick.AddListener(() => { selectedNodeId = id; Refresh(); });
+                        Button tileButton = tile.GetComponent<Button>() ?? tile.gameObject.AddComponent<Button>();
+                        tileButton.enabled = true;
+                        tileButton.onClick.AddListener(() => { selectedNodeId = id; Refresh(); });
                     }
                 }
             }

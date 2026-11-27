@@ -14,6 +14,27 @@ namespace Deadzone.Visuals
     {
         public const string PrefKey = "deadzone.graphics.quality";
         public const string ProfileResource = "GraphicsProfiles";
+        public const string FpsPrefKey = "deadzone.graphics.fps";
+
+        /// <summary>Frame-rate choice: 0 = follow the quality preset, otherwise 30 or 60. Per device, like the quality.</summary>
+        public static int FrameRateChoice
+        {
+            get
+            {
+                int stored = PlayerPrefs.GetInt(FpsPrefKey, 0);
+                return stored == 30 || stored == 60 ? stored : 0;
+            }
+        }
+
+        public static void SetFrameRate(int fps)
+        {
+            PlayerPrefs.SetInt(FpsPrefKey, fps == 30 || fps == 60 ? fps : 0);
+            PlayerPrefs.Save();
+            if (Application.isPlaying) ApplyGlobal(ActiveProfile);
+        }
+
+        /// <summary>The frame-rate target that will really be used: the player's choice, or the preset's value.</summary>
+        public static int EffectiveFrameRate(GraphicsProfile profile) => FrameRateChoice > 0 ? FrameRateChoice : profile.targetFrameRate;
 
         public static event Action<GraphicsQuality> Changed;
 
@@ -95,12 +116,13 @@ namespace Deadzone.Visuals
             // Preferred: the generated quality level "DZ_<Quality>" (its URP asset is then part of the build's shader stripping data).
             // Fallback: assign the profile's URP asset directly.
             int level = FindQualityLevel("DZ_" + profile.quality);
+            if (level < 0 && profile.quality == GraphicsQuality.Ultra) level = FindQualityLevel("DZ_High");
             if (level >= 0) QualitySettings.SetQualityLevel(level, true);
             else if (profile.pipelineAsset != null) QualitySettings.renderPipeline = profile.pipelineAsset;
 
             QualitySettings.vSyncCount = 0;
             QualitySettings.lodBias = profile.lodBias;
-            Application.targetFrameRate = profile.targetFrameRate;
+            Application.targetFrameRate = EffectiveFrameRate(profile);
             RenderSettings.fog = profile.fog;
             RenderSettings.fogDensity = profile.fogDensity;
         }

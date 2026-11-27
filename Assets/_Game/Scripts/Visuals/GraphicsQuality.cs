@@ -5,6 +5,8 @@ namespace Deadzone.Visuals
     {
         Low = 0,
         Medium = 1,
-        High = 2
+        High = 2,
+        /// <summary>Uses the High pipeline asset with a longer LOD range until a dedicated Ultra URP asset exists.</summary>
+        Ultra = 3
     }
 }

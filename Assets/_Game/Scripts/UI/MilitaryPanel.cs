@@ -67,10 +67,13 @@ namespace Deadzone.UI
         {
             refreshTimer -= Time.unscaledDeltaTime;
             if (refreshTimer > 0f) return;
-            refreshTimer = 1f;
+            refreshTimer = HasLiveTimers(tab) ? 1f : 5f; // tabs without countdowns are redrawn less often
             Game.Tick();
             if (tab != Tab.Map) Refresh(); // the map has many tiles: it redraws only on actions
         }
+
+        private static bool HasLiveTimers(Tab t) =>
+            t == Tab.Troops || t == Tab.Hospital || t == Tab.Marches || t == Tab.Research || t == Tab.Events || t == Tab.Alliance || t == Tab.Season || t == Tab.Radar;
 
         // ------------------------------------------------------------------ construction
 
@@ -166,6 +169,7 @@ namespace Deadzone.UI
             foreach (KeyValuePair<Tab, Image> pair in tabImages)
                 pair.Value.color = pair.Key == tab ? UIColors.Gold : UIColors.MilitaryGreen;
 
+            ReleaseTiles(); // pooled map tiles go back before their parent is destroyed
             for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
             switch (tab)
             {
