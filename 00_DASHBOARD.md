@@ -5,7 +5,7 @@
 **Motor:** Unity 6 URP  
 **Platform:** Android / iOS  
 **Maksimum oyun boyutu:** 3 GB  
-**Aktif görev:** PHASE 07 arayüz → PHASE 05.5 (bkz. [[STRATEGIC_EXPANSION]])
+**Aktif görev:** PHASE 06-Etkinlikler (05.5 tamam) (bkz. [[STRATEGIC_EXPANSION]])
 
 ## 🎮 Geliştirme durumu
 

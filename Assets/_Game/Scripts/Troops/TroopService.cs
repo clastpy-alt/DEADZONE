@@ -11,7 +11,8 @@ namespace Deadzone.Troops
 {
     public enum TrainBlockReason
     {
-        None, UnknownTroop, NotActive, BuildingMissing, BuildingLevelTooLow, InvalidQuantity, QuantityTooHigh, QueueBusy, CannotAfford, NoNextTier
+        None, UnknownTroop, NotActive, BuildingMissing, BuildingLevelTooLow, InvalidQuantity, QuantityTooHigh, QueueBusy, CannotAfford, NoNextTier,
+        HeadquartersTooLow, ResearchMissing
     }
 
     /// <summary>
@@ -46,6 +47,11 @@ namespace Deadzone.Troops
             if (data.trainingQueue == null) data.trainingQueue = new List<TrainingJobData>();
         }
 
+        /// <summary>Researched levels (set by Game): needed for the T10 unlock. Null = nothing researched.</summary>
+        public Func<string, int> ResearchLevel { get; set; }
+        /// <summary>Training time factor from research (above 1 = faster). Null = 1.</summary>
+        public Func<double> TrainingSpeed { get; set; }
+
         public PowerCategory Category => PowerCategory.Troop;
         public IReadOnlyList<TrainingJobData> Queue => data.trainingQueue;
         public IReadOnlyList<TroopStackData> Stock => data.troops;
@@ -74,12 +80,24 @@ namespace Deadzone.Troops
             if (!definition.active) return TrainBlockReason.NotActive;
             if (quantity <= 0) return TrainBlockReason.InvalidQuantity;
 
+            TrainBlockReason locked = UnlockReason(definition);
+            if (locked != TrainBlockReason.None) return locked;
             int level = buildingLevel(definition.TrainingBuilding);
-            if (level <= 0) return TrainBlockReason.BuildingMissing;
-            if (level < definition.requiredBuildingLevel) return TrainBlockReason.BuildingLevelTooLow;
             if (quantity > BatchLimit(level)) return TrainBlockReason.QuantityTooHigh;
             if (GetJob(definition.TrainingBuilding) != null) return TrainBlockReason.QueueBusy;
             return wallet.CanAffordAll(ScaledCost(definition, quantity, 100)) ? TrainBlockReason.None : TrainBlockReason.CannotAfford;
+        }
+
+        /// <summary>Why a tier is not unlocked yet (training building, Headquarters level, special research), or None.</summary>
+        public TrainBlockReason UnlockReason(TroopDefinition definition)
+        {
+            int level = buildingLevel(definition.TrainingBuilding);
+            if (level <= 0) return TrainBlockReason.BuildingMissing;
+            if (level < definition.requiredBuildingLevel) return TrainBlockReason.BuildingLevelTooLow;
+            if (buildingLevel(BuildingType.Headquarters) < definition.requiredHeadquarters) return TrainBlockReason.HeadquartersTooLow;
+            if (!string.IsNullOrEmpty(definition.requiredResearchId) && (ResearchLevel?.Invoke(definition.requiredResearchId) ?? 0) < definition.requiredResearchLevel)
+                return TrainBlockReason.ResearchMissing;
+            return TrainBlockReason.None;
         }
 
         public TrainBlockReason Train(string troopId, int quantity)
@@ -98,7 +116,7 @@ namespace Deadzone.Troops
                 troopId = troopId,
                 quantity = quantity,
                 startUtc = now,
-                endUtc = now + Math.Max(1, definition.trainSeconds) * quantity,
+                endUtc = now + Math.Max(1, (long)(Math.Max(1, definition.trainSeconds) * quantity / Math.Max(0.1, TrainingSpeed?.Invoke() ?? 1.0))),
                 paid = cost
             });
             Changed();
@@ -188,9 +206,8 @@ namespace Deadzone.Troops
             if (to == null) return TrainBlockReason.NoNextTier;
             if (!to.active) return TrainBlockReason.NotActive;
             if (quantity <= 0 || GetCount(troopId) < quantity) return TrainBlockReason.InvalidQuantity;
-            int level = buildingLevel(to.TrainingBuilding);
-            if (level <= 0) return TrainBlockReason.BuildingMissing;
-            if (level < to.requiredBuildingLevel) return TrainBlockReason.BuildingLevelTooLow;
+            TrainBlockReason locked = UnlockReason(to);
+            if (locked != TrainBlockReason.None) return locked;
             return wallet.CanAffordAll(ScaledCost(to, quantity, 50)) ? TrainBlockReason.None : TrainBlockReason.CannotAfford;
         }
 

@@ -100,7 +100,7 @@ namespace Deadzone.Tests
         [Test]
         public void RealServicesReportToTheTracker()
         {
-            var troops = new TroopService(world.Data, world.Wallet, world.Clock, type => type == BuildingType.Barracks ? 1 : 0, 80, 1, () => { });
+            var troops = new TroopService(world.Data, world.Wallet, world.Clock, type => type == BuildingType.Barracks || type == BuildingType.Headquarters ? 1 : 0, 80, 1, () => { });
             world.Set(ResourceType.Food, 10_000);
             world.Set(ResourceType.Steel, 10_000);
             Assert.AreEqual(TrainBlockReason.None, troops.Train("recruit_t1", 5));

@@ -252,3 +252,7 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 ## PHASE 07 — VIP, mağaza, savaş bileti (v0.7.0)
 - `Scripts/Shop`: VipService, ShopCatalog (22 ürün), PurchaseService + MockPurchaseProvider, BattlePassService; Save V11. Gerçek IAP yok (kullanıcı onayı gerekir). EditMode 361/361, PlayMode 39/39.
 - Tasarım kararları: STRATEGIC_EXPANSION.md (Stratejik Genişleme V2).
+
+## PHASE 05.5 — Gelişmiş İlerleme (v0.7.5)
+- `HeadquartersRules` (dinamik HQ gereksinimleri, mevcut kayıt/asset değişmez), T1–T10 açma tablosu, 30 teknolojili araştırma kataloğu (10 kategori, eski 12 kimlik korundu) ve `ResearchEffects`; etkiler Game.Bind'de ekonomi/savaş/etkinlik sistemlerine bağlandı.
+- Kilitlenme yok: simülasyon testi tüm işlevsel binaların azami seviyeye ulaşabildiğini doğrular. EditMode 379/379, PlayMode 39/39.

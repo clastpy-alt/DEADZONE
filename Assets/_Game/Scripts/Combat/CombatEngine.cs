@@ -37,6 +37,8 @@ namespace Deadzone.Combat
         public ZombieKind zombie;
         public bool isZombie;
         public double critChancePercent = 5;
+        /// <summary>Share (0-0.9) of enemy debuff strength this group ignores (biological defense research).</summary>
+        public double debuffResistance;
         public HeroDefinition hero;
         public int heroStars = 1;
         public HeroInstanceData heroData;
@@ -214,7 +216,9 @@ namespace Deadzone.Combat
             if (!attacker.isZombie || !target.IsAlive) return;
             float percent = ZombieCatalog.Get(attacker.zombie).debuffAttackPercent;
             if (percent <= 0f || target.buffs.Exists(b => b.percent < 0 && b.stat == BuffStat.Attack)) return;
-            target.buffs.Add(new CombatBuff { stat = BuffStat.Attack, percent = -percent, roundsLeft = 3 });
+            double effective = percent * (1.0 - Math.Max(0.0, Math.Min(0.9, target.debuffResistance)));
+            if (effective <= 0) return;
+            target.buffs.Add(new CombatBuff { stat = BuffStat.Attack, percent = -effective, roundsLeft = 3 });
         }
 
         /// <summary>Applies defense and records the damage. Returns the damage actually taken.</summary>

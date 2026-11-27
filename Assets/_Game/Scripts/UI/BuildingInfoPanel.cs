@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 using Deadzone.Buildings;
 using Deadzone.Core;
@@ -253,7 +254,7 @@ namespace Deadzone.UI
             }
 
             Set(costText, target != null ? BuildCostText(target) : $"<color=#{DimHex}>{Loc.T("bi.none")}</color>");
-            Set(requirementsText, BuildRequirementsText(target));
+            Set(requirementsText, BuildRequirementsText(target, definition));
 
             // Upgrade button + reason
             bool upgrading = job != null;
@@ -398,18 +399,19 @@ namespace Deadzone.UI
             return sb.ToString();
         }
 
-        internal static string BuildRequirementsText(BuildingLevelData target)
+        internal static string BuildRequirementsText(BuildingLevelData target, BuildingDefinition definition = null)
         {
             var sb = new StringBuilder();
             sb.Append($"<color=#{GoldHex}><b>{Loc.T("bi.requirements")}</b></color>");
 
-            if (target == null || target.requirements.Count == 0)
+            List<BuildingRequirement> all = target == null ? new List<BuildingRequirement>() : Game.Upgrades.GetRequirements(definition, target);
+            if (target == null || all.Count == 0)
             {
                 sb.Append($"\n<color=#{DimHex}>{Loc.T("bi.none")}</color>");
                 return sb.ToString();
             }
 
-            foreach (BuildingRequirement requirement in target.requirements)
+            foreach (BuildingRequirement requirement in all)
             {
                 int have = Game.Buildings.GetLevel(requirement.buildingId);
                 bool met = have >= requirement.level;

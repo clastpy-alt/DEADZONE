@@ -336,6 +336,7 @@ namespace Deadzone.Tests
         public void Speedup_ShortensRemainingTime_AndCompletesWhenTimeRunsOut()
         {
             world.SetLevel(TestWorld.Hq, 3);
+            world.SetLevel(TestWorld.Barracks, 3); // HQ 4 needs a second building at level 3 (PHASE 05.5)
             world.Upgrades.TryStartUpgrade(TestWorld.Hq); // 3 -> 4 = 300s
             Assert.IsTrue(world.Upgrades.ApplySpeedup(TestWorld.Hq, 100));
             Assert.AreEqual(200, world.Upgrades.RemainingSeconds(world.Upgrades.GetJob(TestWorld.Hq)));

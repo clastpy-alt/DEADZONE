@@ -12,7 +12,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
-Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04, 05, 06 tamam (v0.6.0). Aktif: PHASE 07 arayüz testi + commit + Windows build. Sonra (STRATEGIC_EXPANSION.md sırası): PHASE 05.5 Gelişmiş İlerleme → 06-Etkinlikler (Arms Race, Red Alert) → 08 İttifak (SIMULATED) → 08.5 → 11. Oynatmak için masaüstü `DEADZONE - PLAY`.
+Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04, 05, 05.5, 06 çekirdek ve 07 tamam (v0.7.5). Sıradaki: PHASE 06-Etkinlikler (Günlük Arms Race, Red Alert zombi dalga savunması, radar ödül tabloları; veri tabanlı) → 08 İttifak (SIMULATED) → 08.5 → 11. Oynatmak için masaüstü `DEADZONE - PLAY`.
 
 Sonraki faz için kullanıcı talimatını bekle. PHASE 04.1 onay olmadan başlatılmaz.
 

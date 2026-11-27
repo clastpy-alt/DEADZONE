@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 06 tamam (v0.6.0); sıradaki PHASE 07
+Aktif faz: PHASE 05.5 tamam (v0.7.5); sıradaki PHASE 06-Etkinlikler
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -122,7 +122,7 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - NOT_STARTED 07 Gerçek IAP: kullanıcı onayı gerekir (yapılmayacak)
 
 ## Stratejik genişleme V2 (STRATEGIC_EXPANSION.md)
-- PENDING  05.5 Gelişmiş İlerleme (HQ 35, bina gereksinimleri, T1–T10 açma, 30 araştırma/10 kategori)
+- COMPLETED  05.5 Gelişmiş İlerleme: HQ kuralları (1–3 yok, 4–9 Çelik Fab.+dönüşümlü 2. bina, 10–35 Lab+dönüşümlü 2. bina, seviye hedef−1), kilitlenme simülasyon testi (tüm işlevsel binalar azami seviyeye ulaşır), T1–T10 açma tablosu (T10: HQ30+, Kışla 34, Elit Doktrin), 30 araştırma/10 kategori; etkiler ekonomi (üretim, depo, toplama, ödül), inşaat/eğitim/tedavi hızı, savaş (saldırı/savunma/can, branşa özel, kritik, biyolojik savunma) ve etkinlik puanına bağlı. EditMode 379/379, PlayMode 39/39 (+1 isteğe bağlı). v0.7.5
 - PENDING  06-E Arms Race, Red Alert, radar ödül tabloları (veri tabanlı)
 - PENDING  08 İttifak R1–R5, yardım, teknoloji, bağış, mağaza, Rally, garnizon, Titan Hunt — SIMULATED (sunucu yok)
 - PENDING  08.5 Bölge Kontrolü — SIMULATED

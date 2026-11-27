@@ -27,8 +27,13 @@ namespace Deadzone.Troops
         public int carryCapacity;
         public float moveSpeed;
         public long combatPower;
+        /// <summary>Level of the training building (Barracks, Tank Factory, Air Base).</summary>
         public int requiredBuildingLevel;
-        /// <summary>First release: only T1-T3 can be trained.</summary>
+        public int requiredHeadquarters;
+        /// <summary>Research that must be researched first (T10 only), empty = none.</summary>
+        public string requiredResearchId;
+        public int requiredResearchLevel;
+        /// <summary>Every tier exists as data; whether the player can train it is decided by the unlock requirements above.</summary>
         public bool active;
 
         public BuildingType TrainingBuilding => TroopCatalog.BuildingFor(branch);

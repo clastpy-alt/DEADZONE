@@ -3,8 +3,8 @@
 Güncelleme: 2026-11-27 11:12 (UTC+03:00)
 
 - **Bağlantı durumu:** BAŞARILI. Proje kökü Obsidian kasası olarak açılabiliyor (`.obsidian/` mevcut). Bu not ve `[[NEXT_TASK]]`, `[[TASK_STATUS]]`, `[[DEVELOPMENT_LOG]]`, `[[00_DASHBOARD]]` arasında bağlantılar var.
-- **Mevcut oyun sürümü:** v0.7.0 (PHASE 07, Save V11). Unity `bundleVersion` hâlâ 0.3.4 (güncellenmedi), bu yüzden gerçek oyun sürümü ile proje ayarı uyuşmuyor.
-- **Aktif geliştirme aşaması:** PHASE 07 tamam; PHASE 05.5 sırada (STRATEGIC_EXPANSION.md).
+- **Mevcut oyun sürümü:** v0.7.5 (PHASE 05.5, Save V11). Unity `bundleVersion` hâlâ 0.3.4 (güncellenmedi), bu yüzden gerçek oyun sürümü ile proje ayarı uyuşmuyor.
+- **Aktif geliştirme aşaması:** PHASE 05.5 tamam; PHASE 06-Etkinlikler sırada (STRATEGIC_EXPANSION.md).
 - **Son tamamlanan görev:** PHASE 05 çekirdeği: dünya haritası, sefer/kaynak toplama, radar, araştırma (commit `5bbf96d`).
 - **Son test sonuçları:** EditMode 290/290 geçti. PlayMode son olarak PHASE 04 arayüzünden sonra 36/36 (+1 isteğe bağlı atlandı); PHASE 05 için PlayMode çalıştırılmadı. Cihaz/Android ölçümü yok.
 - **Sıradaki geliştirme görevi:** Dünya paneli arayüzü (harita, seferler, radar, araştırma sekmeleri), sonra PHASE 05 PlayMode testi ve belge güncellemesi.

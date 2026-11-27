@@ -59,11 +59,16 @@ namespace Deadzone.Buildings
             return instance == null ? null : Database.Get(buildingId)?.GetLevel(instance.level);
         }
 
+        /// <summary>Production speed factor from research (set by Game). Null = 1.</summary>
+        public Func<double> ProductionMultiplier { get; set; }
+
+        private long Boost(long perHour) => (long)(perHour * Math.Max(0.0, ProductionMultiplier?.Invoke() ?? 1.0));
+
         public long GetProductionPerHour(string buildingId)
         {
             BuildingDefinition definition = Database.Get(buildingId);
             if (definition == null || !definition.production.producesResource || definition.production.storageIsGlobal) return 0;
-            return GetCurrentLevelData(buildingId)?.productionPerHour ?? 0;
+            return Boost(GetCurrentLevelData(buildingId)?.productionPerHour ?? 0);
         }
 
         /// <summary>Capacity of the building's own output buffer (0 for non-producers and warehouses).</summary>
@@ -113,8 +118,10 @@ namespace Deadzone.Buildings
                 return;
             }
 
+            long perHour = Boost(level.productionPerHour);
+            if (perHour <= 0) return;
             long elapsed = untilUtc - instance.productionAnchorUtc;
-            long produced = (long)Math.Floor(level.productionPerHour * (double)elapsed / 3600.0);
+            long produced = (long)Math.Floor(perHour * (double)elapsed / 3600.0);
             if (produced <= 0) return; // keep the anchor so the fraction accumulates
 
             long before = instance.storedAmount;
@@ -126,7 +133,7 @@ namespace Deadzone.Buildings
             else
             {
                 // advance only by the time that was paid out (rounded up so the same second is never credited twice)
-                instance.productionAnchorUtc += (long)Math.Ceiling(produced * 3600.0 / level.productionPerHour);
+                instance.productionAnchorUtc += (long)Math.Ceiling(produced * 3600.0 / perHour);
                 if (instance.productionAnchorUtc > untilUtc) instance.productionAnchorUtc = untilUtc;
             }
 

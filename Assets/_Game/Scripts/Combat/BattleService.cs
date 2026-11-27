@@ -88,6 +88,9 @@ namespace Deadzone.Combat
             if (data.battleReports == null) data.battleReports = new List<BattleReportData>();
         }
 
+        /// <summary>Reward factor from research (RewardBonus). Set by Game; null = 1.</summary>
+        public Func<double> RewardMultiplier { get; set; }
+
         public CombatProgressData Progress => data.combat;
         public IReadOnlyList<BattleReportData> Reports => data.battleReports;
         public int NextStage => Math.Min(StageCatalog.StageCount, data.combat.clearedStage + 1);
@@ -242,6 +245,8 @@ namespace Deadzone.Combat
             rewards.Add(new ResourceAmount { type = ResourceType.Steel, amount = 20L * level });
             rewards.Add(new ResourceAmount { type = ResourceType.Food, amount = 30L * level });
             if (boss) rewards.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 10 });
+            double bonus = RewardMultiplier?.Invoke() ?? 1.0;
+            foreach (ResourceAmount r in rewards) if (r.type != ResourceType.Diamonds) r.amount = (long)(r.amount * bonus);
             return rewards;
         }
 

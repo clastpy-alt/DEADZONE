@@ -179,12 +179,8 @@ namespace Deadzone.Combat
                 long count = Effective(slot);
                 TroopDefinition d = TroopCatalog.Get(slot.troopId);
                 if (d == null || count <= 0) continue;
-                double rAttack = Research?.Invoke(ResearchEffect.TroopAttack) ?? 1.0;
-                double rDefense = Research?.Invoke(ResearchEffect.TroopDefense) ?? 1.0;
-                double rHealth = Research?.Invoke(ResearchEffect.TroopHealth) ?? 1.0;
-                CombatGroup troopGroup = CombatGroup.FromTroop(d, count, slot.row, presetAttack * synergy * rAttack, presetDefense * synergy * rDefense);
-                troopGroup.hpPerUnit *= rHealth;
-                troopGroup.totalHp *= rHealth;
+                CombatGroup troopGroup = CombatGroup.FromTroop(d, count, slot.row, presetAttack * synergy, presetDefense * synergy);
+                ResearchEffects.Apply(troopGroup, d, Research);
                 groups.Add(troopGroup);
             }
             return groups;

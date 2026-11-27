@@ -251,7 +251,7 @@ namespace Deadzone.Core
             if (Wallet != null) Wallet.Changed -= GameEvents.RaiseResourceChanged;
 
             Player = data;
-            Wallet = new ResourceWallet(Player, type => Config.GetCapacity(type) + (Buildings != null ? Buildings.GetCapacityBonus(type) : 0));
+            Wallet = new ResourceWallet(Player, type => (long)(Config.GetCapacity(type) * StorageFactor(type)) + (Buildings != null ? Buildings.GetCapacityBonus(type) : 0));
             Wallet.Changed += GameEvents.RaiseResourceChanged;
             Buildings = new BuildingManager(Player, BuildingDb, Wallet, Clock, Config);
             Upgrades = new BuildingUpgradeService(Player, Buildings, Wallet, Config, () => Save(false));
@@ -281,16 +281,21 @@ namespace Deadzone.Core
                 Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
             PlayerPower.Register(Research);
             Squad.Research = Research.Multiplier;
+            Buildings.ProductionMultiplier = () => Research.Multiplier(ResearchEffect.ProductionSpeed);
+            Troops.ResearchLevel = Research.GetLevel;
+            Troops.TrainingSpeed = () => Research.Multiplier(ResearchEffect.TrainingSpeed);
+            Hospital.HealingSpeed = () => Research.Multiplier(ResearchEffect.HealingSpeed);
+            Battles.RewardMultiplier = () => Research.Multiplier(ResearchEffect.RewardBonus);
             Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5 + Vip.ExtraMarches,
                 effect => Research.Multiplier(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange);
             Progress?.Dispose();
             Progress = new ProgressTracker(Player, Wallet, () => Save(false));
             Vip?.Dispose();
             Vip = new VipService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
-            Upgrades.DurationMultiplier = () => Vip.ConstructionTimeMultiplier;
+            Upgrades.DurationMultiplier = () => Vip.ConstructionTimeMultiplier / Math.Max(0.1, Research.Multiplier(ResearchEffect.ConstructionSpeed));
             Quests = new QuestService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Daily = new DailyRewardService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
-            Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false));
+            Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Research.Multiplier(ResearchEffect.EventPoints) };
             Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
             Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Research.Multiplier, SaveCombatChange);
             Pass = new BattlePassService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
@@ -303,6 +308,10 @@ namespace Deadzone.Core
             };
             Loc.SetLanguage(Player.language);
         }
+
+        /// <summary>Research storage bonus applies to the base capacity of the bulk materials only.</summary>
+        private static double StorageFactor(ResourceType type) =>
+            Research != null && (type == ResourceType.Food || type == ResourceType.Wood || type == ResourceType.Steel || type == ResourceType.Fuel) ? Research.Multiplier(ResearchEffect.StorageCapacity) : 1.0;
 
         private static long EquipmentPower()
         {

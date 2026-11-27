@@ -226,16 +226,12 @@ namespace Deadzone.World
 
         private void Fight(MarchData m, WorldNode node)
         {
-            double attack = research(ResearchEffect.TroopAttack);
-            double defense = research(ResearchEffect.TroopDefense);
-            double health = research(ResearchEffect.TroopHealth);
             var player = new List<CombatGroup>();
             foreach (TroopStackData s in m.troops)
             {
                 TroopDefinition d = TroopCatalog.Get(s.troopId);
-                CombatGroup g = CombatGroup.FromTroop(d, s.count, SquadService.DefaultRow(d.branch), attack, defense);
-                g.hpPerUnit *= health;
-                g.totalHp *= health;
+                CombatGroup g = CombatGroup.FromTroop(d, s.count, SquadService.DefaultRow(d.branch));
+                ResearchEffects.Apply(g, d, research);
                 player.Add(g);
             }
             List<CombatGroup> zombies = StageCatalog.BuildZombies(WorldMap.Defenders(node), node.level);

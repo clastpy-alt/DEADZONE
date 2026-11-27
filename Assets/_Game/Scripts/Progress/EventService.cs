@@ -120,6 +120,9 @@ namespace Deadzone.Progress
             this.onChanged = onChanged;
         }
 
+        /// <summary>Event point factor from research (EventPoints). Set by Game; null = 1.</summary>
+        public Func<double> PointMultiplier { get; set; }
+
         public IReadOnlyList<EventDefinition> Definitions => definitions;
 
         // ------------------------------------------------------------------ time windows
@@ -144,7 +147,7 @@ namespace Deadzone.Progress
             EventProgressData saved = data.progress.events.Find(x => x.instanceId == e.instanceId);
             long baseline = saved?.baseline ?? 0;
             long counterNow = saved == null ? 0 : (t < e.end ? Math.Max(saved.lastCounter, tracker.Get(e.definition.counter)) : saved.lastCounter);
-            e.points = saved == null ? 0 : Math.Max(0, counterNow - baseline) * e.definition.pointsPerUnit;
+            e.points = saved == null ? 0 : (long)(Math.Max(0, counterNow - baseline) * e.definition.pointsPerUnit * Math.Max(1.0, PointMultiplier?.Invoke() ?? 1.0));
             e.claimedMilestones = saved?.claimedMilestones.Count ?? 0;
             e.reachedMilestones = 0;
             foreach (EventMilestoneDef m in e.definition.milestones) if (e.points >= m.points) e.reachedMilestones++;

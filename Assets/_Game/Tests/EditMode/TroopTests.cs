@@ -47,7 +47,10 @@ namespace Deadzone.Tests
             Assert.AreEqual(160, TroopCatalog.All.Count);
             Assert.AreEqual(160, TroopCatalog.All.Select(t => t.troopId).Distinct().Count());
             Assert.AreEqual(16, TroopCatalog.All.Select(t => t.unitId).Distinct().Count());
-            Assert.IsTrue(TroopCatalog.All.All(t => t.active == (t.tier <= 3)));
+            Assert.IsTrue(TroopCatalog.All.All(t => t.active), "every tier exists as data");
+            Assert.IsTrue(TroopCatalog.All.All(t => t.requiredBuildingLevel >= 1 && t.requiredHeadquarters >= 1));
+            Assert.IsTrue(TroopCatalog.All.Where(t => t.tier < 10).All(t => string.IsNullOrEmpty(t.requiredResearchId)));
+            Assert.IsTrue(TroopCatalog.All.Where(t => t.tier == 10).All(t => t.requiredHeadquarters >= 30 && t.requiredResearchId == TroopCatalog.EliteResearchId));
             Assert.IsTrue(TroopCatalog.All.All(t => t.attack > 0 && t.defense > 0 && t.health > 0 && t.trainSeconds > 0 && t.carryCapacity > 0
                 && t.moveSpeed > 0 && t.combatPower > 0 && t.cost.Count > 0 && t.cost.All(c => c.amount > 0)));
         }
@@ -90,7 +93,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(TrainBlockReason.UnknownTroop, troops.Train("nope", 1));
             Assert.AreEqual(TrainBlockReason.InvalidQuantity, troops.Train("recruit_t1", 0));
             Assert.AreEqual(TrainBlockReason.InvalidQuantity, troops.Train("recruit_t1", -3));
-            Assert.AreEqual(TrainBlockReason.NotActive, troops.Train("recruit_t4", 1));
+            Assert.AreEqual(TrainBlockReason.BuildingLevelTooLow, troops.Train("recruit_t4", 1));
             Assert.AreEqual(TrainBlockReason.BuildingLevelTooLow, troops.Train("recruit_t2", 1));
             Assert.AreEqual(TrainBlockReason.BuildingMissing, troops.Train("light_tank_t1", 1));
             Assert.AreEqual(TrainBlockReason.QuantityTooHigh, troops.Train("recruit_t1", TroopService.BatchLimit(1) + 1));
@@ -116,6 +119,8 @@ namespace Deadzone.Tests
         public void HigherBarracksLevelUnlocksTierAndBatchSize()
         {
             world.SetLevel(TestWorld.Barracks, 5);
+            Assert.AreEqual(TrainBlockReason.HeadquartersTooLow, troops.CanTrain("recruit_t2", 1), "T2 also needs Headquarters 3");
+            world.SetLevel(TestWorld.Hq, 3);
             Assert.AreEqual(TrainBlockReason.None, troops.CanTrain("recruit_t2", TroopService.BatchLimit(5)));
             Assert.AreEqual(TrainBlockReason.BuildingLevelTooLow, troops.CanTrain("recruit_t3", 1));
         }
@@ -184,6 +189,7 @@ namespace Deadzone.Tests
         public void Promote_ConsumesLowerTierAndChargesHalfOfNextTier()
         {
             world.SetLevel(TestWorld.Barracks, 5);
+            world.SetLevel(TestWorld.Hq, 3);
             troops.AddTroops("recruit_t1", 10);
             TroopDefinition next = TroopCatalog.Get("recruit_t2");
             long food = world.Get(ResourceType.Food);
@@ -194,7 +200,8 @@ namespace Deadzone.Tests
             Assert.AreEqual(food - next.cost.First(c => c.type == ResourceType.Food).amount * 4 / 2, world.Get(ResourceType.Food));
 
             Assert.AreEqual(TrainBlockReason.InvalidQuantity, troops.Promote("recruit_t1", 7));
-            Assert.AreEqual(TrainBlockReason.NotActive, troops.Promote("recruit_t3", 1));
+            troops.AddTroops("recruit_t3", 1);
+            Assert.AreEqual(TrainBlockReason.BuildingLevelTooLow, troops.Promote("recruit_t3", 1));
             Assert.AreEqual(6, troops.GetCount("recruit_t1"));
         }
 

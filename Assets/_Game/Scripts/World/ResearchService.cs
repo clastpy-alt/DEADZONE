@@ -9,10 +9,19 @@ using Deadzone.SaveSystem;
 
 namespace Deadzone.World
 {
-    public enum ResearchCategory { Economy = 0, Military = 1, Defense = 2, Development = 3, Logistics = 4, AdvancedTechnology = 5 }
+    /// <summary>Explicit values: never renumber (0-5 keep their PHASE 05 meaning in old saves; only names matter for ids).</summary>
+    public enum ResearchCategory
+    {
+        Foundations = 0, Economy = 1, MilitaryTech = 2, BiologicalDefense = 3, SpecialOperations = 4, TacticalSuperiority = 5,
+        ArmoredForces = 6, Infantry = 7, AirAndArtillery = 8, AllianceCompetition = 9
+    }
 
-    /// <summary>What a technology improves. Values are percentages per level.</summary>
-    public enum ResearchEffect { GatherSpeed, TroopAttack, TroopDefense, TroopHealth, CarryCapacity, MarchSpeed, ResearchSpeed, HealingSpeed, RewardBonus }
+    /// <summary>What a technology improves (percent per level unless noted). Every effect is read by a real game system.</summary>
+    public enum ResearchEffect
+    {
+        GatherSpeed, TroopAttack, TroopDefense, TroopHealth, CarryCapacity, MarchSpeed, ResearchSpeed, HealingSpeed, RewardBonus,
+        ProductionSpeed, StorageCapacity, ConstructionSpeed, TrainingSpeed, InfantryAttack, ArmorAttack, AirAttack, BioDefense, CriticalChance, EventPoints
+    }
 
     public sealed class ResearchDefinition
     {
@@ -21,6 +30,8 @@ namespace Deadzone.World
         public ResearchEffect effect;
         public float percentPerLevel;
         public int maxLevel = 5;
+        /// <summary>Position inside the category (1-3): later technologies cost and take more.</summary>
+        public int tier = 1;
         public string prerequisiteId;
         public int prerequisiteLevel;
         public string nameKey => "research." + techId;
@@ -28,24 +39,54 @@ namespace Deadzone.World
 
     public static class ResearchCatalog
     {
+        public const int TargetTechnologies = 30;
+
         private static readonly ResearchDefinition[] All =
         {
-            T("gathering", ResearchCategory.Economy, ResearchEffect.GatherSpeed, 8, null, 0),
-            T("surplus", ResearchCategory.Economy, ResearchEffect.RewardBonus, 5, "gathering", 2),
-            T("weapons", ResearchCategory.Military, ResearchEffect.TroopAttack, 5, null, 0),
-            T("tactics", ResearchCategory.Military, ResearchEffect.TroopHealth, 5, "weapons", 2),
-            T("armor", ResearchCategory.Defense, ResearchEffect.TroopDefense, 5, null, 0),
-            T("fortify", ResearchCategory.Defense, ResearchEffect.TroopDefense, 3, "armor", 3),
-            T("methods", ResearchCategory.Development, ResearchEffect.ResearchSpeed, 6, null, 0),
-            T("medicine", ResearchCategory.Development, ResearchEffect.HealingSpeed, 8, "methods", 2),
-            T("packs", ResearchCategory.Logistics, ResearchEffect.CarryCapacity, 10, null, 0),
-            T("engines", ResearchCategory.Logistics, ResearchEffect.MarchSpeed, 8, "packs", 2),
-            T("ballistics", ResearchCategory.AdvancedTechnology, ResearchEffect.TroopAttack, 4, "weapons", 3),
-            T("automation", ResearchCategory.AdvancedTechnology, ResearchEffect.GatherSpeed, 6, "methods", 3)
+            // Foundations
+            T("methods", ResearchCategory.Foundations, ResearchEffect.ResearchSpeed, 6, 1, null, 0),
+            T("builders", ResearchCategory.Foundations, ResearchEffect.ConstructionSpeed, 5, 2, "methods", 2),
+            T("depots", ResearchCategory.Foundations, ResearchEffect.StorageCapacity, 5, 3, "builders", 2),
+            // Economy
+            T("gathering", ResearchCategory.Economy, ResearchEffect.GatherSpeed, 8, 1, null, 0),
+            T("production", ResearchCategory.Economy, ResearchEffect.ProductionSpeed, 5, 2, "gathering", 2),
+            T("surplus", ResearchCategory.Economy, ResearchEffect.RewardBonus, 5, 2, "gathering", 2),
+            T("automation", ResearchCategory.Economy, ResearchEffect.GatherSpeed, 6, 3, "methods", 3),
+            // Military technology
+            T("weapons", ResearchCategory.MilitaryTech, ResearchEffect.TroopAttack, 5, 1, null, 0),
+            T("armor", ResearchCategory.MilitaryTech, ResearchEffect.TroopDefense, 5, 2, "weapons", 2),
+            T("elite_doctrine", ResearchCategory.MilitaryTech, ResearchEffect.TrainingSpeed, 6, 3, "armor", 3),
+            // Biological defense
+            T("antitoxin", ResearchCategory.BiologicalDefense, ResearchEffect.BioDefense, 15, 1, null, 0),
+            T("medicine", ResearchCategory.BiologicalDefense, ResearchEffect.HealingSpeed, 8, 2, "antitoxin", 2),
+            T("vitality", ResearchCategory.BiologicalDefense, ResearchEffect.TroopHealth, 4, 3, "medicine", 2),
+            // Special operations
+            T("packs", ResearchCategory.SpecialOperations, ResearchEffect.CarryCapacity, 10, 1, null, 0),
+            T("engines", ResearchCategory.SpecialOperations, ResearchEffect.MarchSpeed, 8, 2, "packs", 2),
+            T("marksman", ResearchCategory.SpecialOperations, ResearchEffect.CriticalChance, 2, 3, "engines", 2),
+            // Tactical superiority
+            T("tactics", ResearchCategory.TacticalSuperiority, ResearchEffect.TroopHealth, 5, 1, "weapons", 2),
+            T("fortify", ResearchCategory.TacticalSuperiority, ResearchEffect.TroopDefense, 3, 2, "tactics", 2),
+            T("initiative", ResearchCategory.TacticalSuperiority, ResearchEffect.CriticalChance, 1.5f, 3, "fortify", 2),
+            // Armored forces
+            T("tank_armor", ResearchCategory.ArmoredForces, ResearchEffect.ArmorAttack, 6, 1, "weapons", 2),
+            T("tank_hull", ResearchCategory.ArmoredForces, ResearchEffect.TroopHealth, 3, 2, "tank_armor", 2),
+            T("tank_drive", ResearchCategory.ArmoredForces, ResearchEffect.MarchSpeed, 4, 3, "tank_hull", 2),
+            // Infantry
+            T("infantry_training", ResearchCategory.Infantry, ResearchEffect.InfantryAttack, 6, 1, "weapons", 2),
+            T("infantry_kits", ResearchCategory.Infantry, ResearchEffect.TroopDefense, 3, 2, "infantry_training", 2),
+            T("infantry_stamina", ResearchCategory.Infantry, ResearchEffect.CarryCapacity, 5, 3, "infantry_kits", 2),
+            // Air and artillery
+            T("ballistics", ResearchCategory.AirAndArtillery, ResearchEffect.TroopAttack, 3, 1, "weapons", 3),
+            T("airpower", ResearchCategory.AirAndArtillery, ResearchEffect.AirAttack, 6, 2, "ballistics", 2),
+            // Alliance competition (the effects work today through events and rewards; alliance-only effects arrive with PHASE 08)
+            T("spirit", ResearchCategory.AllianceCompetition, ResearchEffect.EventPoints, 4, 1, "methods", 2),
+            T("joint_ops", ResearchCategory.AllianceCompetition, ResearchEffect.RewardBonus, 3, 2, "spirit", 2),
+            T("solidarity", ResearchCategory.AllianceCompetition, ResearchEffect.EventPoints, 3, 3, "joint_ops", 2)
         };
 
-        private static ResearchDefinition T(string id, ResearchCategory category, ResearchEffect effect, float percent, string prereq, int prereqLevel) =>
-            new ResearchDefinition { techId = id, category = category, effect = effect, percentPerLevel = percent, prerequisiteId = prereq, prerequisiteLevel = prereqLevel };
+        private static ResearchDefinition T(string id, ResearchCategory category, ResearchEffect effect, float percent, int tier, string prereq, int prereqLevel) =>
+            new ResearchDefinition { techId = id, category = category, effect = effect, percentPerLevel = percent, tier = tier, prerequisiteId = prereq, prerequisiteLevel = prereqLevel };
 
         public static IReadOnlyList<ResearchDefinition> Definitions => All;
 
@@ -58,13 +99,13 @@ namespace Deadzone.World
         /// <summary>Laboratory level needed for a level: 1, 3, 5, 7, 9.</summary>
         public static int RequiredLabLevel(int level) => 2 * level - 1;
 
-        public static List<ResourceAmount> Cost(int level) => new List<ResourceAmount>
+        public static List<ResourceAmount> Cost(int level, int tier = 1) => new List<ResourceAmount>
         {
-            new ResourceAmount { type = ResourceType.Gold, amount = 300L * level * level },
-            new ResourceAmount { type = ResourceType.Steel, amount = 200L * level * level }
+            new ResourceAmount { type = ResourceType.Gold, amount = 300L * level * level * tier },
+            new ResourceAmount { type = ResourceType.Steel, amount = 200L * level * level * tier }
         };
 
-        public static long Seconds(int level) => (long)(60 * Math.Pow(2.0, level - 1));
+        public static long Seconds(int level, int tier = 1) => (long)(60 * Math.Pow(2.0, level - 1) * (1 + 0.5 * (tier - 1)));
     }
 
     public enum ResearchBlockReason { None, UnknownTech, MaxLevel, Busy, LabMissing, LabLevelTooLow, PrerequisiteMissing, CannotAfford }
@@ -134,18 +175,19 @@ namespace Deadzone.World
             if (lab <= 0) return ResearchBlockReason.LabMissing;
             if (lab < ResearchCatalog.RequiredLabLevel(next)) return ResearchBlockReason.LabLevelTooLow;
             if (!string.IsNullOrEmpty(d.prerequisiteId) && GetLevel(d.prerequisiteId) < d.prerequisiteLevel) return ResearchBlockReason.PrerequisiteMissing;
-            return wallet.CanAffordAll(ResearchCatalog.Cost(next)) ? ResearchBlockReason.None : ResearchBlockReason.CannotAfford;
+            return wallet.CanAffordAll(ResearchCatalog.Cost(next, d.tier)) ? ResearchBlockReason.None : ResearchBlockReason.CannotAfford;
         }
 
         public ResearchBlockReason Start(string techId)
         {
             ResearchBlockReason reason = CanStart(techId);
             if (reason != ResearchBlockReason.None) return reason;
+            ResearchDefinition d = ResearchCatalog.Get(techId);
             int next = GetLevel(techId) + 1;
-            List<ResourceAmount> cost = ResearchCatalog.Cost(next);
+            List<ResourceAmount> cost = ResearchCatalog.Cost(next, d.tier);
             if (!wallet.TrySpendAll(cost)) return ResearchBlockReason.CannotAfford;
 
-            long seconds = (long)Math.Max(1, ResearchCatalog.Seconds(next) / Multiplier(ResearchEffect.ResearchSpeed));
+            long seconds = (long)Math.Max(1, ResearchCatalog.Seconds(next, d.tier) / Multiplier(ResearchEffect.ResearchSpeed));
             long now = clock.UtcNowSeconds;
             World.researchJob = new ResearchJobData { techId = techId, targetLevel = next, startUtc = now, endUtc = now + seconds, paid = cost };
             World.hasResearchJob = true;

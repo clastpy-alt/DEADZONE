@@ -231,8 +231,11 @@ namespace Deadzone.UI
             {
                 if (d.tier != tier || !d.active) continue;
                 long count = Game.Troops.GetCount(d.troopId);
-                RectTransform card = NewCard(content, 150);
-                NewText(card, $"{Loc.T(d.nameKey)}  {L("troop.count", count)}\n<size=24><color=#8C97A3>{Loc.T("troop.stat.attack")} {d.attack} · {Loc.T("troop.stat.defense")} {d.defense} · {Loc.T("troop.stat.health")} {d.health}\n{CostText(d, 1)} · {NumberFormatter.Duration(TimeSpan.FromSeconds(d.trainSeconds))}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                TrainBlockReason locked = Game.Troops.UnlockReason(d);
+                string lockText = locked == TrainBlockReason.None ? "" : "
+<size=22><color=#D94B4B>" + Loc.T("troop.block." + locked) + " (HQ " + d.requiredHeadquarters + " · " + d.requiredBuildingLevel + (string.IsNullOrEmpty(d.requiredResearchId) ? "" : " · " + Loc.T("research." + d.requiredResearchId) + " " + d.requiredResearchLevel) + ")</color></size>";
+                RectTransform card = NewCard(content, locked == TrainBlockReason.None ? 150 : 190);
+                NewText(card, $"{Loc.T(d.nameKey)}  {L("troop.count", count)}\n<size=24><color=#8C97A3>{Loc.T("troop.stat.attack")} {d.attack} · {Loc.T("troop.stat.defense")} {d.defense} · {Loc.T("troop.stat.health")} {d.health}\n{CostText(d, 1)} · {NumberFormatter.Duration(TimeSpan.FromSeconds(d.trainSeconds))}</color></size>{lockText}", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string troopId = d.troopId;
                 bool ok = Game.Troops.CanTrain(troopId, 1) == TrainBlockReason.None;

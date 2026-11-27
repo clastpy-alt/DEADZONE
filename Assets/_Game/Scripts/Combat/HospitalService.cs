@@ -80,7 +80,12 @@ namespace Deadzone.Combat
             return list;
         }
 
+        /// <summary>Healing speed factor from research (above 1 = faster). Set by Game; null = 1.</summary>
+        public Func<double> HealingSpeed { get; set; }
+
         public static long HealSeconds(TroopDefinition d, long quantity) => Math.Max(1, d.trainSeconds / 2) * quantity;
+
+        private long HealSecondsNow(TroopDefinition d, long quantity) => Math.Max(1, (long)(HealSeconds(d, quantity) / Math.Max(0.1, HealingSpeed?.Invoke() ?? 1.0)));
 
         public HealResult CanHeal(string troopId, long quantity)
         {
@@ -107,7 +112,7 @@ namespace Deadzone.Combat
             data.healingQueue.Add(new HealingJobData
             {
                 jobId = Guid.NewGuid().ToString("N"), troopId = troopId, quantity = quantity, startUtc = now,
-                endUtc = now + HealSeconds(d, quantity), paid = cost
+                endUtc = now + HealSecondsNow(d, quantity), paid = cost
             });
             Changed();
             return HealResult.Success;

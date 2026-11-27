@@ -12,7 +12,13 @@ namespace Deadzone.Troops
     /// </summary>
     public static class TroopCatalog
     {
-        public const int ActiveTiers = 3;
+        public const int ActiveTiers = TroopDefinition.MaxTier;
+        public const string EliteResearchId = "elite_doctrine";
+        public const int EliteResearchLevel = 3;
+
+        // PHASE 05.5: unlock table per tier (index = tier - 1). T10 needs Headquarters 30+, a level 34 training building and the Elite Doctrine research.
+        private static readonly int[] BuildingLevels = { 1, 5, 10, 13, 16, 20, 24, 28, 31, 34 };
+        private static readonly int[] HeadquartersLevels = { 1, 3, 8, 12, 16, 20, 24, 27, 29, 30 };
 
         private struct Seed
         {
@@ -72,7 +78,9 @@ namespace Deadzone.Troops
         public static float TierMultiplier(int tier) => (float)Math.Pow(1.8, tier - 1);
 
         /// <summary>Building level needed per tier (T1 1, T2 5, T3 10, then +5).</summary>
-        public static int RequiredBuildingLevel(int tier) => tier <= 1 ? 1 : 5 * (tier - 1);
+        public static int RequiredBuildingLevel(int tier) => BuildingLevels[Math.Max(1, Math.Min(TroopDefinition.MaxTier, tier)) - 1];
+
+        public static int RequiredHeadquarters(int tier) => HeadquartersLevels[Math.Max(1, Math.Min(TroopDefinition.MaxTier, tier)) - 1];
 
         /// <summary>Power per unit: attack*2 + defense + health/10.</summary>
         public static long PowerOf(long attack, long defense, long health) => attack * 2 + defense + health / 10;
@@ -105,7 +113,10 @@ namespace Deadzone.Troops
                         moveSpeed = seed.Speed,
                         combatPower = PowerOf(attack, defense, health),
                         requiredBuildingLevel = RequiredBuildingLevel(tier),
-                        active = tier <= ActiveTiers
+                        requiredHeadquarters = RequiredHeadquarters(tier),
+                        requiredResearchId = tier == TroopDefinition.MaxTier ? EliteResearchId : null,
+                        requiredResearchLevel = tier == TroopDefinition.MaxTier ? EliteResearchLevel : 0,
+                        active = true
                     };
                     AddCost(definition, ResourceType.Food, seed.Food, m);
                     AddCost(definition, ResourceType.Steel, seed.Steel, m);

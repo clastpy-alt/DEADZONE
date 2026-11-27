@@ -79,6 +79,16 @@ namespace Deadzone.Buildings
 
         // ------------------------------------------------------------------ rules
 
+        /// <summary>All requirements of reaching a level: the ones in the level data plus the Headquarters rules (PHASE 05.5).</summary>
+        public List<BuildingRequirement> GetRequirements(BuildingDefinition definition, BuildingLevelData target)
+        {
+            var list = new List<BuildingRequirement>();
+            if (target == null) return list;
+            list.AddRange(target.requirements);
+            if (definition != null && definition.IsHeadquarters) list.AddRange(HeadquartersRules.For(buildings.Database, target.level));
+            return list;
+        }
+
         public UpgradeCheck CheckUpgrade(string buildingId)
         {
             var check = new UpgradeCheck();
@@ -94,7 +104,7 @@ namespace Deadzone.Buildings
             if (check.target == null) { check.reason = UpgradeBlockReason.MaxLevel; return check; }
 
             // Reported in priority order, but every unmet requirement / missing resource is still listed for the UI.
-            foreach (BuildingRequirement requirement in check.target.requirements)
+            foreach (BuildingRequirement requirement in GetRequirements(definition, check.target))
             {
                 if (!requirement.IsMet(buildings.GetLevel)) check.unmetRequirements.Add(requirement);
             }

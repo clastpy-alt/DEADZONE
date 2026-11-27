@@ -199,8 +199,9 @@ namespace Deadzone.Tests
         [Test]
         public void Research_CatalogIsConsistent()
         {
-            Assert.AreEqual(12, ResearchCatalog.Definitions.Count);
-            Assert.AreEqual(6, ResearchCatalog.Definitions.Select(d => d.category).Distinct().Count());
+            Assert.AreEqual(ResearchCatalog.TargetTechnologies, ResearchCatalog.Definitions.Count);
+            Assert.AreEqual(ResearchCatalog.TargetTechnologies, ResearchCatalog.Definitions.Select(d => d.techId).Distinct().Count());
+            Assert.AreEqual(10, ResearchCatalog.Definitions.Select(d => d.category).Distinct().Count());
             foreach (ResearchDefinition d in ResearchCatalog.Definitions.Where(d => d.prerequisiteId != null))
                 Assert.IsNotNull(ResearchCatalog.Get(d.prerequisiteId), d.techId);
             Assert.Greater(ResearchCatalog.Cost(3)[0].amount, ResearchCatalog.Cost(2)[0].amount);
