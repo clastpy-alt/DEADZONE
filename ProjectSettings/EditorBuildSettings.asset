@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Battle.unity
     guid: 648d4f98ffa1eb54098dddde609345f9
+  - enabled: 1
+    path: Assets/_Game/Scenes/QualitySample.unity
+    guid: 8ab9357898d14e6498aaee4cc76f1c7b
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
