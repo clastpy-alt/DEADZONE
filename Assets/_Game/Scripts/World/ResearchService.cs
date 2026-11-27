@@ -164,6 +164,23 @@ namespace Deadzone.World
 
         public long RemainingSeconds => HasJob ? Math.Max(0, World.researchJob.endUtc - clock.UtcNowSeconds) : 0;
 
+        /// <summary>The next upgrade quote, shared by the UI and payment path. Empty/zero for unknown or completed technologies.</summary>
+        public List<ResourceAmount> NextCost(string techId)
+        {
+            ResearchDefinition definition = ResearchCatalog.Get(techId);
+            int next = GetLevel(techId) + 1;
+            return definition == null || next > definition.maxLevel
+                ? new List<ResourceAmount>() : ResearchCatalog.Cost(next, definition.tier);
+        }
+
+        public long NextDurationSeconds(string techId)
+        {
+            ResearchDefinition definition = ResearchCatalog.Get(techId);
+            int next = GetLevel(techId) + 1;
+            return definition == null || next > definition.maxLevel ? 0
+                : (long)Math.Max(1, ResearchCatalog.Seconds(next, definition.tier) / Multiplier(ResearchEffect.ResearchSpeed));
+        }
+
         public ResearchBlockReason CanStart(string techId)
         {
             ResearchDefinition d = ResearchCatalog.Get(techId);
@@ -175,19 +192,18 @@ namespace Deadzone.World
             if (lab <= 0) return ResearchBlockReason.LabMissing;
             if (lab < ResearchCatalog.RequiredLabLevel(next)) return ResearchBlockReason.LabLevelTooLow;
             if (!string.IsNullOrEmpty(d.prerequisiteId) && GetLevel(d.prerequisiteId) < d.prerequisiteLevel) return ResearchBlockReason.PrerequisiteMissing;
-            return wallet.CanAffordAll(ResearchCatalog.Cost(next, d.tier)) ? ResearchBlockReason.None : ResearchBlockReason.CannotAfford;
+            return wallet.CanAffordAll(NextCost(techId)) ? ResearchBlockReason.None : ResearchBlockReason.CannotAfford;
         }
 
         public ResearchBlockReason Start(string techId)
         {
             ResearchBlockReason reason = CanStart(techId);
             if (reason != ResearchBlockReason.None) return reason;
-            ResearchDefinition d = ResearchCatalog.Get(techId);
             int next = GetLevel(techId) + 1;
-            List<ResourceAmount> cost = ResearchCatalog.Cost(next, d.tier);
+            List<ResourceAmount> cost = NextCost(techId);
             if (!wallet.TrySpendAll(cost)) return ResearchBlockReason.CannotAfford;
 
-            long seconds = (long)Math.Max(1, ResearchCatalog.Seconds(next, d.tier) / Multiplier(ResearchEffect.ResearchSpeed));
+            long seconds = NextDurationSeconds(techId);
             long now = clock.UtcNowSeconds;
             World.researchJob = new ResearchJobData { techId = techId, targetLevel = next, startUtc = now, endUtc = now + seconds, paid = cost };
             World.hasResearchJob = true;

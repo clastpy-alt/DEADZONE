@@ -243,8 +243,8 @@ namespace Deadzone.UI
                   .Append(d.percentPerLevel * level).Append('%');
                 if (level < d.maxLevel)
                 {
-                    foreach (ResourceAmount c in ResearchCatalog.Cost(level + 1)) sb.Append(" · ").Append(NumberFormatter.Compact(c.amount)).Append(' ').Append(ResName(c.type));
-                    sb.Append(" · ").Append(NumberFormatter.Duration(TimeSpan.FromSeconds(ResearchCatalog.Seconds(level + 1))));
+                    foreach (ResourceAmount c in research.NextCost(d.techId)) sb.Append(" · ").Append(NumberFormatter.Compact(c.amount)).Append(' ').Append(ResName(c.type));
+                    sb.Append(" · ").Append(NumberFormatter.Duration(TimeSpan.FromSeconds(research.NextDurationSeconds(d.techId))));
                 }
                 if (reason == ResearchBlockReason.PrerequisiteMissing || reason == ResearchBlockReason.LabLevelTooLow || reason == ResearchBlockReason.LabMissing)
                 {
