@@ -247,6 +247,16 @@ namespace Deadzone.UI
             }
             NewText(content, Loc.T("profile.fps.note"), 20, UIColors.TextSecondary);
 
+            NewText(content, Loc.T("profile.language"), 30, UIColors.Gold);
+            RectTransform languages = NewRow(content, 70);
+            Choice(languages, "Türkçe", () => Act(() => Game.SetLanguage(Deadzone.Data.Language.Turkish)), Loc.ActivePack == null && Loc.Current == Deadzone.Data.Language.Turkish ? UIColors.Gold : UIColors.MilitaryGreen);
+            Choice(languages, "English", () => Act(() => Game.SetLanguage(Deadzone.Data.Language.English)), Loc.ActivePack == null && Loc.Current == Deadzone.Data.Language.English ? UIColors.Gold : UIColors.MilitaryGreen);
+            foreach (LanguagePack pack in Loc.InstalledPacks())
+            {
+                LanguagePack captured = pack;
+                Choice(languages, pack.name, () => Act(() => Loc.SetPack(captured)), Loc.ActivePack != null && Loc.ActivePack.code == pack.code ? UIColors.Gold : UIColors.MilitaryGreen);
+            }
+
             RectTransform audio = NewRow(content, 70);
             Choice(audio, Loc.T("profile.music") + ": " + Loc.T(AudioDirector.MusicVolume > 0f ? "profile.on" : "profile.off"), () => Act(() => AudioDirector.MusicVolume = AudioDirector.MusicVolume > 0f ? 0f : AudioDirector.DefaultMusic), UIColors.Info);
             Choice(audio, Loc.T("profile.sfx") + ": " + Loc.T(AudioDirector.SfxVolume > 0f ? "profile.on" : "profile.off"), () => Act(() => AudioDirector.SfxVolume = AudioDirector.SfxVolume > 0f ? 0f : AudioDirector.DefaultSfx), UIColors.Info);

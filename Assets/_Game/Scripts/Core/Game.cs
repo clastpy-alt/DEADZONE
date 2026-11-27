@@ -159,6 +159,7 @@ namespace Deadzone.Core
             SaveService.LoadResult result = Saves.Load(Config);
             LastLoadOutcome = result.Outcome;
             Bind(result.Data);
+            Loc.RestorePack();
 
             // Buildings that became part of the starting base after this save was created are added once (existing ones are never touched).
             PlayerData.AddStartingBuildings(Player, Config.startingBuildings, Buildings.Now());
@@ -250,6 +251,7 @@ namespace Deadzone.Core
         {
             EnsureInitialized();
             Player.language = language;
+            if (Loc.ActivePack != null) Loc.SetPack(null); // a built-in language replaces any extra language pack
             Loc.SetLanguage(language);
             Save(false);
         }

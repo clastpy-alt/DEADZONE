@@ -107,6 +107,7 @@ namespace Deadzone.Core
         public static string T(string key)
         {
             if (string.IsNullOrEmpty(key)) return string.Empty;
+            if (TryPack(key, out string packText)) return packText;
 
             if (TryGetValues(key, out string[] values))
             {

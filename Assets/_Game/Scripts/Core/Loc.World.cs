@@ -298,7 +298,8 @@ namespace Deadzone.Core
             { "profile.sfx", new[] { "Efekt", "Effects" } },
             { "profile.on", new[] { "Açık", "On" } },
             { "profile.off", new[] { "Kapalı", "Off" } },
-            { "profile.audio.note", new[] { "Sesler yer tutucudur (sentezlenmiş); lisanslı müzik ve ses tasarımı PHASE 09'da gelecek.", "Sounds are synthesized placeholders; licensed music and sound design arrive in PHASE 09." } }
+            { "profile.audio.note", new[] { "Sesler yer tutucudur (sentezlenmiş); lisanslı müzik ve ses tasarımı PHASE 09'da gelecek.", "Sounds are synthesized placeholders; licensed music and sound design arrive in PHASE 09." } },
+            { "profile.language", new[] { "Dil", "Language" } }
         };
     }
 }
