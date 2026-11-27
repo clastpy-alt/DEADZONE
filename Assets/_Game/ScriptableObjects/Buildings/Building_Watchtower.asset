@@ -15,7 +15,7 @@ MonoBehaviour:
   buildingId: watchtower
   type: 19
   category: 4
-  availability: 1
+  availability: 0
   nameKey: building.watchtower
   descriptionKey: building.watchtower.desc
   iconLabel: WT
@@ -26,7 +26,7 @@ MonoBehaviour:
     producesResource: 0
     resource: 0
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 1070200024411526452, guid: 545df30c78ceec146b232f7a32425a9a, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:

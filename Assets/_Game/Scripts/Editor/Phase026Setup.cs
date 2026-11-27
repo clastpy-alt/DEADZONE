@@ -25,7 +25,9 @@ namespace Deadzone.EditorTools
             ("air_base", "AirBase", new Vector3(20f, 0f, -12f)),
             ("defense_turret", "DefenseTurret", new Vector3(-6f, 0f, -5f)),
             ("defensive_wall", "DefensiveWall", new Vector3(-5.5f, 0f, -9f)),
-            ("convoy_garage", "ConvoyGarage", new Vector3(-21f, 0f, 7f))
+            ("convoy_garage", "ConvoyGarage", new Vector3(-21f, 0f, 7f)),
+            ("power_plant", "PowerPlant", new Vector3(22f, 0f, 12f)),
+            ("watchtower", "Watchtower", new Vector3(-5f, 0f, 11f))
         };
 
         [MenuItem("Tools/DEADZONE/Activate Functional Buildings", priority = 3)]

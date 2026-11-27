@@ -48,6 +48,13 @@ namespace Deadzone.Tests
             Check(missing, "alliance.result.", typeof(AllianceResult), "Closed", "UnknownMember", "UnknownTech", "UnknownItem", "NotInAlliance", "UnknownAlliance", "InvalidTarget", "AlreadyInAlliance", "NoPermission", "InvalidName", "Success");
             Check(missing, "territory.result.", typeof(TerritoryResult), "UnknownZone", "AlreadyOurs", "Shielded", "NotAdjacent", "NoPermission", "NoEnergyOrSquad", "Defeat", "NotOwned", "AlreadyBuilt", "NoFob", "InvalidAmount", "CannotAfford", "NotEnoughTroops", "OverCapacity", "NothingToDo", "NoRoom", "NotInAlliance", "Success");
             Check(missing, "season.result.", typeof(SeasonResult));
+            Check(missing, "fuelrun.block.", typeof(FuelRunBlockReason), "None");
+            Check(missing, "fuelrun.threat.block.", typeof(FuelThreatBlockReason), "None");
+            Check(missing, "fuelrun.workshop.", typeof(WorkshopResult));
+            foreach (FuelThreatOutcome o in Enum.GetValues(typeof(FuelThreatOutcome))) if (o != FuelThreatOutcome.Pending && !Loc.Has("fuelrun.threat.outcome." + (int)o)) missing.Add("fuelrun.threat.outcome." + (int)o);
+            foreach (BattleAdviceKind k in Enum.GetValues(typeof(BattleAdviceKind))) if (k != BattleAdviceKind.None && !Loc.Has("advice." + k.ToString().ToLowerInvariant())) missing.Add("advice." + k.ToString().ToLowerInvariant());
+            foreach (FuelVehicleDef v in FuelRunCatalog.Vehicles) if (!Loc.Has(v.nameKey)) missing.Add(v.nameKey);
+            foreach (FuelRouteDef r in FuelRunCatalog.Routes) if (!Loc.Has(r.nameKey)) missing.Add(r.nameKey);
             CheckLower(missing, "world.node.", typeof(WorldNodeKind));
             Check(missing, "radar.kind.", typeof(RadarMissionKind));
             CheckLower(missing, "research.cat.", typeof(ResearchCategory));
@@ -56,6 +63,13 @@ namespace Deadzone.Tests
             foreach (MarchPhase phase in Enum.GetValues(typeof(MarchPhase))) if (!Loc.Has("world.phase." + (int)phase)) missing.Add("world.phase." + (int)phase);
             foreach (ProductCategory c in Enum.GetValues(typeof(ProductCategory))) if (!Loc.Has("shop.cat." + (int)c)) missing.Add("shop.cat." + (int)c);
             Assert.IsEmpty(missing, "missing text keys:\n" + string.Join("\n", missing));
+        }
+
+        [Test]
+        public void EveryTranslationUsesTheSameFormatPlaceholders()
+        {
+            List<string> bad = new List<string>(Loc.FindPlaceholderMismatches());
+            Assert.IsEmpty(bad, "TR/EN placeholders differ:\n" + string.Join("\n", bad));
         }
 
         [Test]

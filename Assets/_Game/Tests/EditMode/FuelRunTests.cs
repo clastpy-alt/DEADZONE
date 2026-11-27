@@ -343,6 +343,17 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void AWatchtowerBuysMoreWarningTime()
+        {
+            fuel.WatchtowerLevel = () => 3;
+            Assert.AreEqual(FuelRunService.WarningBaseSeconds + FuelRunService.WarningPerRadarLevel * radarLevel + FuelRunService.WarningPerWatchtowerLevel * 3, fuel.WarningSeconds);
+            FuelRunData run = LaunchWith("risky", "jeep", true);
+            world.Clock.Advance(run.endUtc - world.Clock.Now + 1);
+            fuel.Process();
+            Assert.AreEqual(fuel.WarningSeconds, fuel.Threat.arriveUtc - fuel.Threat.warnUtc);
+        }
+
+        [Test]
         public void TheDecisionIsRemembered()
         {
             AmbushAndArrive();

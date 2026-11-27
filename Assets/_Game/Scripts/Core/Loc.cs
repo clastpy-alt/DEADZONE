@@ -139,6 +139,34 @@ namespace Deadzone.Core
             }
         }
 
+        /// <summary>Keys whose languages use different format placeholders ({0}, {1}...): a translation that drops or invents one would crash string.Format or show wrong numbers.</summary>
+        public static IEnumerable<string> FindPlaceholderMismatches()
+        {
+            foreach (KeyValuePair<string, string[]> pair in AllEntries())
+            {
+                var reference = Placeholders(pair.Value[0]);
+                for (int i = 1; i < pair.Value.Length; i++)
+                {
+                    if (!reference.SetEquals(Placeholders(pair.Value[i]))) { yield return pair.Key; break; }
+                }
+            }
+        }
+
+        private static HashSet<string> Placeholders(string text)
+        {
+            var found = new HashSet<string>();
+            if (string.IsNullOrEmpty(text)) return found;
+            int i = 0;
+            while ((i = text.IndexOf('{', i)) >= 0)
+            {
+                int end = text.IndexOf('}', i);
+                if (end < 0) break;
+                found.Add(text.Substring(i, end - i + 1));
+                i = end + 1;
+            }
+            return found;
+        }
+
         private static IEnumerable<KeyValuePair<string, string[]>> AllEntries()
         {
             foreach (KeyValuePair<string, string[]> pair in Table) yield return pair;

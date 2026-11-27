@@ -321,7 +321,7 @@ namespace Deadzone.Core
             Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
             Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Boost, SaveCombatChange);
             FuelRuns = new FuelRunService(Player, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.ConvoyGarage), () => TrainingBuildingLevel(BuildingType.RadarStation), Boost, Battles,
-                Inventory.Count, Inventory.TryRemove, Inventory.Add, SaveCombatChange);
+                Inventory.Count, Inventory.TryRemove, Inventory.Add, SaveCombatChange) { WatchtowerLevel = () => TrainingBuildingLevel(BuildingType.Watchtower) };
             ArmsRace = new ArmsRaceService(Player, Progress, ArmsRaceDef.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             RedAlert = new RedAlertService(Player, Battles, Events, () => Clock.UtcNowSeconds, () => Save(false));
             var allianceContext = new AllianceContext

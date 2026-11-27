@@ -15,7 +15,7 @@ MonoBehaviour:
   buildingId: power_plant
   type: 11
   category: 1
-  availability: 1
+  availability: 0
   nameKey: building.power_plant
   descriptionKey: building.power_plant.desc
   iconLabel: PW
@@ -26,7 +26,7 @@ MonoBehaviour:
     producesResource: 1
     resource: 6
     storageIsGlobal: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 3482110276755230273, guid: 9f56f68ecb95a4e4ea5e353b40bb1676, type: 3}
   icon: {fileID: 0}
   balance:
     baseCost:
@@ -42,9 +42,9 @@ MonoBehaviour:
     durationMultiplier: 1
     powerBase: 30
     powerExponent: 1.4
-    productionBase: 10
+    productionBase: 30
     productionGrowth: 1.18
-    storageBase: 100
+    storageBase: 150
     storageGrowth: 1.2
     hqLevelOffset: 1
   levels:
@@ -52,8 +52,8 @@ MonoBehaviour:
     upgradeCost: []
     upgradeDurationSeconds: 0
     powerContribution: 30
-    productionPerHour: 10
-    storageCapacity: 100
+    productionPerHour: 30
+    storageCapacity: 150
     requirements: []
   - level: 2
     upgradeCost:
@@ -65,8 +65,8 @@ MonoBehaviour:
       amount: 200
     upgradeDurationSeconds: 30
     powerContribution: 79
-    productionPerHour: 12
-    storageCapacity: 120
+    productionPerHour: 35
+    storageCapacity: 180
     requirements:
     - buildingId: headquarters
       level: 1
@@ -80,8 +80,8 @@ MonoBehaviour:
       amount: 280
     upgradeDurationSeconds: 120
     powerContribution: 140
-    productionPerHour: 14
-    storageCapacity: 144
+    productionPerHour: 42
+    storageCapacity: 216
     requirements:
     - buildingId: headquarters
       level: 2
@@ -95,8 +95,8 @@ MonoBehaviour:
       amount: 390
     upgradeDurationSeconds: 300
     powerContribution: 209
-    productionPerHour: 16
-    storageCapacity: 173
+    productionPerHour: 49
+    storageCapacity: 259
     requirements:
     - buildingId: headquarters
       level: 3
@@ -110,8 +110,8 @@ MonoBehaviour:
       amount: 550
     upgradeDurationSeconds: 900
     powerContribution: 286
-    productionPerHour: 19
-    storageCapacity: 207
+    productionPerHour: 58
+    storageCapacity: 311
     requirements:
     - buildingId: headquarters
       level: 4
@@ -125,8 +125,8 @@ MonoBehaviour:
       amount: 770
     upgradeDurationSeconds: 1125
     powerContribution: 369
-    productionPerHour: 23
-    storageCapacity: 249
+    productionPerHour: 69
+    storageCapacity: 373
     requirements:
     - buildingId: headquarters
       level: 5
@@ -140,8 +140,8 @@ MonoBehaviour:
       amount: 1080
     upgradeDurationSeconds: 1406
     powerContribution: 457
-    productionPerHour: 27
-    storageCapacity: 299
+    productionPerHour: 81
+    storageCapacity: 448
     requirements:
     - buildingId: headquarters
       level: 6
@@ -155,8 +155,8 @@ MonoBehaviour:
       amount: 1510
     upgradeDurationSeconds: 1758
     powerContribution: 551
-    productionPerHour: 32
-    storageCapacity: 358
+    productionPerHour: 96
+    storageCapacity: 537
     requirements:
     - buildingId: headquarters
       level: 7
@@ -170,8 +170,8 @@ MonoBehaviour:
       amount: 2110
     upgradeDurationSeconds: 2197
     powerContribution: 650
-    productionPerHour: 38
-    storageCapacity: 430
+    productionPerHour: 113
+    storageCapacity: 645
     requirements:
     - buildingId: headquarters
       level: 8
@@ -185,8 +185,8 @@ MonoBehaviour:
       amount: 2950
     upgradeDurationSeconds: 2747
     powerContribution: 754
-    productionPerHour: 44
-    storageCapacity: 516
+    productionPerHour: 133
+    storageCapacity: 774
     requirements:
     - buildingId: headquarters
       level: 9
@@ -200,8 +200,8 @@ MonoBehaviour:
       amount: 4130
     upgradeDurationSeconds: 3433
     powerContribution: 861
-    productionPerHour: 52
-    storageCapacity: 619
+    productionPerHour: 157
+    storageCapacity: 929
     requirements:
     - buildingId: headquarters
       level: 10
@@ -215,8 +215,8 @@ MonoBehaviour:
       amount: 5790
     upgradeDurationSeconds: 4292
     powerContribution: 973
-    productionPerHour: 62
-    storageCapacity: 743
+    productionPerHour: 185
+    storageCapacity: 1115
     requirements:
     - buildingId: headquarters
       level: 11
@@ -230,8 +230,8 @@ MonoBehaviour:
       amount: 8100
     upgradeDurationSeconds: 5364
     powerContribution: 1088
-    productionPerHour: 73
-    storageCapacity: 892
+    productionPerHour: 219
+    storageCapacity: 1337
     requirements:
     - buildingId: headquarters
       level: 12
@@ -245,8 +245,8 @@ MonoBehaviour:
       amount: 11340
     upgradeDurationSeconds: 6706
     powerContribution: 1207
-    productionPerHour: 86
-    storageCapacity: 1070
+    productionPerHour: 258
+    storageCapacity: 1605
     requirements:
     - buildingId: headquarters
       level: 13
@@ -260,8 +260,8 @@ MonoBehaviour:
       amount: 15870
     upgradeDurationSeconds: 8382
     powerContribution: 1329
-    productionPerHour: 101
-    storageCapacity: 1284
+    productionPerHour: 304
+    storageCapacity: 1926
     requirements:
     - buildingId: headquarters
       level: 14
@@ -275,8 +275,8 @@ MonoBehaviour:
       amount: 22220
     upgradeDurationSeconds: 10477
     powerContribution: 1455
-    productionPerHour: 120
-    storageCapacity: 1541
+    productionPerHour: 359
+    storageCapacity: 2311
     requirements:
     - buildingId: headquarters
       level: 15
@@ -290,8 +290,8 @@ MonoBehaviour:
       amount: 31110
     upgradeDurationSeconds: 13097
     powerContribution: 1584
-    productionPerHour: 141
-    storageCapacity: 1849
+    productionPerHour: 424
+    storageCapacity: 2773
     requirements:
     - buildingId: headquarters
       level: 16
@@ -305,8 +305,8 @@ MonoBehaviour:
       amount: 43560
     upgradeDurationSeconds: 16371
     powerContribution: 1716
-    productionPerHour: 167
-    storageCapacity: 2219
+    productionPerHour: 500
+    storageCapacity: 3328
     requirements:
     - buildingId: headquarters
       level: 17
@@ -320,8 +320,8 @@ MonoBehaviour:
       amount: 60980
     upgradeDurationSeconds: 20464
     powerContribution: 1851
-    productionPerHour: 197
-    storageCapacity: 2662
+    productionPerHour: 590
+    storageCapacity: 3994
     requirements:
     - buildingId: headquarters
       level: 18
@@ -335,8 +335,8 @@ MonoBehaviour:
       amount: 85380
     upgradeDurationSeconds: 25580
     powerContribution: 1989
-    productionPerHour: 232
-    storageCapacity: 3195
+    productionPerHour: 696
+    storageCapacity: 4792
     requirements:
     - buildingId: headquarters
       level: 19
@@ -350,8 +350,8 @@ MonoBehaviour:
       amount: 119530
     upgradeDurationSeconds: 31974
     powerContribution: 2129
-    productionPerHour: 274
-    storageCapacity: 3834
+    productionPerHour: 822
+    storageCapacity: 5751
     requirements:
     - buildingId: headquarters
       level: 20
@@ -365,8 +365,8 @@ MonoBehaviour:
       amount: 167340
     upgradeDurationSeconds: 39968
     powerContribution: 2273
-    productionPerHour: 323
-    storageCapacity: 4601
+    productionPerHour: 970
+    storageCapacity: 6901
     requirements:
     - buildingId: headquarters
       level: 21
@@ -380,8 +380,8 @@ MonoBehaviour:
       amount: 234270
     upgradeDurationSeconds: 49960
     powerContribution: 2418
-    productionPerHour: 381
-    storageCapacity: 5521
+    productionPerHour: 1144
+    storageCapacity: 8281
     requirements:
     - buildingId: headquarters
       level: 22
@@ -395,8 +395,8 @@ MonoBehaviour:
       amount: 327980
     upgradeDurationSeconds: 62450
     powerContribution: 2567
-    productionPerHour: 450
-    storageCapacity: 6625
+    productionPerHour: 1350
+    storageCapacity: 9937
     requirements:
     - buildingId: headquarters
       level: 23
@@ -410,8 +410,8 @@ MonoBehaviour:
       amount: 459170
     upgradeDurationSeconds: 78063
     powerContribution: 2718
-    productionPerHour: 531
-    storageCapacity: 7950
+    productionPerHour: 1593
+    storageCapacity: 11925
     requirements:
     - buildingId: headquarters
       level: 24
@@ -425,8 +425,8 @@ MonoBehaviour:
       amount: 642840
     upgradeDurationSeconds: 97578
     powerContribution: 2871
-    productionPerHour: 627
-    storageCapacity: 9540
+    productionPerHour: 1880
+    storageCapacity: 14309
     requirements:
     - buildingId: headquarters
       level: 25
@@ -440,8 +440,8 @@ MonoBehaviour:
       amount: 899980
     upgradeDurationSeconds: 121973
     powerContribution: 3027
-    productionPerHour: 739
-    storageCapacity: 11448
+    productionPerHour: 2218
+    storageCapacity: 17171
     requirements:
     - buildingId: headquarters
       level: 26
@@ -455,8 +455,8 @@ MonoBehaviour:
       amount: 1259970
     upgradeDurationSeconds: 152466
     powerContribution: 3185
-    productionPerHour: 873
-    storageCapacity: 13737
+    productionPerHour: 2618
+    storageCapacity: 20606
     requirements:
     - buildingId: headquarters
       level: 27
@@ -470,8 +470,8 @@ MonoBehaviour:
       amount: 1763950
     upgradeDurationSeconds: 190582
     powerContribution: 3346
-    productionPerHour: 1030
-    storageCapacity: 16484
+    productionPerHour: 3089
+    storageCapacity: 24727
     requirements:
     - buildingId: headquarters
       level: 28
@@ -485,8 +485,8 @@ MonoBehaviour:
       amount: 2469530
     upgradeDurationSeconds: 238228
     powerContribution: 3508
-    productionPerHour: 1215
-    storageCapacity: 19781
+    productionPerHour: 3645
+    storageCapacity: 29672
     requirements:
     - buildingId: headquarters
       level: 29
@@ -500,8 +500,8 @@ MonoBehaviour:
       amount: 3457350
     upgradeDurationSeconds: 297785
     powerContribution: 3673
-    productionPerHour: 1434
-    storageCapacity: 23738
+    productionPerHour: 4301
+    storageCapacity: 35606
     requirements:
     - buildingId: headquarters
       level: 30
@@ -515,8 +515,8 @@ MonoBehaviour:
       amount: 4840280
     upgradeDurationSeconds: 372231
     powerContribution: 3840
-    productionPerHour: 1692
-    storageCapacity: 28485
+    productionPerHour: 5075
+    storageCapacity: 42728
     requirements:
     - buildingId: headquarters
       level: 31
@@ -530,8 +530,8 @@ MonoBehaviour:
       amount: 6776400
     upgradeDurationSeconds: 465289
     powerContribution: 4009
-    productionPerHour: 1996
-    storageCapacity: 34182
+    productionPerHour: 5989
+    storageCapacity: 51273
     requirements:
     - buildingId: headquarters
       level: 32
@@ -545,8 +545,8 @@ MonoBehaviour:
       amount: 9486960
     upgradeDurationSeconds: 581611
     powerContribution: 4180
-    productionPerHour: 2356
-    storageCapacity: 41019
+    productionPerHour: 7067
+    storageCapacity: 61528
     requirements:
     - buildingId: headquarters
       level: 33
@@ -560,8 +560,8 @@ MonoBehaviour:
       amount: 13281740
     upgradeDurationSeconds: 727014
     powerContribution: 4353
-    productionPerHour: 2780
-    storageCapacity: 49222
+    productionPerHour: 8339
+    storageCapacity: 73834
     requirements:
     - buildingId: headquarters
       level: 34

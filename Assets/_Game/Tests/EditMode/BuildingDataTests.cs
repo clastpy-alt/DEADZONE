@@ -15,7 +15,7 @@ namespace Deadzone.Tests
             BuildingType.Headquarters, BuildingType.Barracks, BuildingType.MilitaryHospital,
             BuildingType.ResearchLaboratory, BuildingType.FoodFarm, BuildingType.SteelFactory, BuildingType.Warehouse,
             BuildingType.LumberMill, BuildingType.OilRefinery, BuildingType.GoldMine, BuildingType.RadarStation,
-            BuildingType.TankFactory, BuildingType.AirBase, BuildingType.DefenseTurret, BuildingType.DefensiveWall, BuildingType.ConvoyGarage
+            BuildingType.TankFactory, BuildingType.AirBase, BuildingType.DefenseTurret, BuildingType.DefensiveWall, BuildingType.ConvoyGarage, BuildingType.PowerPlant, BuildingType.Watchtower
         };
 
         private BuildingDatabase database;
@@ -70,7 +70,7 @@ namespace Deadzone.Tests
         [Test]
         public void ActivatedBuildings_AreInTheStartingBase()
         {
-            foreach (string id in new[] { "lumber_mill", "oil_refinery", "gold_mine", "radar_station", "tank_factory", "air_base", "defense_turret", "defensive_wall", "convoy_garage" })
+            foreach (string id in new[] { "lumber_mill", "oil_refinery", "gold_mine", "radar_station", "tank_factory", "air_base", "defense_turret", "defensive_wall", "convoy_garage", "power_plant", "watchtower" })
             {
                 Assert.IsTrue(GameConfig.DefaultStartingBuildings().Exists(b => b.buildingId == id), id);
                 Assert.IsNotNull(database.Get(id).prefab, id + " prefab");

@@ -66,8 +66,8 @@ namespace Deadzone.EditorTools
                 Type = BuildingType.OilRefinery, Category = BuildingCategory.Economy, UnlockHq = 2, Power = 25, Produces = ResourceType.Fuel, Production = 500, Storage = 2000 },
             new Seed { Id = "gold_mine", FileName = "GoldMine", PrefabFile = "GoldMine", Functional = true, NameKey = "building.gold_mine", DescKey = "building.gold_mine.desc", Label = "GD", Color = "#8A7A3A",
                 Type = BuildingType.GoldMine, Category = BuildingCategory.Economy, UnlockHq = 2, Power = 25, Produces = ResourceType.Gold, Production = 300, Storage = 1500 },
-            new Seed { Id = "power_plant", FileName = "PowerPlant", NameKey = "building.power_plant", DescKey = "building.power_plant.desc", Label = "PW", Color = "#3E6A8A",
-                Type = BuildingType.PowerPlant, Category = BuildingCategory.Economy, UnlockHq = 2, Power = 30, Produces = ResourceType.Energy, Production = 10, Storage = 100 },
+            new Seed { Id = "power_plant", FileName = "PowerPlant", PrefabFile = "PowerPlant", Functional = true, NameKey = "building.power_plant", DescKey = "building.power_plant.desc", Label = "PW", Color = "#3E6A8A",
+                Type = BuildingType.PowerPlant, Category = BuildingCategory.Economy, UnlockHq = 2, Power = 30, Produces = ResourceType.Energy, Production = 30, Storage = 150 },
             new Seed { Id = "warehouse", FileName = "Warehouse", NameKey = "building.warehouse", DescKey = "building.warehouse.desc", Label = "WH", Color = "#59626B",
                 Type = BuildingType.Warehouse, Category = BuildingCategory.Economy, Functional = true, PrefabFile = "Warehouse", UnlockHq = 2, Power = 15, Storage = 20000, StorageGrowth = 1.42f, GlobalStorage = true },
 
@@ -86,7 +86,7 @@ namespace Deadzone.EditorTools
             new Seed { Id = "trading_center", FileName = "TradingCenter", NameKey = "building.trading_center", DescKey = "building.trading_center.desc", Label = "TC", Color = "#7A6A3E",
                 Type = BuildingType.TradingCenter, Category = BuildingCategory.Social, UnlockHq = 6, Power = 30 },
 
-            new Seed { Id = "watchtower", FileName = "Watchtower", NameKey = "building.watchtower", DescKey = "building.watchtower.desc", Label = "WT", Color = "#505A4A",
+            new Seed { Id = "watchtower", FileName = "Watchtower", PrefabFile = "Watchtower", Functional = true, NameKey = "building.watchtower", DescKey = "building.watchtower.desc", Label = "WT", Color = "#505A4A",
                 Type = BuildingType.Watchtower, Category = BuildingCategory.Defense, UnlockHq = 2, Power = 30 },
             new Seed { Id = "defense_turret", FileName = "DefenseTurret", PrefabFile = "DefenseTurret", Functional = true, NameKey = "building.defense_turret", DescKey = "building.defense_turret.desc", Label = "DT", Color = "#5E4A4A",
                 Type = BuildingType.DefenseTurret, Category = BuildingCategory.Defense, UnlockHq = 2, Power = 40 },
@@ -167,6 +167,8 @@ namespace Deadzone.EditorTools
                 var costs = new List<ResourceAmount>();
                 foreach ((ResourceType type, long amount) cost in seed.Cost) costs.Add(new ResourceAmount { type = cost.type, amount = cost.amount });
                 definition.balance.baseCost = costs;
+                definition.balance.productionBase = seed.Production;
+                definition.balance.storageBase = seed.Storage;
                 definition.levels = definition.balance.BuildLevels(definition.maxLevel, "headquarters", definition.IsHeadquarters);
                 EditorUtility.SetDirty(definition);
                 changed++;

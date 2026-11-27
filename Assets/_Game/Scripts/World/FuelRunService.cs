@@ -322,7 +322,11 @@ namespace Deadzone.World
 
         public static int WaveFor(FuelRunData run) => run.depotDifficulty + (run.routeId == "risky" ? 2 : 1);
 
-        public int WarningSeconds => WarningBaseSeconds + WarningPerRadarLevel * Math.Max(0, radarLevel());
+        /// <summary>Optional: Watchtower level (each level adds <see cref="WarningPerWatchtowerLevel"/> seconds of warning).</summary>
+        public Func<int> WatchtowerLevel { get; set; }
+        public const int WarningPerWatchtowerLevel = 120;
+
+        public int WarningSeconds => WarningBaseSeconds + WarningPerRadarLevel * Math.Max(0, radarLevel()) + WarningPerWatchtowerLevel * Math.Max(0, WatchtowerLevel?.Invoke() ?? 0);
 
         private void StartThreat(FuelRunData run, long now)
         {
