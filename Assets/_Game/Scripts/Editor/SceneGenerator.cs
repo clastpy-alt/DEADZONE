@@ -253,6 +253,7 @@ namespace Deadzone.EditorTools
             // ---- HUD controller
             var hud = new GameObject("HudController").AddComponent<HudController>();
             hud.Bind(nameText, levelText, powerText, vipText, saveObject.GetComponent<Button>(), avatarButton);
+            HudHeaderLayout.Apply(top.transform);
         }
 
         private static void CreateIconButton(Transform parent, HudFeature feature, Vector2 anchor, Vector2 position)

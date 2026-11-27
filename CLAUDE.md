@@ -52,3 +52,10 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - Testleri silme/gevşetme; çalışan sistemi, kullanıcı dosyalarını ve Git geçmişini koru; 3 GB sınırı korunur.
 - Ücretli satın alma, yayınlama, push, force push ve geri döndürülemez işlemleri kendiliğinden yapma; atla ve devam et.
 - Kota veya zorunlu güvenlik izni engellemedikçe devam et. Gereksiz konuşma yok.
+
+## Token optimizasyonu (KALICI)
+- Yalnızca ilgili dosyaları oku; büyük dosyaları baştan sona okuma (offset/limit, grep kullan).
+- Terminal çıktılarını sınırla (head/tail/grep); aynı dosyaları tekrar inceleme.
+- Çalışan kodu yeniden yazma; görev başına minimum gerekli değişikliği yap.
+- Gereksiz düşünme ve açıklamadan kaçın; kullanıcıya soru sormadan geliştirmeye devam et.
+- Test kalitesinden ödün verme.

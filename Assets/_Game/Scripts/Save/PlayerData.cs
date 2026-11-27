@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Deadzone.Buildings;
+using Deadzone.Combat;
 using Deadzone.Data;
 using Deadzone.Equipment;
 using Deadzone.Heroes;
@@ -55,6 +56,13 @@ namespace Deadzone.SaveSystem
         // ---- Save version 7 (PHASE 04.1)
         public List<TroopStackData> troops = new List<TroopStackData>();
         public List<TrainingJobData> trainingQueue = new List<TrainingJobData>();
+
+        // ---- Save version 8 (PHASE 04.2-04.4)
+        public SquadData squad = new SquadData();
+        public List<TroopStackData> injured = new List<TroopStackData>();
+        public List<HealingJobData> healingQueue = new List<HealingJobData>();
+        public List<BattleReportData> battleReports = new List<BattleReportData>();
+        public CombatProgressData combat = new CombatProgressData();
 
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 

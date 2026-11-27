@@ -14,6 +14,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 5) MigrateV4ToV5(data);
             if (fromVersion < 6) data.lastFreeRecruitmentDay = 0;
             if (fromVersion < 7) MigrateV6ToV7(data);
+            if (fromVersion < 8) MigrateV7ToV8(data);
         }
 
         /// <summary>
@@ -61,6 +62,23 @@ namespace Deadzone.SaveSystem
             if (data.trainingQueue == null) data.trainingQueue = new System.Collections.Generic.List<Troops.TrainingJobData>();
         }
 
+        /// <summary>Version 8 added the squad, hospital, battle reports and combat progress. Older saves start empty; nothing is lost.</summary>
+        private static void MigrateV7ToV8(PlayerData data)
+        {
+            EnsureCombatData(data);
+        }
+
+        private static void EnsureCombatData(PlayerData data)
+        {
+            if (data.squad == null) data.squad = new Combat.SquadData();
+            if (data.squad.heroIds == null) data.squad.heroIds = new System.Collections.Generic.List<string>();
+            if (data.squad.slots == null) data.squad.slots = new System.Collections.Generic.List<Combat.SquadSlotData>();
+            if (data.injured == null) data.injured = new System.Collections.Generic.List<Troops.TroopStackData>();
+            if (data.healingQueue == null) data.healingQueue = new System.Collections.Generic.List<Combat.HealingJobData>();
+            if (data.battleReports == null) data.battleReports = new System.Collections.Generic.List<Combat.BattleReportData>();
+            if (data.combat == null) data.combat = new Combat.CombatProgressData();
+        }
+
         /// <summary>Repairs impossible values instead of rejecting the whole save.</summary>
         public static void Sanitize(PlayerData data, long nowUtc)
         {
@@ -80,6 +98,20 @@ namespace Deadzone.SaveSystem
 
             if (data.troops == null) data.troops = new System.Collections.Generic.List<Troops.TroopStackData>();
             if (data.trainingQueue == null) data.trainingQueue = new System.Collections.Generic.List<Troops.TrainingJobData>();
+            EnsureCombatData(data);
+            data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
+            data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
+            if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);
+            data.injured.RemoveAll(t => t == null || Troops.TroopCatalog.Get(t.troopId) == null || t.count <= 0);
+            data.healingQueue.RemoveAll(j => j == null || j.quantity <= 0 || Troops.TroopCatalog.Get(j.troopId) == null);
+            foreach (Combat.HealingJobData job in data.healingQueue)
+            {
+                if (string.IsNullOrEmpty(job.jobId)) job.jobId = Guid.NewGuid().ToString("N");
+                if (job.paid == null) job.paid = new System.Collections.Generic.List<ResourceAmount>();
+            }
+            data.battleReports.RemoveAll(r => r == null);
+            if (data.combat.clearedStage < 0) data.combat.clearedStage = 0;
+            if (data.combat.defenseWave < 1) data.combat.defenseWave = 1;
             data.troops.RemoveAll(t => t == null || Troops.TroopCatalog.Get(t.troopId) == null || t.count <= 0);
             var troopSeen = new System.Collections.Generic.HashSet<string>();
             data.troops.RemoveAll(t => !troopSeen.Add(t.troopId));

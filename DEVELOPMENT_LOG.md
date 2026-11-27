@@ -236,3 +236,6 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 ## PHASE 04.1 — Birlikler ve eğitim (v0.4.1)
 - `Scripts/Troops`: TroopCatalog (160 tanım, formülle üretilir), TroopService (eğitim, iptal, hızlandırma, terfi, güç). Save V7. Loc.Troops.cs TR/EN.
 - EditMode 236/236. Android/cihaz ölçümü yok. UI paneli sonraki adım.
+
+## PHASE 04.2–04.4 — Takım, zombi, savaş (v0.4.4)
+- `Scripts/Combat`: SquadService, ZombieCatalog/ZombieBrain, CombatEngine, HospitalService, BattleService (bölümler + üs savunma). Save V8, Loc.Combat. EditMode 267/267. UI ve sahne bağlantısı bekliyor; cihaz ölçümü yok.

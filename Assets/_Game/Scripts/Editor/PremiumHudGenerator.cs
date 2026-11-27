@@ -13,9 +13,7 @@ using UnityEngine.UI;
 namespace Deadzone.EditorTools
 {
     /// <summary>
-    /// PHASE 02.5 premium HUD. Patches the existing Base scene HUD in place (never rebuilds it): icon set, avatar frame with level
-    /// badge, power / VIP icons, resource icons, side and bottom buttons with icons, lock icon for unfinished features, live
-    /// construction status and the settings gear that replaces the save button (the game saves automatically).
+    /// Styles the Base scene's commander header, resource counters, navigation and construction status.
     /// Every step is idempotent: running it twice changes nothing the second time.
     /// </summary>
     internal static class PremiumHudGenerator
@@ -30,12 +28,27 @@ namespace Deadzone.EditorTools
 
             UIPrefabGenerator.GenerateSettingsUi(false);
 
+            report.Append(UpdateBase(Patch));
+            return report.ToString().Trim();
+        }
+
+        internal static string GenerateHeader() => UpdateBase(scene =>
+        {
+            Transform canvas = Find(scene, "HUD Canvas");
+            return PatchHeader(canvas);
+        });
+
+        [MenuItem("Tools/DEADZONE/Refresh HUD Header")]
+        private static void RefreshHeaderMenu()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            Debug.Log("[DEADZONE] " + GenerateHeader());
+        }
+
+        private static string UpdateBase(Func<Scene, string> patch)
+        {
             string path = EditorPaths.ScenePath(SceneNames.Base);
-            if (!File.Exists(path))
-            {
-                report.AppendLine("Base scene not found - run Setup Phase 02 first.");
-                return report.ToString().Trim();
-            }
+            if (!File.Exists(path)) return "Base scene not found - run Setup Phase 02 first.";
 
             Scene previousActive = SceneManager.GetActiveScene();
             Scene existing = SceneManager.GetSceneByPath(path);
@@ -44,16 +57,16 @@ namespace Deadzone.EditorTools
             try
             {
                 SceneManager.SetActiveScene(scene);
-                report.Append(Patch(scene));
+                string report = patch(scene);
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
+                return report;
             }
             finally
             {
                 if (previousActive.IsValid() && previousActive.isLoaded) SceneManager.SetActiveScene(previousActive);
                 if (!wasLoaded) EditorSceneManager.CloseScene(scene, true);
             }
-            return report.ToString().Trim();
         }
 
         // ------------------------------------------------------------------ scene patch
@@ -64,23 +77,14 @@ namespace Deadzone.EditorTools
             Transform canvas = Find(scene, "HUD Canvas");
             if (canvas == null) return "HUD Canvas not found.\n";
 
-            Transform topBar = FindUnder(canvas, "TopBar");
-            if (topBar != null)
-            {
-                PatchAvatar(topBar, report);
-                PatchPower(topBar);
-                PatchVipAndSettings(topBar, report);
-                RecAll(topBar);
-            }
+            report.AppendLine(PatchHeader(canvas));
 
-            int counters = 0;
             int buttons = 0;
             foreach (Transform t in canvas.GetComponentsInChildren<Transform>(true))
             {
-                if (t.name.StartsWith("Counter_") && PatchCounter(t)) { counters++; RecAll(t); }
-                else if ((t.name.StartsWith("Nav_") || t.name.StartsWith("Side_")) && PatchButton(t)) { buttons++; RecAll(t); }
+                if ((t.name.StartsWith("Nav_") || t.name.StartsWith("Side_")) && PatchButton(t)) { buttons++; RecAll(t); }
             }
-            report.AppendLine($"Resource counters: {counters}, nav/side buttons: {buttons}");
+            report.AppendLine($"Nav/side buttons: {buttons}");
 
             if (FindUnder(canvas, "SettingsPanel") == null)
             {
@@ -90,138 +94,13 @@ namespace Deadzone.EditorTools
             return report.ToString();
         }
 
-        private static void PatchAvatar(Transform topBar, StringBuilder report)
+        private static string PatchHeader(Transform canvas)
         {
-            Transform avatar = FindUnder(topBar, "Avatar");
-            if (avatar == null) return;
-
-            var image = avatar.GetComponent<Image>();
-            image.sprite = Icon("avatar_cmd");
-            image.color = Color.white;
-            image.preserveAspect = true;
-            var outline = avatar.GetComponent<Outline>();
-            if (outline != null) outline.enabled = false;
-            Transform code = avatar.Find("AvatarText");
-            if (code != null) code.gameObject.SetActive(false);
-
-            Transform frame = avatar.Find("AvatarFrame");
-            if (frame == null)
-            {
-                Image f = UIFactory.Panel("AvatarFrame", avatar, Color.white, false);
-                UIFactory.Stretch(f.rectTransform);
-                f.rectTransform.offsetMin = new Vector2(-8f, -8f);
-                f.rectTransform.offsetMax = new Vector2(8f, 8f);
-                f.sprite = Icon("frame_avatar");
-                frame = f.transform;
-            }
-
-            Transform badge = avatar.Find("LevelBadge");
-            TMP_Text number;
-            if (badge == null)
-            {
-                Image b = UIFactory.Panel("LevelBadge", avatar, UIColors.Gold, false);
-                UIFactory.Place(b.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-4f, 10f), new Vector2(58f, 64f));
-                b.sprite = Icon("badge_level");
-                b.preserveAspect = true;
-                TextMeshProUGUI t = UIFactory.Text("Number", b.transform, "1", 30f, Color.white, TextAlignmentOptions.Center, FontStyles.Bold);
-                UIFactory.Stretch(t.rectTransform);
-                UIFactory.AutoSize(t, 16f, 30f);
-                number = t;
-            }
-            else
-            {
-                number = badge.Find("Number").GetComponent<TMP_Text>();
-            }
-
-            var hud = UnityEngine.Object.FindAnyObjectByType<HudController>(FindObjectsInactive.Include);
-            if (hud != null)
-            {
-                hud.BindLevelBadge(number);
-                EditorUtility.SetDirty(hud);
-            }
-            report.AppendLine("Avatar frame + level badge ready.");
-        }
-
-        private static void PatchPower(Transform topBar)
-        {
-            Transform power = FindUnder(topBar, "Power");
-            if (power == null) return;
-
-            var rect = (RectTransform)power;
-            rect.anchoredPosition = new Vector2(226f, rect.anchoredPosition.y);
-            rect.sizeDelta = new Vector2(470f, rect.sizeDelta.y);
-
-            if (topBar.Find("PowerIcon") == null)
-            {
-                Image icon = UIFactory.Panel("PowerIcon", topBar, Color.white, false);
-                UIFactory.Place(icon.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(176f, -114f), new Vector2(40f, 40f));
-                icon.sprite = Icon("hud_power");
-                icon.preserveAspect = true;
-            }
-        }
-
-        private static void PatchVipAndSettings(Transform topBar, StringBuilder report)
-        {
-            Transform vip = FindUnder(topBar, "VipBadge");
-            if (vip != null)
-            {
-                var rect = (RectTransform)vip;
-                rect.anchoredPosition = new Vector2(-104f, -24f);
-                rect.sizeDelta = new Vector2(190f, 64f);
-
-                Transform text = vip.Find("VipText");
-                if (text != null)
-                {
-                    var textRect = (RectTransform)text;
-                    textRect.offsetMin = new Vector2(52f, 0f);
-                    textRect.offsetMax = new Vector2(-8f, 0f);
-                }
-                if (vip.Find("VipIcon") == null)
-                {
-                    Image icon = UIFactory.Panel("VipIcon", vip, Color.white, false);
-                    UIFactory.Place(icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(46f, 46f));
-                    icon.sprite = Icon("hud_vip");
-                    icon.preserveAspect = true;
-                }
-            }
-
-            Transform settings = FindUnder(topBar, "SettingsButton");
-            if (settings == null) settings = FindUnder(topBar, "SaveButton");
-            if (settings == null) return;
-
-            settings.name = "SettingsButton";
-            var settingsRect = (RectTransform)settings;
-            settingsRect.anchoredPosition = new Vector2(-24f, -24f);
-            settingsRect.sizeDelta = new Vector2(64f, 64f);
-
-            Transform label = settings.Find("Label");
-            if (label != null) Hide(label.gameObject);
-            if (settings.Find("GearIcon") == null)
-            {
-                Image icon = UIFactory.Panel("GearIcon", settings, Color.white, false);
-                UIFactory.Stretch(icon.rectTransform);
-                icon.rectTransform.offsetMin = new Vector2(8f, 8f);
-                icon.rectTransform.offsetMax = new Vector2(-8f, -8f);
-                icon.sprite = Icon("hud_gear");
-                icon.preserveAspect = true;
-            }
-            report.AppendLine("Save button replaced by the settings gear (auto-save stays on).");
-        }
-
-        private static bool PatchCounter(Transform counter)
-        {
-            string name = counter.name.Substring("Counter_".Length);
-            if (!Enum.TryParse(name, out Deadzone.Data.ResourceType type)) return false;
-
-            Transform iconTransform = counter.Find("Icon");
-            if (iconTransform == null) return false;
-
-            var image = iconTransform.GetComponent<Image>();
-            SetImage(image, Icon(UiIcons.ForResource(type)), Color.white);
-            SetSize((RectTransform)iconTransform, new Vector2(50f, 50f));
-            Transform code = iconTransform.Find("Code");
-            if (code != null) Hide(code.gameObject);
-            return true;
+            Transform top = canvas != null ? FindUnder(canvas, "TopBar") : null;
+            if (top == null) return "TopBar not found.";
+            int counters = HudHeaderLayout.Apply(top);
+            RecAll(top);
+            return $"Commander header and {counters} resource counters styled.";
         }
 
         private static bool PatchButton(Transform button)
@@ -340,22 +219,6 @@ namespace Deadzone.EditorTools
             if (target == null) return;
             var serialized = new SerializedObject(target);
             serialized.FindProperty("m_IsActive").boolValue = false;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static void SetImage(Image image, Sprite sprite, Color color)
-        {
-            var serialized = new SerializedObject(image);
-            serialized.FindProperty("m_Sprite").objectReferenceValue = sprite;
-            serialized.FindProperty("m_Color").colorValue = color;
-            serialized.FindProperty("m_PreserveAspect").boolValue = true;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static void SetSize(RectTransform rect, Vector2 size)
-        {
-            var serialized = new SerializedObject(rect);
-            serialized.FindProperty("m_SizeDelta").vector2Value = size;
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 

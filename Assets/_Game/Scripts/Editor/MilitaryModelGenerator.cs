@@ -56,6 +56,11 @@ namespace Deadzone.EditorTools
                 try
                 {
                     Transform existing = contents.transform.Find(VisualName);
+                    if (existing != null && existing.Find(BlenderBuildingModels.ModelInstanceName) != null)
+                    {
+                        report.AppendLine(spec.FileName + ": Blender model (kept)");
+                        continue;
+                    }
                     if (existing != null && !rebuild)
                     {
                         report.AppendLine(spec.FileName + ": already modelled (kept)");

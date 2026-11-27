@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Deadzone.Buildings;
+using Deadzone.Combat;
 using Deadzone.Data;
 using Deadzone.Economy;
 using Deadzone.Equipment;
@@ -37,6 +38,9 @@ namespace Deadzone.Core
         public static EquipmentDatabase EquipDb { get; private set; }
         public static EquipmentService Equipment { get; private set; }
         public static TroopService Troops { get; private set; }
+        public static SquadService Squad { get; private set; }
+        public static HospitalService Hospital { get; private set; }
+        public static BattleService Battles { get; private set; }
         /// <summary>Time source for production and construction. Replace with a server clock for multiplayer.</summary>
         public static IGameClock Clock { get; set; } = new SystemGameClock();
         public static GameState State { get; private set; } = GameState.Booting;
@@ -85,6 +89,9 @@ namespace Deadzone.Core
             EquipDb = null;
             Equipment = null;
             Troops = null;
+            Squad = null;
+            Hospital = null;
+            Battles = null;
             Clock = new SystemGameClock();
             State = GameState.Booting;
             PlayerPower.ClearSources();
@@ -123,6 +130,7 @@ namespace Deadzone.Core
             void Remember(string buildingId, int level) => OfflineCompletions.Add(new KeyValuePair<string, int>(buildingId, level));
             GameEvents.ConstructionCompleted += Remember;
             Troops.CompleteFinished();
+            Hospital.CompleteFinished();
             try { LastOfflineCompletionCount = Upgrades.CompleteFinished(); }
             finally { GameEvents.ConstructionCompleted -= Remember; }
             Buildings.AccrueAll();
@@ -159,6 +167,7 @@ namespace Deadzone.Core
             if (!IsInitialized) return;
             Upgrades.CompleteFinished();
             Troops.CompleteFinished();
+            Hospital.CompleteFinished();
             Buildings.AccrueAll();
         }
 
@@ -219,6 +228,11 @@ namespace Deadzone.Core
             Troops = new TroopService(Player, Wallet, Clock, TrainingBuildingLevel, Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute,
                 () => { Buildings.RecalculatePower(); Save(false); });
             PlayerPower.Register(Troops);
+            void SaveCombatChange() { Buildings.RecalculatePower(); Save(false); }
+            Squad = new SquadService(Player, Heroes, Troops, SaveCombatChange);
+            Hospital = new HospitalService(Player, Troops, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.MilitaryHospital),
+                Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
+            Battles = new BattleService(Player, Squad, Troops, Hospital, Heroes, Wallet, Clock, TrainingBuildingLevel, SaveCombatChange);
             Loc.SetLanguage(Player.language);
         }
 

@@ -96,6 +96,7 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 ## PHASE 04 görevleri
 - COMPLETED  04.1 Birlik verisi (16 tür x T1-T10, yalnız T1-T3 aktif), eğitim kuyruğu (bina başına tek parti, iptal %80, elmasla bitirme, çevrimdışı teslim), terfi, birlik gücü (PowerCategory.Troop). Save V7 + V6 göçü. EditMode 236/236.
 - PENDING    04.1-UI Birlik eğitim paneli (Kışla bilgi sayfasından)
-- PENDING    04.2 Takım (squad) sistemi
-- PENDING    04.3 Zombi verisi ve yapay zekâ
-- PENDING    04.4 Savaş simülasyonu
+- COMPLETED  04.2 Takım: 3 kahraman, ön/arka hat, kapasite (liderlik), formasyon ön ayarları, sinerji
+- COMPLETED  04.3 9 zombi türü (3 aktif), ZombieBrain durum makinesi
+- COMPLETED  04.4 Deterministik savaş motoru (karşıtlıklar, kritik, buff/debuff, kahraman yetenekleri), 30 bölüm, ödül, kayıp, hastane (yaralı/tedavi), üs savunma dalgaları, savaş raporları. Save V8. EditMode 267/267
+- PENDING    04 UI: takım, savaş, hastane, birlik eğitimi panelleri

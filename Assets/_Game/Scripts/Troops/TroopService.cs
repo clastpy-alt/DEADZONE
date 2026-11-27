@@ -235,6 +235,9 @@ namespace Deadzone.Troops
             return list;
         }
 
+        /// <summary>For other services that change the stock (battle losses, healing): recalculates power and saves.</summary>
+        public void NotifyChanged() => Changed();
+
         private void Changed()
         {
             GameEvents.RaisePowerChanged();
