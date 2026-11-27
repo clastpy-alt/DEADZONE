@@ -12,6 +12,9 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
-Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04 tamam. Sıradaki: PHASE 05 (dünya haritası, kaynak toplama, radar, araştırma).
+Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04 ve 05 tamam (v0.5.0). Sıradaki: PHASE 06 (görevler, etkinlikler, takvim, komutan profili).
 
 Sonraki faz için kullanıcı talimatını bekle. PHASE 04.1 onay olmadan başlatılmaz.
+
+
+Obsidian: [[OBSIDIAN_TEST]] · [[TASK_STATUS]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]

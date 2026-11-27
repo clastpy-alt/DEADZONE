@@ -19,9 +19,9 @@ namespace Deadzone.UI
     /// no scene edits. It only shows state and forwards button presses; all rules live in TroopService, SquadService, BattleService
     /// and HospitalService.
     /// </summary>
-    public sealed class MilitaryPanel : MonoBehaviour
+    public sealed partial class MilitaryPanel : MonoBehaviour
     {
-        public enum Tab { Troops, Squad, Battle, Hospital }
+        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research }
 
         private static MilitaryPanel instance;
 
@@ -69,7 +69,7 @@ namespace Deadzone.UI
             if (refreshTimer > 0f) return;
             refreshTimer = 1f;
             Game.Tick();
-            Refresh();
+            if (tab != Tab.Map) Refresh(); // the map has many tiles: it redraws only on actions
         }
 
         // ------------------------------------------------------------------ construction
@@ -113,6 +113,11 @@ namespace Deadzone.UI
             AddTab(tabs, Tab.Squad, "combat.squad");
             AddTab(tabs, Tab.Battle, "combat.title");
             AddTab(tabs, Tab.Hospital, "combat.hospital");
+            RectTransform tabs2 = NewRow(safe, 90);
+            AddTab(tabs2, Tab.Map, "world.title");
+            AddTab(tabs2, Tab.Marches, "world.marches");
+            AddTab(tabs2, Tab.Radar, "radar.title");
+            AddTab(tabs2, Tab.Research, "research.title");
 
             var scroll = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
             scroll.transform.SetParent(safe, false);
@@ -155,11 +160,15 @@ namespace Deadzone.UI
                 case Tab.Troops: DrawTroops(); break;
                 case Tab.Squad: DrawSquad(); break;
                 case Tab.Battle: DrawBattle(); break;
+                case Tab.Map: DrawMap(); break;
+                case Tab.Marches: DrawMarches(); break;
+                case Tab.Radar: DrawRadar(); break;
+                case Tab.Research: DrawResearch(); break;
                 default: DrawHospital(); break;
             }
         }
 
-        private static string L(string key, params object[] args) => string.Format(Loc.T(key), args);
+        internal static string L(string key, params object[] args) => string.Format(Loc.T(key), args);
 
         private void Act(Action action) { action(); refreshTimer = 0f; Refresh(); }
 
@@ -351,13 +360,13 @@ namespace Deadzone.UI
 
         // ------------------------------------------------------------------ small uGUI helpers
 
-        private static void Stretch(RectTransform rt, float left, float top, float right, float bottom)
+        internal static void Stretch(RectTransform rt, float left, float top, float right, float bottom)
         {
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
             rt.offsetMin = new Vector2(left, bottom); rt.offsetMax = new Vector2(-right, -top);
         }
 
-        private static Image NewImage(string name, Transform parent, Color color)
+        internal static Image NewImage(string name, Transform parent, Color color)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
@@ -366,7 +375,7 @@ namespace Deadzone.UI
             return image;
         }
 
-        private static RectTransform NewRow(Transform parent, float height)
+        internal static RectTransform NewRow(Transform parent, float height)
         {
             var go = new GameObject("Row", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
@@ -378,7 +387,7 @@ namespace Deadzone.UI
             return (RectTransform)go.transform;
         }
 
-        private static RectTransform NewCard(Transform parent, float height)
+        internal static RectTransform NewCard(Transform parent, float height)
         {
             RectTransform row = NewRow(parent, height);
             row.gameObject.AddComponent<Image>().color = UIColors.WithAlpha(UIColors.Panel, 0.95f);
@@ -386,7 +395,7 @@ namespace Deadzone.UI
             return row;
         }
 
-        private static TMP_Text NewText(Transform parent, string text, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft)
+        internal static TMP_Text NewText(Transform parent, string text, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft)
         {
             var go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             go.transform.SetParent(parent, false);
@@ -396,7 +405,7 @@ namespace Deadzone.UI
             return tmp;
         }
 
-        private static Button NewButton(Transform parent, string label, Action onClick, float width, Color color)
+        internal static Button NewButton(Transform parent, string label, Action onClick, float width, Color color)
         {
             var go = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);

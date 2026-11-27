@@ -1,0 +1,226 @@
+using System;
+using System.Collections.Generic;
+using Deadzone.Combat;
+using Deadzone.Core;
+using Deadzone.Data;
+using Deadzone.SaveSystem;
+using Deadzone.Troops;
+using Deadzone.World;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Deadzone.UI
+{
+    /// <summary>PHASE 05 tabs of the military screen: world map, marches, radar and research. Display and button forwarding only.</summary>
+    public sealed partial class MilitaryPanel
+    {
+        private const float TileSize = 30f;
+        private string selectedNodeId;
+
+        // ------------------------------------------------------------------ map
+
+        private static Color NodeColor(WorldNode node)
+        {
+            switch (node.kind)
+            {
+                case WorldNodeKind.PlayerBase: return UIColors.Gold;
+                case WorldNodeKind.ResourceNode: return UIColors.Success;
+                case WorldNodeKind.Forest: return UIColors.Hex("#2E7D4F");
+                case WorldNodeKind.OilField: return UIColors.Hex("#7A5C2E");
+                case WorldNodeKind.ZombieHorde: return UIColors.Danger;
+                case WorldNodeKind.MutantBoss: return UIColors.Hex("#A020A0");
+                case WorldNodeKind.StrategicLocation: return UIColors.Info;
+                default: return UIColors.Silver;
+            }
+        }
+
+        private void DrawMap()
+        {
+            MarchService marches = Game.Marches;
+            int radius = marches.ExploredRadius;
+            NewText(content, L("world.radius", radius) + "  ·  " + L("world.marches") + " " + marches.Marches.Count + "/" + marches.MaxMarches, 26, UIColors.TextSecondary);
+
+            RectTransform search = NewRow(content, 70);
+            foreach (WorldNodeKind kind in new[] { WorldNodeKind.Forest, WorldNodeKind.OilField, WorldNodeKind.ZombieHorde, WorldNodeKind.MutantBoss })
+            {
+                WorldNodeKind captured = kind;
+                Button b = NewButton(search, Loc.T("world.node." + kind.ToString().ToLowerInvariant()), () =>
+                {
+                    List<WorldNode> found = WorldMap.Search(captured, marches.ExploredRadius);
+                    if (found.Count > 0) selectedNodeId = found[0].id;
+                    Refresh();
+                }, 0, UIColors.MilitaryGreen);
+                b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                b.GetComponentInChildren<TMP_Text>().fontSize = 20;
+            }
+
+            var gridObject = new GameObject("Grid", typeof(RectTransform), typeof(GridLayoutGroup), typeof(LayoutElement));
+            gridObject.transform.SetParent(content, false);
+            var grid = gridObject.GetComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(TileSize, TileSize);
+            grid.spacing = new Vector2(1, 1);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = WorldMap.Size;
+            grid.childAlignment = TextAnchor.UpperCenter;
+            var element = gridObject.GetComponent<LayoutElement>();
+            element.preferredHeight = WorldMap.Size * (TileSize + 1);
+            element.minHeight = element.preferredHeight;
+
+            for (int y = WorldMap.Size - 1; y >= 0; y--)
+            {
+                for (int x = 0; x < WorldMap.Size; x++)
+                {
+                    WorldNode node = WorldMap.At(x, y);
+                    bool visible = WorldMap.IsVisible(x, y, radius);
+                    Color color = !visible ? UIColors.WithAlpha(UIColors.Background, 0.9f)
+                        : node == null ? UIColors.WithAlpha(UIColors.Panel, 1f) : NodeColor(node);
+                    if (node != null && visible && node.id == selectedNodeId) color = Color.white;
+
+                    Image tile = NewImage("Tile", gridObject.transform, color);
+                    if (node != null && visible && node.kind != WorldNodeKind.PlayerBase)
+                    {
+                        string id = node.id;
+                        tile.gameObject.AddComponent<Button>().onClick.AddListener(() => { selectedNodeId = id; Refresh(); });
+                    }
+                }
+            }
+
+            WorldNode selected = WorldMap.Get(selectedNodeId);
+            if (selected == null || !WorldMap.IsVisible(selected.x, selected.y, radius))
+            {
+                NewText(content, Loc.T("world.fog"), 26, UIColors.TextSecondary);
+                return;
+            }
+            DrawNodeDetail(selected, marches);
+        }
+
+        private void DrawNodeDetail(WorldNode node, MarchService marches)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append(Loc.T("world.node." + node.kind.ToString().ToLowerInvariant())).Append("  ").Append(L("world.level", node.level))
+              .Append("  ").Append(L("world.coords", WorldMap.Coordinates(node)));
+            sb.Append("\n<size=24><color=#8C97A3>");
+            if (node.IsGatherable) sb.Append(node.resource).Append("  ").Append(L("world.remaining", NumberFormatter.Compact(marches.GetRemaining(node))));
+            else if (marches.IsCleared(node)) sb.Append(Loc.T("world.cleared"));
+            else foreach (KeyValuePair<ResourceType, long> loot in WorldMap.Loot(node)) sb.Append(NumberFormatter.Compact(loot.Value)).Append(' ').Append(loot.Key).Append("  ");
+            sb.Append("</color></size>");
+
+            RectTransform card = NewCard(content, 150);
+            NewText(card, sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            string id = node.id;
+            NewButton(card, Loc.T("world.send"), () => Act(() =>
+            {
+                var army = new List<TroopStackData>();
+                foreach (SquadSlotData slot in Game.Squad.Squad.slots)
+                {
+                    long n = Math.Min(slot.count, Game.Troops.GetCount(slot.troopId));
+                    if (n > 0) army.Add(new TroopStackData { troopId = slot.troopId, count = n });
+                }
+                MarchBlockReason reason = Game.Marches.Dispatch(id, army, out _);
+                if (reason != MarchBlockReason.None) ToastView.Show(Loc.T("world.block." + reason));
+            }), 230, UIColors.Success);
+            NewText(content, Loc.T("world.use.squad"), 22, UIColors.TextSecondary);
+        }
+
+        // ------------------------------------------------------------------ marches
+
+        private void DrawMarches()
+        {
+            MarchService marches = Game.Marches;
+            if (marches.Marches.Count == 0) NewText(content, Loc.T("world.marches.empty"), 28, UIColors.TextSecondary);
+            foreach (MarchData march in new List<MarchData>(marches.Marches))
+            {
+                WorldNode node = WorldMap.Get(march.nodeId);
+                RectTransform card = NewCard(content, 120);
+                string name = node == null ? march.nodeId : Loc.T("world.node." + node.kind.ToString().ToLowerInvariant()) + " " + WorldMap.Coordinates(node);
+                long army = 0;
+                foreach (TroopStackData t in march.troops) army += t.count;
+                NewText(card, $"{name}\n<size=24><color=#8C97A3>{Loc.T("world.phase." + (int)march.phase)} · {NumberFormatter.Duration(TimeSpan.FromSeconds(marches.RemainingSeconds(march)))} · {army}</color></size>",
+                    28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = march.marchId;
+                if (march.phase == MarchPhase.Outbound) NewButton(card, Loc.T("world.recall"), () => Act(() => marches.Recall(id)), 200, UIColors.Danger);
+            }
+        }
+
+        // ------------------------------------------------------------------ radar
+
+        private void DrawRadar()
+        {
+            RadarService radar = Game.Radar;
+            if (radar.Level <= 0) { NewText(content, Loc.T("radar.none"), 28, UIColors.TextSecondary); return; }
+            radar.EnsureMissions();
+
+            RectTransform top = NewRow(content, 90);
+            NewText(top, L("radar.level", radar.Level) + "  ·  " + NumberFormatter.Duration(TimeSpan.FromSeconds(radar.SecondsToRefresh)), 28, UIColors.Gold).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            NewButton(top, Loc.T("radar.refresh") + " " + RadarService.RefreshEnergyCost, () => Act(() =>
+            {
+                RadarBlockReason r = radar.Refresh(true);
+                if (r != RadarBlockReason.None) ToastView.Show(Loc.T("radar.block." + r));
+            }), 260, UIColors.Info);
+
+            foreach (RadarMissionData mission in new List<RadarMissionData>(radar.Missions))
+            {
+                var kind = (RadarMissionKind)mission.kind;
+                RectTransform card = NewCard(content, 120);
+                NewText(card, $"{Loc.T("radar.kind." + kind)}\n<size=24><color=#8C97A3>{L("radar.diff", mission.difficulty)} · {L("combat.energy", RadarService.EnergyCost(mission.difficulty))}</color></size>",
+                    28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = mission.missionId;
+                if (mission.done) NewText(card, Loc.T("radar.done"), 26, UIColors.Success, TextAlignmentOptions.Center);
+                else NewButton(card, Loc.T("radar.run"), () => Act(() =>
+                {
+                    RadarBlockReason r = radar.Run(id, out lastReport);
+                    if (r != RadarBlockReason.None) { lastReport = null; ToastView.Show(Loc.T("radar.block." + r)); }
+                    else ToastView.Show(Loc.T(lastReport.victory ? "combat.victory" : "combat.defeat"));
+                }), 220, UIColors.Success);
+            }
+        }
+
+        // ------------------------------------------------------------------ research
+
+        private void DrawResearch()
+        {
+            ResearchService research = Game.Research;
+            if (research.HasJob)
+            {
+                ResearchDefinition job = ResearchCatalog.Get(research.Job.techId);
+                RectTransform card = NewCard(content, 110);
+                NewText(card, $"{Loc.T(job.nameKey)} → {research.Job.targetLevel}  {NumberFormatter.Duration(TimeSpan.FromSeconds(research.RemainingSeconds))}", 28, UIColors.Gold, TextAlignmentOptions.MidlineLeft)
+                    .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                NewButton(card, research.GetInstantFinishCost() + " ◆", () => Act(() => research.TryInstantFinish()), 150, UIColors.Info);
+                NewButton(card, Loc.T("mil.cancel"), () => Act(() => research.Cancel()), 170, UIColors.Danger);
+            }
+
+            ResearchCategory? current = null;
+            foreach (ResearchDefinition d in ResearchCatalog.Definitions)
+            {
+                if (current != d.category)
+                {
+                    current = d.category;
+                    NewText(content, Loc.T("research.cat." + d.category.ToString().ToLowerInvariant()), 30, UIColors.Gold);
+                }
+                int level = research.GetLevel(d.techId);
+                ResearchBlockReason reason = research.CanStart(d.techId);
+                var sb = new System.Text.StringBuilder();
+                sb.Append(Loc.T(d.nameKey)).Append("  ").Append(L("research.level", level, d.maxLevel)).Append("\n<size=24><color=#8C97A3>+")
+                  .Append(d.percentPerLevel * level).Append('%');
+                if (level < d.maxLevel)
+                {
+                    foreach (ResourceAmount c in ResearchCatalog.Cost(level + 1)) sb.Append(" · ").Append(NumberFormatter.Compact(c.amount)).Append(' ').Append(c.type);
+                    sb.Append(" · ").Append(NumberFormatter.Duration(TimeSpan.FromSeconds(ResearchCatalog.Seconds(level + 1))));
+                }
+                sb.Append("</color></size>");
+
+                RectTransform card = NewCard(content, 130);
+                NewText(card, sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                string id = d.techId;
+                if (level < d.maxLevel)
+                    NewButton(card, Loc.T("research.start"), () => Act(() =>
+                    {
+                        ResearchBlockReason r = research.Start(id);
+                        if (r != ResearchBlockReason.None) ToastView.Show(Loc.T("research.block." + r));
+                    }), 200, reason == ResearchBlockReason.None ? UIColors.Success : UIColors.TextSecondary);
+            }
+        }
+    }
+}

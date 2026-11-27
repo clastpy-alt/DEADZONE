@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 04 tamam; sıradaki PHASE 05
+Aktif faz: PHASE 05 tamam; sıradaki PHASE 06
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -100,3 +100,13 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - COMPLETED  04.3 9 zombi türü (3 aktif), ZombieBrain durum makinesi
 - COMPLETED  04.4 Deterministik savaş motoru (karşıtlıklar, kritik, buff/debuff, kahraman yetenekleri), 30 bölüm, ödül, kayıp, hastane (yaralı/tedavi), üs savunma dalgaları, savaş raporları. Save V8. EditMode 267/267
 - COMPLETED  04 UI: MilitaryPanel (kodla kurulur; Birlikler/Eğitim düğmeleri açık): eğitim+terfi, takım, savaş/savunma/raporlar, hastane. PlayMode 36/36 (+1 isteğe bağlı), EditMode 267/267
+
+
+## PHASE 05 görevleri
+- COMPLETED  05.1 Yerel 32x32 dünya haritası (100 yer, sis, arama, koordinat), sefer sistemi (varış/toplama/dönüş, ödül yalnız dönüşte, geri çağırma, çevrimdışı), zombi sürüsü/patron/harabe savaşları
+- COMPLETED  05.2 Radar (seviye, enerji, görev yenileme, 7 görev türü, ödül tabloları)
+- COMPLETED  05.3 Araştırma (6 kategori, 12 teknoloji, ön koşul, laboratuvar seviyesi, savaş/sefer etkileri, güç)
+- COMPLETED  05.4 Arayüz: MilitaryPanel Dünya/Seferler/Radar/Araştırma sekmeleri; Save V9. EditMode 290/290, PlayMode 37/37 (+1 isteğe bağlı)
+- TEST_REQUIRED  Gerçek cihaz performansı ve görsel doğrulama yapılmadı
+
+Obsidian: [[OBSIDIAN_TEST]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]

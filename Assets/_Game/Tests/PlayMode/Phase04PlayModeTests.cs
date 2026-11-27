@@ -7,6 +7,8 @@ using Deadzone.Core;
 using Deadzone.Data;
 using Deadzone.Troops;
 using Deadzone.UI;
+using Deadzone.World;
+using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
 using UnityEngine;
@@ -100,6 +102,40 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(1, Game.Battles.Progress.clearedStage);
             Assert.AreEqual(1, Game.Battles.Reports.Count);
             Assert.Contains("marcus", Game.Squad.Squad.heroIds);
+        }
+
+        [UnityTest]
+        public IEnumerator WorldMarchResearchAndRadar_WorkInTheRealSceneAndSurviveASaveLoad()
+        {
+            yield return LoadBase();
+            Assert.IsTrue(FeatureRouter.IsAvailable(HudFeature.World));
+            Assert.IsTrue(FeatureRouter.IsAvailable(HudFeature.ResearchQueue));
+            Game.Wallet.Add(ResourceType.Gold, 5000);
+            Game.Wallet.Add(ResourceType.Steel, 5000);
+
+            Game.Troops.AddTroops("recruit_t1", 20);
+            WorldNode node = null;
+            foreach (WorldNode n in WorldMap.Nodes)
+            {
+                if (n.IsGatherable && WorldMap.IsVisible(n.x, n.y, Game.Marches.ExploredRadius)) { node = n; break; }
+            }
+            Assert.IsNotNull(node);
+            Assert.AreEqual(MarchBlockReason.None, Game.Marches.Dispatch(node.id, new List<TroopStackData> { new TroopStackData { troopId = "recruit_t1", count = 20 } }, out _));
+            Assert.AreEqual(0, Game.Troops.GetCount("recruit_t1"));
+
+            MilitaryPanel.Open(MilitaryPanel.Tab.Map);
+            yield return null;
+            MilitaryPanel.Open(MilitaryPanel.Tab.Marches);
+            yield return null;
+
+            Game.Save(true);
+            Game.ResetForTests(saveDirectory, clock);
+            Game.EnsureInitialized();
+            Assert.AreEqual(1, Game.Marches.Marches.Count);
+            clock.Now += 1_000_000;
+            Game.Tick();
+            Assert.AreEqual(0, Game.Marches.Marches.Count);
+            Assert.AreEqual(20, Game.Troops.GetCount("recruit_t1"));
         }
     }
 }

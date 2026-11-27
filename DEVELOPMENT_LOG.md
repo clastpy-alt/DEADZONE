@@ -241,3 +241,6 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 - `Scripts/Combat`: SquadService, ZombieCatalog/ZombieBrain, CombatEngine, HospitalService, BattleService (bölümler + üs savunma). Save V8, Loc.Combat. EditMode 267/267. UI ve sahne bağlantısı bekliyor; cihaz ölçümü yok.
 
 - PHASE 04 UI: `MilitaryPanel` (4 sekme) + FeatureRouter açıldı; PlayMode 36/36, EditMode 267/267. Görsel ekran doğrulaması yapılmadı.
+
+## PHASE 05 — Dünya, radar, araştırma (v0.5.0)
+- `Scripts/World`: WorldMap, MarchService, RadarService, ResearchService; MilitaryPanel 4 yeni sekme. Save V9. EditMode 290/290, PlayMode 37/37. Görsel/cihaz doğrulaması yok.
