@@ -564,5 +564,26 @@ namespace Deadzone.Tests
             Assert.AreEqual(2, p.events[0].claimedMilestones.Count);
             Assert.AreEqual(0, p.daily.streak);
         }
+
+        [Test]
+        public void NextGoal_GuidesANewPlayerThroughTutorialThenMainStory()
+        {
+            Assert.AreEqual("tut_upgrade", quests.NextGoal().Value.definition.id);
+            tracker.Add(StatKeys.BuildingUpgrades, 50);
+            Assert.IsTrue(quests.NextGoal().Value.Claimable, "a finished goal waits to be claimed");
+            quests.Claim("tut_upgrade");
+            Assert.AreEqual("tut_train", quests.NextGoal().Value.definition.id);
+
+            tracker.Add(StatKeys.TroopsTrained, 5000);
+            tracker.Add(StatKeys.BattlesWon, 500);
+            tracker.Add(StatKeys.ResourcesGathered, 500000);
+            tracker.Add(StatKeys.ResearchCompleted, 50);
+            foreach (string id in new[] { "tut_train", "tut_battle", "main_1", "main_2", "main_3", "main_4", "main_5" })
+            {
+                Assert.AreEqual(id, quests.NextGoal().Value.definition.id);
+                Assert.AreEqual(QuestClaimResult.Success, quests.Claim(id), id);
+            }
+            Assert.IsFalse(quests.NextGoal().HasValue, "nothing left to guide");
+        }
     }
 }

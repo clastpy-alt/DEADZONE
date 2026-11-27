@@ -194,6 +194,9 @@ namespace Deadzone.UI
         {
             if (content == null || !Game.IsInitialized) return;
             header.text = Loc.T("troop.title") + "  ·  " + Loc.T("hud.power") + " " + NumberFormatter.Compact(Game.Player.combatPower);
+            Progress.QuestView? goal = Game.Quests.NextGoal();
+            if (goal.HasValue)
+                header.text += "\n<size=22><color=#D4AF63>" + Loc.T("goal.next") + ": " + Loc.T(goal.Value.definition.nameKey) + " (" + NumberFormatter.Compact(goal.Value.progress) + "/" + NumberFormatter.Compact(goal.Value.definition.target) + ")" + (goal.Value.Claimable ? " ✔" : "") + "</color></size>";
             foreach (KeyValuePair<Tab, Image> pair in tabImages)
                 pair.Value.color = pair.Key == tab ? UIColors.Gold : UIColors.MilitaryGreen;
             foreach (KeyValuePair<Tab, GameObject> pair in tabDots) pair.Value.SetActive(HasClaimable(pair.Key));

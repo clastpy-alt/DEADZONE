@@ -276,3 +276,6 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## PHASE 09/10 — ses, performans, yerelleştirme, ekonomi (v0.11.0)
 - AudioDirector/ProceduralAudio (yer tutucu), Ultra + FPS seçeneği, ObjectPool, PerformanceProbe (+PC ölçümü), LanguagePack, LiveDataValidator, EconomyReport/ECONOMY_TABLES.md, ASSET_LIST.md, sekme kırmızı noktaları. EditMode 506/506, PlayMode 41/41.
+
+## AI toolchain + hedef ipucu (v0.12.0)
+- Serena/Context7/Unity plugin/Unity MCP kuruldu ve doğrulandı; `.claude/` yapılandırıldı; yeni oyuncu hedef ipucu; panel açıkken PC ölçümü (hepsi ~60 FPS).

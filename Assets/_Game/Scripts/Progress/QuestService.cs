@@ -160,6 +160,21 @@ namespace Deadzone.Progress
             return list;
         }
 
+        /// <summary>The quest a new player should do next: the first unclaimed tutorial quest, then the first unclaimed main-story quest. Null when both are done.</summary>
+        public QuestView? NextGoal()
+        {
+            foreach (QuestCategory category in new[] { QuestCategory.Tutorial, QuestCategory.MainStory })
+            {
+                foreach (QuestDefinition q in QuestCatalog.All)
+                {
+                    if (q.category != category) continue;
+                    QuestView view = View(q);
+                    if (!view.claimed && !view.locked) return view;
+                }
+            }
+            return null;
+        }
+
         public int ClaimableCount()
         {
             int n = 0;

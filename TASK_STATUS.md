@@ -137,4 +137,8 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - COMPLETED  UI: sekme kırmızı noktaları (alınabilir ödül)
 - PENDING   09 gerçek 3D/animasyon/VFX/ses (harici araç ve lisans gerekir) · 10 Android cihaz ölçümü · yönetim paneli (sunucu gerekir) · yayın (onay gerekir)
 
-Obsidian: [[OBSIDIAN_TEST]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]
+## AI toolchain (öncelikli görev, tamamlandı)
+- COMPLETED  Serena 2.1.0, Context7, Unity Agent Plugin 0.1.10-beta, Unity MCP 10.3.0 doğrulandı (bkz. AI_TOOLCHAIN.md); `.claude/` skills/agents/hooks; EXTERNAL_REFERENCES.md. Hostinger MCP hataları eski, ilgisiz.
+- COMPLETED  Yeni oyuncu hedef ipucu (NextGoal), panel başlığında; PerformanceProbe `-perftab`; v0.12.0. EditMode 507/507, PlayMode 42/42 (+1 isteğe bağlı)
+
+Obsidian: [[OBSIDIAN_TEST]] · [[AI_TOOLCHAIN]] · [[EXTERNAL_REFERENCES]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]

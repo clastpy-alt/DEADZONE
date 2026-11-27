@@ -38,3 +38,15 @@ Araç: `measure_windows.ps1` (PerformanceProbe, `-perfprobe 20 -perfscene Base`)
 | Ayrılan bellek | 164 MB (Mono 5,3 MB) |
 
 Not: 60 FPS hedefi bu PC'de kilitli çalışıyor; bu, gerçek 4 GB Android cihazlarda 30/60 FPS hedefinin sağlandığını GÖSTERMEZ. Android ölçümü için cihaz ve Android Build Support gerekir.
+
+### Panel açıkken ölçüm (2026-11-27, v0.12.0, PC — mobil DEĞİL)
+`measure` bayrakları: `-perfprobe 15 -perfscene Base -perftab <Sekme>`. RX 580, 540x960, Yüksek.
+
+| Sekme | Ortalama FPS | p99 | En kötü kare | Bellek |
+|---|---|---|---|---|
+| Harita (1024 karo, havuzlu) | 60,0 | 16,7 ms | 17,0 ms | 172 MB |
+| Birlikler (1 sn yenileme) | 59,7 | 21,6 ms | 23,6 ms | 170 MB |
+| Sezon | 60,0 | 16,7 ms | 16,7 ms | 169 MB |
+| İttifak | 60,0 | 16,7 ms | 16,8 ms | 168 MB |
+
+Not: Birlikler sekmesindeki küçük sıçrama (23,6 ms) saniyelik yeniden çizimden gelir; mobilde ölçülmedi, ölçülene kadar risk olarak not edilir (azaltma: satır havuzu).

@@ -87,14 +87,14 @@ namespace Deadzone.Core
 
             var go = new GameObject("[PerformanceProbe]");
             UnityEngine.Object.DontDestroyOnLoad(go);
-            go.AddComponent<Runner>().Begin(duration, ArgumentValue(args, "-perfscene"), HasFlag(args, "-perfquit"));
+            go.AddComponent<Runner>().Begin(duration, ArgumentValue(args, "-perfscene"), HasFlag(args, "-perfquit"), ArgumentValue(args, "-perftab"));
         }
 
         private sealed class Runner : MonoBehaviour
         {
-            public void Begin(float duration, string scene, bool quit) => StartCoroutine(Run(duration, scene, quit));
+            public void Begin(float duration, string scene, bool quit, string tab) => StartCoroutine(Run(duration, scene, quit, tab));
 
-            private IEnumerator Run(float duration, string scene, bool quit)
+            private IEnumerator Run(float duration, string scene, bool quit, string tab)
             {
                 yield return new WaitForSecondsRealtime(3f); // let the first scene settle
                 if (!string.IsNullOrEmpty(scene))
@@ -102,6 +102,13 @@ namespace Deadzone.Core
                     Game.EnsureInitialized();
                     SceneManager.LoadScene(scene);
                     yield return new WaitForSecondsRealtime(4f);
+                }
+
+                if (!string.IsNullOrEmpty(tab) && Enum.TryParse(tab, out Deadzone.UI.MilitaryPanel.Tab panelTab))
+                {
+                    Game.EnsureInitialized();
+                    Deadzone.UI.MilitaryPanel.Open(panelTab);
+                    yield return new WaitForSecondsRealtime(2f);
                 }
 
                 var frames = new List<float>(4096);
@@ -121,7 +128,7 @@ namespace Deadzone.Core
                 report.systemMemoryMb = SystemInfo.systemMemorySize;
                 report.resolution = Screen.width + "x" + Screen.height;
                 report.quality = Deadzone.Visuals.GraphicsSettingsService.Current + (Deadzone.Visuals.GraphicsSettingsService.FrameRateChoice > 0 ? " @" + Deadzone.Visuals.GraphicsSettingsService.FrameRateChoice + "fps" : "");
-                report.scene = SceneManager.GetActiveScene().name;
+                report.scene = SceneManager.GetActiveScene().name + (string.IsNullOrEmpty(tab) ? "" : " + panel " + tab);
                 report.allocatedMb = Profiler.GetTotalAllocatedMemoryLong() / (1024f * 1024f);
                 report.monoHeapMb = Profiler.GetMonoUsedSizeLong() / (1024f * 1024f);
 
