@@ -6,5 +6,6 @@
 ## Güncel yol haritası (2026-11-27, ayrıntı: STRATEGIC_EXPANSION.md)
 - TAMAM: 01 · 02/02.5 · 03 · 04 · 05 · 06 çekirdek (görev, günlük ödül, veri tabanlı etkinlik, profil)
 - DEVAM: 07 VIP/Mağaza/Savaş Bileti (sahte IAP; arayüz testte)
-- SIRADA (bağımlılık sırası): 05.5 Gelişmiş İlerleme (HQ 35, bina gereksinimleri, T1–T10, 30 araştırma) → 06-Etkinlikler (Arms Race, Red Alert, radar tabloları) → 08 İttifak (SIMULATED) → 08.5 Bölge Kontrolü (SIMULATED) → 11 Sezonluk Fetih (SIMULATED) → 09 Grafik/ses → 10 Optimizasyon/Yayın
+- GÜNCEL: 05.5, 06-Etkinlikler ve 07 tamam; 08, 08.5, 11 çevrimdışı SİMÜLASYON (sunucu yok). Kalan: 09 grafik/ses, 10 optimizasyon/yayın, gerçek sunucu mimarisi.
+- (eski plan) 05.5 Gelişmiş İlerleme (HQ 35, bina gereksinimleri, T1–T10, 30 araştırma) → 06-Etkinlikler (Arms Race, Red Alert, radar tabloları) → 08 İttifak (SIMULATED) → 08.5 Bölge Kontrolü (SIMULATED) → 11 Sezonluk Fetih (SIMULATED) → 09 Grafik/ses → 10 Optimizasyon/Yayın
 - Çok oyunculu fazlar gerçek sunucu otoritesi olmadan "tamamlandı" sayılmaz; çevrimdışı test simülasyonu olarak etiketlenir.

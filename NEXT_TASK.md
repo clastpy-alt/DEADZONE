@@ -12,7 +12,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
-Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04–07, 05.5, 06-Etkinlikler tamam; PHASE 08 ve 08.5 çevrimdışı SİMÜLASYON olarak bitti (v0.9.5, sunucu yok). Sıradaki: PHASE 11 Sezonluk Fetih — YALNIZ SIMULATED: Operation Black Cargo (risk seviyeli toplama), sezonluk bölge savaşları, sunucular arası rekabet (simüle), sezon kaynakları/mutantlar/karantina bölgeleri, kalıcı ilerlemeyi koruyan sezon geçişi. Sonra PHASE 09 grafik/ses ve PHASE 10 optimizasyon/yayın (yayın izin ister).
+Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04–07, 05.5, 06-Etkinlikler tamam; PHASE 08, 08.5 ve 11 çevrimdışı SİMÜLASYON olarak bitti (v0.10.0, gerçek sunucu YOK; tamamlandı sayılmaz). Sıradaki bağımsız işler: (1) PHASE 10 optimizasyon: Windows build üzerinde ölçüm ve statik rapor (Android/cihaz ölçümü için cihaz gerekir); (2) PHASE 09 grafik/ses: harici sanatçı varlığı/yazılım kurulumu gerekir, kullanıcı izniyle; (3) gerçek sunucu mimarisi (PHASE 08/08.5/11 için yetkili backend) — kullanıcı kararı. Yayın, push, harcama yapılmaz. Oynatmak için masaüstü `DEADZONE - PLAY`.
 
 Sonraki faz için kullanıcı talimatını bekle. PHASE 04.1 onay olmadan başlatılmaz.
 

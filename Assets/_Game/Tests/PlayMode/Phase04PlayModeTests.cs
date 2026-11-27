@@ -224,5 +224,32 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual("IRV", Game.Alliance.State.tag);
             Assert.AreEqual(1, Game.Alliance.State.techs.Count);
         }
+
+        [UnityTest]
+        public IEnumerator SeasonSimulation_WorksInTheRealSceneAndKeepsPermanentProgressOnSaveLoad()
+        {
+            yield return LoadBase();
+            Assert.IsTrue(Deadzone.Season.SeasonalService.IsSimulated);
+            Game.Season.EnsureSeason();
+            Game.Troops.AddTroops("recruit_t1", 40);
+            Game.Wallet.Add(ResourceType.Fuel, 1000);
+            long levelBefore = Game.Buildings.GetLevel("headquarters");
+            Assert.AreEqual(Deadzone.Season.SeasonResult.Success, Game.Season.StartConvoy(Deadzone.Season.ConvoyRisk.Low, new List<TroopStackData> { new TroopStackData { troopId = "recruit_t1", count = 40 } }));
+            Assert.AreEqual(0, Game.Troops.GetCount("recruit_t1"));
+
+            MilitaryPanel.Open(MilitaryPanel.Tab.Season);
+            yield return null;
+            Assert.Greater(UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>().GetComponentsInChildren<TMP_Text>().Length, 20);
+
+            Game.Save(true);
+            Game.ResetForTests(saveDirectory, clock);
+            Game.EnsureInitialized();
+            Assert.AreEqual(1, Game.Season.State.convoys.Count, "the convoy survives a reload");
+            clock.Now += 10_000;
+            Game.Tick();
+            Assert.IsEmpty(Game.Season.State.convoys);
+            Assert.Greater(Game.Troops.GetCount("recruit_t1"), 0);
+            Assert.AreEqual(levelBefore, Game.Buildings.GetLevel("headquarters"));
+        }
     }
 }

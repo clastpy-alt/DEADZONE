@@ -268,3 +268,6 @@ Derleme 0 hata; EditMode 140/140; PlayMode 14/14 (+1 isteğe bağlı ekran gör�
 
 ## PHASE 08.5 — Bölge Kontrolü (SIMULATED, v0.9.5)
 - `TerritoryService`: 12 bölge, işgal, ileri üs, garnizon, rakip baskını, puan/haftalık ödül; İttifak sekmesinde Bölge bölümü. Save V13. EditMode 451/451, PlayMode 40/40. Sunucu yok.
+
+## PHASE 11 — Sezonluk Fetih (SIMULATED, v0.10.0)
+- `Scripts/Season/SeasonalService`: Black Cargo konvoyları, haftalık cephe, karantina avı, sezon mağazası/kilometre taşı, simüle sunucu sıralaması; Sezon sekmesi. Save V14. EditMode 475/475, PlayMode 41/41. Sunucu yok; sezon geçişi kalıcı ilerlemeyi korur (test).

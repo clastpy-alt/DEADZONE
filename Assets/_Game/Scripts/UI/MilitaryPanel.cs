@@ -21,7 +21,7 @@ namespace Deadzone.UI
     /// </summary>
     public sealed partial class MilitaryPanel : MonoBehaviour
     {
-        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Vip, Shop, Pass, Alliance }
+        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Vip, Shop, Pass, Alliance, Season }
 
         private static MilitaryPanel instance;
 
@@ -129,6 +129,7 @@ namespace Deadzone.UI
             AddTab(tabs4, Tab.Shop, "shop.title");
             AddTab(tabs4, Tab.Pass, "pass.title");
             AddTab(tabs4, Tab.Alliance, "alliance.title");
+            AddTab(tabs4, Tab.Season, "season.title");
 
             var scroll = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
             scroll.transform.SetParent(safe, false);
@@ -184,6 +185,7 @@ namespace Deadzone.UI
                 case Tab.Shop: DrawShop(); break;
                 case Tab.Pass: DrawPass(); break;
                 case Tab.Alliance: DrawAlliance(); break;
+                case Tab.Season: DrawSeason(); break;
                 default: DrawHospital(); break;
             }
         }

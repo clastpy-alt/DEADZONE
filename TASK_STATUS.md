@@ -1,5 +1,5 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
-Aktif faz: PHASE 08.5 SIMULATED bitti (v0.9.5); sıradaki PHASE 11 Sezonluk Fetih (SIMULATED)
+Aktif faz: PHASE 11 SIMULATED bitti (v0.10.0); sıradaki PHASE 09 grafik/ses ve PHASE 10 optimizasyon/yayın
 Son güncelleme: 2026-11-27
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
@@ -126,6 +126,6 @@ Bina seçimi + bilgi sayfası, yükseltme (maliyet düşer/ilerleme/tamamlanma, 
 - COMPLETED  06-E Günlük Arms Race (6 dilimli, Resources/ArmsRace.json), Red Alert zombi dalga savunması (Events.json'da red_alert + RedAlertService, üs savunması savaşı), radar düşman/ödül tabloları veriye taşındı (RadarTables.json). EditMode 393/393, PlayMode 39/39 (+1 isteğe bağlı). v0.8.0
 - SIMULATED  08 İttifak (çevrimdışı test simülasyonu, GERÇEK SUNUCU YOK; tamamlandı sayılmaz): R1–R5 yetkiler, yardım (simüle üyeler), teknoloji ve bağış, mağaza, Rally, garnizon/takviye, Titan Hunt, haftalık rekabet, raporlar. Save V12. EditMode 429/429, PlayMode 40/40 (+1 isteğe bağlı). v0.9.0. Gerçek sürüm için yetkili sunucu gerekir.
 - SIMULATED  08.5 Bölge Kontrolü (çevrimdışı simülasyon, sunucu yok; tamamlandı sayılmaz): 12 bölge (4x3), işgal (komşuluk, kalkan, savaş), ileri operasyon üsleri (ortak inşaat + simüle üyeler), garnizon, simüle rakip baskınları (ev bölgesi korumalı), bölge puanları ve haftalık sıra ödülü. Save V13. EditMode 451/451, PlayMode 40/40 (+1 isteğe bağlı). v0.9.5
-- PENDING  11 Sezonluk Fetih / Black Cargo — SIMULATED
+- SIMULATED  11 Sezonluk Fetih (çevrimdışı simülasyon, sunucu yok; tamamlandı sayılmaz): 28 günlük sezon, Operation Black Cargo (3 risk seviyesi), haftalık cephe (simüle müttefikler), karantina bölgeleri ve mutant avı, sezon kristali/mağazası/kilometre taşları, simüle sunucu sıralaması; sezon geçişi yalnız sezon verisini sıfırlar, kalıcı ilerleme (bina, kahraman, araştırma, birlik, kozmetik) korunur ve testle doğrulanır. Save V14. EditMode 475/475, PlayMode 41/41 (+1 isteğe bağlı). v0.10.0
 
 Obsidian: [[OBSIDIAN_TEST]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]
