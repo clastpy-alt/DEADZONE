@@ -26,7 +26,7 @@ Assets/_Game/{Scripts,Scenes,Prefabs,Art,ScriptableObjects,Resources,Tests}
 Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .EditorTools
 
 ## Performans ve görsel kalite (KALICI — PERFORMANCE_BUDGET.md, ART_DIRECTION.md)
-- Bütçe: toplam 3 GB (doku/materyal 900, 3D model 650, animasyon 300, ortam 300, ses 250, motor+kod 200, UI+efekt 100, gelecek güncellemeler 300 MB); ilk indirme 300–500 MB.
+- Bütçe: toplam 5 GB (5.000 MB: doku/materyal 1350, 3D model 900, animasyon+sinematik 450, harita/sahne/ortam 500, müzik/efekt/seslendirme 450, arayüz+yazı tipi+görsel efekt 300, motor+kod+platform 250, cihazda tutulan oyun verisi/önbellek 300, gelecek güncellemeler 500 MB); ilk indirme 300–500 MB. Tavan 5.000.000.000 bayttır ve cihazda kurulu oyun ile indirilebilir içeriği kapsar (karar: 00_DASHBOARD.md).
 - Android öncelikli, min 4 GB RAM; hedef 30 FPS (düşük) / 60 FPS (yüksek). Sıkıştırma, LOD, instancing, batching, atlas, havuzlama; Addressables'a hazır yapı.
 - Hedefler gerçek cihaz/Android build ölçümüyle doğrulanır. Ölçülmemiş sonuç ASLA başarılı raporlanmaz; editör ölçümü cihaz ölçümü değildir.
 - Yazılım kurma / ücretli hizmet satın alma: yalnız kullanıcı izniyle. Harici varlıklar lisansıyla ASSET_REGISTER.md'ye işlenir.
@@ -41,7 +41,7 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - Testleri mantıksal görev gruplarından sonra çalıştır; testlerden ve kod kalitesinden ödün verme.
 - DEVELOPMENT_LOG.md ve NEXT_TASK.md kısa ve güncel tutulur.
 - Her görev sonunda en fazla 200 kelimelik sonuç raporu ver.
-- 3 GB toplam oyun boyutu sınırı korunur.
+- 5 GB toplam oyun boyutu sınırı korunur.
 
 ## Tam otonom geliştirme modu (KALICI)
 - Kullanıcıya teknik soru sorma, numaralı seçenek sunma, rutin kararlarda onay bekleme; en uygun çözümü kendin uygula.
@@ -49,7 +49,7 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - Çözülemeyen engelleri BUG_TRACKER.md'ye yaz ve bağımsız görevlere devam et.
 - Tamamlanan görevlerden sonra yerel Git commit; Obsidian/proje belgelerini güncel tut.
 - NEXT_TASK.md ve ROADMAP.md sırasıyla sıradaki göreve otomatik geç; aşama sonunda devam komutu bekleme.
-- Testleri silme/gevşetme; çalışan sistemi, kullanıcı dosyalarını ve Git geçmişini koru; 3 GB sınırı korunur.
+- Testleri silme/gevşetme; çalışan sistemi, kullanıcı dosyalarını ve Git geçmişini koru; 5 GB sınırı korunur.
 - Ücretli satın alma, yayınlama, push, force push ve geri döndürülemez işlemleri kendiliğinden yapma; atla ve devam et.
 - Kota veya zorunlu güvenlik izni engellemedikçe devam et. Gereksiz konuşma yok.
 
@@ -66,7 +66,7 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - Masaüstünde `DEADZONE - PLAY` kısayolu bulunur (exe ikonu). Uygulama ikonu: Assets/_Game/Art/UI/AppIcon_PH.png (logo gelince değiştirilir).
 - Kayıt dosyaları kullanıcı profilinde (persistentDataPath) durur; build güncellemesi ilerlemeyi silmez. Build klasörü GitHub'a yüklenmez (.gitignore: /Builds/).
 - Güncel sürüm HUD/ekranda küçük etiketle gösterilir (VersionOverlay, Application.version = ProjectSettings bundleVersion). Aşama bitince bundleVersion güncellenir.
-- 3 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
+- 5 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
 
 
 ## AI altyapısı (KALICI — ayrıntı: AI_TOOLCHAIN.md)

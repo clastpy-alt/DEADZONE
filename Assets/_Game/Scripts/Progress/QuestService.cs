@@ -57,6 +57,7 @@ namespace Deadzone.Progress
                 Q(QuestCategory.MainStory, "main_3", StatKeys.BattlesWon, 5, ResourceType.Diamonds, 20, "main_2"),
                 Q(QuestCategory.MainStory, "main_4", StatKeys.ResourcesGathered, 5000, ResourceType.Gold, 2000, "main_3"),
                 Q(QuestCategory.MainStory, "main_5", StatKeys.ResearchCompleted, 3, ResourceType.Diamonds, 40, "main_4"),
+                Q(QuestCategory.MainStory, "main_6", StatKeys.FuelRunsDelivered, 1, ResourceType.Steel, 1500, "main_5"),
                 // Chapter missions
                 Q(QuestCategory.ChapterMission, "chap_1_kill", StatKeys.ZombiesKilled, 100, ResourceType.Food, 1500),
                 Q(QuestCategory.ChapterMission, "chap_1_power", StatKeys.PowerPeak, 2000, ResourceType.Gold, 1500),
@@ -67,12 +68,14 @@ namespace Deadzone.Progress
                 Q(QuestCategory.Daily, "daily_train", StatKeys.TroopsTrained, 20, ResourceType.Food, 300),
                 Q(QuestCategory.Daily, "daily_upgrade", StatKeys.BuildingUpgrades, 1, ResourceType.Steel, 300),
                 Q(QuestCategory.Daily, "daily_gather", StatKeys.ResourcesGathered, 1000, ResourceType.Fuel, 200),
+                Q(QuestCategory.Daily, "daily_convoy", StatKeys.FuelRunsDelivered, 1, ResourceType.Gold, 400),
                 // Weekly
                 Q(QuestCategory.Weekly, "weekly_kill", StatKeys.ZombiesKilled, 300, ResourceType.Diamonds, 20),
                 Q(QuestCategory.Weekly, "weekly_radar", StatKeys.RadarMissions, 5, ResourceType.Gold, 2000),
                 Q(QuestCategory.Weekly, "weekly_research", StatKeys.ResearchCompleted, 2, ResourceType.Diamonds, 20),
                 // Side
                 Q(QuestCategory.Side, "side_marches", StatKeys.MarchesSent, 5, ResourceType.Gold, 1000),
+                Q(QuestCategory.Side, "side_defend", StatKeys.FuelThreatsDefended, 1, ResourceType.Gold, 1200),
                 Q(QuestCategory.Side, "side_heroes", StatKeys.HeroLevelUps, 3, ResourceType.Steel, 1000),
                 // Achievements (title rewards)
                 Q(QuestCategory.Achievement, "ach_zombies", StatKeys.ZombiesKilled, 1000, ResourceType.Diamonds, 50, null, "slayer"),

@@ -104,7 +104,12 @@ namespace Deadzone.Core
                     yield return new WaitForSecondsRealtime(4f);
                 }
 
-                if (!string.IsNullOrEmpty(tab) && Enum.TryParse(tab, out Deadzone.UI.MilitaryPanel.Tab panelTab))
+                if (tab == "Loading" && Deadzone.UI.LoadingOverlay.Instance != null) // screenshot helper for the loading screen (09.17)
+                {
+                    Deadzone.UI.LoadingOverlay.Instance.Show("loading.status.scene", 0.62f);
+                    yield return new WaitForSecondsRealtime(1f);
+                }
+                else if (!string.IsNullOrEmpty(tab) && Enum.TryParse(tab, out Deadzone.UI.MilitaryPanel.Tab panelTab))
                 {
                     Game.EnsureInitialized();
                     Deadzone.UI.MilitaryPanel.Open(panelTab);

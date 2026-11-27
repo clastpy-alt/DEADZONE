@@ -63,7 +63,7 @@ Metinden/görselden 3D üretir; kredi/abonelik ücretlidir ve çıktı lisansı 
 **Toplu model üretimi BAŞLATILMADI.** Çıkış kriteri (öneri): karakter ≤ 8k üçgen, tek materyal/atlas + UV, el ile düzenlenmiş silüet, onaylı ekran görüntüsü; bina için aynı + LOD. Kalite için gerçek sanatçı eli/Blender MCP ile etkileşimli modelleme veya onaylı AI üretimi (Meshy) gerekir. Placeholder modeller korunur, hiçbiri silinmedi.
 
 ## 13. Boyut bütçesi
-Yeni varlıklar toplam ≈ 1 MB (Characters ≈ 1 MB, Effects < 0.1 MB). 3 GB sınırı korunur; doku/model bütçe kalemleri PERFORMANCE_BUDGET.md'dedir.
+Yeni varlıklar toplam ≈ 1 MB (Characters ≈ 1 MB, Effects < 0.1 MB). 5 GB sınırı korunur (güncel karar); doku/model bütçe kalemleri PERFORMANCE_BUDGET.md'dedir.
 
 ## 14. PHASE 09.5 — kalite örneği (ONAY BEKLİYOR)
 Üç varlık Blender'da yeniden üretildi (`sh Tools/Blender/build_showcase.sh`; ortak kütüphane `dz_lib.py`): her parça palet anahtarıyla (yüzey türü) boyanır, tek atlasa UV paketlenir, Cycles ile **renk + prosedürel kirlenme/kenar aşınması + AO + emisyon** pişirilir → bina/karakter/harita başına **tek doku, tek materyal** (URP/Lit). Oyunun mevcut prefab/sahneleri DEĞİŞTİRİLMEDİ; örnek yan yana durur (`Prefabs/Showcase`, `Prefabs/Characters/Marcus_Q`, `Scenes/QualitySample`).

@@ -9,18 +9,19 @@ Bu belge KALICI bir kuraldır. Her yeni varlık, özellik ve faz bu bütçeye g�
 - Portrait 1080x1920, izometrik 3D kamera, URP.
 - İlk indirme: **300–500 MB**. Geri kalan içerik sonradan (Addressables) iner.
 
-## 2. Toplam depolama bütçesi: 3 GB
+## 2. Toplam depolama bütçesi: 5 GB (güncel karar; eski 3 GB tablosu geçersiz)
 | Kalem | Bütçe (MB) |
 |---|---|
-| Doku / materyal | 900 |
-| 3D modeller | 650 |
-| Animasyonlar | 300 |
-| Dünya / ortam | 300 |
-| Ses | 250 |
-| Motor + kod | 200 |
-| UI + efektler | 100 |
-| Gelecek güncellemeler (rezerv) | 300 |
-| **Toplam** | **3000** |
+| Doku / materyal | 1350 |
+| 3D modeller (karakter, bina, araç) | 900 |
+| Animasyon ve sinematikler | 450 |
+| Harita, sahne ve ortam verisi | 500 |
+| Müzik, efekt ve seslendirme | 450 |
+| Arayüz, yazı tipleri ve görsel efektler | 300 |
+| Motor, kod ve platform bileşenleri | 250 |
+| Cihazda tutulan oyun verisi ve önbellek | 300 |
+| Gelecek güncellemeler (rezerv) | 500 |
+| **Toplam** | **5000** (5.000.000.000 bayt; cihazda kurulu oyun + indirilebilir içerik) |
 
 Bütçeyi aşan her varlık eklenmeden önce kullanıcıya bildirilir. Faz sonunda gerçek boyutlar `Generate Performance Report` ile raporlanır ve bu tabloyla karşılaştırılır (ölçülen değer / bütçe).
 
@@ -69,4 +70,4 @@ Her ölçüm yapıldığında bu tabloya tarih, cihaz modeli, Android sürümü,
 
 
 ## 7. PHASE 02.5 statik analiz (PERFORMANCE_REPORT.md, editör; cihaz ölçümü DEĞİL)
-Assets/_Game kaynak boyutu 15,2 MB (bütçe 3000 MB). Base sahnesi: 593 aktif MeshRenderer, 191.676 üçgen (LOD0, tüm katmanlar), 51 materyal. Draw call/FPS/RAM: ÖLÇÜLMEDİ. Low/Medium/High ayarları (hedef 30/45/60 FPS, LOD bias 0,7/1,0/1,4) uygulanır ama hedefler cihazda doğrulanmadı.
+Assets/_Game kaynak boyutu 15,2 MB (bütçe 5000 MB). Base sahnesi: 593 aktif MeshRenderer, 191.676 üçgen (LOD0, tüm katmanlar), 51 materyal. Draw call/FPS/RAM: ÖLÇÜLMEDİ. Low/Medium/High ayarları (hedef 30/45/60 FPS, LOD bias 0,7/1,0/1,4) uygulanır ama hedefler cihazda doğrulanmadı.

@@ -4,7 +4,7 @@
 - Unity 6000.6.10f1, URP, uGUI/TMP ve yeni Input System mimarisini koru. Kod ve kimlikler İngilizce, dokümanlar Türkçe, UI metinleri Loc üzerinden TR/EN.
 - Statik veriyi ScriptableObject, oyuncu ilerlemesini sürümlü PlayerData içinde tut. Kaynak ödemelerinde ResourceWallet kullan. Kalıcı kimlikleri ve eski kayıtları koru.
 - Mevcut sahne ve prefabları hedefli güncelle. Editor araçları yeniden çalıştırıldığında kopya üretmesin.
-- 3 GB toplam oyun bütçesini koru. Testleri silme veya gevşetme. Derleme, Unity testleri ve cihaz ölçümlerini ayrı raporla.
+- 5 GB toplam oyun bütçesini koru (00_DASHBOARD.md, PERFORMANCE_BUDGET.md). Testleri silme veya gevşetme. Derleme, Unity testleri ve cihaz ölçümlerini ayrı raporla.
 - Git geçmişini koru. Push, gerçek ödeme ve harici yayın için kullanıcı onayı gerekir. Görev durumunu güncelle ve sonraki faza kullanıcı isteğiyle geç.
 
 ## Tam otonom geliştirme modu (KALICI)
@@ -13,7 +13,7 @@
 - Çözülemeyen engelleri BUG_TRACKER.md'ye yaz ve bağımsız görevlere devam et.
 - Tamamlanan görevlerden sonra yerel Git commit; Obsidian/proje belgelerini güncel tut.
 - NEXT_TASK.md ve ROADMAP.md sırasıyla sıradaki göreve otomatik geç; aşama sonunda devam komutu bekleme.
-- Testleri silme/gevşetme; çalışan sistemi, kullanıcı dosyalarını ve Git geçmişini koru; 3 GB sınırı korunur.
+- Testleri silme/gevşetme; çalışan sistemi, kullanıcı dosyalarını ve Git geçmişini koru; 5 GB sınırı korunur.
 - Ücretli satın alma, yayınlama, push, force push ve geri döndürülemez işlemleri kendiliğinden yapma; atla ve devam et.
 - Kota veya zorunlu güvenlik izni engellemedikçe devam et. Gereksiz konuşma yok.
 
@@ -30,7 +30,7 @@
 - Masaüstünde `DEADZONE - PLAY` kısayolu bulunur (exe ikonu). Uygulama ikonu: Assets/_Game/Art/UI/AppIcon_PH.png (logo gelince değiştirilir).
 - Kayıt dosyaları kullanıcı profilinde (persistentDataPath) durur; build güncellemesi ilerlemeyi silmez. Build klasörü GitHub'a yüklenmez (.gitignore: /Builds/).
 - Güncel sürüm HUD/ekranda küçük etiketle gösterilir (VersionOverlay, Application.version = ProjectSettings bundleVersion). Aşama bitince bundleVersion güncellenir.
-- 3 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
+- 5 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
 
 
 ## AI altyapısı (KALICI — ayrıntı: AI_TOOLCHAIN.md)

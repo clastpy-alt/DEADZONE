@@ -1,7 +1,7 @@
 # STRATEGIC_EXPANSION — Stratejik Oynanış Genişlemesi V2 (kalıcı tasarım)
 
 Kayıt tarihi: 2026-11-27. Bu belge kalıcıdır; kararlar burada tutulur, durum TASK_STATUS.md'de izlenir.
-İlke: Warline benzeri strateji oyunlarının **mekanik türlerinden** ilham alınır; isimler, grafikler, karakterler ve ekonomik denge **özgündür**. Mevcut çalışan sistemler yeniden yazılmaz, hedefli genişletilir. Toplam kurulu oyun boyutu en çok 3 GB.
+İlke: Warline benzeri strateji oyunlarının **mekanik türlerinden** ilham alınır; isimler, grafikler, karakterler ve ekonomik denge **özgündür**. Mevcut çalışan sistemler yeniden yazılmaz, hedefli genişletilir. Toplam kurulu oyun boyutu en çok 5 GB.
 
 ## Dürüstlük kuralı (multiplayer)
 Gerçek sunucu otoritesi (hesap, doğrulama, eşzamanlı durum, anti-hile) hazır olmadan hiçbir çok oyunculu sistem "tamamlandı" gösterilmez.
@@ -42,4 +42,4 @@ R1–R5 yetki matrisi; ittifak yardımı (inşaat/araştırma süresi kısaltma)
 07 (bitir) → 05.5 → 06-Etkinlikler (Arms Race, Red Alert, radar tabloları) → 08 → 08.5 → 11 → 09 grafik/ses → 10 optimizasyon/yayın.
 
 ## Kalıcı kurallar
-3 GB sınır · mevcut sistemleri yeniden yazma · yalnız ilgili dosyaları incele · derleme+test ödünsüz · Obsidian panosu güncel · başarılı aşamada Windows Playtest build · yerel commit, izinsiz push yok.
+5 GB sınır · mevcut sistemleri yeniden yazma · yalnız ilgili dosyaları incele · derleme+test ödünsüz · Obsidian panosu güncel · başarılı aşamada Windows Playtest build · yerel commit, izinsiz push yok.

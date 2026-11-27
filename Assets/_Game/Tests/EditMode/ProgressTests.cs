@@ -578,7 +578,8 @@ namespace Deadzone.Tests
             tracker.Add(StatKeys.BattlesWon, 500);
             tracker.Add(StatKeys.ResourcesGathered, 500000);
             tracker.Add(StatKeys.ResearchCompleted, 50);
-            foreach (string id in new[] { "tut_train", "tut_battle", "main_1", "main_2", "main_3", "main_4", "main_5" })
+            tracker.Add(StatKeys.FuelRunsDelivered, 5);
+            foreach (string id in new[] { "tut_train", "tut_battle", "main_1", "main_2", "main_3", "main_4", "main_5", "main_6" })
             {
                 Assert.AreEqual(id, quests.NextGoal().Value.definition.id);
                 Assert.AreEqual(QuestClaimResult.Success, quests.Claim(id), id);

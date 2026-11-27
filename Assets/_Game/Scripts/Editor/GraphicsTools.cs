@@ -225,14 +225,14 @@ namespace Deadzone.EditorTools
             sb.AppendLine("## Proje varlık boyutları (Assets/_Game, kaynak dosya; build boyutu değil)");
             sb.AppendLine("| Kategori | MB | Bütçe (MB) |");
             sb.AppendLine("|---|---|---|");
-            AppendRow(sb, "Doku", sizes, "Textures", 900);
-            AppendRow(sb, "3D modeller (mesh)", sizes, "Meshes", 650);
+            AppendRow(sb, "Doku", sizes, "Textures", 1350);
+            AppendRow(sb, "3D modeller (mesh)", sizes, "Meshes", 900);
             AppendRow(sb, "Materyal", sizes, "Materials", -1);
-            AppendRow(sb, "Ses", sizes, "Audio", 250);
+            AppendRow(sb, "Ses", sizes, "Audio", 450);
             AppendRow(sb, "Prefab / sahne", sizes, "Prefabs & scenes", -1);
-            AppendRow(sb, "Kod", sizes, "Code", 200);
+            AppendRow(sb, "Kod", sizes, "Code", 250);
             AppendRow(sb, "Diğer", sizes, "Other", -1);
-            sb.AppendLine($"| **Toplam** | **{total / 1048576.0:F2}** | 3000 |");
+            sb.AppendLine($"| **Toplam** | **{total / 1048576.0:F2}** | 5000 |");
             sb.AppendLine();
 
             // Base scene static metrics
