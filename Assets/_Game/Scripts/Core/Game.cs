@@ -10,6 +10,7 @@ using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.Progress;
 using Deadzone.SaveSystem;
+using Deadzone.Shop;
 using Deadzone.Troops;
 using Deadzone.World;
 using UnityEngine;
@@ -51,6 +52,10 @@ namespace Deadzone.Core
         public static DailyRewardService Daily { get; private set; }
         public static EventService Events { get; private set; }
         public static ProfileService Profile { get; private set; }
+        public static VipService Vip { get; private set; }
+        public static PurchaseService Purchases { get; private set; }
+        public static BattlePassService Pass { get; private set; }
+        public static MockPurchaseProvider MockStore { get; private set; }
         /// <summary>Time source for production and construction. Replace with a server clock for multiplayer.</summary>
         public static IGameClock Clock { get; set; } = new SystemGameClock();
         public static GameState State { get; private set; } = GameState.Booting;
@@ -111,6 +116,11 @@ namespace Deadzone.Core
             Daily = null;
             Events = null;
             Profile = null;
+            Vip?.Dispose();
+            Vip = null;
+            Purchases = null;
+            Pass = null;
+            MockStore = null;
             GameStats.ClearAll();
             Clock = new SystemGameClock();
             State = GameState.Booting;
@@ -160,6 +170,7 @@ namespace Deadzone.Core
             Daily.RegisterLogin(Player.lastLoginUtc);
             Quests.Refresh();
             Profile.Refresh();
+            Pass.EnsureSeason();
             Player.lastLoginUtc = Buildings.Now();
 
             if (result.Outcome != SaveService.LoadOutcome.Loaded)
@@ -195,6 +206,7 @@ namespace Deadzone.Core
             Hospital.CompleteFinished();
             Research.CompleteFinished();
             Marches.Process();
+            Pass.EnsureSeason();
             Events.Observe();
             Quests.Refresh();
             Profile.Refresh();
@@ -269,14 +281,26 @@ namespace Deadzone.Core
                 Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
             PlayerPower.Register(Research);
             Squad.Research = Research.Multiplier;
-            Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5, Research.Multiplier, SaveCombatChange);
+            Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5 + Vip.ExtraMarches,
+                effect => Research.Multiplier(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange);
             Progress?.Dispose();
             Progress = new ProgressTracker(Player, Wallet, () => Save(false));
+            Vip?.Dispose();
+            Vip = new VipService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
+            Upgrades.DurationMultiplier = () => Vip.ConstructionTimeMultiplier;
             Quests = new QuestService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Daily = new DailyRewardService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false));
             Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
             Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Research.Multiplier, SaveCombatChange);
+            Pass = new BattlePassService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
+            MockStore = new MockPurchaseProvider();
+            Purchases = new PurchaseService(Player, Wallet, Progress, () => Clock.UtcNowSeconds, MockStore, () => Save(false))
+            {
+                AddItem = (itemId, amount) => Inventory.Add(itemId, amount),
+                GrantCosmetic = id => Profile.UnlockFrame(id),
+                UnlockPremiumPass = Pass.UnlockPremium
+            };
             Loc.SetLanguage(Player.language);
         }
 

@@ -42,6 +42,9 @@ namespace Deadzone.Buildings
         /// <summary>VIP hook: extra queue slots. Returns 0 until the VIP system exists.</summary>
         public Func<int> ExtraQueueSlots { get; set; } = () => 0;
 
+        /// <summary>Optional time factor for new upgrades (VIP benefit). Null = 1.</summary>
+        public Func<double> DurationMultiplier { get; set; }
+
         public BuildingUpgradeService(PlayerData data, BuildingManager buildings, ResourceWallet wallet, GameConfig config, Action saveRequested = null)
         {
             this.data = data ?? throw new ArgumentNullException(nameof(data));
@@ -132,7 +135,7 @@ namespace Deadzone.Buildings
                 fromLevel = instance.level,
                 targetLevel = instance.level + 1,
                 startUtc = now,
-                endUtc = now + Math.Max(1, check.target.upgradeDurationSeconds),
+                endUtc = now + Math.Max(1, (long)(check.target.upgradeDurationSeconds * (DurationMultiplier?.Invoke() ?? 1.0))),
                 paid = paid
             });
 

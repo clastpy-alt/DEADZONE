@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Shop;
 using System.Collections.Generic;
 using Deadzone.Buildings;
 using Deadzone.Data;
@@ -178,6 +179,7 @@ namespace Deadzone.Progress
 
             State(q).claimed = true; // marked before paying: a second call is rejected
             tracker.Grant(q.rewards);
+            GameStats.Add(VipService.ExperienceStat, 10);
             if (!string.IsNullOrEmpty(q.grantsTitle) && !data.progress.profile.unlockedTitles.Contains(q.grantsTitle))
                 data.progress.profile.unlockedTitles.Add(q.grantsTitle);
             onChanged?.Invoke();

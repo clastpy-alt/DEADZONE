@@ -536,7 +536,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(0, world.Data.progress.counters.Count);
             Assert.AreEqual(-1, world.Data.progress.daily.lastLoginClaimDay);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(10, SaveService.CurrentVersion);
+            Assert.AreEqual(11, SaveService.CurrentVersion);
         }
 
         [Test]

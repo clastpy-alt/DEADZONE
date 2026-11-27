@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Shop;
 using System.Collections.Generic;
 using Deadzone.Data;
 using Deadzone.SaveSystem;
@@ -305,6 +306,7 @@ namespace Deadzone.Progress
             if (rewards.Count == 0 || !tracker.CanReceive(rewards)) return EventClaimResult.NoRoom;
             saved.claimedMilestones.Add(milestoneIndex); // recorded before paying
             tracker.Grant(rewards);
+            GameStats.Add(VipService.ExperienceStat, 20);
             onChanged?.Invoke();
             return EventClaimResult.Success;
         }

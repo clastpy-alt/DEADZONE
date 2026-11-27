@@ -17,6 +17,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 8) MigrateV7ToV8(data);
             if (fromVersion < 9) EnsureWorldData(data);
             if (fromVersion < 10) Progress.ProgressTracker.Ensure(data);
+            if (fromVersion < 11) EnsureShopData(data);
         }
 
         /// <summary>
@@ -68,6 +69,38 @@ namespace Deadzone.SaveSystem
         private static void MigrateV7ToV8(PlayerData data)
         {
             EnsureCombatData(data);
+        }
+
+        private static void EnsureShopData(PlayerData data)
+        {
+            if (data.shop == null) data.shop = new Shop.ShopSaveData();
+            Shop.ShopSaveData s = data.shop;
+            if (s.products == null) s.products = new System.Collections.Generic.List<Shop.ProductPurchaseData>();
+            if (s.ledger == null) s.ledger = new System.Collections.Generic.List<Shop.PurchaseRecord>();
+            if (s.passClaims == null) s.passClaims = new System.Collections.Generic.List<Shop.BattlePassClaimData>();
+            if (s.passMissionBaselines == null) s.passMissionBaselines = new System.Collections.Generic.List<Progress.CounterData>();
+            if (s.passMissionClaims == null) s.passMissionClaims = new System.Collections.Generic.List<string>();
+            if (s.ownedCosmetics == null) s.ownedCosmetics = new System.Collections.Generic.List<string>();
+        }
+
+        private static void SanitizeShop(PlayerData data)
+        {
+            EnsureShopData(data);
+            Shop.ShopSaveData s = data.shop;
+            s.vipExperience = Math.Max(0, Math.Min(Shop.VipService.ExperienceFor(Shop.VipService.MaxLevel), s.vipExperience));
+            data.vipLevel = Shop.VipService.LevelFor(s.vipExperience);
+            if (s.refundDebtDiamonds < 0) s.refundDebtDiamonds = 0;
+            if (s.passExperience < 0) s.passExperience = 0;
+            s.products.RemoveAll(p => p == null || Shop.ShopCatalog.Get(p.productId) == null || p.count < 0);
+            var productIds = new System.Collections.Generic.HashSet<string>();
+            s.products.RemoveAll(p => !productIds.Add(p.productId));
+            s.ledger.RemoveAll(r => r == null || string.IsNullOrEmpty(r.transactionId));
+            var transactionIds = new System.Collections.Generic.HashSet<string>();
+            s.ledger.RemoveAll(r => !transactionIds.Add(r.transactionId));
+            s.passClaims.RemoveAll(c => c == null || c.level < 1 || c.level > Shop.BattlePassService.MaxLevel);
+            var claimKeys = new System.Collections.Generic.HashSet<string>();
+            s.passClaims.RemoveAll(c => !claimKeys.Add(c.level + (c.premium ? "p" : "f")));
+            s.passMissionClaims = new System.Collections.Generic.List<string>(new System.Collections.Generic.HashSet<string>(s.passMissionClaims));
         }
 
         private static void SanitizeProgress(PlayerData data)
@@ -153,6 +186,7 @@ namespace Deadzone.SaveSystem
             EnsureCombatData(data);
             EnsureWorldData(data);
             SanitizeProgress(data);
+            SanitizeShop(data);
             data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
             data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
             if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);

@@ -70,8 +70,18 @@ namespace Deadzone.Progress
             added += Unlock("bronze", true);
             added += Unlock("silver", peak >= SilverFramePower);
             added += Unlock("gold", peak >= GoldFramePower);
+            added += Unlock("vip", data.vipLevel >= 1);
+            added += Unlock("vip_elite", data.vipLevel >= 12);
             if (added > 0) onChanged?.Invoke();
             return added;
+        }
+
+        /// <summary>Adds a cosmetic frame bought in the shop or won in the battle pass.</summary>
+        public void UnlockFrame(string frame)
+        {
+            if (string.IsNullOrEmpty(frame) || Settings.unlockedFrames.Contains(frame)) return;
+            Settings.unlockedFrames.Add(frame);
+            onChanged?.Invoke();
         }
 
         private int Unlock(string frame, bool condition)

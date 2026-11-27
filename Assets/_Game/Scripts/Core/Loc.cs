@@ -119,7 +119,7 @@ namespace Deadzone.Core
 
         private static bool TryGetValues(string key, out string[] values)
         {
-            return Table.TryGetValue(key, out values) || BuildingTable.TryGetValue(key, out values) || HeroTable.TryGetValue(key, out values) || InventoryTable.TryGetValue(key, out values) || EquipmentTable.TryGetValue(key, out values) || RecruitmentTable.TryGetValue(key, out values) || TroopTable.TryGetValue(key, out values) || CombatTable.TryGetValue(key, out values) || WorldTable.TryGetValue(key, out values) || ProgressTable.TryGetValue(key, out values);
+            return Table.TryGetValue(key, out values) || BuildingTable.TryGetValue(key, out values) || HeroTable.TryGetValue(key, out values) || InventoryTable.TryGetValue(key, out values) || EquipmentTable.TryGetValue(key, out values) || RecruitmentTable.TryGetValue(key, out values) || TroopTable.TryGetValue(key, out values) || CombatTable.TryGetValue(key, out values) || WorldTable.TryGetValue(key, out values) || ProgressTable.TryGetValue(key, out values) || ShopTable.TryGetValue(key, out values);
         }
 
         public static bool Has(string key) => !string.IsNullOrEmpty(key) && TryGetValues(key, out _);
@@ -150,6 +150,7 @@ namespace Deadzone.Core
             foreach (KeyValuePair<string, string[]> pair in CombatTable) yield return pair;
             foreach (KeyValuePair<string, string[]> pair in WorldTable) yield return pair;
             foreach (KeyValuePair<string, string[]> pair in ProgressTable) yield return pair;
+            foreach (KeyValuePair<string, string[]> pair in ShopTable) yield return pair;
         }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using Deadzone.Shop;
 using System.Collections.Generic;
 using Deadzone.Data;
 using Deadzone.SaveSystem;
@@ -86,6 +87,7 @@ namespace Deadzone.Progress
             Daily.streak = Daily.lastLoginClaimDay == Today - 1 ? Daily.streak + 1 : 1;
             Daily.lastLoginClaimDay = Today;
             tracker.Grant(rewards);
+            GameStats.Add(VipService.ExperienceStat, 10);
             onChanged?.Invoke();
             return DailyClaimResult.Success;
         }
