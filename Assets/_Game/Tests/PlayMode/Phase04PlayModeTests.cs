@@ -251,5 +251,48 @@ namespace Deadzone.Tests.PlayMode
             Assert.Greater(Game.Troops.GetCount("recruit_t1"), 0);
             Assert.AreEqual(levelBefore, Game.Buildings.GetLevel("headquarters"));
         }
+
+        [UnityTest]
+        public IEnumerator NewPlayerFirstSession_CanFollowTheWholeLoopWithoutBuyingAnything()
+        {
+            yield return LoadBase();
+            // Resource -> base upgrade -> troop training -> hero -> zombie battle -> rewards, with starting resources only.
+            Assert.Greater(Game.Wallet.Get(ResourceType.Food), 0);
+            Assert.Greater(Game.Wallet.Get(ResourceType.Steel), 0);
+            Assert.Greater(Game.Wallet.Get(ResourceType.Energy), 0, "the starting energy pays for the first fights");
+
+            // 1. Troop training with the starting Barracks.
+            int batch = TroopService_BatchLimit();
+            Assert.AreEqual(Deadzone.Troops.TrainBlockReason.None, Game.Troops.Train("recruit_t1", batch), "the starting resources pay for a first batch");
+            clock.Now += 10_000;
+            Game.Tick();
+            Assert.AreEqual(batch, Game.Troops.GetCount("recruit_t1"));
+
+            // 2. A hero in the squad, the troops next to it.
+            Assert.IsNotEmpty(Game.Heroes.Owned, "a starting hero is owned");
+            string heroId = Game.Heroes.Owned[0].heroId;
+            Assert.AreEqual(Deadzone.Combat.SquadResult.Success, Game.Squad.AddHero(heroId));
+            Assert.AreEqual(Deadzone.Combat.SquadResult.Success, Game.Squad.SetTroops("recruit_t1", Math.Min(batch, Game.Squad.Capacity), Deadzone.Combat.CombatRow.Front));
+
+            // 3. The first stages are winnable and pay out.
+            long goldBefore = Game.Wallet.Get(ResourceType.Gold);
+            Assert.AreEqual(Deadzone.Combat.BattleBlockReason.None, Game.Battles.FightStage(1, out Deadzone.Combat.BattleReportData first));
+            Assert.IsTrue(first.victory, "stage 1 must be winnable by a new player");
+            Assert.Greater(Game.Wallet.Get(ResourceType.Gold), goldBefore);
+
+            // 4. A building upgrade can be started with the starting resources.
+            Deadzone.Buildings.UpgradeBlockReason upgrade = Game.Upgrades.TryStartUpgrade("barracks");
+            Assert.AreEqual(Deadzone.Buildings.UpgradeBlockReason.None, upgrade, "the first upgrade is affordable");
+            clock.Now += 100_000;
+            Game.Tick();
+            Assert.Greater(Game.Buildings.GetLevel("barracks"), 1);
+
+            // 5. Quests reflect what was done and can be claimed.
+            Assert.Greater(Game.Progress.Get(Deadzone.Progress.StatKeys.TroopsTrained), 0);
+            Assert.Greater(Game.Quests.ClaimableCount(), 0, "doing the loop completes at least one quest");
+            Assert.AreEqual(Deadzone.Progress.DailyClaimResult.Success, Game.Daily.ClaimLogin());
+        }
+
+        private static int TroopService_BatchLimit() => Deadzone.Troops.TroopService.BatchLimit(Game.Buildings.GetLevel("barracks"));
     }
 }
