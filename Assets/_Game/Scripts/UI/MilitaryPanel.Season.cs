@@ -70,7 +70,7 @@ namespace Deadzone.UI
             {
                 string id = zone.id;
                 RectTransform row = NewCard(content, 90);
-                NewText(row, $"{id.ToUpperInvariant()} · {L("world.level", zone.level)} · {SeasonalService.HuntFuel} {ResourceType.Fuel}", 26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                NewText(row, $"{id.ToUpperInvariant()} · {L("world.level", zone.level)} · {SeasonalService.HuntFuel} {ResName(ResourceType.Fuel)}", 26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 NewButton(row, Loc.T("combat.fight"), () => Act(() =>
                 {

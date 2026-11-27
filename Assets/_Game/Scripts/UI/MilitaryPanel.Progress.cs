@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Deadzone.Combat;
 using Deadzone.Core;
+using Deadzone.Data;
 using Deadzone.Progress;
 using Deadzone.SaveSystem;
 using TMPro;
@@ -21,9 +22,11 @@ namespace Deadzone.UI
         private static string RewardText(IEnumerable<ResourceAmount> rewards)
         {
             var sb = new StringBuilder();
-            foreach (ResourceAmount r in rewards) sb.Append(NumberFormatter.Compact(r.amount)).Append(' ').Append(r.type).Append("  ");
+            foreach (ResourceAmount r in rewards) sb.Append(NumberFormatter.Compact(r.amount)).Append(' ').Append(ResName(r.type)).Append("  ");
             return sb.ToString().TrimEnd();
         }
+
+        internal static string ResName(ResourceType type) => Loc.T("res." + type.ToString().ToLowerInvariant());
 
         private static string Rem(long seconds) => NumberFormatter.Duration(TimeSpan.FromSeconds(Math.Max(0, seconds)));
 

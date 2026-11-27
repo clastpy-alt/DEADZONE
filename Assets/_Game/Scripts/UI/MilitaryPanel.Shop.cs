@@ -47,7 +47,7 @@ namespace Deadzone.UI
         private static string PriceText(ProductDefinition p)
         {
             if (p.IsRealMoney) return "$" + (p.priceUsdCents / 100m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
-            if (p.costAmount > 0) return p.costAmount + " " + p.costType;
+            if (p.costAmount > 0) return p.costAmount + " " + ResName(p.costType);
             return Loc.T("shop.free");
         }
 

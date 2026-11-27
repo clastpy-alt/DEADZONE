@@ -149,7 +149,7 @@ namespace Deadzone.UI
 
         private void DrawAllianceShop(AllianceService alliance)
         {
-            NewText(content, Loc.T("alliance.shop") + "  ·  " + Game.Wallet.Get(ResourceType.AllianceCredits) + " " + ResourceType.AllianceCredits, 30, UIColors.Gold);
+            NewText(content, Loc.T("alliance.shop") + "  ·  " + Game.Wallet.Get(ResourceType.AllianceCredits) + " " + ResName(ResourceType.AllianceCredits), 30, UIColors.Gold);
             foreach (AllianceShopItem item in AllianceService.ShopItems)
             {
                 string id = item.id;

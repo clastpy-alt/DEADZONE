@@ -246,7 +246,7 @@ namespace Deadzone.UI
         private static string CostText(TroopDefinition d, int quantity)
         {
             var sb = new StringBuilder();
-            foreach (ResourceAmount c in d.cost) sb.Append(NumberFormatter.Compact(c.amount * quantity)).Append(' ').Append(c.type).Append("  ");
+            foreach (ResourceAmount c in d.cost) sb.Append(NumberFormatter.Compact(c.amount * quantity)).Append(' ').Append(ResName(c.type)).Append("  ");
             return sb.ToString().TrimEnd();
         }
 
@@ -414,7 +414,7 @@ namespace Deadzone.UI
             if (report.rewards.Count > 0)
             {
                 sb.Append('\n').Append(Loc.T("combat.rewards")).Append(": ");
-                foreach (ResourceAmount r in report.rewards) sb.Append(NumberFormatter.Compact(r.amount)).Append(' ').Append(r.type).Append("  ");
+                foreach (ResourceAmount r in report.rewards) sb.Append(NumberFormatter.Compact(r.amount)).Append(' ').Append(ResName(r.type)).Append("  ");
             }
             sb.Append("</color></size>");
             RectTransform reportCard = NewCard(content, 130);
