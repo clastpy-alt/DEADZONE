@@ -24,3 +24,17 @@
 - Low: hedef 30 FPS, LOD bias 0,7, post-process kapalı, yumuşak gölge kapalı, sis kapalı
 - Medium: hedef 45 FPS, LOD bias 1,0, post-process açık, yumuşak gölge kapalı, sis açık
 - High: hedef 60 FPS, LOD bias 1,4, post-process açık, yumuşak gölge açık, sis açık
+
+
+## Ölçüm — Windows playtest (2026-11-27, v0.10.0) — YALNIZ PC
+Araç: `measure_windows.ps1` (PerformanceProbe, `-perfprobe 20 -perfscene Base`). Bu bir **mobil cihaz ölçümü DEĞİLDİR**; hiçbir mobil hedef karşılandı sayılmaz.
+
+| Değer | Sonuç |
+|---|---|
+| Cihaz | MS-7D14, Radeon RX 580, 16 GB RAM |
+| Çözünürlük / kalite | 540x960, Yüksek (development build) |
+| Sahne | Base, 20 sn |
+| Ortalama FPS | 60,0 (kare 16,67 ms; p50/p95/p99 16,67–16,68 ms; en kötü 16,81 ms) |
+| Ayrılan bellek | 164 MB (Mono 5,3 MB) |
+
+Not: 60 FPS hedefi bu PC'de kilitli çalışıyor; bu, gerçek 4 GB Android cihazlarda 30/60 FPS hedefinin sağlandığını GÖSTERMEZ. Android ölçümü için cihaz ve Android Build Support gerekir.
