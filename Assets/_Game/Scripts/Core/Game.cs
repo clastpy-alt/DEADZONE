@@ -55,6 +55,7 @@ namespace Deadzone.Core
         public static ProfileService Profile { get; private set; }
         public static ArmsRaceService ArmsRace { get; private set; }
         public static AllianceService Alliance { get; private set; }
+        public static TerritoryService Territory { get; private set; }
         public static RedAlertService RedAlert { get; private set; }
         public static VipService Vip { get; private set; }
         public static PurchaseService Purchases { get; private set; }
@@ -122,6 +123,7 @@ namespace Deadzone.Core
             Profile = null;
             ArmsRace = null;
             Alliance = null;
+            Territory = null;
             RedAlert = null;
             Vip?.Dispose();
             Vip = null;
@@ -217,6 +219,7 @@ namespace Deadzone.Core
             Events.Observe();
             ArmsRace.Observe();
             Alliance.Process();
+            Territory.Process();
             Quests.Refresh();
             Profile.Refresh();
             Buildings.AccrueAll();
@@ -309,14 +312,16 @@ namespace Deadzone.Core
             Radar = new RadarService(Player, Battles, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.RadarStation), Boost, SaveCombatChange);
             ArmsRace = new ArmsRaceService(Player, Progress, ArmsRaceDef.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             RedAlert = new RedAlertService(Player, Battles, Events, () => Clock.UtcNowSeconds, () => Save(false));
-            Alliance = new AllianceService(new AllianceContext
+            var allianceContext = new AllianceContext
             {
                 data = Player, wallet = Wallet, tracker = Progress, now = () => Clock.UtcNowSeconds, onChanged = SaveCombatChange, battles = Battles,
                 addItem = (id, n) => Inventory.Add(id, n), troopCount = Troops.GetCount, changeTroops = Troops.AddTroops,
                 injure = Hospital.ReceiveCasualties, research = Boost,
                 applyAid = (kind, target, seconds) => kind == 0 ? Upgrades.ApplySpeedup(target, seconds) : Research.ApplySpeedup(seconds),
                 hasJob = (kind, target) => kind == 0 ? Upgrades.GetJob(target) != null : Research.HasJob && Research.Job.techId == target
-            });
+            };
+            Alliance = new AllianceService(allianceContext);
+            Territory = new TerritoryService(Alliance, allianceContext);
             Pass = new BattlePassService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             MockStore = new MockPurchaseProvider();
             Purchases = new PurchaseService(Player, Wallet, Progress, () => Clock.UtcNowSeconds, MockStore, () => Save(false))

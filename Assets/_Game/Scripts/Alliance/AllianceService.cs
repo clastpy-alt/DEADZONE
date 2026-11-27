@@ -237,6 +237,9 @@ namespace Deadzone.Alliance
 
         // ------------------------------------------------------------------ reports and contribution
 
+        internal void AddReportInternal(string kind, string title, bool victory, long value) => AddReport(kind, title, victory, value);
+        internal void AddContributionInternal(long amount) => AddContribution(amount);
+
         private void AddReport(string kind, string title, bool victory, long value)
         {
             State.reports.Insert(0, new AllianceReportData { utc = Now, kind = kind, title = title, victory = victory, value = value });

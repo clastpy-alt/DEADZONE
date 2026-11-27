@@ -80,6 +80,9 @@ namespace Deadzone.SaveSystem
         // ---- Save version 12 (PHASE 08, offline simulation)
         public AllianceSaveData alliance = new AllianceSaveData();
 
+        // ---- Save version 13 (PHASE 08.5, offline simulation)
+        public TerritorySaveData territory = new TerritorySaveData();
+
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 
         /// <summary>'nowUtc' comes from the game clock so a new save and the production anchors share one time source.</summary>

@@ -19,6 +19,7 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 10) Progress.ProgressTracker.Ensure(data);
             if (fromVersion < 11) EnsureShopData(data);
             if (fromVersion < 12) EnsureAllianceData(data);
+            if (fromVersion < 13) EnsureTerritoryData(data);
         }
 
         /// <summary>
@@ -70,6 +71,34 @@ namespace Deadzone.SaveSystem
         private static void MigrateV7ToV8(PlayerData data)
         {
             EnsureCombatData(data);
+        }
+
+        private static void EnsureTerritoryData(PlayerData data)
+        {
+            if (data.territory == null) data.territory = new Alliance.TerritorySaveData();
+            if (data.territory.zones == null) data.territory.zones = new System.Collections.Generic.List<Alliance.TerritoryZoneData>();
+            if (data.territory.fobs == null) data.territory.fobs = new System.Collections.Generic.List<Alliance.FobData>();
+        }
+
+        private static void SanitizeTerritory(PlayerData data)
+        {
+            EnsureTerritoryData(data);
+            Alliance.TerritorySaveData t = data.territory;
+            t.zones.RemoveAll(z => z == null || Alliance.TerritoryService.Index(z.zoneId) < 0);
+            var zoneIds = new System.Collections.Generic.HashSet<string>();
+            t.zones.RemoveAll(z => !zoneIds.Add(z.zoneId));
+            foreach (Alliance.TerritoryZoneData z in t.zones)
+            {
+                if (z.owner == null) z.owner = "";
+                if (z.garrison == null) z.garrison = new System.Collections.Generic.List<Troops.TroopStackData>();
+                z.garrison.RemoveAll(g => g == null || g.count <= 0 || Troops.TroopCatalog.Get(g.troopId) == null);
+            }
+            t.fobs.RemoveAll(f => f == null || Alliance.TerritoryService.Index(f.zoneId) < 0);
+            var fobIds = new System.Collections.Generic.HashSet<string>();
+            t.fobs.RemoveAll(f => !fobIds.Add(f.zoneId));
+            foreach (Alliance.FobData f in t.fobs) f.progress = Math.Max(0, Math.Min(f.progress, f.required));
+            if (t.initialized && t.zones.Count != Alliance.TerritoryService.Columns * Alliance.TerritoryService.Rows) { t.initialized = false; t.zones.Clear(); }
+            if (!data.alliance.joined) { t.initialized = false; t.zones.Clear(); t.fobs.Clear(); }
         }
 
         private static void EnsureAllianceData(PlayerData data)
@@ -229,6 +258,7 @@ namespace Deadzone.SaveSystem
             SanitizeProgress(data);
             SanitizeShop(data);
             SanitizeAlliance(data);
+            SanitizeTerritory(data);
             data.squad.heroIds.RemoveAll(string.IsNullOrEmpty);
             data.squad.slots.RemoveAll(s => s == null || Troops.TroopCatalog.Get(s.troopId) == null || s.count <= 0);
             if (data.squad.heroIds.Count > Combat.SquadService.MaxHeroes) data.squad.heroIds.RemoveRange(Combat.SquadService.MaxHeroes, data.squad.heroIds.Count - Combat.SquadService.MaxHeroes);

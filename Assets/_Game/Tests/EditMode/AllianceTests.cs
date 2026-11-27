@@ -669,7 +669,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(world.Data.alliance);
             Assert.IsFalse(world.Data.alliance.joined);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(12, SaveService.CurrentVersion);
+            Assert.AreEqual(13, SaveService.CurrentVersion);
         }
 
         [Test]
