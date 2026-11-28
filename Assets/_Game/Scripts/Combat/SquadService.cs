@@ -233,6 +233,16 @@ namespace Deadzone.Combat
             return new TemplateLoad(SquadResult.Success, skipped, cut);
         }
 
+        /// <summary>One hero as a battle group: front or back row by class, snipers and drone operators skip the front line.</summary>
+        public static CombatGroup HeroGroup(HeroDefinition definition, HeroInstanceData instance, HeroStats stats, double attackScale, double defenseScale) => new CombatGroup
+        {
+            id = definition.heroId, nameKey = definition.nameKey, side = CombatSide.Player, isHero = true, hero = definition, heroData = instance, heroStars = instance.stars,
+            row = definition.heroClass == HeroClass.InfantryCommander || definition.heroClass == HeroClass.HeavyWeapons ? CombatRow.Front : CombatRow.Back,
+            initialCount = 1, hpPerUnit = Math.Max(1, stats.health), totalHp = Math.Max(1, stats.health),
+            attack = stats.attack * attackScale, defense = stats.defense * defenseScale,
+            ignoresFrontline = definition.heroClass == HeroClass.Sniper || definition.heroClass == HeroClass.DroneOperator, critChancePercent = 8
+        };
+
         /// <summary>Builds the player's side of a battle from the current squad, preset and synergy.</summary>
         public List<CombatGroup> BuildCombatGroups()
         {
@@ -245,15 +255,7 @@ namespace Deadzone.Combat
                 HeroDefinition definition = heroes.GetDefinition(id);
                 HeroInstanceData instance = heroes.Get(id);
                 if (definition == null || instance == null) continue;
-                HeroStats stats = heroes.GetStats(id);
-                groups.Add(new CombatGroup
-                {
-                    id = id, nameKey = definition.nameKey, side = CombatSide.Player, isHero = true, hero = definition, heroData = instance, heroStars = instance.stars,
-                    row = definition.heroClass == HeroClass.InfantryCommander || definition.heroClass == HeroClass.HeavyWeapons ? CombatRow.Front : CombatRow.Back,
-                    initialCount = 1, hpPerUnit = Math.Max(1, stats.health), totalHp = Math.Max(1, stats.health),
-                    attack = stats.attack * presetAttack * synergy, defense = stats.defense * presetDefense * synergy,
-                    ignoresFrontline = definition.heroClass == HeroClass.Sniper || definition.heroClass == HeroClass.DroneOperator, critChancePercent = 8
-                });
+                groups.Add(HeroGroup(definition, instance, heroes.GetStats(id), presetAttack * synergy, presetDefense * synergy));
             }
 
             foreach (SquadSlotData slot in data.squad.slots)
