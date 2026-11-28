@@ -22,11 +22,11 @@ MonoBehaviour:
   modelPrefab: {fileID: 2915188943329973244, guid: 6d487fc426c73e94bb1efb6caf764eee, type: 3}
   portraitColor: {r: 0.43529412, g: 0.3647059, b: 0.24705882, a: 1}
   startsOwned: 0
-  baseAttack: 50
-  baseDefense: 50
-  baseHealth: 800
-  baseLeadership: 30
-  levelGrowth: 0.05
+  baseAttack: 80
+  baseDefense: 95
+  baseHealth: 1500
+  baseLeadership: 44
+  levelGrowth: 0.06
   starBonus: 0.2
   abilities:
   - abilityId: engineer_reinforce

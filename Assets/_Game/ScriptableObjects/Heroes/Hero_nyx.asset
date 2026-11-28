@@ -22,11 +22,11 @@ MonoBehaviour:
   modelPrefab: {fileID: 366831358305873552, guid: 3b61299f176dffa41a8a14fb50f69b81, type: 3}
   portraitColor: {r: 0.32156864, g: 0.4, b: 0.3137255, a: 1}
   startsOwned: 0
-  baseAttack: 50
-  baseDefense: 50
-  baseHealth: 800
-  baseLeadership: 30
-  levelGrowth: 0.05
+  baseAttack: 66
+  baseDefense: 84
+  baseHealth: 1300
+  baseLeadership: 40
+  levelGrowth: 0.055
   starBonus: 0.2
   abilities:
   - abilityId: nyx_triage

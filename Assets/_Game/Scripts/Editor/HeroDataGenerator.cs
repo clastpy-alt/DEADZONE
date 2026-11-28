@@ -46,13 +46,13 @@ namespace Deadzone.EditorTools
                 Attack = 85, Defense = 70, Health = 1100, Leadership = 38, Growth = 0.06f,
                 Abilities = new[] { Active("barrage", HeroAbilityEffect.AreaDamage, 180f, 0f, 75f), Passive("armor_plating", HeroAbilityEffect.DefenseBoost, 12f, 2) } },
             new Seed { Id = "nyx", HeroClass = HeroClass.Medic, Rarity = Rarity.Epic, Color = "#526650",
-                Attack = 50, Defense = 50, Health = 800, Leadership = 30, Growth = 0.05f, StartsOwned = false,
+                Attack = 66, Defense = 84, Health = 1300, Leadership = 40, Growth = 0.055f, StartsOwned = false,
                 Abilities = new[] { Active("nyx_triage", HeroAbilityEffect.HealthBoost, 15f, 20f, 70f), Passive("nyx_resolve", HeroAbilityEffect.DefenseBoost, 8f, 2) } },
             new Seed { Id = "engineer", HeroClass = HeroClass.Engineer, Rarity = Rarity.Legendary, Color = "#6F5D3F",
-                Attack = 50, Defense = 50, Health = 800, Leadership = 30, Growth = 0.05f, StartsOwned = false,
+                Attack = 80, Defense = 95, Health = 1500, Leadership = 44, Growth = 0.06f, StartsOwned = false,
                 Abilities = new[] { Active("engineer_reinforce", HeroAbilityEffect.DefenseBoost, 18f, 25f, 75f), Passive("engineer_support", HeroAbilityEffect.LeadershipBoost, 10f, 2) } },
             new Seed { Id = "mira", HeroClass = HeroClass.DroneOperator, Rarity = Rarity.Mythic, Color = "#4D6373",
-                Attack = 50, Defense = 50, Health = 800, Leadership = 30, Growth = 0.05f, StartsOwned = false,
+                Attack = 160, Defense = 70, Health = 1050, Leadership = 44, Growth = 0.066f, StartsOwned = false,
                 Abilities = new[] { Active("mira_scan", HeroAbilityEffect.AttackBoost, 20f, 25f, 75f), Passive("mira_watch", HeroAbilityEffect.CriticalChance, 12f, 2) } },
         };
 

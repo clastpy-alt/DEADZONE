@@ -22,11 +22,11 @@ MonoBehaviour:
   modelPrefab: {fileID: 5239609462954977039, guid: 5bde29e15e74fde4c953634c2f169f87, type: 3}
   portraitColor: {r: 0.3019608, g: 0.3882353, b: 0.4509804, a: 1}
   startsOwned: 0
-  baseAttack: 50
-  baseDefense: 50
-  baseHealth: 800
-  baseLeadership: 30
-  levelGrowth: 0.05
+  baseAttack: 160
+  baseDefense: 70
+  baseHealth: 1050
+  baseLeadership: 44
+  levelGrowth: 0.066
   starBonus: 0.2
   abilities:
   - abilityId: mira_scan
