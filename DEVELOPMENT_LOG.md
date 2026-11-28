@@ -389,3 +389,8 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Sınır**: yalnız Windows masaüstü; dokunmatik kaydırma, iki parmak yakınlaştırma ve mobil FPS cihazda doğrulanmadı.
 
 - **Rota önizlemesi, ikinci adım**: `MarchService.EstimateMarch` (salt okunur): gidiş, çalışma, gidiş-dönüş toplamı ve taşınacak yük; `Arrive` ile aynı `GatherSeconds` formülünü kullanır, bu yüzden duyurulan süre ve yük gerçek seferle aynıdır (`MarchControlTests` +3: toplama, savaş, yük sınırı; durum değişmiyor). Konum kartı satırı "Rota N kare · gidiş X · toplam Y · +yük". Test altyapısı: `qa_quick.ps1` çalışma klonunu güncellemeden önce sıfırlar (önceki test çıktıları `git pull`'u engelliyor ve testler eski commit'te koşuyordu); yerleşim testi ölçmeden önce yerleşimi zorlar, rastgele "kesilme" bulguları böylece bitti. Temiz klon: EditMode 743/743, ilgili PlayMode 10/10.
+
+## 02.5.6 Azaltılmış hareket (2026-11-29)
+- `Core/AccessibilitySettings` (PlayerPrefs, cihaza özel, `Changed` olayı, `AmbientTime`), Profil ekranında seçenek (TR/EN), `WorldMapView` ortam animasyonları `AmbientTime` ile durur, `PowerGainEffect` kıvılcım ve halkayı atlar. Kamera, yürüyen ordular ve ilerleme hareketleri etkilenmez.
+- Test: EditMode 3 + PlayMode 2 (kalabalık durur/oynar, profil düğmesi ayarı değiştirir); temiz klon EditMode 746/746, ilgili PlayMode 4/4, yerleşim denetimi 0 taşma.
+- Açık: yazı boyutu, kontrast, renk dışı durum göstergeleri, titreşim; cihaz testi.

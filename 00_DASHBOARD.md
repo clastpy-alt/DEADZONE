@@ -105,7 +105,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **02.5.3 · Görsel prototip.** İlk binaların kademeli görünümleri, materyal kütüphanesi, üs ortamı ve grafik profilleri oluşturuldu.
 - **+** **02.5.4 · TR/EN altyapısı.** Yerelleştirme anahtarları, dil paketleri ve temel doğrulama testleri mevcut.
 - **-** **02.5.5 · Mobil arayüz cilası.** Dokunma alanları, tek elle kullanım, Safe Area, uzun çeviriler, düşük çözünürlük ve tablet oranları test edilecek.
-- **-** **02.5.6 · Erişilebilirlik.** Yazı boyutu, kontrast, renk dışı durum göstergeleri, titreşim, ekran sarsıntısı ve yoğun efekt seçenekleri.
+- **-** **02.5.6 · Erişilebilirlik.** Yazı boyutu, kontrast, renk dışı durum göstergeleri, titreşim, ekran sarsıntısı ve yoğun efekt seçenekleri. **Azaltılmış hareket seçeneği eklendi** (`3abe748`): Komuta > Profil ekranında "Hareket: Normal/Azaltılmış"; açıkken dünya haritasının ortam animasyonları (zombi kalabalığı, sallanan ağaçlar, dönen radar, nabız atan halkalar, sis) durur, güç kazanımı efektinin kıvılcım ve halkası kalkar; cihaza özel, kayda girmez (`AccessibilitySettings`, `AccessibilitySettingsTests` 3, `ReduceMotionPlayModeTests` 2). Yazı boyutu, kontrast, renk dışı göstergeler, titreşim ve cihaz testi açık.
 - **-** **02.5.7 · Arayüz durumları.** Yükleniyor, boş, kilitli, beklemede, bağlantı koptu ve tekrar dene durumlarını tasarla. Bildirimleri önem sırasına koy.
 - **-** **02.5.8 · Kamera hissi.** Harita/üs geçişini, yakınlaştırma eşiklerini ve seçim tepkisini cihazda ölç. Hareket takılmalarını ve yanlış dokunuşları gider.
 
