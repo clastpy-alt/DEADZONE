@@ -25,6 +25,20 @@ namespace Deadzone.Tests
         private static long Power(HeroDefinition hero, int level, int stars) => HeroRules.PowerFor(hero, level, stars);
 
         [Test]
+        public void PrintMatrix()
+        {
+            var sb = new System.Text.StringBuilder("HERO POWER MATRIX\n");
+            foreach (HeroDefinition h in db.definitions.OrderBy(x => (int)x.rarity))
+            {
+                sb.Append($"{h.heroId,-10} {h.rarity,-9} {h.heroClass,-18} start {Power(h, 1, 1)}");
+                foreach ((string name, int level, int stars) in Checkpoints.Skip(1)) sb.Append($" | {name} {Power(h, level, stars)}");
+                sb.Append($" | base A{h.baseAttack} D{h.baseDefense} H{h.baseHealth} L{h.baseLeadership} grow {h.attackGrowth:0.##}/{h.defenseGrowth:0.##}/{h.healthGrowth:0.##}\n");
+            }
+            TestContext.WriteLine(sb.ToString());
+            Assert.Pass();
+        }
+
+        [Test]
         public void RarityLadder_AverageHeroPowerGrowsWithRarity_AtEveryCheckpoint()
         {
             var report = new System.Text.StringBuilder();
