@@ -418,7 +418,7 @@ namespace Deadzone.UI
             for (int i = 0; i < points.Count; i++)
             {
                 float growth = points.Count > 1 ? i / (float)(points.Count - 1) : 1f;   // dots grow toward the target: a direction cue
-                float size = Mathf.Lerp(0.14f, 0.26f, growth);
+                float size = Mathf.Lerp(0.24f, 0.42f, growth);
                 dots.Add("routePreview", WorldMapShapes.Diamond, points[i], new Vector3(size, size * 1.2f, size), i * 40f);
             }
             Mesh mesh = dots.Build("routePreview");
@@ -444,7 +444,7 @@ namespace Deadzone.UI
             for (int i = 0; i < count; i++)
             {
                 Vector2 p = a + direction * (startGap + i * spacing);
-                points.Add(new Vector3(p.x, WorldMapTerrain.HeightAt(p.x, p.y) + 0.14f, p.y));
+                points.Add(new Vector3(p.x, WorldMapTerrain.HeightAt(p.x, p.y) + 0.2f, p.y));
             }
             return points;
         }

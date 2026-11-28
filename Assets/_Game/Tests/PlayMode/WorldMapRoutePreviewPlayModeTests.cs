@@ -81,7 +81,8 @@ namespace Deadzone.Tests.PlayMode
         {
             WorldMapScreen screen = null;
             yield return OpenWorld(s => screen = s);
-            WorldNode target = GatherTargets()[0];
+            WorldNode[] all = GatherTargets();
+            WorldNode target = all.FirstOrDefault(n => WorldMap.Distance(n.x, n.y) >= 4) ?? all[all.Length - 1];   // a visible route, not a neighbour
             string before = Snapshot();
 
             screen.Select(target.id, false);
