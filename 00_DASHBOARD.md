@@ -131,7 +131,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 
 - **+** **03.2.1 · Envanter çekirdeği.** Eşya tanımları, oyuncu envanteri, kayıt entegrasyonu ve temel eşya kullanımı hazır.
 - **+** **03.2.2 · Eşya ekranı.** Kategori filtresi, hedef seçimi, kaynak paketi, XP kitabı ve çoklu kullanım test edildi.
-- **-** **03.2.3 · Ödül izlenebilirliği.** Eşya kaynağını, kullanım alanını ve süresini göster. Yeni katalogla yığın sınırı, taşma ve eski kayıtları test et.
+- **-** **03.2.3 · Ödül izlenebilirliği.** Eşya kaynağını, kullanım alanını ve süresini göster. Yeni katalogla yığın sınırı, taşma ve eski kayıtları test et. **Kaynak gösterimi tamam** (`f0b729c`, `ItemSourceTests` 5 test): envanter detayı "Kaynak: …" satırı gösterir; liste eşyayı veren sistemlerden okunur (başlangıç hediyesi, mağaza, ittifak mağazası, tekrar eden kahraman çekilişi, yakıt seferi). **Bulunan boşluk:** 20 eşyanın (XP kitapları, kaynak paketleri, inşaat/araştırma/eğitim hızlandırıcıları, özel sandık) başlangıç hediyesinden başka kaynağı yok; test bu listeyi kayıtlı boşluk olarak tutar, kaynak eklenince listeden çıkarmayı zorlar. Kalan: bu eşyalar için düzenli kaynak (savaş ganimeti, günlük ödül, etkinlik) ürün kararı; kullanım alanı/süre satırı ve yığın sınırı testleri.
 
 > **Görev notu · 03.2.3.** `ItemDatabase` ve `InventoryService` ile bir mevcut ödül türünde başla. Kaynak, kullanım hedefi ve varsa süreyi TR/EN eşya detayında göster. Dolu envanter, yığın sınırı, aynı ödülün yeniden gelmesi ve eski kayıtta eksik alan için sonucu doğrula.
 
