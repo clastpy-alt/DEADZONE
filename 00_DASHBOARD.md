@@ -120,6 +120,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **03.1.3 · Yayın kadrosu.** Her kahraman için özgün görünüm, portre, karakter hikâyesi, animasyon, ses ve savaş rolü tamamla.
 - **-** **03.1.4 · Kahraman dengesi.** Etkin takım dizilimlerini, kullanılmayan kahramanları ve güç farklarını başlangıç, orta ve son oyunda test et.
 
+> **03.1.4 ilerleme (2026-11-29, 88abe78).** Güç ve savaş katkısı testleri 6 kahramanda başlangıç/orta/son için eklendi; nadirlik merdiveni ve nadirlik içi ±%30 sağlanıyor, Raven ilk savaşta etkisizdi ve düzeltildi. Kalan: formasyon önayarı/sinerji karşılaştırması ve gerçek oynanış duygusu (satır `-` kalır). Ayrıntı: [[DEVELOPMENT_LOG]].
+
 > **Görev notu · 03.1.3–03.1.4.** Altı mevcut kahramanın kimliğini, kayıt ilerlemesini ve bağlı portre/animatörleri koru. Sanat için `09.5` onayı ve `09.6` üretim kapsamını kullan. Denge için eşit seviye ve ekipmanla sabit tohumlu rol karşılaştırmaları yap. Başlangıç, orta ve ileri seviye için dizilim, sonuç ve değişen değerleri kaydet.
 
 ### PHASE 03.2 — Envanter
