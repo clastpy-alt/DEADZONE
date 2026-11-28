@@ -84,5 +84,37 @@ namespace Deadzone.Tests
             TestContext.WriteLine(sb.ToString());
             Assert.Pass();
         }
+
+        [Test]
+        public void SweepAbilityValues()
+        {
+            var sb = new System.Text.StringBuilder("SWEEP");
+            sb.AppendLine();
+            void Run(string heroId, string abilityId, params float[] values)
+            {
+                HeroDefinition source = db.definitions.First(d => d.heroId == heroId);
+                foreach (float v in values)
+                {
+                    HeroDefinition clone = UnityEngine.Object.Instantiate(source);
+                    clone.abilities.First(a => a.abilityId == abilityId).value = v;
+                    sb.Append($"{heroId,-9} {abilityId,-18} {v,6}");
+                    foreach ((string name, int level, int stars) in Checkpoints) sb.Append($" | {name} {Contribution(clone, level, stars),6:0}");
+                    sb.AppendLine();
+                    UnityEngine.Object.DestroyImmediate(clone);
+                }
+            }
+            Run("raven", "headshot", 250f, 600f, 1000f, 1600f);
+            Run("raven", "eagle_eye", 12f, 20f, 30f);
+            Run("viktor", "barrage", 180f, 400f, 700f);
+            Run("viktor", "armor_plating", 12f, 20f);
+            Run("engineer", "engineer_reinforce", 18f, 30f, 40f);
+            Run("engineer", "engineer_support", 10f, 20f, 30f);
+            Run("nyx", "nyx_triage", 15f, 30f);
+            Run("nyx", "nyx_resolve", 8f, 12f);
+            Run("mira", "mira_scan", 20f, 30f);
+            Run("marcus", "rally_cry", 15f, 25f);
+            TestContext.WriteLine(sb.ToString());
+            Assert.Pass();
+        }
     }
 }
