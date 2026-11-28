@@ -64,7 +64,7 @@ namespace Deadzone.UI
                 string id = vehicle.id;
                 bool unlocked = service.IsUnlocked(vehicle);
                 RectTransform card = NewCard(content, 110);
-                string stats = L("fuelrun.vehicle.stats", service.SpeedOf(vehicle).ToString("0.00"), NumberFormatter.Compact(service.CapacityOf(vehicle)), service.PartsInstalled(id), FuelRunCatalog.MaxPartsPerVehicle);
+                string stats = L("fuelrun.vehicle.stats", LocaleFormat.Decimal(service.SpeedOf(vehicle), "0.00", Loc.Current), NumberFormatter.Compact(service.CapacityOf(vehicle)), service.PartsInstalled(id), FuelRunCatalog.MaxPartsPerVehicle);
                 NewText(card, Loc.T(vehicle.nameKey) + (unlocked ? "" : "  <color=#D94B4B>" + L("fuelrun.vehicle.locked", vehicle.garageLevel) + "</color>") + "\n<size=22><color=#8C97A3>" + stats + "</color></size>",
                     28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 NewButton(card, convoyVehicle == id ? "OK" : "...", () => { convoyVehicle = id; Refresh(); }, 120, !unlocked ? UIColors.TextSecondary : convoyVehicle == id ? UIColors.Gold : UIColors.MilitaryGreen);

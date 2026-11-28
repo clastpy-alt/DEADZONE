@@ -59,6 +59,20 @@ namespace Deadzone.Core
         public static string Range(long startUtc, long endUtc, int offsetMinutes, Language language) =>
             ShortDateTime(startUtc, offsetMinutes, language) + " → " + ShortDateTime(endUtc, offsetMinutes, language);
 
+        /// <summary>
+        /// A decimal number in the game's language, not the device's: "12,5" (Turkish) / "12.5" (English). 'format' is a custom numeric format such as "0.#" or "0.00".
+        /// UI text must never use the device culture, or an English game on a Turkish phone mixes decimal marks.
+        /// </summary>
+        public static string Decimal(double value, string format, Language language)
+        {
+            string text = value.ToString(format, System.Globalization.CultureInfo.InvariantCulture);
+            return language == Language.Turkish ? text.Replace('.', ',') : text;
+        }
+
+        /// <summary>A share as a percent with the language's decimal mark: 0.125 -> "12,50%" / "12.50%".</summary>
+        public static string Percent(double fraction, int decimals, Language language) =>
+            Decimal(fraction * 100.0, decimals <= 0 ? "0" : "0." + new string('0', decimals), language) + "%";
+
         /// <summary>Whole number with the language's thousands separator: 1.234.567 (Turkish) / 1,234,567 (English).</summary>
         public static string Number(long value, Language language)
         {

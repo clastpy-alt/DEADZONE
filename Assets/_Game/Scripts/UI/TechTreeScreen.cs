@@ -692,7 +692,7 @@ namespace Deadzone.UI
             close.GetComponentInChildren<TMP_Text>().fontSize = 30;
         }
 
-        private static string FormatPercent(float value) => Math.Abs(value - Mathf.Round(value)) < 0.001f ? ((int)Mathf.Round(value)).ToString() : value.ToString("0.#");
+        private static string FormatPercent(float value) => Math.Abs(value - Mathf.Round(value)) < 0.001f ? ((int)Mathf.Round(value)).ToString() : LocaleFormat.Decimal(value, "0.#", Loc.Current);
 
         private void StartResearch(string techId)
         {

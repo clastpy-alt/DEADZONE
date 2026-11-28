@@ -262,7 +262,7 @@ namespace Deadzone.UI
                 sb.Append(unlocked ? "<b>" : "<color=#9AA7B5><b>").Append(Loc.T(ability.nameKey)).Append("</b> [").Append(kind).Append(']');
                 if (ability.kind == HeroAbilityKind.Active) sb.Append("  ").Append(string.Format(Loc.T("heroes.ability.cooldown"), ability.cooldownSeconds.ToString("0")));
                 float value = Game.HeroProgression.Config.SkillValue(ability, hero.SkillLevel(ability.abilityId));
-                sb.Append('\n').Append(string.Format(Loc.T(ability.descKey), value.ToString("0.#")));
+                sb.Append('\n').Append(string.Format(Loc.T(ability.descKey), LocaleFormat.Decimal(value, "0.#", Loc.Current)));
                 if (!unlocked) sb.Append("  (").Append(string.Format(Loc.T("heroes.ability.locked"), ability.requiredStars)).Append(")</color>");
                 sb.Append('\n');
             }

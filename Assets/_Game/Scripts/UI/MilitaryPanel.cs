@@ -395,7 +395,7 @@ namespace Deadzone.UI
         private void DrawSquad()
         {
             SquadService squad = Game.Squad;
-            NewText(content, $"{L("combat.capacity", squad.TroopCount, squad.Capacity)} · {Loc.T("hud.power")} {NumberFormatter.Compact(squad.GetPower())} · {L("combat.synergy", squad.SynergyPercent.ToString("0.#"))}", 28, UIColors.TextPrimary);
+            NewText(content, $"{L("combat.capacity", squad.TroopCount, squad.Capacity)} · {Loc.T("hud.power")} {NumberFormatter.Compact(squad.GetPower())} · {L("combat.synergy", LocaleFormat.Decimal(squad.SynergyPercent, "0.#", Loc.Current))}", 28, UIColors.TextPrimary);
 
             RectTransform presets = NewRow(content, 80);
             foreach (FormationPreset p in Enum.GetValues(typeof(FormationPreset)))

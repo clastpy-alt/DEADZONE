@@ -117,7 +117,7 @@ namespace Deadzone.UI
             var probabilities = service.Config.ranks;
             double total = probabilities.Sum(rank => (double)Math.Max(0, rank.weight));
             TextRow(Loc.T("recruit.odds") + "\n" + string.Join("   ", probabilities.Select(rank =>
-                RankText(rank.rarity) + " " + (total > 0 ? (rank.weight / total).ToString("P2") : "0%"))), 100f);
+                RankText(rank.rarity) + " " + (total > 0 ? LocaleFormat.Percent(rank.weight / total, 2, Loc.Current) : "0%"))), 100f);
             string dailyText = Loc.T("recruit.daily.reset");
             if (service.Config.dailyTicketReward > 0)
                 dailyText += "\n" + string.Format(Loc.T("recruit.daily.reward"), service.Config.dailyTicketReward);
@@ -200,9 +200,9 @@ namespace Deadzone.UI
                 int level = hero.SkillLevel(ability.abilityId);
                 string name = string.Format(Loc.T("hero.skill.level"), Loc.T(ability.nameKey), level, HeroProgressionConfig.MaxSkillLevel);
                 string kind = Loc.T(ability.kind == HeroAbilityKind.Active ? "heroes.ability.active" : "heroes.ability.passive");
-                string effect = service.Config.SkillValue(ability, level).ToString("0.#");
+                string effect = LocaleFormat.Decimal(service.Config.SkillValue(ability, level), "0.#", Loc.Current);
                 if (level < HeroProgressionConfig.MaxSkillLevel)
-                    effect += " → " + service.Config.SkillValue(ability, level + 1).ToString("0.#");
+                    effect += " → " + LocaleFormat.Decimal(service.Config.SkillValue(ability, level + 1), "0.#", Loc.Current);
                 string text = $"<b>{name}</b>   ·   {kind}\n" + string.Format(Loc.T(ability.descKey), effect);
                 HeroProgressionResult check = service.CheckSkill(hero.heroId, ability.abilityId);
                 if (check == HeroProgressionResult.SkillLocked)
