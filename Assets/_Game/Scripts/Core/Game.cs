@@ -56,6 +56,8 @@ namespace Deadzone.Core
         public static EventService Events { get; private set; }
         public static ProfileService Profile { get; private set; }
         public static ArmsRaceService ArmsRace { get; private set; }
+        public static MailService Mail { get; private set; }
+        public static NotificationService Notifications { get; private set; }
         public static AllianceService Alliance { get; private set; }
         public static TerritoryService Territory { get; private set; }
         public static SeasonalService Season { get; private set; }
@@ -126,6 +128,8 @@ namespace Deadzone.Core
             Events = null;
             Profile = null;
             ArmsRace = null;
+            Mail = null;
+            Notifications = null;
             Alliance = null;
             Territory = null;
             Season = null;
@@ -201,7 +205,7 @@ namespace Deadzone.Core
 
         public static void Save(bool manual)
         {
-            if (Saves == null || Player == null) return;
+            if (Saves == null || Player == null || (FuelRuns != null && FuelRuns.IsMutating)) return;
             try
             {
                 Saves.Save(Player);
@@ -226,6 +230,7 @@ namespace Deadzone.Core
             Pass.EnsureSeason();
             Events.Observe();
             ArmsRace.Observe();
+            Mail.Sync();
             Alliance.Process();
             Territory.Process();
             Season.Process();
@@ -324,6 +329,9 @@ namespace Deadzone.Core
                 Inventory.Count, Inventory.TryRemove, Inventory.Add, SaveCombatChange) { WatchtowerLevel = () => TrainingBuildingLevel(BuildingType.Watchtower) };
             ArmsRace = new ArmsRaceService(Player, Progress, ArmsRaceDef.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             RedAlert = new RedAlertService(Player, Battles, Events, () => Clock.UtcNowSeconds, () => Save(false));
+            LiveOpsDef liveOps = LiveOpsDef.Current;
+            Mail = new MailService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false)) { EventSource = () => Events.GetInstances(), LiveOps = liveOps };
+            Notifications = new NotificationService(Player, () => Clock.UtcNowSeconds, utc => LocaleFormat.LocalOffsetMinutes(utc), new NullNotificationScheduler(), () => Events.GetInstances(), () => Save(false));
             var allianceContext = new AllianceContext
             {
                 data = Player, wallet = Wallet, tracker = Progress, now = () => Clock.UtcNowSeconds, onChanged = SaveCombatChange, battles = Battles,

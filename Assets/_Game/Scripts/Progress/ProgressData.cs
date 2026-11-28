@@ -105,6 +105,10 @@ namespace Deadzone.Progress
         public ProfileSettingsData profile = new ProfileSettingsData();
         public ArmsRaceStateData armsRace = new ArmsRaceStateData();
         public RedAlertStateData redAlert = new RedAlertStateData();
+        /// <summary>In-game mail (PHASE 06.4).</summary>
+        public MailSaveData mail = new MailSaveData();
+        /// <summary>Notification choices and what was already scheduled (PHASE 06.4).</summary>
+        public NotificationSettingsData notifications = new NotificationSettingsData();
     }
 
     [Serializable]

@@ -21,7 +21,7 @@ namespace Deadzone.UI
     /// </summary>
     public sealed partial class MilitaryPanel : MonoBehaviour
     {
-        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Vip, Shop, Pass, Alliance, Season, Convoy }
+        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Mail, Vip, Shop, Pass, Alliance, Season, Convoy }
 
         private static MilitaryPanel instance;
 
@@ -49,7 +49,7 @@ namespace Deadzone.UI
             new KeyValuePair<string, Tab[]>("nav.group.army", new[] { Tab.Troops, Tab.Squad, Tab.Battle, Tab.Hospital }),
             new KeyValuePair<string, Tab[]>("nav.group.world", new[] { Tab.Map, Tab.Marches, Tab.Radar, Tab.Convoy, Tab.Alliance, Tab.Season }),
             new KeyValuePair<string, Tab[]>("nav.group.growth", new[] { Tab.Research, Tab.Quests, Tab.Daily, Tab.Events, Tab.Calendar, Tab.Pass }),
-            new KeyValuePair<string, Tab[]>("nav.group.account", new[] { Tab.Profile, Tab.Vip, Tab.Shop })
+            new KeyValuePair<string, Tab[]>("nav.group.account", new[] { Tab.Profile, Tab.Mail, Tab.Vip, Tab.Shop })
         };
 
         private static int GroupOf(Tab t)
@@ -207,6 +207,7 @@ namespace Deadzone.UI
                 case Tab.Events: return "events.title";
                 case Tab.Calendar: return "calendar.title";
                 case Tab.Profile: return "profile.title";
+                case Tab.Mail: return "mail.title";
                 case Tab.Vip: return "vip.title";
                 case Tab.Shop: return "shop.title";
                 case Tab.Pass: return "pass.title";
@@ -250,6 +251,7 @@ namespace Deadzone.UI
                 case Tab.Quests: return Game.Quests.ClaimableCount() > 0;
                 case Tab.Daily: return Game.Daily.CanClaimLogin || Game.Daily.CanClaimChest || Game.Daily.CanClaimWeekly || Game.Daily.CanClaimNewPlayer || Game.Daily.CanClaimReturn;
                 case Tab.Events: return Game.Events.ClaimableCount() > 0 || Game.ArmsRace.ClaimableCount() > 0;
+                case Tab.Mail: return Game.Mail.HasAttention;
                 case Tab.Vip: return Game.Vip.CanClaimChest;
                 case Tab.Shop: return Game.Purchases.CanClaimMembership;
                 case Tab.Alliance: return Game.Alliance.Joined && (Game.Alliance.CanClaimTitan || Game.Alliance.CanClaimCompetition || Game.Territory.CanClaimWeekly);
@@ -310,6 +312,7 @@ namespace Deadzone.UI
                 case Tab.Events: DrawEvents(); break;
                 case Tab.Calendar: DrawCalendar(); break;
                 case Tab.Profile: DrawProfile(); break;
+                case Tab.Mail: DrawMail(); break;
                 case Tab.Vip: DrawVip(); break;
                 case Tab.Shop: DrawShop(); break;
                 case Tab.Pass: DrawPass(); break;

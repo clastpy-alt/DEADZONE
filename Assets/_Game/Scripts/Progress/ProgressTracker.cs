@@ -45,6 +45,9 @@ namespace Deadzone.Progress
             if (d.progress.armsRace.slices == null) d.progress.armsRace.slices = new List<ArmsSliceState>();
             if (d.progress.armsRace.claimed == null) d.progress.armsRace.claimed = new List<int>();
             if (d.progress.redAlert == null) d.progress.redAlert = new RedAlertStateData();
+            MailService.Ensure(d);
+            if (d.progress.notifications == null) d.progress.notifications = new NotificationSettingsData();
+            NotificationPlanner.Ensure(d.progress.notifications);
             if (d.progress.profile.unlockedTitles == null) d.progress.profile.unlockedTitles = new List<string>();
             if (d.progress.profile.unlockedFrames == null) d.progress.profile.unlockedFrames = new List<string>();
         }
