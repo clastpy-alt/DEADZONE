@@ -185,7 +185,7 @@ namespace Deadzone.UI
 
             for (int g = 0; g < Groups.Length; g++)
             {
-                RectTransform row = NewRow(safe, 78);
+                RectTransform row = NewRow(safe, 88);
                 row.gameObject.SetActive(false);
                 subRows.Add(row.gameObject);
                 foreach (Tab t in Groups[g].Value) AddTab(row, t, TabKey(t));

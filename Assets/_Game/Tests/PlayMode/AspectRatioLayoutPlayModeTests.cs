@@ -84,8 +84,8 @@ namespace Deadzone.Tests.PlayMode
 
         /// <summary>Canvas units (1080 wide reference) below which a target is listed as small: about 5 mm on a typical phone.</summary>
         private const float SmallTouch = 80f;
-        /// <summary>Regression floor for the smallest touch target; the goal is higher (about 7 to 9 mm), this only stops it from getting smaller.</summary>
-        private const float TouchFloor = 60f;
+        /// <summary>Regression floor for the smallest touch target; the goal is higher (about 7 to 9 mm), this only stops it from getting smaller. Raised from 60 to 80 after the guide, map handle and sub-tab buttons were enlarged.</summary>
+        private const float TouchFloor = 80f;
         private static readonly SortedSet<string> smallTargets = new SortedSet<string>();
         private static float smallestTouch = float.MaxValue;
         private static string smallestTouchName = string.Empty;

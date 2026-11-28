@@ -125,7 +125,7 @@ namespace Deadzone.UI
             sheetObject.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             // Collapse handle.
-            RectTransform handleRow = MilitaryPanel.NewRow(sheet, 70);
+            RectTransform handleRow = MilitaryPanel.NewRow(sheet, 88);
             Button handle = MilitaryPanel.NewButton(handleRow, "", () => { collapsed = !collapsed; body.gameObject.SetActive(!collapsed); RefreshTexts(); }, 0, UIColors.WithAlpha(UIColors.Panel, 0.9f));
             handle.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             handleText = handle.GetComponentInChildren<TMP_Text>();

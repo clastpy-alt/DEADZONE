@@ -55,21 +55,21 @@ namespace Deadzone.UI
         {
             Transform root = transform;
 
-            coach = NewCardRoot("Coach", root, 1000, 300);
+            coach = NewCardRoot("Coach", root, 1000, 324);
             coachProgress = null;
             coachTitle = NewText(coach, "", 30, UIColors.Gold, TextAlignmentOptions.MidlineLeft); Fixed(coachTitle, 46);
             coachBody = NewText(coach, "", 26, UIColors.TextPrimary, TextAlignmentOptions.TopLeft); coachBody.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1;
             coachProgress = NewText(coach, "", 24, UIColors.TextSecondary, TextAlignmentOptions.MidlineLeft); Fixed(coachProgress, 34);
-            RectTransform coachRow = MilitaryPanel.NewRow(coach, 64);
+            RectTransform coachRow = MilitaryPanel.NewRow(coach, 88);
             coachButtons = coachRow.gameObject;
             coachOpen = Btn(coachRow, "guide.open", OnCoachOpen, UIColors.MilitaryGreen).gameObject;
             coachNext = Btn(coachRow, "guide.next", OnCoachNext, UIColors.Success).gameObject;
             coachSkip = Btn(coachRow, "guide.skip", OnCoachSkip, UIColors.MilitaryGreen).gameObject;
 
-            tip = NewCardRoot("Tip", root, 1000, 300);
+            tip = NewCardRoot("Tip", root, 1000, 324);
             tipTitle = NewText(tip, "", 30, UIColors.Gold, TextAlignmentOptions.MidlineLeft); Fixed(tipTitle, 46);
             tipBody = NewText(tip, "", 26, UIColors.TextPrimary, TextAlignmentOptions.TopLeft); tipBody.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1;
-            RectTransform tipRow = MilitaryPanel.NewRow(tip, 64);
+            RectTransform tipRow = MilitaryPanel.NewRow(tip, 88);
             Btn(tipRow, "guide.tip.gotit", () => Game.Guide?.DismissTip(), UIColors.Success);
             Btn(tipRow, "guide.tip.off", () => Game.Guide?.SetTipsEnabled(false), UIColors.MilitaryGreen);
 
@@ -77,11 +77,11 @@ namespace Deadzone.UI
             Image dim = MilitaryPanel.NewImage("ReturnDim", root, new Color(0, 0, 0, 0.72f));
             returnRoot = dim.rectTransform;
             MilitaryPanel.Stretch(returnRoot, 0, 0, 0, 0);
-            RectTransform card = NewCardRoot("ReturnCard", returnRoot, 900, 480);
+            RectTransform card = NewCardRoot("ReturnCard", returnRoot, 900, 498);
             card.anchorMin = card.anchorMax = new Vector2(0.5f, 0.5f); card.pivot = new Vector2(0.5f, 0.5f); card.anchoredPosition = Vector2.zero;
             returnTitle = NewText(card, "", 38, UIColors.Gold, TextAlignmentOptions.Center); Fixed(returnTitle, 70);
             returnBody = NewText(card, "", 28, UIColors.TextPrimary, TextAlignmentOptions.TopLeft); returnBody.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1;
-            RectTransform row = MilitaryPanel.NewRow(card, 70);
+            RectTransform row = MilitaryPanel.NewRow(card, 88);
             returnClaim = Btn(row, "return.claim", OnReturnClaim, UIColors.Success).gameObject;
             Btn(row, "return.help", OnReturnHelp, UIColors.MilitaryGreen);
             Btn(row, "return.continue", () => Game.Guide?.DismissReturn(), UIColors.MilitaryGreen);
@@ -90,11 +90,11 @@ namespace Deadzone.UI
             Image consentDim = MilitaryPanel.NewImage("ConsentDim", root, new Color(0, 0, 0, 0.8f));
             consentRoot = consentDim.rectTransform;
             MilitaryPanel.Stretch(consentRoot, 0, 0, 0, 0);
-            RectTransform consentCard = NewCardRoot("ConsentCard", consentRoot, 900, 540);
+            RectTransform consentCard = NewCardRoot("ConsentCard", consentRoot, 900, 558);
             consentCard.anchorMin = consentCard.anchorMax = new Vector2(0.5f, 0.5f); consentCard.pivot = new Vector2(0.5f, 0.5f); consentCard.anchoredPosition = Vector2.zero;
             consentTitle = NewText(consentCard, "", 38, UIColors.Gold, TextAlignmentOptions.Center); Fixed(consentTitle, 70);
             consentBody = NewText(consentCard, "", 28, UIColors.TextPrimary, TextAlignmentOptions.TopLeft); consentBody.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1;
-            RectTransform consentRow = MilitaryPanel.NewRow(consentCard, 70);
+            RectTransform consentRow = MilitaryPanel.NewRow(consentCard, 88);
             Btn(consentRow, "analytics.consent.yes", () => Game.Analytics?.SetConsent(true), UIColors.Success);
             Btn(consentRow, "analytics.consent.no", () => Game.Analytics?.SetConsent(false), UIColors.MilitaryGreen);
 
