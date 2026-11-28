@@ -6,7 +6,7 @@
 | --- | --- |
 | Motor | Unity `6000.6.10f1` · URP · Unity sürümü için `ProjectSettings/ProjectVersion.txt` |
 | Hedef platform | Android ve iOS, portre ekran |
-| Oynanabilir sürüm | Son kayıtlı Windows Playtest **v0.13.1** (`847cb83`) · daha yeni kaynak değişiklikleri ayrı |
+| Oynanabilir sürüm | Windows Playtest **v0.14.0** (kaynak `85dd40a`, 29 Kasım 2026, 233 MB, temiz klonda derlendi, 20 sn başsız açılış denemesi hatasız; cihaz ölçümü değil) · daha yeni kaynak değişiklikleri ayrı |
 | Maksimum oyun boyutu | **5 GB (5.000.000.000 bayt)**, cihazda kurulu oyun ve indirilebilir oyun içeriği dahil |
 | Kalite ve akıcılık hedefi | **Rise of Kingdoms** düzeyinde görsel tutarlılık, okunabilir arayüz, akıcı harita ve anlaşılır büyük savaşlar. DEADZONE kendi kıyamet sonrası dünyasını, karakterlerini ve görsel kimliğini kullanır. |
 | Aktif iş | **09.5** görsel örnek incelemesi (onay bekliyor) · **10.6** mobil hazırlık (Android derleme ortamı kurulu değil, `TOOL-006`) · **08.01** sunucu karar belgesi hazır, ürün sahibi kararı bekliyor ([[SERVER_DECISION]]) · **06.6** yerel ölçüm hazır (`c84bf4a`), hedef onayı bekliyor |
@@ -138,7 +138,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ### PHASE 03.3 — Ekipman
 
 - **+** **03.3.1 · Ekipman çekirdeği.** Altı yuva, donatma, çıkarma, karşılaştırma ve kaynakla güçlendirme hazır. İstatistikler kahraman gücüne yansıyor.
-- **-** **03.3.2 · Ekipman ilerlemesi.** Üretim, sökme, set bonusu ve kaynak iadesi tasarımını tamamla. Güçlendirme maliyetini test et. **Sökme ve iade tamam** (`EquipmentSafetyTests`): iade = parçanın nadirliğine bağlı sabit hurda + harcanan geliştirmelerin %50'si (`EquipmentConfig`), önizleme ödemeye eşit, harcanandan fazlası asla dönmez. Kalan: üretim ve set bonusu.
+- **-** **03.3.2 · Ekipman ilerlemesi.** Üretim, sökme, set bonusu ve kaynak iadesi tasarımını tamamla. Güçlendirme maliyetini test et. **Sökme ve iade tamam** (`EquipmentSafetyTests`): iade = parçanın nadirliğine bağlı sabit hurda + harcanan geliştirmelerin %50'si (`EquipmentConfig`), önizleme ödemeye eşit, harcanandan fazlası asla dönmez. **Set bonusu tamam** (`EquipmentSetTests` 10 test): Devriye ve Keşif takımları (beşer parça), 2 ve 4 parçada adımlar birikir, yalnız takılı parçalar sayılır, ekipman ekranının önizlemesi gerçek sonuca eşit, güç set bonusunu içerir, veri tutarlılığı doğrulanır. Kalan: üretim (reçete).
 - **+** **03.3.3 · Kullanım güvenliği.** Kilit, favori, toplu işlem ve yanlış parçalamayı önleyen onayları tasarla ve test et. **Tamam** (`EquipmentSafetyTests` 14 + `EquipmentSafetyPlayModeTests`): ekipman ekranında Kilitle / Sök / Boştakileri Sök (SR ve altı). Sökme iki dokunuşludur (önce iade önizlemesi), takılı ve kilitli parça asla sökülmez (tek ya da toplu), çift dokunuş iki kez ödemez, depo doluysa parça korunur, kilit kayıtta kalır (eski kayıt = kilitsiz). Ayrı "favori" bayrağı yok: kilit aynı korumayı verir. Yerleşim 1080×1920'de pencere içinde ve Kapat'a binmez (test + ekran görüntüsü).
 
 > **Görev notu · 03.3.2–03.3.3.** `EquipmentService` ve `EquipmentConfig` üzerinden tek örnek reçete ve tek örnek setle başla. Sökmeden önce iade önizlemesi ver. Takılı, kilitli ve favori eşyaları toplu işlemde koru. Yetersiz kaynak, işlem tekrarı ve kaydı yeniden açma testlerinde eşya ve bakiye tutarlı kalmalı.
@@ -164,14 +164,14 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ### PHASE 04.2 — Birlik formasyonu
 
 - **+** **04.2.1 · Takım kurma.** Kahraman ve birliklerle takım, formasyon ve savaş paneli oluşturulabiliyor.
-- **-** **04.2.2 · Komuta deneyimi.** Takım şablonları, pozisyon geri bildirimi, hızlı seçim, yetenek kontrolü ve formasyonu bozma kuralları yayın kalitesinde doğrulanacak. **Takım şablonları tamam** (`bcd8aad`): Takım sekmesinde 3 şablon yuvası, Kaydet/Yükle; yüklemede kahraman sahip değilse atlanır, birlik sayısı stok ve takım kapasitesine göre kısılır ve oyuncuya uyarı verilir, hiçbir şey harcanmaz, savaş önizlemesi aynı dizilimi kullanır, eski kayıtlar etkilenmez (`SquadTemplateTests` 8, `SquadTemplatePlayModeTests` 1). Pozisyon geri bildirimi, hızlı seçim ve yetenek kontrolü açık.
+- **-** **04.2.2 · Komuta deneyimi.** Takım şablonları, pozisyon geri bildirimi, hızlı seçim, yetenek kontrolü ve formasyonu bozma kuralları yayın kalitesinde doğrulanacak. **Takım şablonları tamam** (`bcd8aad`): Takım sekmesinde 3 şablon yuvası, Kaydet/Yükle; yüklemede kahraman sahip değilse atlanır, birlik sayısı stok ve takım kapasitesine göre kısılır ve oyuncuya uyarı verilir, hiçbir şey harcanmaz, savaş önizlemesi aynı dizilimi kullanır, eski kayıtlar etkilenmez (`SquadTemplateTests` 8, `SquadTemplatePlayModeTests` 1). Pozisyon geri bildirimi, hızlı seçim ve yetenek kontrolü açık. **Hızlı dizilim ve yetenek kontrolü tamam** (`SquadQuickAssemblyTests` 11 + `SquadQuickPlayModeTests`): Takım sekmesinde "Hızlı Dizilim" farklı sınıftan en güçlü kahramanları seçer, birlikleri kapasiteye kadar (ilk turda branş payı en çok %45) doldurur; ayar, şablon, stok ve kaynak değişmez, ikinci basış değişiklik bildirmez. Kahraman kartında yetenekler listelenir, yıldız bekleyenler "(*2 gerekir)" der. Kalan: pozisyon geri bildirimi ve formasyonu bozma kuralları.
 
 > **Görev notu · 04.2.2.** Mevcut takım panelinde ön/arka hat seçimi ve bir şablonla başla. Dolu kapasiteyi, aynı kahramanın iki yuvaya seçilmesini ve geçersiz formasyonda geri bildirimi doğrula. Bir takım düzenlemesinin kaydedilip yeniden açıldığını ve savaş önizlemesinde aynı dizilimin kullanıldığını göster.
 
 ### PHASE 04.3 — Zombi yapay zekâsı
 
 - **+** **04.3.1 · Zombi çekirdeği.** Zombi kataloğu, hedef seçimi ve üs savunma dalgaları hazır.
-- **-** **04.3.2 · Düşman çeşitliliği.** Sürü, elit ve patron rolleri için ayırt edilebilir saldırı uyarıları, zayıflıklar ve zorluk eğrisi hazırla.
+- **-** **04.3.2 · Düşman çeşitliliği.** Sürü, elit ve patron rolleri için ayırt edilebilir saldırı uyarıları, zayıflıklar ve zorluk eğrisi hazırla. **Zorluk eğrisi ölçüldü** (`StageDifficultyTests`): düz tehdit eğrisi yeni düşman türü girişi dışında 1,6× altında, yalnız patrondan sonra rahatlama var; benzetimin istediği güç sürekli artıyor, patronlar 1,0–2,2× arasında. Kalan: etkin olmayan türlerin saldırı uyarıları ve zayıflıkları.
 - **-** **04.3.3 · Stres testi.** Kalabalık dalgalarda takılma, yol bulma, hedef kaybı ve aynı karede doğan düşmanların performansını ölç. Durum makinesi tarafı doğrulandı (`LargeBattleTests`: 10.000 beyin × 600 kare, hedef kaybı, aynı kare doğuş, kesin ölüm). Görsel yol bulma/profiler ve cihaz kare süresi bekliyor.
 - **+** **04.3.4 · Zombi tehdidi üsse yansısın.** Yakıt seferi pususu → radar uyarısı → hazırlık kararı → tek dalga (`bac46fc`, `FuelRunPlayModeTests`).
 

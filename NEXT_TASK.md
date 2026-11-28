@@ -2,7 +2,7 @@
 
 > **Gece oturumu özeti (28 Kasım):** kalite kapısı (`Tools/qa_all.ps1 -Clean`) kuruldu ve ilk koşuda HEAD derleme hatasını yakaladı (düzeltildi). Eklendi: 6 doğrulama test seti, SERVER_DECISION, DATA_INVENTORY, THIRD_PARTY_LICENSES, MONETIZATION_DESIGN, ENVIRONMENTS. **Ürün sahibi kararı bekleyenler:** sunucu D1–D10, gelir M1–M6, veri Q1–Q7, 06.6 hedefleri, 09.5 görsel yön. **İzin bekleyen:** Android Build Support/SDK kurulumu (`TOOL-006`). Oturumda 9 saatlik bir boşluk oluştu (neden belirsiz, bkz. DEVELOPMENT_LOG). Ayrıntı: [[DEVELOPMENT_LOG]].
 
-Güncelleme 2026-11-28 · Windows Playtest v0.13.1 (`847cb83`) · kaynak referansı `238130c` · Save V15. Son kayıtlı EditMode 664/664. Son kayıtlı PlayMode 56 başarılı, 1 isteğe bağlı atlandı. `06.3–06.5` sonrasında PlayMode tekrar koşulmadı.
+Güncelleme 2026-11-29 · Windows Playtest **v0.14.0** (kaynak `85dd40a`, 233 MB) · Save V15. Son kayıtlı EditMode 822/822, PlayMode 68 başarılı + 1 isteğe bağlı atlandı (temiz klon, 13d62fc/9fe03d8). Bu oturumda: rota önizlemesi, azaltılmış hareket, bildirim önceliği, takım şablonları + hızlı dizilim, kahraman ve branş dengesi, ekipman sökme/kilit/set, zorluk eğrisi. Sırada: formasyon önayarı/sinerji karşılaştırması (03.1.4), ekipman üretimi (03.3.2), pozisyon geri bildirimi (04.2.2), etkin olmayan düşman türleri (04.3.2). `06.3–06.5` sonrasında PlayMode tekrar koşulmadı.
 
 Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
