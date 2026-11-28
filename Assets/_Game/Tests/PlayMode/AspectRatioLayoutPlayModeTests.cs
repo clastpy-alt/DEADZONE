@@ -82,6 +82,11 @@ namespace Deadzone.Tests.PlayMode
             return sb.ToString();
         }
 
+        /// <summary>Canvas units (1080 wide reference) below which a target is listed as small: about 5 mm on a typical phone.</summary>
+        private const float SmallTouch = 80f;
+        /// <summary>Regression floor for the smallest touch target; the goal is higher (about 7 to 9 mm), this only stops it from getting smaller.</summary>
+        private const float TouchFloor = 60f;
+        private static readonly SortedSet<string> smallTargets = new SortedSet<string>();
         private static float smallestTouch = float.MaxValue;
         private static string smallestTouchName = string.Empty;
 
@@ -127,6 +132,7 @@ namespace Deadzone.Tests.PlayMode
                 // Touch target in canvas units (reference 1080 wide): the smaller side of the button.
                 float side = Mathf.Min(rect.rect.width, rect.rect.height);
                 if (side < smallestTouch) { smallestTouch = side; smallestTouchName = screen + " " + PathOf(button.transform); }
+                if (side < SmallTouch) smallTargets.Add($"{side:0} {PathOf(button.transform)}");
             }
         }
 
@@ -147,6 +153,7 @@ namespace Deadzone.Tests.PlayMode
             Game.Guide.SetTipsEnabled(false);
             Loc.SetLanguage(Language.Turkish);
             smallestTouch = float.MaxValue;
+            smallTargets.Clear();
 
             var issues = new List<string>();
             string label = $"{size.x}x{size.y}";
@@ -167,12 +174,14 @@ namespace Deadzone.Tests.PlayMode
             InventoryPanel.Open(); Retarget(size.x, size.y); yield return Frames(5); Scan(label + "/Inventory", issues);
             ConstructionQueuePanel.Open(); Retarget(size.x, size.y); yield return Frames(5); Scan(label + "/ConstructionQueue", issues);
 
-            string report = $"Aspect ratio {label}: {issues.Count} problem(s); smallest touch target {smallestTouch:0} units ({smallestTouchName})\n" + string.Join("\n", issues);
+            string report = $"Aspect ratio {label}: {issues.Count} problem(s); smallest touch target {smallestTouch:0} units ({smallestTouchName}); {smallTargets.Count} target(s) under {SmallTouch} units"
+                + Environment.NewLine + string.Join(Environment.NewLine, issues.Concat(smallTargets.Take(40).Select(t => "small: " + t)));
             string folder = Path.Combine(Application.dataPath, "..", "Logs");
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, $"aspect_layout_{label}.txt"), report);
             Debug.Log(report);
             Assert.IsEmpty(issues, report);
+            Assert.GreaterOrEqual(smallestTouch, TouchFloor, "a touch target got smaller than the recorded floor: " + smallestTouchName);
         }
 
         private static readonly Vector2Int[] Sizes =
