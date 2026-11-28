@@ -380,3 +380,10 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Sınır**: masaüstü Windows testleri; Android/iOS ölçümü yok. Push yok.
 
 - **PC ölçümü (3D harita)**: `-perfprobe 15 -perfscene Base -perftab Map`: 60,0 FPS (vsync), p99 16,67 ms, 188 MB, RX 580 (mobil değil). `PERFORMANCE_BUDGET.md`'ye işlendi.
+
+## 05.07 Sefer rotası önizlemesi (2026-11-28)
+- **Durum kontrolü**: kaynak `0bbc43e`, doğru proje. `WorldMapView` yalnız seçim halkası ve aktif sefer çizgisi çiziyordu; hedef seçilince ordu gönderilmeden rota gösterilmiyordu (tam ekran harita `WorldMapScreen` zaten vardı, yeniden yazılmadı).
+- **Yapılan**: `WorldMapView.UpdateRoutePreview/RoutePoints` (noktalı rota, tek birleştirilmiş mesh, `routePreview` parıltı malzemesi + harita paketine `routePreview.mat`), `WorldMapScreen` konum kartında "Rota önizlemesi" satırı (mesafe + tek yön süre, salt okunur), TR/EN `world.route.preview/noarmy`, `MilitaryPanel.CurrentSquadArmy()` (ordu gönderme ile ortak, durumu değiştirmez). Önizleme ordu göndermez, kaynak/birlik harcamaz; seçim temizlenince, hedefe sefer gidince kalkar; aktif sefer çizgileri sürer.
+- **Test**: `RoutePreviewTests` (EditMode 3), `WorldMapRoutePreviewPlayModeTests` (PlayMode 4), mevcut harita ve yerleşim testleri; temiz klonda EditMode 740/740, PlayMode 61 + 1 atlanan. Ekran görüntüsü `Docs/Screenshots/worldmap3d/route_preview.png`.
+- **Bulunan sorunlar**: (1) `WorldMapPackTests` yeni malzemeyi pakette bulamadı; `Tools > DEADZONE > Setup World Map Pack` ile eklendi. (2) Bir PlayMode koşusunda Unity AI Assistant izleme günlüğü ("Bus validation failed") teste sızıp kırdı; yeniden koşuda geçti (ortam kaynaklı). (3) Yerleşim testi bir koşuda İngilizce Savaş sekmesinde 2 kesilme gördü, yeniden koşuda 0; bekleme 3 → 5 kare yapıldı.
+- **Sınır**: yalnız Windows masaüstü; dokunmatik kaydırma, iki parmak yakınlaştırma ve mobil FPS cihazda doğrulanmadı.

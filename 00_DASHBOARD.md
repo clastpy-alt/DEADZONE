@@ -16,7 +16,7 @@
 
 **Bu pano ana yol haritası.** [[NEXT_TASK]] sıradaki işi, [[TASK_STATUS]] teknik ilerleme kaydını, [[DEVELOPMENT_LOG]] yapılan değişiklikleri tutar. [[ROADMAP]] ve [[STRATEGIC_EXPANSION]] önceki planlara referans verir. Geçerli mobil tavan 5 GB. Bütçe ve ölçüm yöntemi [[PERFORMANCE_BUDGET]] belgesinde.
 
-**Kayıtlı doğrulama.** Temiz klonda `Tools/qa_quick.ps1` (28 Kasım 23:29, commit `4df15be`, Unity 6000.6.10f1, Windows masaüstü): EditMode **737/737**, PlayMode **57 başarılı, 1 isteğe bağlı atlandı**. Android/iOS kurulu boyutu ve mobil FPS ölçülmedi. Ayrıntılar [[DEVELOPMENT_LOG]] ve [[TASK_STATUS]].
+**Kayıtlı doğrulama.** Temiz klonda `Tools/qa_quick.ps1` (28 Kasım 23:47, commit `922cdd3`, Unity 6000.6.10f1, Windows masaüstü): EditMode **740/740**, PlayMode **61 başarılı, 1 isteğe bağlı atlandı**. Android/iOS kurulu boyutu ve mobil FPS ölçülmedi. Ayrıntılar [[DEVELOPMENT_LOG]] ve [[TASK_STATUS]].
 
 ### Cloud Codex ve Claude Code için görev seçimi
 
@@ -191,7 +191,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **05.04 · Ölçeklenebilir harita.** Görünür parçaları yükle, uzaktakileri boşalt. Görüş mesafesi, ayrıntı kademesi, rota ve işaretleri cihazda test et.
 - **-** **05.05 · Sefer kontrolü.** Çoklu sefer, rota değişikliği, geri çağırma, çarpışma/sınır kuralları ve ağ kopmasından sonra toparlanmayı doğrula. Yerel kurallar doğrulandı (`MarchControlTests` 8 test: iki sefer, her fazda yeniden yükleme, geri çağırma, yeniden doğma, sefer sınırı; hepsi tek seferlik sonuç). Oyunda rota değişikliği yok (yalnız geri çağırma). Ağ kopması `08.04` ile, cihaz testi `05.07` ile.
 - **-** **05.06 · Dünya içeriği.** Biyom, geçit, karantina alanı, kaynak düğümü, keşif ve harita işaretleri için özgün içerik üret.
-- **-** **05.07 · Harita deneyimi.** Hızlı kaydırma, yakınlaştırma, kalabalık ikonlar, sefer seçimi ve üs-dünya geçişine yönelik cihaz testi yap.
+- **-** **05.07 · Harita deneyimi.** Hızlı kaydırma, yakınlaştırma, kalabalık ikonlar, sefer seçimi ve üs-dünya geçişine yönelik cihaz testi yap. **Sefer rotası önizlemesi tamam (`922cdd3` öncesi commit zinciri, `0b684f6`–`a16aa8e`):** bir hedef seçilince üsten hedefe noktalı rota çizilir (hedefe doğru büyüyen cyan noktalar), hedef değişince güncellenir, seçim temizlenince kalkar, ordu gönderilmeden kaynak/birlik harcanmaz, gönderilince aktif sefer çizgisi devralır, ikinci hedef önizlenirken ilk ordunun çizgisi sürer; konum kartında "Rota önizlemesi: N kare · tek yön SÜRE" satırı. Testler: `WorldMapRoutePreviewPlayModeTests` 4, `RoutePreviewTests` 3. Cihazda kaydırma/iki parmak/dokunma ve mobil FPS açık.
 - **+** **05.08 · Seferde risk seçimi.** Radar yakıt deposunda güvenli/riskli rota teklifi, konvoy ve dönüş ödülü var (`bac46fc`, `FuelRunTests`, `FuelRunPlayModeTests`).
 
 > **Görev notu · 05.04–05.07.** `WorldMapView` 3D görünümü (`cc0f2db`, `b25ba9e`) ve `FuelRunService` ile başla. Görünür alan yüklemesini ve işaretleri mevcut `WorldMap`/`MarchService` verisinden besle. Önce/sonra aynı yakınlıkta aynı rota ve seçimi dene. Geri çağırma ve yeniden yüklemede bir sefer bir kez sonuçlanmalı. Cihazda kaydırma, iki parmakla yakınlaştırma ve üs geçişi için kanıt ekle.

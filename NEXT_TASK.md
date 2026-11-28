@@ -46,3 +46,7 @@ Dünya sekmesi artık 3D low-poly diorama (WorldMapView). Sıradaki mantıklı a
 ## ✅ UNITY PROFESSIONAL TOOLKIT V1.0 (2026-11-28)
 Tamamlandı: ProBuilder, AI Navigation, Animation Rigging, Addressables, Memory Profiler, Cinemachine, Terrain Tools + Burst/Shader Graph. UNITY_TOOLKIT.md, UnityToolkitTests. Entities/DOTS ana projeye eklenmedi. Oyun geliştirmesine dönüldü — sıra: PHASE 09.5 onayı / grafik kalite örneği.
 
+## Devralma notu (28 Kasım 23:47) — 05.07 rota önizlemesi
+- Değişen dosyalar: `UI/WorldMapView.cs`, `UI/WorldMapScreen.cs`, `UI/MilitaryPanel.World.cs`, `Visuals/WorldMapMaterials.cs`, `Core/Loc.World.cs`, `Resources/WorldMapPack/routePreview.mat`, testler `RoutePreviewTests`, `WorldMapRoutePreviewPlayModeTests`.
+- Son komut: `pwsh -File Tools/qa_quick.ps1 -Platform PlayMode` → 61 geçti, 1 atlandı (commit `922cdd3` zinciri).
+- Sonraki adım: 05.07'nin kalanı cihazda (dokunmatik kaydırma, iki parmak, FPS). Aday küçük iyileştirmeler: rota noktalarını hedefe doğru akıtmak, seferin tahmini toplam süresini (gidiş+dönüş) göstermek, rota üzerinde tehdit uyarısı.
