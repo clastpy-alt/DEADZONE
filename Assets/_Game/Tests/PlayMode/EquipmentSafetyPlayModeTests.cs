@@ -37,11 +37,73 @@ namespace Deadzone.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            if (camera != null) UnityEngine.Object.Destroy(camera.gameObject);
+            if (target != null) target.Release();
             Game.ResetForTests(null, null);
             if (Directory.Exists(saveDirectory)) Directory.Delete(saveDirectory, true);
         }
 
         private static Button Find(Component root, string name) => root.GetComponentsInChildren<Button>(true).FirstOrDefault(b => b.name == name);
+
+        private Camera camera;
+        private RenderTexture target;
+
+        /// <summary>Puts every overlay canvas on a 1080x1920 render texture, so the layout is the portrait one whatever the Game view size is.</summary>
+        private void RetargetToPortraitTexture()
+        {
+            if (camera == null)
+            {
+                camera = new GameObject("EquipSafetyCamera").AddComponent<Camera>();
+                camera.orthographic = true;
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = Color.black;
+                target = new RenderTexture(1080, 1920, 24, RenderTextureFormat.ARGB32);
+                camera.targetTexture = target;
+            }
+            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = 1f;
+            }
+        }
+
+        private void SavePicture(string name)
+        {
+            try
+            {
+                RenderTexture previous = RenderTexture.active;
+                RenderTexture.active = target;
+                var texture = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+                texture.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                texture.Apply();
+                RenderTexture.active = previous;
+                string folder = Path.Combine(Application.dataPath, "..", "Reports", "quick");
+                Directory.CreateDirectory(folder);
+                File.WriteAllBytes(Path.Combine(folder, name + ".png"), texture.EncodeToPNG());
+                UnityEngine.Object.Destroy(texture);
+            }
+            catch (Exception) { /* a picture is a bonus; the assertions above are the test */ }
+        }
+
+        /// <summary>The new row sits at fixed offsets from the top of the equipment view; prove it is on screen, not below the bottom edge.</summary>
+        private static void AssertInsideCanvas(Button button)
+        {
+            Assert.IsNotNull(button);
+            var canvasRect = (RectTransform)button.GetComponentInParent<Canvas>().rootCanvas.transform;
+            var canvas = new Vector3[4];
+            var corners = new Vector3[4];
+            canvasRect.GetWorldCorners(canvas);
+            ((RectTransform)button.transform).GetWorldCorners(corners);
+            foreach (Vector3 corner in corners)
+            {
+                Assert.GreaterOrEqual(corner.x, canvas[0].x - 0.5f, button.name + " left");
+                Assert.LessOrEqual(corner.x, canvas[2].x + 0.5f, button.name + " right");
+                Assert.GreaterOrEqual(corner.y, canvas[0].y - 0.5f, button.name + " bottom edge is below the screen");
+                Assert.LessOrEqual(corner.y, canvas[2].y + 0.5f, button.name + " top");
+            }
+        }
 
         [UnityTest]
         public IEnumerator LockBlocksDismantle_ThenTwoTapsDismantleAndPayTheRefund()
@@ -59,10 +121,17 @@ namespace Deadzone.Tests.PlayMode
             panel.GetComponentsInChildren<EquipmentSlotView>(true).First(s => s.name == "Slot0").Button.onClick.Invoke();
             yield return null;
 
+            RetargetToPortraitTexture();
+            for (int i = 0; i < 4; i++) yield return null;
+            Canvas.ForceUpdateCanvases();
             Button lockButton = Find(panel, "LockButton"), dismantle = Find(panel, "DismantleButton");
             Assert.IsNotNull(lockButton, "the lock button is built next to the equipment actions");
             Assert.IsNotNull(dismantle);
             Assert.IsTrue(dismantle.interactable, "a spare piece in the bag can be dismantled");
+            AssertInsideCanvas(lockButton);
+            AssertInsideCanvas(dismantle);
+            AssertInsideCanvas(Find(panel, "BulkDismantleButton"));
+            SavePicture("equipment_safety_view");
             int pieces = Game.Player.equipment.Count;
 
             // Lock: the piece is protected and the button says so.
