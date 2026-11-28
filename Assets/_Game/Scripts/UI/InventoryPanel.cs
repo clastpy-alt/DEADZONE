@@ -40,6 +40,7 @@ namespace Deadzone.UI
         private string selectedItemId;
         private string selectedTargetId;
         private int quantity = 1;
+        private bool listLayoutApplied;
         private readonly List<GameObject> cards = new List<GameObject>();
         private readonly List<GameObject> filters = new List<GameObject>();
         private readonly List<GameObject> targets = new List<GameObject>();
@@ -107,6 +108,7 @@ namespace Deadzone.UI
 
         private void ShowList()
         {
+            ApplyListLayout();
             selectedItemId = null;
             selectedTargetId = null;
             w.detailView.SetActive(false);
@@ -121,9 +123,9 @@ namespace Deadzone.UI
 
         private void BuildList()
         {
-            foreach (GameObject card in cards) Destroy(card);
+            foreach (GameObject card in cards) { card.SetActive(false); Destroy(card); }
             cards.Clear();
-            foreach (GameObject chip in filters) Destroy(chip);
+            foreach (GameObject chip in filters) { chip.SetActive(false); Destroy(chip); }
             filters.Clear();
             if (!Game.IsInitialized) return;
 
@@ -159,6 +161,28 @@ namespace Deadzone.UI
             }
         }
 
+        private void ApplyListLayout()
+        {
+            if (listLayoutApplied) return;
+            listLayoutApplied = true;
+
+            var list = (RectTransform)w.listView.transform;
+            list.offsetMin = new Vector2(list.offsetMin.x, 32f);
+
+            var close = (RectTransform)w.closeButton.transform;
+            close.anchorMin = close.anchorMax = close.pivot = Vector2.one;
+            close.anchoredPosition = new Vector2(-24f, -18f);
+            close.sizeDelta = new Vector2(180f, 90f);
+
+            var title = close.parent.Find("Title")?.GetComponent<TMP_Text>();
+            if (title != null)
+            {
+                title.alignment = TextAlignmentOptions.MidlineLeft;
+                title.color = UIColors.TextPrimary;
+                title.rectTransform.offsetMax = new Vector2(-228f, title.rectTransform.offsetMax.y);
+            }
+        }
+
         private static string CategoryKey(ItemCategory category)
         {
             switch (category)
@@ -183,8 +207,13 @@ namespace Deadzone.UI
             text.text = label;
             bool selected = value == filter;
             var image = chip.GetComponent<Image>();
-            if (image != null) image.color = selected ? UIColors.MilitaryGreen : UIColors.Panel;
-            text.color = selected ? UIColors.Gold : UIColors.TextPrimary;
+            if (image != null) image.color = selected ? UIColors.Gold : UIColors.Panel;
+            if (chip.TryGetComponent(out Outline outline)) outline.enabled = false;
+            text.color = selected ? UIColors.Background : UIColors.TextPrimary;
+            text.fontStyle = FontStyles.Bold;
+            text.fontSizeMax = 30f;
+            if (chip.TryGetComponent(out LayoutElement layout))
+                layout.minWidth = layout.preferredWidth = Mathf.Max(180f, text.GetPreferredValues(label).x + 40f);
             chip.onClick.AddListener(() => { filter = value; BuildList(); });
             filters.Add(chip.gameObject);
         }

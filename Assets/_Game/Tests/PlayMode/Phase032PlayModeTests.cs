@@ -8,9 +8,11 @@ using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.UI;
 using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Deadzone.Tests.PlayMode
 {
@@ -75,7 +77,14 @@ namespace Deadzone.Tests.PlayMode
             yield return new WaitForSecondsRealtime(0.5f);
             Assert.IsTrue(panel.gameObject.activeInHierarchy, "panel is shown");
 
-            panel.Hide();
+            var window = panel.transform.Find("Window");
+            Assert.IsNotNull(window);
+            var close = window.Find("CloseButton").GetComponent<Button>();
+            Assert.AreEqual(Vector2.one, ((RectTransform)close.transform).anchorMax);
+            var cardLabels = panel.GetComponentsInChildren<InventoryCardView>();
+            Assert.IsTrue(Array.Exists(cardLabels, card => Array.Exists(card.GetComponentsInChildren<TMP_Text>(),
+                label => label.gameObject.name == "Amount" && label.text.StartsWith("+", StringComparison.Ordinal) && label.text.Contains("×"))));
+            close.onClick.Invoke();
             yield return new WaitForSecondsRealtime(0.5f);
             Assert.IsFalse(panel.gameObject.activeInHierarchy, "panel is hidden after Close");
         }

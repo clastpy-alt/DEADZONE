@@ -43,6 +43,7 @@ namespace Deadzone.Core
 
             // ---- inventory screen
             { "inventory.title", new[] { "Envanter", "Inventory" } },
+            { "inventory.card.pack", new[] { "{0} Paketi", "{0} Pack" } },
             { "inventory.all", new[] { "Tümü", "All" } },
             { "inventory.empty", new[] { "Bu kategoride eşya yok.", "No items in this category." } },
             { "inventory.back", new[] { "Geri", "Back" } },

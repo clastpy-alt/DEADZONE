@@ -38,11 +38,16 @@ namespace Deadzone.UI
         {
             Color rarity = RarityStyle.ColorOf(item.rarity);
             ItemIcon.Apply(icon, letter, item);
-            nameText.text = item.GetName();
-            amountText.text = "×" + NumberFormatter.Compact(amount);
+            bool resourcePack = item.category == ItemCategory.ResourcePack;
+            string resource = resourcePack ? Loc.T("res." + item.effectResource.ToString().ToLowerInvariant()) : null;
+            nameText.text = resourcePack ? string.Format(Loc.T("inventory.card.pack"), resource) : item.GetName();
+            string stackCount = "×" + NumberFormatter.Compact(amount);
+            amountText.text = resourcePack ? "+" + NumberFormatter.Compact(item.effectValue) + "   " + stackCount : stackCount;
+            nameText.fontSizeMax = 30f;
+            amountText.color = UIColors.TextPrimary;
             stripe.color = rarity;
-            if (frame != null) frame.effectColor = UIColors.WithAlpha(rarity, 0.85f);
-            if (group != null) group.alpha = item.IsUsable || item.IsHeroProgressionCurrency ? 1f : 0.55f;
+            if (frame != null) frame.effectColor = UIColors.WithAlpha(UIColors.Silver, 0.20f);
+            if (group != null) group.alpha = item.IsUsable || item.IsHeroProgressionCurrency ? 1f : 0.8f;
         }
     }
 
