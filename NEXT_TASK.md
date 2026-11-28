@@ -1,6 +1,6 @@
 # NEXT_TASK — Sıradaki görev
 
-Güncelleme 2026-11-27 · v0.12.2 · PHASE 09.5 kalite örneği hazır, kullanıcı ONAYI BEKLENİYOR (toplu üretim yok)
+Güncelleme 2026-11-28 · v0.13.x · EditMode 566/566, PlayMode 52/52 (+1 isteğe bağlı) · kalite turu: UI metinleri Loc üzerinden, sabit metin yalnız UIGallery örnek toast; açık hata yok. Kalan işler onay/cihaz/lisans/sunucu bekliyor.
 
 Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
