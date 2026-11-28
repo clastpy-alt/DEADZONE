@@ -198,14 +198,21 @@ namespace Deadzone.UI
         /// <summary>Sends the current squad to a location (shared by the old detail card and the full-screen map).</summary>
         internal static void SendArmy(string nodeId)
         {
+            List<TroopStackData> army = CurrentSquadArmy();
+            MarchBlockReason reason = Game.Marches.Dispatch(nodeId, army, out _);
+            if (reason != MarchBlockReason.None) ToastView.Show(Loc.T("world.block." + reason));
+        }
+
+        /// <summary>The troops the squad would send (read-only: nothing is taken from the stock until Dispatch).</summary>
+        internal static List<TroopStackData> CurrentSquadArmy()
+        {
             var army = new List<TroopStackData>();
             foreach (SquadSlotData slot in Game.Squad.Squad.slots)
             {
                 long n = Math.Min(slot.count, Game.Troops.GetCount(slot.troopId));
                 if (n > 0) army.Add(new TroopStackData { troopId = slot.troopId, count = n });
             }
-            MarchBlockReason reason = Game.Marches.Dispatch(nodeId, army, out _);
-            if (reason != MarchBlockReason.None) ToastView.Show(Loc.T("world.block." + reason));
+            return army;
         }
 
         // ------------------------------------------------------------------ full-screen map

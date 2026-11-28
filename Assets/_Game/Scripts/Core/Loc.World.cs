@@ -48,6 +48,8 @@ namespace Deadzone.Core
             { "world.search.minlevel", new[] { "En az Sv. {0}", "Min Lv. {0}" } },
             { "world.search.none", new[] { "Bu seviyede keşfedilmiş konum yok", "Nothing explored at this level" } },
             { "world.search.distance", new[] { "{0} kare", "{0} tiles" } },
+            { "world.route.preview", new[] { "Rota önizlemesi: {0} kare · tek yön {1}", "Route preview: {0} tiles · one way {1}" } },
+            { "world.route.noarmy", new[] { "Rota önizlemesi: takımda birlik yok", "Route preview: no troops in the squad" } },
             { "world.search.found", new[] { "{0} konum bulundu", "{0} found" } },
             { "world.coords", new[] { "Koordinat {0}", "Coordinates {0}" } },
             { "world.level", new[] { "Sv. {0}", "Lv. {0}" } },

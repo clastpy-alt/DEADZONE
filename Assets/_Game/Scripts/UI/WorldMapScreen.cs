@@ -360,12 +360,21 @@ namespace Deadzone.UI
             else if (marches.IsCleared(node)) sb.Append(Loc.T("world.cleared"));
             else foreach (KeyValuePair<ResourceType, long> loot in WorldMap.Loot(node)) sb.Append(NumberFormatter.Compact(loot.Value)).Append(' ').Append(loot.Key).Append("  ");
             sb.Append("</color></size>");
+            if (!marches.IsTargeted(node.id)) sb.Append("\n<size=24><color=#8FEBFF>").Append(RoutePreviewText(node, marches)).Append("</color></size>");
 
             RectTransform card = MilitaryPanel.NewCard(detailHolder, 160);
             TMP_Text text = MilitaryPanel.NewText(card, sb.ToString(), 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft);
             text.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             string id = node.id;
             MilitaryPanel.NewButton(card, Loc.T("world.send"), () => { MilitaryPanel.SendArmy(id); ActionDone?.Invoke(); }, 250, UIColors.Success);
+        }
+
+        /// <summary>One line under the location card that matches the route drawn on the map: distance and one-way travel time of the squad. Read-only.</summary>
+        private static string RoutePreviewText(WorldNode node, MarchService marches)
+        {
+            System.Collections.Generic.List<Deadzone.Troops.TroopStackData> army = MilitaryPanel.CurrentSquadArmy();
+            if (army.Count == 0) return Loc.T("world.route.noarmy");
+            return MilitaryPanel.L("world.route.preview", WorldMap.Distance(node.x, node.y), NumberFormatter.Duration(System.TimeSpan.FromSeconds(marches.TravelSeconds(node, army))));
         }
 
         // ------------------------------------------------------------------ badges pinned onto the 3D models

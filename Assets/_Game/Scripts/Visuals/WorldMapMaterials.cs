@@ -36,7 +36,7 @@ namespace Deadzone.Visuals
             { "labDome", ("#5CCBE0", "#2E9FB8") }, { "beacon", ("#4C9FE8", "#2E7ED0") }, { "bossGlow", ("#FF5A4A", "#FF2A1A") },
             { "zombieEye", ("#FF8A6A", "#FF3A1A") }, { "flame", ("#FFB347", "#FF7A18") },
             { "gemFood", ("#6BE08F", "#2FAE5A") }, { "gemGold", ("#FFD65A", "#E0A800") }, { "gemSteel", ("#C5D3E3", "#7C93AB") },
-            { "gemWood", ("#C98A4B", "#8E5A2A") }, { "gemFuel", ("#FF8A3C", "#D95A0E") }
+            { "gemWood", ("#C98A4B", "#8E5A2A") }, { "gemFuel", ("#FF8A3C", "#D95A0E") }, { "routePreview", ("#8FEBFF", "#35C9F0") }
         };
 
         private static readonly Dictionary<string, Color> Lines = new Dictionary<string, Color>

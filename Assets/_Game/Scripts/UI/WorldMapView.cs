@@ -45,6 +45,13 @@ namespace Deadzone.UI
         public int VisibleMarkers => markers?.VisibleNodes ?? 0;
         public int DrawnRenderers { get; private set; }
         public string SelectedId => selectedId;
+        /// <summary>Location the route preview points at (null when no preview is shown). The preview is drawing only: it never dispatches or spends.</summary>
+        public string RoutePreviewNodeId { get; private set; }
+        public int RoutePreviewDots { get; private set; }
+        /// <summary>Number of active march lines currently drawn (armies on their way).</summary>
+        public int ActiveMarchLines { get; private set; }
+        private Transform routeRoot;
+        private string routeKey;
 
         private RectTransform rect;
         private RawImage image;
@@ -143,6 +150,8 @@ namespace Deadzone.UI
                 mistMaterial.SetTextureScale("_BaseMap", new Vector2(1.4f, 1.4f));
             }
 
+            routeRoot = new GameObject("RoutePreview").transform;
+            routeRoot.SetParent(rig.transform, false);
             markerRoot = new GameObject("Markers").transform;
             markerRoot.SetParent(rig.transform, false);
 
@@ -377,6 +386,67 @@ namespace Deadzone.UI
             bool show = node != null && markers != null && markers.Picks.Exists(p => p.nodeId == nodeId);
             selectRing.gameObject.SetActive(show);
             if (show) selectRing.transform.localPosition = new Vector3(node.x + 0.5f, WorldMapTerrain.CellHeight(node.x, node.y) + 0.08f, node.y + 0.5f);
+            UpdateRoutePreview(show ? node : null);
+        }
+
+        /// <summary>
+        /// Dotted route from the base to the selected location, shown BEFORE an army is sent. It is hidden when nothing is selected and when an
+        /// army is already marching there (the active march line takes over). Read-only: it calls no service that changes state.
+        /// </summary>
+        private void UpdateRoutePreview(WorldNode node)
+        {
+            bool visible = node != null && markers != null && markers.BasePosition != Vector3.zero
+                && !(Game.IsInitialized && Game.Marches.IsTargeted(node.id));
+            string key = visible ? node.id + "@" + markers.BasePosition : null;
+            if (key == routeKey) return;
+            routeKey = key;
+            for (int i = routeRoot.childCount - 1; i >= 0; i--)
+            {
+                Transform child = routeRoot.GetChild(i);
+                MeshFilter filter = child.GetComponent<MeshFilter>();
+                if (filter != null && filter.sharedMesh != null) Destroy(filter.sharedMesh);
+                Destroy(child.gameObject);
+            }
+            RoutePreviewNodeId = null;
+            RoutePreviewDots = 0;
+            if (!visible) return;
+
+            Vector3 to = new Vector3(node.x + 0.5f, WorldMapTerrain.CellHeight(node.x, node.y), node.y + 0.5f);
+            List<Vector3> points = RoutePoints(markers.BasePosition, to);
+            if (points.Count == 0) return;
+            var dots = new WorldMapShapes.PartSet();
+            for (int i = 0; i < points.Count; i++)
+            {
+                float growth = points.Count > 1 ? i / (float)(points.Count - 1) : 1f;   // dots grow toward the target: a direction cue
+                float size = Mathf.Lerp(0.14f, 0.26f, growth);
+                dots.Add("routePreview", WorldMapShapes.Diamond, points[i], new Vector3(size, size * 1.2f, size), i * 40f);
+            }
+            Mesh mesh = dots.Build("routePreview");
+            if (mesh == null) return;
+            Spawn("RouteDots", routeRoot, mesh, materials.Get("routePreview"));
+            RoutePreviewNodeId = node.id;
+            RoutePreviewDots = points.Count;
+        }
+
+        /// <summary>
+        /// Points of the dotted route between two map positions (map space, y = terrain height). The route keeps a gap around the base and the
+        /// target so the dots do not cover the models. Pure geometry, no scene needed.
+        /// </summary>
+        public static List<Vector3> RoutePoints(Vector3 from, Vector3 to, float spacing = 0.55f, float startGap = 0.9f, float endGap = 0.75f)
+        {
+            var points = new List<Vector3>();
+            Vector2 a = new Vector2(from.x, from.z), b = new Vector2(to.x, to.z);
+            float length = Vector2.Distance(a, b);
+            float usable = length - startGap - endGap;
+            if (usable < 0f || spacing <= 0.01f) return points;
+            Vector2 direction = (b - a) / length;
+            int count = Mathf.FloorToInt(usable / spacing) + 1;
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 p = a + direction * (startGap + i * spacing);
+                points.Add(new Vector3(p.x, WorldMapTerrain.HeightAt(p.x, p.y) + 0.14f, p.y));
+            }
+            return points;
         }
 
         // ------------------------------------------------------------------ camera
@@ -555,6 +625,7 @@ namespace Deadzone.UI
             foreach (KeyValuePair<string, Transform> gem in gems)
                 if (gem.Value != null) gem.Value.localPosition = new Vector3(0, 0.05f + Mathf.Sin(t * 2.2f + gem.Key.Length) * 0.05f, 0);
             materials.SetGlow("bossGlow", 0.55f + 0.45f * Mathf.Sin(t * 4f));
+            if (RoutePreviewDots > 0) materials.SetGlow("routePreview", 0.55f + 0.45f * Mathf.Sin(t * 5f));
             materials.SetGlow("labDome", 0.7f + 0.3f * Mathf.Sin(t * 1.6f));
             materials.SetGlow("beacon", 0.65f + 0.35f * Mathf.Sin(t * 2.4f + 1f));
             foreach (string key in GemKeys) materials.SetGlow(key, 0.75f + 0.25f * Mathf.Sin(t * 3f));
@@ -592,6 +663,7 @@ namespace Deadzone.UI
                     visual.dot.localRotation = Quaternion.Euler(0, Time.unscaledTime * 120f, 0);
                 }
             }
+            ActiveMarchLines = shown;
             for (int i = shown; i < marchVisuals.Count; i++)
             {
                 marchVisuals[i].line.gameObject.SetActive(false);
