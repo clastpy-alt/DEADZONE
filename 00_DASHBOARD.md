@@ -189,7 +189,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **05.02 · Radar.** Görev, düşman ve ödül tabloları çalışıyor. Başlangıç üssündeki radar erişimi test edildi.
 - **+** **05.03 · Araştırma.** Araştırma hizmeti ve arayüz hazır. Ekrandaki maliyet ve süre gerçek işlemle aynı kaynaktan geliyor (`a1e57f6`).
 - **-** **05.04 · Ölçeklenebilir harita.** Görünür parçaları yükle, uzaktakileri boşalt. Görüş mesafesi, ayrıntı kademesi, rota ve işaretleri cihazda test et.
-- **-** **05.05 · Sefer kontrolü.** Çoklu sefer, rota değişikliği, geri çağırma, çarpışma/sınır kuralları ve ağ kopmasından sonra toparlanmayı doğrula.
+- **-** **05.05 · Sefer kontrolü.** Çoklu sefer, rota değişikliği, geri çağırma, çarpışma/sınır kuralları ve ağ kopmasından sonra toparlanmayı doğrula. Yerel kurallar doğrulandı (`MarchControlTests` 8 test: iki sefer, her fazda yeniden yükleme, geri çağırma, yeniden doğma, sefer sınırı; hepsi tek seferlik sonuç). Oyunda rota değişikliği yok (yalnız geri çağırma). Ağ kopması `08.04` ile, cihaz testi `05.07` ile.
 - **-** **05.06 · Dünya içeriği.** Biyom, geçit, karantina alanı, kaynak düğümü, keşif ve harita işaretleri için özgün içerik üret.
 - **-** **05.07 · Harita deneyimi.** Hızlı kaydırma, yakınlaştırma, kalabalık ikonlar, sefer seçimi ve üs-dünya geçişine yönelik cihaz testi yap.
 - **+** **05.08 · Seferde risk seçimi.** Radar yakıt deposunda güvenli/riskli rota teklifi, konvoy ve dönüş ödülü var (`bac46fc`, `FuelRunTests`, `FuelRunPlayModeTests`).

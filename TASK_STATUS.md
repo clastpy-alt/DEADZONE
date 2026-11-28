@@ -157,3 +157,8 @@ Obsidian: [[OBSIDIAN_TEST]] · [[AI_TOOLCHAIN]] · [[EXTERNAL_REFERENCES]] · [[
 - COMPLETED  `SERVER_DECISION.md`: seçenek karşılaştırması (Nakama / UGS / ASP.NET Core / PlayFab-Firebase), öneri ve alternatif, maliyet VARSAYIMLARI, veri sahipliği, ortamlar, yedek/geri yükleme, dünya modeli riski (32×32 ortak dünya için küçük), `08.04` iki hesap kabul akışı, D1–D10 karar tablosu. Servis kurulmadı, harcama yapılmadı.
 - PENDING    D1–D10 ürün sahibi kararı; `08.02–08.04` kararlara bağlı
 - BLOCKED    10.6.3–10.6.6: Android derleme ortamı ve cihaz yok (`TOOL-006`)
+
+## 05.05 Sefer kontrolü (2026-11-28)
+- COMPLETED  `MarchControlTests` (8 test): iki eşzamanlı sefer bağımsız ve bir kez sonuçlanır, dışarı/çalışma/dönüş fazlarında yeniden yükleme ödülü çoğaltmaz, geri çağırma yalnız yoldaki orduda ve aynı saniyede bile çalışır, geri çağrılan ordu yeniden yüklemede bir kez döner, boşalan kaynak ve temizlenen yer yeniden doğana kadar hedeflenemez, sefer sınırı düşünce yoldakiler iptal olmaz. EditMode 702/702.
+- COMPLETED  3D haritada geri çağrılan seferin noktası dönüş yolunda doğru yerde (`WorldMapView.MarchProgress`, testli).
+- PENDING    Rota değişikliği oyunda yok (yalnız geri çağırma); ağ kopması `08.04`; cihazda kaydırma/yakınlaştırma `05.07`

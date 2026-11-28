@@ -363,3 +363,9 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Sınır**: maliyetler varsayım, teklif/fiyat doğrulanmadı; hiçbir hizmet kurulmadı, hesap açılmadı, harcama yok; kararlar ürün sahibinde.
 - **Belge onarımı**: önceki oturumlarımda `AI_TOOLCHAIN.md`, `ASSET_REGISTER.md` ve `TASK_STATUS.md` yazılırken her satırın başına okuma aracının satır numarası (`12	`) yanlışlıkla işlenmişti (`b829949` içinde). Üç dosyadan önekler temizlendi, içerik değişmedi.
 - **Test**: kod değişmedi, test koşulmadı (son kayıtlı EditMode 664/664, PlayMode 56/56).
+
+## 05.05 Sefer kontrolü (2026-11-28)
+- **Doğrulama**: `MarchService` için 8 yeni test (`MarchControlTests`), hepsi ilk koşuda mantığı onayladı; oyun kodunda hata bulunmadı. Test yazarken iki varsayımım yanlıştı (gather seferinin `returnUtc` değeri işe başlayınca yeniden hesaplanır); testler düzeltildi, gevşetilmedi.
+- **Hata (kendi kodum)**: 3D haritada geri çağrılan bir seferin noktası dönüş yolunda yanlış konumdan başlıyordu (`MarchService.Recall` yalnız `returnUtc` ve fazı değiştirir). `WorldMapView.MarchProgress` kaydedilmiş veriden dönüş noktasını çıkarıp doğru konumdan yürütür; 4 durum testle sabitlendi.
+- **Test**: EditMode 702/702 (Unity MCP ile açık Editor'de; Editor açıkken toplu mod çalışmaz). PlayMode bu oturumda tekrar koşulmadı.
+- **Sınır**: rota değişikliği oyunda yok; ağ kopması sunucu gelince (08.04); cihaz testi 05.07.

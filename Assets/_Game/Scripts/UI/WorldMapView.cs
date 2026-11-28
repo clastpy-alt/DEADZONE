@@ -579,10 +579,7 @@ namespace Deadzone.UI
                 {
                     WorldNode node = WorldMap.Get(march.nodeId);
                     if (node == null || !WorldMap.IsVisible(node.x, node.y, Game.Marches.ExploredRadius)) continue;
-                    float progress;
-                    if (march.phase == MarchPhase.Outbound) progress = Mathf.Clamp01((float)((now - march.startUtc) / Math.Max(1, march.arriveUtc - march.startUtc)));
-                    else if (march.phase == MarchPhase.Working) progress = 1f;
-                    else progress = 1f - Mathf.Clamp01((float)((now - march.workEndUtc) / Math.Max(1, march.returnUtc - march.workEndUtc)));
+                    float progress = MarchProgress(march, now);
 
                     MarchVisual visual = GetMarchVisual(shown++);
                     Vector3 from = markers.BasePosition + new Vector3(0, 0.2f, 0);
@@ -599,6 +596,31 @@ namespace Deadzone.UI
             {
                 marchVisuals[i].line.gameObject.SetActive(false);
                 marchVisuals[i].dot.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>
+        /// Position of an army on its route: 0 = base, 1 = the location. Outbound and returning armies move, working armies stand at the
+        /// location, and a recalled army (it never reached the location) walks back from the point where it turned around.
+        /// </summary>
+        public static float MarchProgress(MarchData march, double now)
+        {
+            double travel = Math.Max(1, march.arriveUtc - march.startUtc);
+            switch (march.phase)
+            {
+                case MarchPhase.Outbound:
+                    return Mathf.Clamp01((float)((now - march.startUtc) / travel));
+                case MarchPhase.Working:
+                    return 1f;
+                default:
+                    if (march.gatherAmount == 0 && !march.fought)
+                    {
+                        // MarchService.Recall: returnUtc = turn + (turn - startUtc), so the turning time can be recovered from the saved data.
+                        double turn = (march.returnUtc + march.startUtc) * 0.5;
+                        float turned = Mathf.Clamp01((float)((turn - march.startUtc) / travel));
+                        return turned * Mathf.Clamp01((float)((march.returnUtc - now) / Math.Max(1, march.returnUtc - turn)));
+                    }
+                    return Mathf.Clamp01((float)((march.returnUtc - now) / Math.Max(1, march.returnUtc - march.workEndUtc)));
             }
         }
 
