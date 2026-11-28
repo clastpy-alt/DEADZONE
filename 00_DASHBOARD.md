@@ -159,7 +159,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ### PHASE 04.2 — Birlik formasyonu
 
 - **+** **04.2.1 · Takım kurma.** Kahraman ve birliklerle takım, formasyon ve savaş paneli oluşturulabiliyor.
-- **-** **04.2.2 · Komuta deneyimi.** Takım şablonları, pozisyon geri bildirimi, hızlı seçim, yetenek kontrolü ve formasyonu bozma kuralları yayın kalitesinde doğrulanacak.
+- **-** **04.2.2 · Komuta deneyimi.** Takım şablonları, pozisyon geri bildirimi, hızlı seçim, yetenek kontrolü ve formasyonu bozma kuralları yayın kalitesinde doğrulanacak. **Takım şablonları tamam** (`bcd8aad`): Takım sekmesinde 3 şablon yuvası, Kaydet/Yükle; yüklemede kahraman sahip değilse atlanır, birlik sayısı stok ve takım kapasitesine göre kısılır ve oyuncuya uyarı verilir, hiçbir şey harcanmaz, savaş önizlemesi aynı dizilimi kullanır, eski kayıtlar etkilenmez (`SquadTemplateTests` 8, `SquadTemplatePlayModeTests` 1). Pozisyon geri bildirimi, hızlı seçim ve yetenek kontrolü açık.
 
 > **Görev notu · 04.2.2.** Mevcut takım panelinde ön/arka hat seçimi ve bir şablonla başla. Dolu kapasiteyi, aynı kahramanın iki yuvaya seçilmesini ve geçersiz formasyonda geri bildirimi doğrula. Bir takım düzenlemesinin kaydedilip yeniden açıldığını ve savaş önizlemesinde aynı dizilimin kullanıldığını göster.
 

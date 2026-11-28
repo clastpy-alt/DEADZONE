@@ -399,3 +399,7 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - Sorun: tek yuvalı toast, aynı anda gelen daha az önemli bir mesajla anında değişiyordu (oyuncunun reddedilen işleminin nedeni "bina tamamlandı" ile siliniyordu). Çözüm: `ToastQueue` (saf durum makinesi) + `ToastView.Show/Warn/Background`. Uyarı kesintiye uğratır, aynı seviye değiştirir, düşük seviye bekler; kesilen arka plan mesajı kuyruğun başına döner; kuyruk 3 ile sınırlı, tekrarlar birleşir.
 - 32 engel/kilit mesajı `Warn`, inşaat tamamlandı `Background` oldu. `HudController.cs`'teki başkasının commit dışı değişikliklerine dokunulmadı: yalnız 3 satırım HEAD sürümüne uygulanıp dizine alındı.
 - Test: EditMode 7, PlayMode 1; temiz klon EditMode 753/753, PlayMode 64 + 1 atlanan.
+
+## 04.2.2 Takım şablonları (2026-11-29)
+- `SquadTemplateData` (kayıtta isteğe bağlı liste, sürüm artışı gerekmedi), `SquadService.SaveTemplate/LoadTemplate/GetTemplate` (3 yuva). Yükleme her zaman geçerli takım üretir: sahip olunmayan kahraman atlanır, birlik sayıları stok ve kapasiteye kısılır, rapor (`TemplateLoad`) neyin ayarlandığını söyler. Takım sekmesinde "Takım Şablonları" bölümü (`MilitaryPanel.SquadTemplates.cs`), TR/EN metinler.
+- Test: EditMode 8 (tam geri yükleme, anlık görüntü, eksik kahraman/birlik, kapasite, boş/geçersiz yuva, harcama yok, kayıt gidiş-dönüş + eski kayıt, savaş grupları aynı) + PlayMode 1 (düğmelerle kaydet, değiştir, yükle); temiz klon EditMode 761/761, ilgili PlayMode 3/3, yerleşim 0 taşma.
