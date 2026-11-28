@@ -162,3 +162,10 @@ Obsidian: [[OBSIDIAN_TEST]] · [[AI_TOOLCHAIN]] · [[EXTERNAL_REFERENCES]] · [[
 - COMPLETED  `MarchControlTests` (8 test): iki eşzamanlı sefer bağımsız ve bir kez sonuçlanır, dışarı/çalışma/dönüş fazlarında yeniden yükleme ödülü çoğaltmaz, geri çağırma yalnız yoldaki orduda ve aynı saniyede bile çalışır, geri çağrılan ordu yeniden yüklemede bir kez döner, boşalan kaynak ve temizlenen yer yeniden doğana kadar hedeflenemez, sefer sınırı düşünce yoldakiler iptal olmaz. EditMode 702/702.
 - COMPLETED  3D haritada geri çağrılan seferin noktası dönüş yolunda doğru yerde (`WorldMapView.MarchProgress`, testli).
 - PENDING    Rota değişikliği oyunda yok (yalnız geri çağırma); ağ kopması `08.04`; cihazda kaydırma/yakınlaştırma `05.07`
+
+## Gece oturumu doğrulamaları (2026-11-28)
+- COMPLETED  01.6 araçları (`qa_all.ps1`, `qa_quick.ps1`, `RepoHygieneTests`), temiz klon PASS (EditMode 702/702, PlayMode 55 + 1 atlanan). Uzak CI onay bekliyor.
+- COMPLETED  Doğrulama testleri: MarchControl 8, LargeBattle 11, RecruitmentFairness 5, MonetizationRules 8, PrivacyGuard 3, ThirdPartyNotices 2; LocalizationLayout 2 (PlayMode).
+- COMPLETED  Belgeler: SERVER_DECISION, DATA_INVENTORY, THIRD_PARTY_LICENSES, MONETIZATION_DESIGN, ENVIRONMENTS
+- PENDING    Ürün sahibi kararları: sunucu D1–D10, gelir M1–M6, veri Q1–Q7, 06.6 hedefleri, 09.5 görsel onay
+- BLOCKED    10.6.3–10.6.6 Android ortamı/cihaz (`TOOL-006`)
