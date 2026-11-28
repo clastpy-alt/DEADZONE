@@ -89,6 +89,8 @@ namespace Deadzone.Tests.PlayMode
             return sb.ToString();
         }
 
+        private static int scannedTexts;
+
         private static void Scan(string screen, List<Issue> issues)
         {
             foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
@@ -99,6 +101,7 @@ namespace Deadzone.Tests.PlayMode
                 text.ForceMeshUpdate();
                 Rect rect = text.rectTransform.rect;
                 if (rect.width < 1f || rect.height < 1f) continue;
+                scannedTexts++;
                 Vector2 size = text.textBounds.size;
                 string why = null;
                 if (text.isTextTruncated) why = "truncated";
@@ -121,6 +124,27 @@ namespace Deadzone.Tests.PlayMode
             while (!load.isDone) yield return null;
             yield return null;
             Game.Wallet.Add(ResourceType.Energy, 500);
+        }
+
+        [UnityTest]
+        public IEnumerator Scan_DetectsAKnownOverflow()
+        {
+            yield return OpenGame();
+            Retarget();
+            var root = new GameObject("OverflowProbe", typeof(RectTransform));
+            root.transform.SetParent(UnityEngine.Object.FindAnyObjectByType<Canvas>().transform, false);
+            var text = new GameObject("Probe", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            text.transform.SetParent(root.transform, false);
+            text.rectTransform.sizeDelta = new Vector2(120f, 24f);
+            text.fontSize = 28f;
+            text.enableAutoSizing = false;
+            text.overflowMode = TextOverflowModes.Overflow;
+            text.text = "This sentence is far too long for a very small box and must be reported";
+            yield return Frames(2);
+            var issues = new List<Issue>();
+            Scan("probe", issues);
+            UnityEngine.Object.Destroy(root);
+            Assert.IsTrue(issues.Exists(i => i.path.Contains("OverflowProbe")), "the checker flags a text that cannot fit its box");
         }
 
         [UnityTest]
@@ -150,7 +174,8 @@ namespace Deadzone.Tests.PlayMode
                 ConstructionQueuePanel.Open(); Retarget(); yield return Frames(3); Scan(language + "/ConstructionQueue", issues);
             }
 
-            var report = new StringBuilder($"Localization layout report: {issues.Count} problem(s)\n");
+            Assert.Greater(scannedTexts, 300, "the scan must really look at the screens (it saw " + scannedTexts + " texts)");
+            var report = new StringBuilder($"Localization layout report: {issues.Count} problem(s), {scannedTexts} visible texts checked\n");
             foreach (Issue issue in issues) report.AppendLine($"[{issue.screen}] {issue.why} :: \"{issue.text}\" :: {issue.path}");
             string folder = Path.Combine(Application.dataPath, "..", "Logs");
             Directory.CreateDirectory(folder);
