@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Deadzone.Core;
+using Deadzone.Data;
 using Deadzone.Equipment;
 using Deadzone.Heroes;
 using Deadzone.SaveSystem;
