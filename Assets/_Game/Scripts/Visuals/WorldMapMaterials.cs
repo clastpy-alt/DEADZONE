@@ -146,6 +146,7 @@ namespace Deadzone.Visuals
             Material m = Make("terrain", Color.white * 0.8f, 0f, null);
             m.EnableKeyword("_EMISSION");
             m.SetColor("_EmissionColor", Color.white * 0.38f);   // keeps the baked hill shading readable under any scene light
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; // the default "emissive is black" flag makes URP drop _EMISSION when the asset is imported
             m.SetFloat("_SpecularHighlights", 0f);
             m.SetFloat("_EnvironmentReflections", 0f);
             return m;

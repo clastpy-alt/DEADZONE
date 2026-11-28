@@ -1,0 +1,14 @@
+{
+  "launchUtc": 1796601600,
+  "launchDays": 30,
+  "noticeHours": 24,
+  "regions": [
+    { "id": "tr", "nameTr": "Türkiye", "nameEn": "Turkey", "utcOffsetMinutes": 180 },
+    { "id": "eu", "nameTr": "Avrupa", "nameEn": "Europe", "utcOffsetMinutes": 60 },
+    { "id": "us_east", "nameTr": "ABD Doğu", "nameEn": "US East", "utcOffsetMinutes": -300 },
+    { "id": "sea", "nameTr": "Güneydoğu Asya", "nameEn": "Southeast Asia", "utcOffsetMinutes": 420 }
+  ],
+  "maintenance": [
+    { "id": "weekly", "startUtc": 1796698800, "durationMinutes": 60, "repeatDays": 7, "noteKey": "liveops.maintenance.weekly" }
+  ]
+}

@@ -318,3 +318,13 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - Test: EditMode 599/599 (ilk koşuda 1 başarısız, sonraki iki koşuda 0; sebep belirlenemedi), PlayMode 56 geçti / 1 atlandı. Yeni ekranlar için otomatik test yazılmadı; elle Play'de doğrulandı.
 - **Teknoloji ağacı görünümü**: kategoriye girince liste yerine ağaç (kademe satırları, bağlantı çizgileri, altıgen düğümler, "Maksimum" / n/5 etiketi, kilit, çalışan araştırmada hale); düğüme dokununca alt panel (etki, maliyet, süre, engel, Araştır). Başka kategoriden ön koşul kısa çizgiyle gösterilir.
 - **Güç kazanımı efekti** (`PowerGainEffect`): savaş gücü artınca (araştırma bitti, birlik eğitildi, bina yükseldi) halka darbesi, kıvılcımlar ve sayan "+N" bandı; en üst katmanda, girişi engellemez. Araştırma için başlık ayrı ("Araştırma Tamamlandı · Güç"). Play'de 150 güçle doğrulandı.
+
+## PHASE 06.3 — Canlı etkinlik planı (2026-11-28)
+
+- **Veri**: `Resources/LiveOps.json` (lansman günü, 30 gün, 4 bölge, haftalık bakım penceresi). Doğrulayıcı `LiveDataValidator.ValidateLiveOps` (menü: Validate Live Data) ve test.
+- **Kod**: `LiveOpsPlan` (etkinlik koşuları, bakım aralıkları, telafi süresi, lansman ayı planı, kural kontrolü, bölge saatleri), `LocaleFormat` (cihaz kültüründen bağımsız tarih, saat, sayı, para: TR `15:00` / EN `3:00 PM`, `1.234.567` / `1,234,567`, `₺49,99` / `$4.99`).
+- **Arayüz**: Takvim artık cihazın saat diliminde gösterir ("UTC+3" etiketi), sonraki bakımı ve bakımla çakışan etkinlikleri belirtir. Etkinlik listesindeki tarihler de aynı biçimleyiciyi kullanır.
+- **Belge**: `LIVE_OPS_PLAN.md` (hedef, 30 günlük takvim, puan/ödül/tekrar, bölge saatleri, bakım senaryoları, kontrol listesi).
+- **Test**: `LiveOpsPlanTests` 11 test. EditMode toplam 611/611 geçti. Plan her gün ≥ 2 etkinlik, bakımda başlangıç yok, 15 Kırmızı Alarm, 5 bakım günü; plan koşuları `EventService.GetCalendar` ile aynı.
+- **Sınır**: çevrimdışı simülasyon. Telafi kuralı hesaplanır ve test edilir ama `EventService` bitişi henüz uzatmaz (sunucu kararı bekliyor). `launchUtc` yer tutucu (2026-12-07). Bölge dağılımı betada ölçülecek.
+- **Bulunan hatalar**: (1) `LocaleFormat` ilk yazımda "€" kullandı; arayüz yazı tipinde yok, `UiGlyphTests` yakaladı; EUR artık "1.234,50 EUR" yazılıyor. (2) Önceki oturumdan: harita paketindeki `terrain.mat` kaydedilmiş dosyada `_EMISSION` anahtarı yoktu (varsayılan "emisyon siyah" bayrağı, URP içe aktarmada anahtarı siliyor). `WorldMapPackTests.PackMist_IsTransparent_AndTerrainIsEmissive` bu yüzden bazı koşularda kırmızıydı; "sebep belirlenemedi" notu bu idi. `WorldMapMaterials.TerrainBase` bayrağı `RealtimeEmissive` yapıyor, paket yeniden üretildi (Tools > DEADZONE > Rebuild World Map Pack), anahtar kayıtlı.

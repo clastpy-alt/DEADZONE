@@ -30,7 +30,16 @@ namespace Deadzone.UI
 
         private static string Rem(long seconds) => NumberFormatter.Duration(TimeSpan.FromSeconds(Math.Max(0, seconds)));
 
-        private static string DateText(long utc) => DateTimeOffset.FromUnixTimeSeconds(utc).ToString("dd.MM HH:mm") + " UTC";
+        /// <summary>Date and time in the device's own time zone and the chosen language (the zone is shown once, in the calendar header).</summary>
+        private static string DateText(long utc) => LocaleFormat.ShortDateTime(utc, LocaleFormat.LocalOffsetMinutes(utc), Loc.Current);
+
+        private static string MaintenanceLine(LiveOpsDef liveOps, long now)
+        {
+            MaintenanceSpan? span = LiveOpsPlan.NextOrCurrent(liveOps, now);
+            if (span == null) return string.Empty;
+            return "\n" + (now >= span.Value.start ? L("liveops.maintenance.now", DateText(span.Value.end))
+                : L("liveops.maintenance.next", DateText(span.Value.start), (span.Value.end - span.Value.start) / 60));
+        }
 
         private void Choice(RectTransform row, string label, Action action, Color color)
         {
@@ -189,11 +198,16 @@ namespace Deadzone.UI
             Choice(range, Loc.T("calendar.monthly"), () => { calendarDays = 30; Refresh(); }, calendarDays == 30 ? UIColors.Gold : UIColors.MilitaryGreen);
 
             long now = Game.Clock.UtcNowSeconds;
+            LiveOpsDef liveOps = LiveOpsDef.Current;
+            NewText(content, L("liveops.timezone", LocaleFormat.OffsetLabel(LocaleFormat.LocalOffsetMinutes(now))) + MaintenanceLine(liveOps, now), 22, UIColors.TextSecondary);
+
             List<EventInstance> list = Game.Events.GetCalendar(now, now + calendarDays * 86400L);
             if (list.Count == 0) NewText(content, Loc.T("mil.none"), 26, UIColors.TextSecondary);
             foreach (EventInstance e in list)
             {
-                NewText(NewCard(content, 100), $"{e.definition.Name(Loc.Current)}  ·  {Loc.T("events.status." + (int)e.status)}\n<size=24><color=#8C97A3>{DateText(e.start)} → {DateText(e.end)}</color></size>",
+                bool hitsMaintenance = LiveOpsPlan.MaintenanceSpans(liveOps, e.start, e.end).Exists(s => LiveOpsPlan.Overlap(e.start, e.end, s.start, s.end) > 0);
+                string note = hitsMaintenance ? "\n<color=#D4AF63>" + Loc.T("liveops.maintenance.hits") + "</color>" : string.Empty;
+                NewText(NewCard(content, hitsMaintenance ? 130 : 100), $"{e.definition.Name(Loc.Current)}  ·  {Loc.T("events.status." + (int)e.status)}\n<size=24><color=#8C97A3>{DateText(e.start)} → {DateText(e.end)}</color></size><size=22>{note}</size>",
                     26, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             }
         }

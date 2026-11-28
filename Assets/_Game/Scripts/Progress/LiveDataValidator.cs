@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Deadzone.Progress
 {
     /// <summary>
-    /// Checks the data files that content creators edit without code (Events.json, ArmsRace.json, RadarTables.json). The loaders silently skip broken
+    /// Checks the data files that content creators edit without code (Events.json, ArmsRace.json, RadarTables.json, LiveOps.json). The loaders silently skip broken
     /// entries so a typo can never crash the game; this validator makes every skipped entry visible (Tools > DEADZONE > Validate Live Data, and a test).
     /// </summary>
     public static class LiveDataValidator
@@ -97,12 +97,38 @@ namespace Deadzone.Progress
             return problems;
         }
 
+        public static List<string> ValidateLiveOps(string json)
+        {
+            var problems = new List<string>();
+            LiveOpsDef def = string.IsNullOrWhiteSpace(json) ? null : JsonUtility.FromJson<LiveOpsDef>(json);
+            if (def == null) { problems.Add("LiveOps: file is empty or not valid JSON."); return problems; }
+            if (def.launchUtc <= 0) problems.Add("LiveOps: launchUtc is missing.");
+            if (def.launchDays < 1 || def.launchDays > 120) problems.Add("LiveOps: launchDays must be 1-120.");
+            if (def.regions == null || def.regions.Count == 0) problems.Add("LiveOps: no regions.");
+            else foreach (RegionDef r in def.regions)
+            {
+                if (r == null || string.IsNullOrEmpty(r.id)) problems.Add("LiveOps: a region has no id.");
+                else if (string.IsNullOrEmpty(r.nameTr) || string.IsNullOrEmpty(r.nameEn)) problems.Add($"LiveOps region '{r.id}': needs nameTr and nameEn.");
+                else if (r.utcOffsetMinutes < -720 || r.utcOffsetMinutes > 840) problems.Add($"LiveOps region '{r.id}': utcOffsetMinutes out of range.");
+            }
+            if (def.maintenance != null) foreach (MaintenanceDef m in def.maintenance)
+            {
+                if (m == null || string.IsNullOrEmpty(m.id)) { problems.Add("LiveOps: a maintenance window has no id."); continue; }
+                if (m.startUtc <= 0) problems.Add($"LiveOps maintenance '{m.id}': startUtc is missing.");
+                if (m.durationMinutes <= 0 || m.durationMinutes > 1440) problems.Add($"LiveOps maintenance '{m.id}': durationMinutes must be 1-1440.");
+                if (m.repeatDays > 0 && m.repeatDays * 1440 <= m.durationMinutes) problems.Add($"LiveOps maintenance '{m.id}': repeats overlap.");
+                if (!string.IsNullOrEmpty(m.noteKey) && !Loc.Has(m.noteKey)) problems.Add($"LiveOps maintenance '{m.id}': no localized note '{m.noteKey}'.");
+            }
+            return problems;
+        }
+
         public static List<string> ValidateAll()
         {
             var problems = new List<string>();
             problems.AddRange(ValidateEvents(Text(EventCatalog.ResourcesName)));
             problems.AddRange(ValidateArmsRace(Text(ArmsRaceDef.ResourcesName)));
             problems.AddRange(ValidateRadarTables(Text(RadarTables.ResourcesName)));
+            problems.AddRange(ValidateLiveOps(Text(LiveOpsDef.ResourcesName)));
             return problems;
         }
 
