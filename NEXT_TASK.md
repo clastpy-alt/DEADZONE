@@ -1,6 +1,6 @@
 # NEXT_TASK — Sıradaki görev
 
-Güncelleme 2026-11-28 · v0.13.x · EditMode 566/566, PlayMode 52/52 (+1 isteğe bağlı) · kalite turu: UI metinleri Loc üzerinden, sabit metin yalnız UIGallery örnek toast; açık hata yok. Kalan işler onay/cihaz/lisans/sunucu bekliyor.
+Güncelleme 2026-11-28 · v0.13.x · UNITY_TOOLKIT V1.0 tamamlandı (EditMode 589/589, PlayMode 52/52 +1 isteğe bağlı) · 04.1-UI tamam · kalan: PHASE 09 gerçek sanat/ses, Android ölçümü, sunucu kararı, Komutan Profili WIP (commit dışı).
 
 Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
@@ -20,7 +20,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
 Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04–07, 05.5, 06-Etkinlikler tamam; PHASE 08, 08.5 ve 11 çevrimdışı SİMÜLASYON olarak bitti (v0.10.0, gerçek sunucu YOK; tamamlandı sayılmaz). Sıradaki bağımsız işler: (1) PHASE 10 optimizasyon: Windows build üzerinde ölçüm ve statik rapor (Android/cihaz ölçümü için cihaz gerekir); (2) PHASE 09 grafik/ses: harici sanatçı varlığı/yazılım kurulumu gerekir, kullanıcı izniyle; (3) gerçek sunucu mimarisi (PHASE 08/08.5/11 için yetkili backend) — kullanıcı kararı. Yayın, push, harcama yapılmaz. Oynatmak için masaüstü `DEADZONE - PLAY`.
 
-04.1-UI tamamlandı. Sonraki fazlarda panodaki onay ve cihaz doğrulama koşulları geçerli.
+.1-UI tamamlandı. Sonraki fazlarda panodaki onay ve cihaz doğrulama koşulları geçerli.
 
 
 Obsidian: [[OBSIDIAN_TEST]] · [[TASK_STATUS]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]
@@ -31,3 +31,7 @@ Tamamlanan: PHASE 04–07, 05.5, 06-Etkinlikler, 08/08.5/11 (SIMULATED), PHASE 0
 Toolchain bitince dönülecek işler: (1) yeni oyuncu akışı hataları/dengesi için PlayMode ilk-oturum testini genişlet, (2) PHASE 10 kalan: Android ölçümü (cihaz yok), yönetim paneli (sunucu gerekir) — BUG_TRACKER'a işli, (3) PHASE 09 gerçek sanat/ses (harici araç/lisans), (4) sunucu mimarisi kararı (08/08.5/11), (5) kalite turu: boş durum metinleri, hata mesajları, performans.
 
 ## ▶ TOOLCHAIN TAMAMLANDI (2026-11-27): Serena, Context7, Unity Agent Plugin, Unity MCP bağlı (bkz. AI_TOOLCHAIN.md). Oyun geliştirmeye dönüldü; yukarıdaki "Toolchain bitince dönülecek işler" listesi geçerli.
+
+## ✅ UNITY PROFESSIONAL TOOLKIT V1.0 (2026-11-28)
+Tamamlandı: ProBuilder, AI Navigation, Animation Rigging, Addressables, Memory Profiler, Cinemachine, Terrain Tools + Burst/Shader Graph. UNITY_TOOLKIT.md, UnityToolkitTests. Entities/DOTS ana projeye eklenmedi. Oyun geliştirmesine dönüldü — sıra: PHASE 09.5 onayı / grafik kalite örneği.
+
