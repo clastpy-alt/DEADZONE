@@ -278,6 +278,11 @@ namespace Deadzone.UI
             Choice(audio, Loc.T("profile.music") + ": " + Loc.T(AudioDirector.MusicVolume > 0f ? "profile.on" : "profile.off"), () => Act(() => AudioDirector.MusicVolume = AudioDirector.MusicVolume > 0f ? 0f : AudioDirector.DefaultMusic), UIColors.Info);
             Choice(audio, Loc.T("profile.sfx") + ": " + Loc.T(AudioDirector.SfxVolume > 0f ? "profile.on" : "profile.off"), () => Act(() => AudioDirector.SfxVolume = AudioDirector.SfxVolume > 0f ? 0f : AudioDirector.DefaultSfx), UIColors.Info);
             NewText(content, Loc.T("profile.audio.note"), 20, UIColors.TextSecondary);
+
+            RectTransform motion = NewRow(content, 70);
+            Choice(motion, Loc.T("access.motion") + ": " + Loc.T(AccessibilitySettings.ReduceMotion ? "access.motion.reduced" : "access.motion.normal"),
+                () => Act(() => AccessibilitySettings.ReduceMotion = !AccessibilitySettings.ReduceMotion), AccessibilitySettings.ReduceMotion ? UIColors.Gold : UIColors.MilitaryGreen);
+            NewText(content, Loc.T("access.motion.note"), 20, UIColors.TextSecondary);
         }
     }
 }

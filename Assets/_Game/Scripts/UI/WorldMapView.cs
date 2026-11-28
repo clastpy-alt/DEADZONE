@@ -45,6 +45,8 @@ namespace Deadzone.UI
         public int VisibleMarkers => markers?.VisibleNodes ?? 0;
         public int DrawnRenderers { get; private set; }
         public string SelectedId => selectedId;
+        /// <summary>Current offset of the first zombie crowd (ambient animation probe; stays constant when motion is reduced).</summary>
+        public Vector3 CrowdOffset => zombiesA != null ? zombiesA.localPosition : Vector3.zero;
         /// <summary>Location the route preview points at (null when no preview is shown). The preview is drawing only: it never dispatches or spends.</summary>
         public string RoutePreviewNodeId { get; private set; }
         public int RoutePreviewDots { get; private set; }
@@ -607,7 +609,7 @@ namespace Deadzone.UI
             if (cam == null) return;
             PinchUpdate();
             ApplyCamera(false);
-            float t = Time.unscaledTime;
+            float t = AccessibilitySettings.AmbientTime;      // frozen when the player reduced motion (02.5.6)
 
             // Zombie crowds shamble: three thirds of every horde drift on small loops and hop at different rhythms.
             if (zombiesA != null) zombiesA.localPosition = new Vector3(Mathf.Sin(t * 1.7f) * 0.05f, Mathf.Abs(Mathf.Sin(t * 3.1f)) * 0.06f, Mathf.Cos(t * 1.3f) * 0.05f);

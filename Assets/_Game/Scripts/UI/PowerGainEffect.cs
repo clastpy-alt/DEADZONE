@@ -154,8 +154,8 @@ namespace Deadzone.UI
             titleText.text = title;
             time = 0f;
             banner.gameObject.SetActive(true);
-            ring.gameObject.SetActive(true);
-            if (!running) SpawnSparks(26);
+            ring.gameObject.SetActive(!AccessibilitySettings.ReduceMotion);
+            if (!running && !AccessibilitySettings.ReduceMotion) SpawnSparks(26);
         }
 
         private void SpawnSparks(int count)
