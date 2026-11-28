@@ -49,6 +49,7 @@ namespace Deadzone.Progress
             if (d.progress.notifications == null) d.progress.notifications = new NotificationSettingsData();
             NotificationPlanner.Ensure(d.progress.notifications);
             GuideService.Ensure(d);
+            AnalyticsService.Ensure(d);
             if (d.progress.profile.unlockedTitles == null) d.progress.profile.unlockedTitles = new List<string>();
             if (d.progress.profile.unlockedFrames == null) d.progress.profile.unlockedFrames = new List<string>();
         }

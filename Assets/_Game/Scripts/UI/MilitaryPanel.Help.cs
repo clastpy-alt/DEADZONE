@@ -39,6 +39,15 @@ namespace Deadzone.UI
             Choice(tipRow, Loc.T("help.tips.reset"), () => Act(() => guide.ResetTips()), UIColors.MilitaryGreen);
             Choice(tipRow, Loc.T("help.welcomeback"), () => guide.ShowReturnBrief(), UIColors.MilitaryGreen);
 
+            AnalyticsService analytics = Game.Analytics;
+            NewText(content, Loc.T("help.analytics"), 32, UIColors.Gold, TextAlignmentOptions.MidlineLeft);
+            RectTransform measure = NewCard(content, 120);
+            string consentKey = analytics.Consent == AnalyticsConsent.Granted ? "help.analytics.on" : analytics.Consent == AnalyticsConsent.Denied ? "help.analytics.off" : "help.analytics.unknown";
+            NewText(measure, $"{Loc.T(consentKey)}\n<size=22><color=#8C97A3>{L("help.analytics.queue", analytics.Pending, analytics.Sent)}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            NewButton(measure, Loc.T("help.analytics.toggle"), () => Act(() => analytics.SetConsent(!analytics.Enabled)), 200, UIColors.MilitaryGreen);
+            NewText(content, Loc.T("help.analytics.note"), 22, UIColors.TextSecondary, TextAlignmentOptions.MidlineLeft);
+
             NewText(content, Loc.T("help.topics"), 32, UIColors.Gold, TextAlignmentOptions.MidlineLeft);
             foreach (HelpTopicDef topic in GuideCatalog.Topics)
             {

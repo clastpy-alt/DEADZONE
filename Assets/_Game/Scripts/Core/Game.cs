@@ -59,6 +59,7 @@ namespace Deadzone.Core
         public static MailService Mail { get; private set; }
         public static NotificationService Notifications { get; private set; }
         public static GuideService Guide { get; private set; }
+        public static AnalyticsService Analytics { get; private set; }
         public static AllianceService Alliance { get; private set; }
         public static TerritoryService Territory { get; private set; }
         public static SeasonalService Season { get; private set; }
@@ -132,6 +133,7 @@ namespace Deadzone.Core
             Mail = null;
             Notifications = null;
             Guide = null;
+            Analytics = null;
             Alliance = null;
             Territory = null;
             Season = null;
@@ -189,6 +191,7 @@ namespace Deadzone.Core
             finally { GameEvents.ConstructionCompleted -= Remember; }
             Buildings.AccrueAll();
             Buildings.RecalculatePower();
+            Analytics.StartSession();
             Guide.RegisterSession(Player.lastLoginUtc);
             Daily.RegisterLogin(Player.lastLoginUtc);
             Guide.EnsureStarted();
@@ -237,6 +240,7 @@ namespace Deadzone.Core
             Mail.Sync();
             Guide.Refresh();
             Guide.TickTips();
+            Analytics.Tick(() => Events.GetInstances());
             Alliance.Process();
             Territory.Process();
             Season.Process();
@@ -274,6 +278,7 @@ namespace Deadzone.Core
             Saves.DeleteAll();
             Bind(PlayerData.CreateNew(Config, Clock.UtcNowSeconds));
             Daily.RegisterLogin(0);
+            Analytics.StartSession();
             Guide.EnsureStarted();
             Save(false);
 
@@ -363,6 +368,12 @@ namespace Deadzone.Core
             Mail = new MailService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false)) { EventSource = () => Events.GetInstances(), LiveOps = liveOps };
             Notifications = new NotificationService(Player, () => Clock.UtcNowSeconds, utc => LocaleFormat.LocalOffsetMinutes(utc), new NullNotificationScheduler(), () => Events.GetInstances(), () => Save(false));
             Guide = new GuideService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false)) { Context = BuildGuideContext() };
+            Analytics = new AnalyticsService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false))
+            {
+                Sink = new JsonlFileSink(Path.Combine(string.IsNullOrEmpty(SaveDirectoryOverride) ? Application.persistentDataPath : SaveDirectoryOverride, "analytics", "events.jsonl"))
+            };
+            Guide.Report = (name, detail) => Analytics.Track(name, detail);
+            Analytics.Granted = () => { if (Guide.State == TutorialState.Active && Guide.StepIndex == 0) Analytics.Track("tutorial_started"); };
             var allianceContext = new AllianceContext
             {
                 data = Player, wallet = Wallet, tracker = Progress, now = () => Clock.UtcNowSeconds, onChanged = SaveCombatChange, battles = Battles,

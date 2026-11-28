@@ -25,7 +25,8 @@ namespace Deadzone.UI
         private RectTransform coach, tip;
         private TMP_Text coachTitle, coachBody, coachProgress, tipTitle, tipBody;
         private GameObject coachOpen, coachNext, coachSkip, coachButtons;
-        private RectTransform returnRoot;
+        private RectTransform returnRoot, consentRoot;
+        private TMP_Text consentTitle, consentBody;
         private TMP_Text returnTitle, returnBody;
         private GameObject returnClaim;
         private readonly List<KeyValuePair<TMP_Text, string>> labels = new List<KeyValuePair<TMP_Text, string>>();
@@ -85,9 +86,22 @@ namespace Deadzone.UI
             Btn(row, "return.help", OnReturnHelp, UIColors.MilitaryGreen);
             Btn(row, "return.continue", () => Game.Guide?.DismissReturn(), UIColors.MilitaryGreen);
 
+            // First-run consent for anonymous measurement (PHASE 06.6): the tutorial waits until the player has answered.
+            Image consentDim = MilitaryPanel.NewImage("ConsentDim", root, new Color(0, 0, 0, 0.8f));
+            consentRoot = consentDim.rectTransform;
+            MilitaryPanel.Stretch(consentRoot, 0, 0, 0, 0);
+            RectTransform consentCard = NewCardRoot("ConsentCard", consentRoot, 900, 540);
+            consentCard.anchorMin = consentCard.anchorMax = new Vector2(0.5f, 0.5f); consentCard.pivot = new Vector2(0.5f, 0.5f); consentCard.anchoredPosition = Vector2.zero;
+            consentTitle = NewText(consentCard, "", 38, UIColors.Gold, TextAlignmentOptions.Center); Fixed(consentTitle, 70);
+            consentBody = NewText(consentCard, "", 28, UIColors.TextPrimary, TextAlignmentOptions.TopLeft); consentBody.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1;
+            RectTransform consentRow = MilitaryPanel.NewRow(consentCard, 70);
+            Btn(consentRow, "analytics.consent.yes", () => Game.Analytics?.SetConsent(true), UIColors.Success);
+            Btn(consentRow, "analytics.consent.no", () => Game.Analytics?.SetConsent(false), UIColors.MilitaryGreen);
+
             coach.gameObject.SetActive(false);
             tip.gameObject.SetActive(false);
             returnRoot.gameObject.SetActive(false);
+            consentRoot.gameObject.SetActive(false);
         }
 
         /// <summary>A button whose label follows the chosen language (the labels are refreshed with every poll).</summary>
@@ -168,6 +182,16 @@ namespace Deadzone.UI
             if (stateKnown && lastState == TutorialState.Active && guide.State == TutorialState.Completed) ToastView.Show(Loc.T("guide.done"));
             lastState = guide.State; stateKnown = true;
 
+            if (Game.Analytics != null && Game.Analytics.Consent == AnalyticsConsent.Unknown)
+            {
+                consentTitle.text = Loc.T("analytics.consent.title");
+                consentBody.text = Loc.T("analytics.consent.body");
+                coach.gameObject.SetActive(false); tip.gameObject.SetActive(false); returnRoot.gameObject.SetActive(false);
+                consentRoot.gameObject.SetActive(true);
+                return;
+            }
+            consentRoot.gameObject.SetActive(false);
+
             // The welcome-back screen is a dimmed layer above everything, panels included, so a button in Help can raise it without closing the panel.
             if (guide.ReturnPending) { ShowReturn(guide); return; }
             returnRoot.gameObject.SetActive(false);
@@ -196,6 +220,7 @@ namespace Deadzone.UI
             coach.gameObject.SetActive(false);
             tip.gameObject.SetActive(false);
             returnRoot.gameObject.SetActive(false);
+            consentRoot.gameObject.SetActive(false);
         }
 
         private static void Place(RectTransform rt, float height, float bottom)

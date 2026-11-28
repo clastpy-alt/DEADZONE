@@ -111,6 +111,8 @@ namespace Deadzone.Progress
         public NotificationSettingsData notifications = new NotificationSettingsData();
         /// <summary>Tutorial, tips and welcome-back state (PHASE 06.5).</summary>
         public GuideSaveData guide = new GuideSaveData();
+        /// <summary>Measurement queue and event-run follow-up (PHASE 06.6). Consent and install id live on the device, not here.</summary>
+        public AnalyticsSaveData analytics = new AnalyticsSaveData();
     }
 
     [Serializable]
