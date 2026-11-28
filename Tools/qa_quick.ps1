@@ -5,6 +5,8 @@
 #   pwsh -File Tools/qa_quick.ps1 -Platform PlayMode -Filter Deadzone.Tests.PlayMode.WorldMapViewPlayModeTests
 #   pwsh -File Tools/qa_quick.ps1 -Platform EditMode            # all EditMode tests
 # Output: <work>\Reports\quick\<platform>.xml / .log and a one-line result. Exit code 0 = no failed tests and no compile errors.
+# One Unity instance can hold a project at a time: when several tools or agents test at once, give each its own clone with -Work (a second Unity on
+# the same clone exits at once and reports 'no result file'). Example: -Work $env:USERPROFILE\dz-qa-b (the first run imports the project, about 10 minutes).
 param(
     [ValidateSet('EditMode', 'PlayMode')][string]$Platform = 'EditMode',
     [string]$Filter = '',
