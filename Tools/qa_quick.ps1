@@ -22,7 +22,11 @@ if (-not (Test-Path (Join-Path $Work '.git'))) {
     git clone --local --quiet $root $Work
 }
 else {
+    # The work clone is disposable: files that earlier test runs wrote (screenshots, reports) must not block the update.
+    git -C $Work reset --hard --quiet
+    git -C $Work clean -fd --quiet
     git -C $Work pull --quiet --ff-only $root HEAD
+    if ($LASTEXITCODE -ne 0) { Write-Host "[BLOCKED] could not update the work clone"; exit 6 }
 }
 $commit = (git -C $Work rev-parse --short HEAD).Trim()
 $out = Join-Path $Work 'Reports\quick'

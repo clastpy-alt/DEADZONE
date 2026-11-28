@@ -93,6 +93,11 @@ namespace Deadzone.Tests.PlayMode
 
         private static void Scan(string screen, List<Issue> issues)
         {
+            // Panels rebuild their content on a timer; make sure every layout is settled before the boxes are measured.
+            Canvas.ForceUpdateCanvases();
+            foreach (Canvas root in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+                if (root.isRootCanvas && root.isActiveAndEnabled) UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)root.transform);
+            Canvas.ForceUpdateCanvases();
             foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
             {
                 if (!text.gameObject.activeInHierarchy || string.IsNullOrWhiteSpace(text.text)) continue;
