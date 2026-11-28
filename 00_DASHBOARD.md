@@ -75,7 +75,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **01.3 · Kaynak cüzdanı.** Harcamalar ve ödüller merkezi sistemden işleniyor.
 - **+** **01.4 · Windows geliştirme paketi.** Yerelde derleme, sürüm etiketi ve `DEADZONE - PLAY` akışı hazır.
 - **+** **01.5 · Geliştirme araçları.** Serena, Context7, Unity Agent Plugin ve Unity MCP kurulumu kayda geçti.
-- **-** **01.6 · Otomatik kalite kontrolü.** Temiz ortamda derleme, EditMode/PlayMode, rapor arşivi ve merge öncesi kontrolleri otomatikleştir. Araç hazır: `Tools/qa_all.ps1` (-Clean temiz klon, PASS/FAIL/BLOCKED, `Reports/qa/` arşivi) ve `RepoHygieneTests` (6 test). Uzak CI ayrı onay bekliyor. Bkz. [[ENVIRONMENTS]].
+- **-** **01.6 · Otomatik kalite kontrolü.** Temiz ortamda derleme, EditMode/PlayMode, rapor arşivi ve merge öncesi kontrolleri otomatikleştir. Araç hazır: `Tools/qa_all.ps1` (-Clean temiz klon, PASS/FAIL/BLOCKED, `Reports/qa/` arşivi) ve `RepoHygieneTests` (6 test). Temiz klon kanıtı: `qa_all.ps1 -Clean` ilk koşuda commit dışı bir bağımlılığı yakaladı (`FuelRunService.IsMutating`, düzeltildi), ikinci koşuda PASS (EditMode 702/702, PlayMode 55 + 1 atlanan, 28 Kasım 13:57, Unity 6000.6.10f1). Uzak CI ayrı onay bekliyor. Bkz. [[ENVIRONMENTS]].
 - **-** **01.7 · Ortamlar ve sır yönetimi.** Geliştirme, test ve canlı ortam ayarlarını ayır. İmzalama bilgilerini ve servis anahtarlarını güvenli sakla. Yedekten yeni çalışma ortamı kurmayı dene. Şablonlar ve kurallar hazır: [[ENVIRONMENTS]], `env/*.example.env`, `.gitignore` sır kapsamı, sır tarayan test. Gerçek ortam, imzalama anahtarı ve yedekten kurma provası bekliyor.
 - **+** **01.8 · Doküman eşitleme.** [[AGENTS]], [[CLAUDE]], [[PERFORMANCE_BUDGET]], [[MASTER_PROMPT]] ve ilgili tasarım notları 5 GB kararını kullanıyor. Cihaz ölçümü 10.6.5'te bekliyor.
 
@@ -313,10 +313,10 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 
 ### PHASE 10.4 — Gizlilik, lisans ve mağaza uyumu
 
-- **-** **10.4.1 · Veri envanteri.** Giriş, ödeme, sohbet, telemetri, hata raporu ve destek sisteminin işlediği verileri ve saklama süresini kaydet.
+- **-** **10.4.1 · Veri envanteri.** Giriş, ödeme, sohbet, telemetri, hata raporu ve destek sisteminin işlediği verileri ve saklama süresini kaydet. Taslak hazır: [[DATA_INVENTORY]] (bugünkü istemci ağ çağrısı yapmıyor, Unity veri hizmetleri kapalı; planlanan sunucu/ödeme/sohbet/telemetri tablosu, saklama ÖNERİLERİ, açık sorular Q1–Q7). `PrivacyGuardTests` ağ/izleme kodu belirirse kırılır. Hukuki inceleme ve kararlar bekliyor.
 - **-** **10.4.2 · Yayın metinleri.** Gizlilik, kullanım koşulları, topluluk kuralları, hesap/veri silme, yaş derecelendirmesi ve destek akışını incele.
 - **-** **10.4.3 · Mağaza beyanları.** Platformların güncel veri güvenliği, gizlilik, içerik derecelendirmesi, gerçek ödeme ve bölge gerekliliklerini doğrula.
-- **-** **10.4.4 · Haklar ve lisanslar.** Model, doku, yazı tipi, müzik, ses, marka, harici araç ve açık kaynak bağımlılıklarının ticari kullanıma uygunluğunu kontrol et.
+- **-** **10.4.4 · Haklar ve lisanslar.** Model, doku, yazı tipi, müzik, ses, marka, harici araç ve açık kaynak bağımlılıklarının ticari kullanıma uygunluğunu kontrol et. Envanter hazır: [[THIRD_PARTY_LICENSES]] (37 Unity paketi otomatik tablo, `Tools/generate_license_table.py`, 3 paket elle doğrulanacak, geliştirme paketlerinin yayın derlemesine girmemesi açık), OFL bildirimi `Resources/ThirdPartyNotices.txt` ile derlemeye giriyor (`ThirdPartyNoticesTests`). Ekranda gösterim `10.4.2`, marka ve gerçek varlık lisansları `09.x`/`10.3` bekliyor.
 
 > **Görev notu · 10.4.1–10.4.4.** Gerçek veri akışını kod, servis ayarı ve kullanılan SDK’lardan çıkar. Her veri için amaç, saklama, silme ve erişim sorumluluğu yaz. Beyan taslağını resmî mağaza kaynaklarıyla, varlıkları `ASSET_REGISTER.md` ve lisans dosyalarıyla karşılaştır. Açık maddeleri sorumlu ve kanıtla teslim et. Nihai beyan ve yayın metinleri inceleme gerektirir.
 
