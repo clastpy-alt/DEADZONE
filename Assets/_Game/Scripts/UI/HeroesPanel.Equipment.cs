@@ -207,9 +207,9 @@ namespace Deadzone.UI
         private void EnsureSafetyButtons()
         {
             if (lockButton != null || w.equip.unequipButton == null) return;
-            lockButton = CloneRowButton(w.equip.unequipButton, "LockButton", 0f, 0.5f, 28f, 6f, out lockLabel);
-            dismantleButton = CloneRowButton(w.equip.unequipButton, "DismantleButton", 0.5f, 1f, 6f, 28f, out dismantleLabel);
-            bulkButton = CloneRowButton(w.equip.unequipButton, "BulkDismantleButton", 0f, 1f, 28f, 28f, out bulkLabel, 1442f);
+            lockButton = CloneRowButton(w.equip.unequipButton, "LockButton", 0f, 0.34f, 28f, 6f, out lockLabel);
+            dismantleButton = CloneRowButton(w.equip.unequipButton, "DismantleButton", 0.34f, 0.67f, 6f, 6f, out dismantleLabel);
+            bulkButton = CloneRowButton(w.equip.unequipButton, "BulkDismantleButton", 0.67f, 1f, 6f, 28f, out bulkLabel);
             lockAction = OnToggleLock;
             dismantleAction = OnDismantle;
             bulkAction = OnBulkDismantle;
@@ -232,6 +232,13 @@ namespace Deadzone.UI
             rect.offsetMin = new Vector2(left, -(Top + Height));
             rect.offsetMax = new Vector2(-right, -Top);
             label = clone.GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+            {
+                // Three buttons share the row, so the labels shrink to fit instead of overflowing in the longer language.
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 16f;
+                label.fontSizeMax = 30f;
+            }
             return clone;
         }
 
@@ -263,11 +270,11 @@ namespace Deadzone.UI
             if (bulkArmedSignature != null && bulkArmedSignature != signature) bulkArmedSignature = null;
             string tier = RarityStyle.HeroCode(BulkUpTo);
             bulkButton.interactable = spare.Count > 0;
-            bulkLabel.text = bulkArmedSignature != null ? string.Format(Loc.T("equip.bulk.confirm"), spare.Count) : string.Format(Loc.T("equip.bulk"), tier);
+            bulkLabel.text = bulkArmedSignature != null ? string.Format(Loc.T("equip.bulk.confirm"), spare.Count) : Loc.T("equip.bulk");
             if (bulkArmedSignature != null)
             {
                 List<string> ids = spare.ConvertAll(p => p.instanceId);
-                w.equip.reasonText.text = string.Format(Loc.T("equip.bulk.preview"), spare.Count, FormatGain(service.DismantleRefund(ids)));
+                w.equip.reasonText.text = string.Format(Loc.T("equip.bulk.preview"), spare.Count, FormatGain(service.DismantleRefund(ids)), tier);
             }
         }
 

@@ -45,6 +45,20 @@ namespace Deadzone.Tests.PlayMode
 
         private static Button Find(Component root, string name) => root.GetComponentsInChildren<Button>(true).FirstOrDefault(b => b.name == name);
 
+        private static void AssertNoOverlap(params Button[] buttons)
+        {
+            var rects = new Rect[buttons.Length];
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                var corners = new Vector3[4];
+                ((RectTransform)buttons[i].transform).GetWorldCorners(corners);
+                rects[i] = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+            }
+            for (int i = 0; i < rects.Length; i++)
+                for (int j = i + 1; j < rects.Length; j++)
+                    Assert.IsFalse(rects[i].Overlaps(rects[j]), buttons[i].name + " overlaps " + buttons[j].name);
+        }
+
         private Camera camera;
         private RenderTexture target;
 
@@ -88,10 +102,10 @@ namespace Deadzone.Tests.PlayMode
         }
 
         /// <summary>The new row sits at fixed offsets from the top of the equipment view; prove it is on screen, not below the bottom edge.</summary>
-        private static void AssertInsideCanvas(Button button)
+        private static void AssertInsideWindow(Button button)
         {
             Assert.IsNotNull(button);
-            var canvasRect = (RectTransform)button.GetComponentInParent<Canvas>().rootCanvas.transform;
+            var canvasRect = (RectTransform)button.transform.parent;   // the equipment view fills the hero window
             var canvas = new Vector3[4];
             var corners = new Vector3[4];
             canvasRect.GetWorldCorners(canvas);
@@ -100,7 +114,7 @@ namespace Deadzone.Tests.PlayMode
             {
                 Assert.GreaterOrEqual(corner.x, canvas[0].x - 0.5f, button.name + " left");
                 Assert.LessOrEqual(corner.x, canvas[2].x + 0.5f, button.name + " right");
-                Assert.GreaterOrEqual(corner.y, canvas[0].y - 0.5f, button.name + " bottom edge is below the screen");
+                Assert.GreaterOrEqual(corner.y, canvas[0].y - 0.5f, button.name + " bottom edge is below the hero window");
                 Assert.LessOrEqual(corner.y, canvas[2].y + 0.5f, button.name + " top");
             }
         }
@@ -128,9 +142,10 @@ namespace Deadzone.Tests.PlayMode
             Assert.IsNotNull(lockButton, "the lock button is built next to the equipment actions");
             Assert.IsNotNull(dismantle);
             Assert.IsTrue(dismantle.interactable, "a spare piece in the bag can be dismantled");
-            AssertInsideCanvas(lockButton);
-            AssertInsideCanvas(dismantle);
-            AssertInsideCanvas(Find(panel, "BulkDismantleButton"));
+            AssertInsideWindow(lockButton);
+            AssertInsideWindow(dismantle);
+            AssertInsideWindow(Find(panel, "BulkDismantleButton"));
+            AssertNoOverlap(lockButton, dismantle, Find(panel, "BulkDismantleButton"), Find(panel, "UpgradeButton"));
             SavePicture("equipment_safety_view");
             int pieces = Game.Player.equipment.Count;
 
