@@ -65,8 +65,8 @@ namespace Deadzone.Tests
         public void PrintCurve()
         {
             long[] curve = Curve();
-            var sb = new System.Text.StringBuilder("STAGE DIFFICULTY (threat = plain enemy power; needed = squad power that wins on a fixed seed, tier-1 mix)
-");
+            var sb = new System.Text.StringBuilder("STAGE DIFFICULTY (threat = plain enemy power; needed = squad power that wins on a fixed seed, tier-1 mix)");
+            sb.AppendLine();
             for (int stage = 1; stage <= StageCatalog.StageCount; stage++)
                 sb.AppendLine($"stage {stage,2}{(StageCatalog.Get(stage).isBoss ? " [boss]" : "       ")} threat {Threat(stage),8:0} (x{(stage > 1 ? Threat(stage) / Threat(stage - 1) : 1):0.00})   needed {curve[stage],8}");
             TestContext.WriteLine(sb.ToString());
