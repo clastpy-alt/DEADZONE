@@ -151,6 +151,106 @@ namespace Deadzone.Combat
 
         public bool IsEmpty => data.squad.heroIds.Count == 0 && TroopCount == 0;
 
+        // ------------------------------------------------------------------ quick assembly (04.2.2)
+
+        /// <summary>No single troop branch may take more than this share of the squad's room in the first pass, so a quick squad is a mix.</summary>
+        public const double BranchShareInFirstPass = 0.45;
+
+        /// <summary>What the quick assembly did. Changed is false when the squad already was the best one.</summary>
+        public readonly struct QuickAssembly
+        {
+            public readonly bool changed;
+            public readonly int heroes;
+            public readonly long troops;
+            public readonly long capacity;
+            public QuickAssembly(bool changed, int heroes, long troops, long capacity) { this.changed = changed; this.heroes = heroes; this.troops = troops; this.capacity = capacity; }
+        }
+
+        /// <summary>
+        /// One-tap best squad from what the player owns: the strongest heroes (different classes first, for synergy), then troops filled to the
+        /// leadership capacity, strongest first but with no branch above 45% until every branch had its turn. Formation preset, templates, the stock
+        /// and the wallet are untouched; running it twice gives the same squad and the second run reports no change.
+        /// </summary>
+        public QuickAssembly AutoAssemble()
+        {
+            List<string> chosen = ChooseHeroes();
+            long leadership = 0;
+            foreach (string id in chosen) leadership += heroes.GetStats(id).leadership;
+            long capacity = Math.Max(MinCapacity, leadership * TroopsPerLeadership);
+            List<SquadSlotData> slots = ChooseTroops(capacity);
+
+            bool same = chosen.Count == data.squad.heroIds.Count && slots.Count == data.squad.slots.Count;
+            for (int i = 0; same && i < chosen.Count; i++) same = chosen[i] == data.squad.heroIds[i];
+            for (int i = 0; same && i < slots.Count; i++)
+                same = slots[i].troopId == data.squad.slots[i].troopId && slots[i].count == data.squad.slots[i].count && slots[i].row == data.squad.slots[i].row;
+
+            long total = 0;
+            foreach (SquadSlotData slot in slots) total += slot.count;
+            if (same) return new QuickAssembly(false, chosen.Count, total, capacity);
+
+            data.squad.heroIds.Clear();
+            data.squad.heroIds.AddRange(chosen);
+            data.squad.slots.Clear();
+            data.squad.slots.AddRange(slots);
+            Changed();
+            return new QuickAssembly(true, chosen.Count, total, capacity);
+        }
+
+        private List<string> ChooseHeroes()
+        {
+            var ranked = new List<KeyValuePair<string, long>>();
+            foreach (HeroInstanceData hero in heroes.Owned)
+                if (heroes.GetDefinition(hero.heroId) != null) ranked.Add(new KeyValuePair<string, long>(hero.heroId, heroes.GetPower(hero.heroId)));
+            ranked.Sort((a, b) => b.Value != a.Value ? b.Value.CompareTo(a.Value) : string.CompareOrdinal(a.Key, b.Key));
+
+            var chosen = new List<string>();
+            var classes = new HashSet<HeroClass>();
+            foreach (KeyValuePair<string, long> entry in ranked)               // first pass: one hero per class, so synergy counts
+            {
+                if (chosen.Count >= MaxHeroes) break;
+                if (classes.Add(heroes.GetDefinition(entry.Key).heroClass)) chosen.Add(entry.Key);
+            }
+            foreach (KeyValuePair<string, long> entry in ranked)               // second pass: the strongest of the rest
+            {
+                if (chosen.Count >= MaxHeroes) break;
+                if (!chosen.Contains(entry.Key)) chosen.Add(entry.Key);
+            }
+            return chosen;
+        }
+
+        private List<SquadSlotData> ChooseTroops(long capacity)
+        {
+            var stock = new List<TroopDefinition>();
+            foreach (TroopStackData stack in troops.Stock)
+            {
+                TroopDefinition d = TroopCatalog.Get(stack.troopId);
+                if (d != null && stack.count > 0) stock.Add(d);
+            }
+            stock.Sort((a, b) => a.combatPower != b.combatPower ? b.combatPower.CompareTo(a.combatPower) : string.CompareOrdinal(a.troopId, b.troopId));
+
+            var taken = new Dictionary<string, long>();
+            var perBranch = new long[Enum.GetValues(typeof(TroopBranch)).Length];
+            long left = capacity;
+            long branchCap = (long)Math.Ceiling(capacity * BranchShareInFirstPass);
+            for (int pass = 0; pass < 2 && left > 0; pass++)
+                foreach (TroopDefinition d in stock)
+                {
+                    long available = troops.GetCount(d.troopId) - (taken.TryGetValue(d.troopId, out long already) ? already : 0);
+                    long room = pass == 0 ? Math.Min(left, branchCap - perBranch[(int)d.branch]) : left;
+                    long count = Math.Min(available, room);
+                    if (count <= 0) continue;
+                    taken[d.troopId] = already + count;
+                    perBranch[(int)d.branch] += count;
+                    left -= count;
+                    if (left <= 0) break;
+                }
+
+            var slots = new List<SquadSlotData>();
+            foreach (TroopDefinition d in stock)
+                if (taken.TryGetValue(d.troopId, out long count) && count > 0) slots.Add(new SquadSlotData { troopId = d.troopId, count = count, row = DefaultRow(d.branch) });
+            return slots;
+        }
+
         // ------------------------------------------------------------------ templates (04.2.2)
 
         public const int TemplateSlots = 3;
