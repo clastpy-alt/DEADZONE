@@ -157,7 +157,7 @@ namespace Deadzone.UI
 
         private void OnReturnClaim()
         {
-            if (Game.Daily != null && Game.Daily.ClaimReturn() == DailyClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom"));
+            if (Game.Daily != null && Game.Daily.ClaimReturn() == DailyClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom"));
         }
 
         private void OnReturnHelp()

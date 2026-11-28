@@ -200,7 +200,7 @@ namespace Deadzone.UI
         {
             List<TroopStackData> army = CurrentSquadArmy();
             MarchBlockReason reason = Game.Marches.Dispatch(nodeId, army, out _);
-            if (reason != MarchBlockReason.None) ToastView.Show(Loc.T("world.block." + reason));
+            if (reason != MarchBlockReason.None) ToastView.Warn(Loc.T("world.block." + reason));
         }
 
         /// <summary>The troops the squad would send (read-only: nothing is taken from the stock until Dispatch).</summary>
@@ -306,7 +306,7 @@ namespace Deadzone.UI
             NewButton(top, Loc.T("radar.refresh") + " " + RadarService.RefreshEnergyCost, () => Act(() =>
             {
                 RadarBlockReason r = radar.Refresh(true);
-                if (r != RadarBlockReason.None) ToastView.Show(Loc.T("radar.block." + r));
+                if (r != RadarBlockReason.None) ToastView.Warn(Loc.T("radar.block." + r));
             }), 260, UIColors.Info);
 
             foreach (RadarMissionData mission in new List<RadarMissionData>(radar.Missions))
@@ -320,7 +320,7 @@ namespace Deadzone.UI
                 else NewButton(card, Loc.T("radar.run"), () => Act(() =>
                 {
                     RadarBlockReason r = radar.Run(id, out lastReport);
-                    if (r != RadarBlockReason.None) { lastReport = null; ToastView.Show(Loc.T("radar.block." + r)); }
+                    if (r != RadarBlockReason.None) { lastReport = null; ToastView.Warn(Loc.T("radar.block." + r)); }
                     else ToastView.Show(Loc.T(lastReport.victory ? "combat.victory" : "combat.defeat"));
                 }), 220, UIColors.Success);
             }
@@ -373,7 +373,7 @@ namespace Deadzone.UI
                     NewButton(card, Loc.T("research.start"), () => Act(() =>
                     {
                         ResearchBlockReason r = research.Start(id);
-                        if (r != ResearchBlockReason.None) ToastView.Show(Loc.T("research.block." + r));
+                        if (r != ResearchBlockReason.None) ToastView.Warn(Loc.T("research.block." + r));
                     }), 200, reason == ResearchBlockReason.None ? UIColors.Success : UIColors.TextSecondary);
             }
         }

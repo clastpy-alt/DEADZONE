@@ -55,7 +55,7 @@ namespace Deadzone.UI
             var instance = FindAnyObjectByType<ConstructionQueuePanel>(FindObjectsInactive.Include);
             if (instance == null)
             {
-                ToastView.Show(Loc.T("side.construction") + ": " + Loc.T("feature.locked"));
+                ToastView.Warn(Loc.T("side.construction") + ": " + Loc.T("feature.locked"));
                 return;
             }
             instance.Show();
@@ -134,7 +134,7 @@ namespace Deadzone.UI
             {
                 // The job may have finished while the dialog was open; TryInstantFinish then simply does nothing.
                 if (Game.Upgrades.GetJob(buildingId) == null) return;
-                if (!Game.Upgrades.TryInstantFinish(buildingId)) ToastView.Show(Loc.T("cq.nodiamonds"));
+                if (!Game.Upgrades.TryInstantFinish(buildingId)) ToastView.Warn(Loc.T("cq.nodiamonds"));
                 Refresh();
             });
         }

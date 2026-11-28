@@ -52,7 +52,7 @@ namespace Deadzone.UI
             var instance = FindAnyObjectByType<InventoryPanel>(FindObjectsInactive.Include);
             if (instance == null || !Game.IsInitialized)
             {
-                ToastView.Show(Loc.T("nav.inventory") + ": " + Loc.T("feature.locked"));
+                ToastView.Warn(Loc.T("nav.inventory") + ": " + Loc.T("feature.locked"));
                 return;
             }
             instance.w.panel.Show();

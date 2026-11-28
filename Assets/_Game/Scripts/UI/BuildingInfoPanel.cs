@@ -190,7 +190,7 @@ namespace Deadzone.UI
             UIOverlay.Confirm(Loc.T("bi.speedup"), message, () =>
             {
                 if (Game.Upgrades.GetJob(buildingId) == null) return;
-                if (!Game.Upgrades.TryInstantFinish(buildingId)) ToastView.Show(Loc.T("cq.nodiamonds"));
+                if (!Game.Upgrades.TryInstantFinish(buildingId)) ToastView.Warn(Loc.T("cq.nodiamonds"));
             });
         }
 

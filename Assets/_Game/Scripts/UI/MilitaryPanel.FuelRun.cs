@@ -84,7 +84,7 @@ namespace Deadzone.UI
             NewButton(sendRow, Loc.T("fuelrun.send"), () => Act(() =>
             {
                 FuelRunBlockReason reason = service.Launch(convoyRoute, convoyVehicle, out _);
-                if (reason != FuelRunBlockReason.None) ToastView.Show(Loc.T("fuelrun.block." + reason));
+                if (reason != FuelRunBlockReason.None) ToastView.Warn(Loc.T("fuelrun.block." + reason));
             }), 320, canSend ? UIColors.Success : UIColors.TextSecondary);
 
             DrawWorkshop(service);
@@ -134,7 +134,7 @@ namespace Deadzone.UI
             Button reinforce = NewButton(choices, L("fuelrun.threat.reinforce", FuelRunService.ReinforceSteelCost(threat.wave)), () => Act(() =>
             {
                 FuelThreatBlockReason reason = service.Reinforce();
-                if (reason != FuelThreatBlockReason.None) ToastView.Show(Loc.T("fuelrun.threat.block." + reason));
+                if (reason != FuelThreatBlockReason.None) ToastView.Warn(Loc.T("fuelrun.threat.block." + reason));
             }), 0, threat.reinforced ? UIColors.Gold : UIColors.MilitaryGreen);
             Button heal = NewButton(choices, Loc.T("fuelrun.threat.heal"), () => { service.SetDecision(3); tab = Tab.Hospital; Refresh(); }, 0, threat.decision == 3 ? UIColors.Gold : UIColors.MilitaryGreen);
             foreach (Button b in new[] { keep, reinforce, heal })
@@ -148,7 +148,7 @@ namespace Deadzone.UI
             NewButton(defendRow, Loc.T("fuelrun.threat.defend"), () => Act(() =>
             {
                 FuelThreatBlockReason reason = service.Defend(out lastReport);
-                if (reason != FuelThreatBlockReason.None) { lastReport = null; ToastView.Show(Loc.T("fuelrun.threat.block." + reason)); }
+                if (reason != FuelThreatBlockReason.None) { lastReport = null; ToastView.Warn(Loc.T("fuelrun.threat.block." + reason)); }
                 else ToastView.Show(Loc.T(lastReport.victory ? "combat.victory" : "combat.defeat"));
             }), 360, arrived ? UIColors.Danger : UIColors.TextSecondary);
         }

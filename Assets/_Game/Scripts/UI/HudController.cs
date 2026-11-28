@@ -67,8 +67,8 @@ namespace Deadzone.UI
             var finished = Game.ConsumeOfflineCompletions();
             if (finished.Count == 0) return;
 
-            if (finished.Count == 1) ToastView.Show(ConstructionDoneText(finished[0].Key, finished[0].Value));
-            else ToastView.Show(string.Format(Loc.T("cq.done.many"), finished.Count));
+            if (finished.Count == 1) ToastView.Background(ConstructionDoneText(finished[0].Key, finished[0].Value));
+            else ToastView.Background(string.Format(Loc.T("cq.done.many"), finished.Count));
         }
 
         private static string ConstructionDoneText(string buildingId, int level)
@@ -88,7 +88,7 @@ namespace Deadzone.UI
         /// <summary>Completion notification (also fires for constructions that finished while the game was closed).</summary>
         private void OnConstructionCompleted(string buildingId, int level)
         {
-            ToastView.Show(ConstructionDoneText(buildingId, level));
+            ToastView.Background(ConstructionDoneText(buildingId, level));
         }
 
         private void OnAvatarClicked()

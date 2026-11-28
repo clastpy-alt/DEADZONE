@@ -697,7 +697,7 @@ namespace Deadzone.UI
         private void StartResearch(string techId)
         {
             ResearchBlockReason reason = Game.Research.Start(techId);
-            if (reason != ResearchBlockReason.None) { ToastView.Show(Loc.T("research.block." + reason)); return; }
+            if (reason != ResearchBlockReason.None) { ToastView.Warn(Loc.T("research.block." + reason)); return; }
             selectedTech = null;
             RebuildAll();
             ActionDone?.Invoke();
@@ -756,7 +756,7 @@ namespace Deadzone.UI
 
             Button speed = MilitaryPanel.NewButton(card, research.GetInstantFinishCost() + " " + Loc.T("res.diamonds"), () =>
             {
-                if (!Game.Research.TryInstantFinish()) ToastView.Show(Loc.T("research.block.CannotAfford"));
+                if (!Game.Research.TryInstantFinish()) ToastView.Warn(Loc.T("research.block.CannotAfford"));
                 RebuildAll(); ActionDone?.Invoke();
             }, 190, UIColors.Info);
             speed.GetComponentInChildren<TMP_Text>().fontSize = 26;

@@ -91,7 +91,7 @@ namespace Deadzone.UI
 
         private static void ShowQuestResult(QuestClaimResult result)
         {
-            if (result == QuestClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom"));
+            if (result == QuestClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom"));
         }
 
         // ------------------------------------------------------------------ daily rewards
@@ -110,7 +110,7 @@ namespace Deadzone.UI
         {
             RectTransform card = NewCard(content, 130);
             NewText(card, $"{title}\n<size=24><color=#8C97A3>{rewards}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
-            if (canClaim) NewButton(card, Loc.T("daily.claim"), () => Act(() => { if (claim() == DailyClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 180, UIColors.Success);
+            if (canClaim) NewButton(card, Loc.T("daily.claim"), () => Act(() => { if (claim() == DailyClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom")); }), 180, UIColors.Success);
             else NewText(card, Loc.T("daily.done"), 24, UIColors.TextSecondary, TextAlignmentOptions.Center);
         }
 
@@ -148,7 +148,7 @@ namespace Deadzone.UI
                     {
                         RedAlertResult r = Game.RedAlert.Defend(out BattleReportData report);
                         if (r == RedAlertResult.Started) { lastReport = report; ToastView.Show(Loc.T(report.victory ? "redalert.won" : "redalert.lost")); }
-                        else ToastView.Show(Loc.T(r == RedAlertResult.NoActiveAlert ? "redalert.inactive" : "combat.block.EmptySquad"));
+                        else ToastView.Warn(Loc.T(r == RedAlertResult.NoActiveAlert ? "redalert.inactive" : "combat.block.EmptySquad"));
                     }), 230, UIColors.Danger);
 
                 for (int i = 0; i < d.milestones.Count; i++)
@@ -163,7 +163,7 @@ namespace Deadzone.UI
                     int index = i;
                     if (claimed) NewText(row, Loc.T("daily.done"), 22, UIColors.TextSecondary, TextAlignmentOptions.Center);
                     else if (reached && e.status != EventStatus.Upcoming && e.status != EventStatus.Expired)
-                        NewButton(row, Loc.T("daily.claim"), () => Act(() => { if (Game.Events.Claim(instanceId, index) == EventClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 170, UIColors.Success);
+                        NewButton(row, Loc.T("daily.claim"), () => Act(() => { if (Game.Events.Claim(instanceId, index) == EventClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom")); }), 170, UIColors.Success);
                 }
                 NewText(content, Loc.T("events.rankings"), 20, UIColors.TextSecondary);
             }
@@ -186,7 +186,7 @@ namespace Deadzone.UI
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 int index = i;
                 if (arms.IsClaimed(i)) NewText(row, Loc.T("daily.done"), 22, UIColors.TextSecondary, TextAlignmentOptions.Center);
-                else if (reached) NewButton(row, Loc.T("daily.claim"), () => Act(() => { if (Game.ArmsRace.Claim(index) == ArmsClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 170, UIColors.Success);
+                else if (reached) NewButton(row, Loc.T("daily.claim"), () => Act(() => { if (Game.ArmsRace.Claim(index) == ArmsClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom")); }), 170, UIColors.Success);
             }
         }
 

@@ -39,7 +39,7 @@ namespace Deadzone.UI
             var instance = FindAnyObjectByType<SettingsPanel>(FindObjectsInactive.Include);
             if (instance == null)
             {
-                ToastView.Show(Loc.T("hud.settings") + ": " + Loc.T("feature.locked"));
+                ToastView.Warn(Loc.T("hud.settings") + ": " + Loc.T("feature.locked"));
                 return;
             }
             instance.panel.Show();

@@ -31,7 +31,7 @@ namespace Deadzone.UI
             NewText(chest, Loc.T("vip.chest") + "\n<size=24><color=#8C97A3>" + RewardText(vip.ChestRewards()) + "</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
                 .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             if (vip.CanClaimChest)
-                NewButton(chest, Loc.T("daily.claim"), () => Act(() => { if (Game.Vip.ClaimChest() == VipClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), 180, UIColors.Success);
+                NewButton(chest, Loc.T("daily.claim"), () => Act(() => { if (Game.Vip.ClaimChest() == VipClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom")); }), 180, UIColors.Success);
             else NewText(chest, Loc.T(vip.Level < 1 ? "quest.locked" : "daily.done"), 24, UIColors.TextSecondary, TextAlignmentOptions.Center);
 
             NewText(content, Loc.T("vip.current"), 30, UIColors.Gold);
@@ -190,7 +190,7 @@ namespace Deadzone.UI
             NewButton(card, label, () => Act(() =>
             {
                 PassClaimResult r = Game.Pass.Claim(level, premium, Game.Profile.UnlockFrame);
-                if (r == PassClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom"));
+                if (r == PassClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom"));
                 else if (r == PassClaimResult.PremiumLocked) ToastView.Show(Loc.T("pass.locked"));
             }), 80, can ? UIColors.Success : UIColors.TextSecondary);
         }

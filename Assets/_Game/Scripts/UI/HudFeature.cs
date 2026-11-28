@@ -54,7 +54,7 @@ namespace Deadzone.UI
         {
             if (!IsAvailable(feature))
             {
-                ToastView.Show(Loc.T(NameKey(feature)) + ": " + Loc.T("feature.locked"));
+                ToastView.Warn(Loc.T(NameKey(feature)) + ": " + Loc.T("feature.locked"));
                 return;
             }
 

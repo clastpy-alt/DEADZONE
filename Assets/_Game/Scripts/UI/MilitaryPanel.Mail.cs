@@ -57,11 +57,11 @@ namespace Deadzone.UI
 
                 RectTransform row = NewRow(content, 70);
                 if (m.HasUnclaimedReward)
-                    Choice(row, Loc.T("mail.claim"), () => Act(() => { if (mail.Claim(id) == MailClaimResult.NoRoom) ToastView.Show(Loc.T("res.reward.noroom")); }), UIColors.Success);
+                    Choice(row, Loc.T("mail.claim"), () => Act(() => { if (mail.Claim(id) == MailClaimResult.NoRoom) ToastView.Warn(Loc.T("res.reward.noroom")); }), UIColors.Success);
                 Choice(row, Loc.T("mail.delete"), () => Act(() =>
                 {
                     MailDeleteResult result = mail.Delete(id);
-                    if (result == MailDeleteResult.UnclaimedReward) ToastView.Show(Loc.T("mail.delete.blocked"));
+                    if (result == MailDeleteResult.UnclaimedReward) ToastView.Warn(Loc.T("mail.delete.blocked"));
                     else if (result == MailDeleteResult.Success) openMailId = "";
                 }), UIColors.MilitaryGreen);
             }

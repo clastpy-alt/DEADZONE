@@ -332,7 +332,7 @@ namespace Deadzone.UI
 
         private void Act(Action action) { action(); refreshTimer = 0f; Refresh(); }
 
-        private void Block(TrainBlockReason reason) { if (reason != TrainBlockReason.None) ToastView.Show(Loc.T("troop.block." + reason)); }
+        private void Block(TrainBlockReason reason) { if (reason != TrainBlockReason.None) ToastView.Warn(Loc.T("troop.block." + reason)); }
 
         private static string CostText(TroopDefinition d, int quantity)
         {
@@ -364,7 +364,7 @@ namespace Deadzone.UI
                 label.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = job.jobId;
                 long gem = Game.Troops.GetInstantFinishCost(id);
-                NewButton(row, gem + " " + Loc.T("res.diamonds"), () => Act(() => { if (!Game.Troops.TryInstantFinish(id)) ToastView.Show(Loc.T("troop.block.CannotAfford")); }), 150, UIColors.Info);
+                NewButton(row, gem + " " + Loc.T("res.diamonds"), () => Act(() => { if (!Game.Troops.TryInstantFinish(id)) ToastView.Warn(Loc.T("troop.block.CannotAfford")); }), 150, UIColors.Info);
                 NewButton(row, Loc.T("mil.cancel"), () => Act(() => Game.Troops.Cancel(id)), 170, UIColors.Danger);
             }
             if (!any) NewText(content, Loc.T("troop.queue.empty"), 26, UIColors.TextSecondary);
@@ -413,7 +413,7 @@ namespace Deadzone.UI
                 RectTransform card = NewCard(content, 100);
                 NewText(card, $"{Loc.T(def.nameKey)}  Lv.{hero.level}  *{hero.stars}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = hero.heroId;
-                NewButton(card, Loc.T(inSquad ? "mil.hero.remove" : "mil.hero.add"), () => Act(() => { if (inSquad) squad.RemoveHero(id); else if (squad.AddHero(id) != SquadResult.Success) ToastView.Show(Loc.T("combat.block.EmptySquad")); }), 220, inSquad ? UIColors.Danger : UIColors.Success);
+                NewButton(card, Loc.T(inSquad ? "mil.hero.remove" : "mil.hero.add"), () => Act(() => { if (inSquad) squad.RemoveHero(id); else if (squad.AddHero(id) != SquadResult.Success) ToastView.Warn(Loc.T("combat.block.EmptySquad")); }), 220, inSquad ? UIColors.Danger : UIColors.Success);
             }
 
             foreach (TroopStackData stack in Game.Troops.Stock)
@@ -429,7 +429,7 @@ namespace Deadzone.UI
                 long total = stack.count;
                 NewButton(card, row == CombatRow.Front ? Loc.T("combat.front") : Loc.T("combat.back"), () => Act(() => squad.SetTroops(id, inSquad, row == CombatRow.Front ? CombatRow.Back : CombatRow.Front)), 150, UIColors.Info);
                 NewButton(card, "-10", () => Act(() => squad.SetTroops(id, Math.Max(0, inSquad - 10), row)), 90, UIColors.Danger);
-                NewButton(card, "+10", () => Act(() => { if (squad.SetTroops(id, Math.Min(total, inSquad + 10), row) == SquadResult.OverCapacity) ToastView.Show(Loc.T("troop.block.QuantityTooHigh")); }), 90, UIColors.Success);
+                NewButton(card, "+10", () => Act(() => { if (squad.SetTroops(id, Math.Min(total, inSquad + 10), row) == SquadResult.OverCapacity) ToastView.Warn(Loc.T("troop.block.QuantityTooHigh")); }), 90, UIColors.Success);
             }
         }
 
@@ -465,7 +465,7 @@ namespace Deadzone.UI
 
         private void ShowResult(BattleBlockReason reason)
         {
-            if (reason != BattleBlockReason.None) { lastReport = null; ToastView.Show(Loc.T("combat.block." + reason)); }
+            if (reason != BattleBlockReason.None) { lastReport = null; ToastView.Warn(Loc.T("combat.block." + reason)); }
         }
 
         private static string Bar(long alive, long initial)
@@ -548,7 +548,7 @@ namespace Deadzone.UI
                 NewButton(card, Loc.T("combat.heal"), () => Act(() =>
                 {
                     HealResult r = hospital.Heal(id, n);
-                    if (r != HealResult.Success) ToastView.Show(Loc.T(r == HealResult.CannotAfford ? "troop.block.CannotAfford" : "troop.block.QueueBusy"));
+                    if (r != HealResult.Success) ToastView.Warn(Loc.T(r == HealResult.CannotAfford ? "troop.block.CannotAfford" : "troop.block.QueueBusy"));
                 }), 200, UIColors.Success);
             }
         }
