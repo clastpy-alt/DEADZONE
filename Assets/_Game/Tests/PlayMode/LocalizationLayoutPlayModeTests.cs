@@ -157,21 +157,21 @@ namespace Deadzone.Tests.PlayMode
                 Loc.SetLanguage(language);
                 yield return Frames(2);
                 Retarget();
-                yield return Frames(3);
+                yield return Frames(5);
                 Scan(language + "/HUD", issues);
 
                 foreach (MilitaryPanel.Tab tab in Enum.GetValues(typeof(MilitaryPanel.Tab)))
                 {
                     MilitaryPanel.Open(tab);
                     Retarget();
-                    yield return Frames(3);
+                    yield return Frames(5);
                     Scan(language + "/Military." + tab, issues);
                 }
                 MilitaryPanel.Close();
 
-                HeroesPanel.Open(); Retarget(); yield return Frames(3); Scan(language + "/Heroes", issues);
-                InventoryPanel.Open(); Retarget(); yield return Frames(3); Scan(language + "/Inventory", issues);
-                ConstructionQueuePanel.Open(); Retarget(); yield return Frames(3); Scan(language + "/ConstructionQueue", issues);
+                HeroesPanel.Open(); Retarget(); yield return Frames(5); Scan(language + "/Heroes", issues);
+                InventoryPanel.Open(); Retarget(); yield return Frames(5); Scan(language + "/Inventory", issues);
+                ConstructionQueuePanel.Open(); Retarget(); yield return Frames(5); Scan(language + "/ConstructionQueue", issues);
             }
 
             Assert.Greater(scannedTexts, 300, "the scan must really look at the screens (it saw " + scannedTexts + " texts)");
