@@ -90,7 +90,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **02.05 · İlk oturum testi.** Başlangıç üssünde sekiz binanın varlığı, odun/yakıt/altın toplama ve radar erişimi test edildi (`8662a94`).
 - **+** **02.06 · İlk hedef ipucu.** Yeni oyuncunun sıradaki adımı arayüzde görünür.
 - **-** **02.07 · İlk 15 dakika.** İlk yükseltme, ilk toplama, ilk eğitim ve ilk harita seferini gerçek oyuncularla izle. Takılma noktalarını düzelt.
-- **-** **02.08 · Ekonomi dengesi.** 1., 7. ve 30. gün kaynak giriş/çıkışı, darboğazlar, güç artışı ve ücretsiz oyuncu ilerlemesi için test senaryoları oluştur.
+- **-** **02.08 · Ekonomi dengesi.** 1., 7. ve 30. gün kaynak giriş/çıkışı, darboğazlar, güç artışı ve ücretsiz oyuncu ilerlemesi için test senaryoları oluştur. Gerçek veriyle 30 günlük ücretsiz oyuncu simülasyonu var (`ProgressionSimulationTests`, 1/7/30. gün durumu ve darboğaz kaydı). Gerçek oyuncu verisiyle ayar beta sonrası.
 - **+** **02.09 · Bina kapsamı.** `BUILDING_SCOPE.md` hazır. Enerji Santrali ve Gözetleme Kulesi işlevleri eklendi (`9c78ee8`).
 - **-** **02.10 · Mobil üs kullanımı.** Küçük ekranda bina seçimi, seçim çakışması, yükseltme geri bildirimi, kaydırma ve çentikli ekranı doğrula.
 - **+** **02.11 · Konvoy Garajı.** Yakıt seferinde hafif/ağır araç seçimi, araç kilidi, süre ve yük etkisi var (`bac46fc`, `FuelRunTests`).
@@ -152,7 +152,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ### PHASE 04.1 — Asker üretimi
 
 - **+** **04.1.1 · Birlik kataloğu.** 160 birlik tanımı, eğitim, iptal, hızlandırma, terfi ve güç hesabı hazır.
-- **-** **04.1.2 · Branş dengesi.** Piyade, zırhlı, hava ve destek rollerini maliyet, üretim süresi ve karşıt birliklere göre oyna ve doğrula.
+- **-** **04.1.2 · Branş dengesi.** Piyade, zırhlı, hava ve destek rollerini maliyet, üretim süresi ve karşıt birliklere göre oyna ve doğrula. Savaş matrisi testleri var (`BranchBalanceTests` 5 test: zırhlı/hava karşıtlıkları, hiçbir branş baskın değil, keşif helikopteri destek birimi). Maliyet ve süre karşılaştırması ile destek rolü açık.
 
 > **Görev notu · 04.1.2.** Mevcut birlik kataloğunu kullan. Aynı teknoloji, kademe ve bütçede branş başına eğitim süresi, maliyet, karşıtlık ve kaybı karşılaştır. Dengesizliği tekrar üretmeden veri değerlerini değiştirme. `04.1-UI` girişleri `73c5e31` ile eklendi, regresyon için dört bina rotasını koru.
 
