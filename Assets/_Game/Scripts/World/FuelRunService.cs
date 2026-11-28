@@ -193,6 +193,24 @@ namespace Deadzone.World
             if (data.world.fuelRun == null) data.world.fuelRun = new FuelRunProgressData();
         }
 
+        private bool mutationPending;
+        public bool IsMutating { get; private set; }
+
+        // Inventory, wallet and battle callbacks may request a save. Game.Save defers those while
+        // this transaction is incomplete; the final callback writes only the settled state.
+        private T Mutate<T>(Func<T> action, T busyResult)
+        {
+            if (IsMutating) return busyResult;
+            IsMutating = true;
+            mutationPending = true;
+            try { return action(); }
+            finally
+            {
+                IsMutating = false;
+                if (mutationPending) { mutationPending = false; onChanged?.Invoke(); }
+            }
+        }
+
         private FuelRunProgressData State => data.world.fuelRun;
         public bool HasRun => State.hasRun;
         public FuelRunData Run => State.hasRun ? State.run : null;
@@ -288,6 +306,14 @@ namespace Deadzone.World
 
         /// <summary>Delivers a finished convoy once and settles an expired threat. Returns true when anything changed.</summary>
         public bool Process()
+        {
+            long now = clock.UtcNowSeconds;
+            bool due = State.hasRun && !State.run.delivered && State.run.endUtc <= now
+                || State.hasThreat && !State.threat.resolved && State.threat.expireUtc <= now;
+            return due && Mutate(ProcessInternal, false);
+        }
+
+        private bool ProcessInternal()
         {
             bool changed = false;
             long now = clock.UtcNowSeconds;
@@ -421,7 +447,9 @@ namespace Deadzone.World
         public bool CanCraftPart() => itemCount(FuelRunCatalog.ScrapItem) >= FuelRunCatalog.ScrapPerPart && wallet.Get(ResourceType.Steel) >= FuelRunCatalog.SteelPerPart;
 
         /// <summary>Scrap + steel become one vehicle part. All-or-nothing: nothing is lost when a step fails.</summary>
-        public WorkshopResult CraftPart()
+        public WorkshopResult CraftPart() => Mutate(CraftPartInternal, WorkshopResult.NotEnoughScrap);
+
+        private WorkshopResult CraftPartInternal()
         {
             if (itemCount(FuelRunCatalog.ScrapItem) < FuelRunCatalog.ScrapPerPart) return WorkshopResult.NotEnoughScrap;
             if (wallet.Get(ResourceType.Steel) < FuelRunCatalog.SteelPerPart) return WorkshopResult.NotEnoughSteel;
