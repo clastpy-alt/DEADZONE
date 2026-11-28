@@ -1609,7 +1609,7 @@ Nihai hedefimiz özgün, kaliteli, gerçekçi ve ticari olarak yayınlanabilir D
 
 ---
 ## KALICI KURAL EKİ — PHASE 02.5 (Profesyonel Grafik, v0.2.5)
-- Toplam depolama bütçesi 5 GB (güncel karar, 00_DASHBOARD.md): doku/materyal 1350 MB, 3D modeller 900 MB, animasyon+sinematik 450 MB, harita/sahne/ortam 500 MB, müzik/efekt/seslendirme 450 MB, arayüz/yazı tipi/görsel efekt 300 MB, motor+kod+platform 250 MB, cihaz verisi/önbellek 300 MB, gelecek güncellemeler 500 MB. İlk indirme 300–500 MB.
+- Mobilde tüm indirilen içerik dahil kurulu toplam tavan 5 GB (5.000.000.000 bayt, 00_DASHBOARD.md): doku/materyal 1350 MB, 3D modeller 900 MB, animasyon+sinematik 450 MB, harita/sahne/ortam 500 MB, müzik/efekt/seslendirme 450 MB, arayüz/yazı tipi/görsel efekt 300 MB, motor+kod+platform 250 MB, cihaz verisi/önbellek 300 MB, gelecek güncellemeler 500 MB. Planlanan kullanım 4,5 GB, rezerv 0,5 GB. İlk indirme 300–500 MB hedefidir.
 - Android öncelikli; minimum 4 GB RAM; düşük kalitede 30 FPS, yüksekte 60 FPS hedefi.
 - Doku sıkıştırma, LOD, GPU instancing, batching, atlas, nesne havuzlama; Addressables'a hazır içerik yapısı.
 - Bu hedefler gerçek cihaz ve Android build ölçümleriyle doğrulanır. Ölçülmemiş sonuçlar başarılı olarak raporlanmaz. Gerçek FPS ölçülmeden performans hedeflerinin karşılandığı iddia edilmez.

@@ -2,7 +2,7 @@
 
 Durum etiketleri: **EXISTS** = projede var (çoğu primitif/yer tutucu, gerçek sanat değil), **PLANNED** = henüz üretilmedi.
 
-**Dürüstlük notu:** Meshy, Tripo ve Blender'a bu ortamdan erişim YOK (Blender kurulu değil; kurulum kullanıcı iznine bağlı). Aşağıdaki promptlar kullanıcı/sanatçı tarafından harici araçlarda çalıştırılmak üzere hazırlanmıştır; PLANNED varlıklar için model üretilmiş gibi davranılmaz. Her varlık yalnızca ticari kullanıma uygun lisansla ASSET_REGISTER.md'ye işlenip eklenir. Toplam boyut bütçesi: PERFORMANCE_BUDGET.md (5 GB).
+**Dürüstlük notu:** Meshy ve Tripo bu listedeki varlıklar için çalıştırılmadı. Yerel Blender hattının durumu BLENDER_PIPELINE.md dosyasındadır. Aşağıdaki promptlar kullanıcı/sanatçı tarafından harici araçlarda çalıştırılmak üzere hazırlanmıştır; PLANNED varlıklar için model üretilmiş gibi davranılmaz. Her varlık yalnızca ticari kullanıma uygun lisansla ASSET_REGISTER.md'ye işlenip eklenir. Mobil kurulu toplam 5 GB tavanına tüm indirilen içerik dahildir. Plan 4,5 GB, rezerv 0,5 GB. Ayrıntı PERFORMANCE_BUDGET.md dosyasındadır.
 
 Ortak stil eki (her prompta eklenir): `semi-realistic PBR, modern military zombie apocalypse, worn olive-drab and steel palette, game-ready mobile asset, clean quad topology, single mesh with separated material slots, isometric-camera-friendly silhouette, no text or logos, no copyrighted designs`
 

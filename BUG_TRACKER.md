@@ -20,6 +20,7 @@
 | B-017 | ÇÖZÜLDÜ (02.5) | HUD ikonları play sonrası kayboluyordu (prefab-instance değişikliği); SerializedObject ile yazılıyor. |
 | B-018 | AÇIK | Bina bilgi panelinde karşılaştırma ile maliyet arasında kozmetik boşluk. |
 | B-019 | BİLGİ | `device_commit_files` bazen eski dosya bırakıyor; commit sonrası dosya boyutu doğrulanmalı. LOD1 vekili pratikte nadiren tetiklenir; Low üçgen bütçesi cihazda ölçülmeli. |
+| B-020 | AÇIK | 04.1 portre testinde Tank Fabrikası ve Hava Üssü bina kartlarında TF/AB yer tutucusu görünüyor. İki Eğit düğmesi de Birlikler sekmesini açtı. |
 
 
 ## Bilinen riskler
@@ -32,3 +33,5 @@
 - **TOOL-002 (bilgi)** UnityMCP Unity Editor kapalıyken `ECONNREFUSED` verir; normal. Editor açıkken ✔ doğrulandı.
 - **TOOL-003 (çözüldü)** `serena project health-check` Türkçe konsolda emoji kodlama hatası verir (sonuç geçerli): `PYTHONUTF8=1` ile çalıştır.
 - **TOOL-004 (açık, düşük)** Context7 anahtarsız çalışıyor (düşük hız sınırı). Ücretsiz anahtar hesap girişi gerektirir: kullanıcı isterse `npx ctx7 setup --claude`.
+
+- **TOOL-005 (açık)** OmniRoute deadzone birincil rota HTTP 200 ve yedek sıra doğrulandı. Tek istekte fallback kanıtı veya tüm zincir için ücretsiz kullanım güvencesi bulunamadı. Canlı test mevcut kullanım sınırları doğrulanınca yapılabilir.

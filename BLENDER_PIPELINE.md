@@ -2,7 +2,7 @@
 
 ## 1. Durum (2026-11-28, doğrulandı)
 - **Blender 5.3.0 kurulu**: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`; `blender --background --version` çalışıyor (komut satırı doğrulandı).
-- Blender MCP (`mcp-for-blender`) süreci çalışıyor ancak canlı Blender bağlantısı (localhost:9876) KURULAMADI: Blender açık değil veya eklenti sunucusu başlatılmamış (3D Viewport kenar çubuğu → MCP for Blender → Connect). Canlı MCP testi bu yüzden henüz yapılmadı.
+- Blender MCP geçici boş GUI sahnesinde doğrulandı. 3D Viewport → MCP for Blender → Connect to Claude işlemi, yerel test betiği üzerinden `127.0.0.1:9876` dinleyicisini açtı. MCP `get_scene_info` 0 nesne döndürdü. Bkz. AI_TOOLCHAIN.md.
 - Mevcut bina modelleri Blender'dan değil, Unity içinde Editor koduyla primitif birleşimden üretildi (PHASE 02.54). Gerçek sanatçı kalitesine ULAŞMAZ; Blender hattı PHASE 09 içindir.
 - Hiçbir yazılım izinsiz kurulmaz, ücretli hizmet satın alınmaz; üretken 3D (generate_3d) kredi harcayabilir, yalnız onayla.
 

@@ -1,6 +1,6 @@
 # EXTERNAL_REFERENCES — gelecekte değerlendirilecek harici repolar
 
-Bunlar HENÜZ Unity projesine EKLENMEDİ. İlgili aşamada, lisans/güvenlik/sürüm kontrolüyle ve (gerekirse) kullanıcı onayıyla değerlendirilir. Eklenen her şey ASSET_REGISTER.md'ye ve 5 GB bütçesine işlenir.
+Bunlar HENÜZ Unity projesine EKLENMEDİ. İlgili aşamada, lisans/güvenlik/sürüm kontrolüyle ve (gerekirse) kullanıcı onayıyla değerlendirilir. Eklenen her şey ASSET_REGISTER.md'ye ve PERFORMANCE_BUDGET.md'deki 5 GB mobil kurulum bütçesine işlenir.
 
 | Repo | Kullanım amacı | Ne zaman değerlendirilecek |
 |---|---|---|

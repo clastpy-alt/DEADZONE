@@ -2,6 +2,8 @@
 
 Üretim: 2026-11-26 20:36 (Unity 6000.6.10f1). **Statik analiz**: proje dosyaları ve editörde açılan Base sahnesi. Cihaz FPS / RAM / ısınma ölçümü DEĞİLDİR; bu satırlar PERFORMANCE_BUDGET.md'de "ÖLÇÜLMEDİ" kalır.
 
+**Rapor notu · 28 Kasım 2026.** Aşağıdaki tablo o tarihteki ölçümleri ve tarihsel 3 GB bütçeyi korur. Güncel mobil yayın tavanı tüm indirilen içerik dahil 5 GB (5.000.000.000 bayt). Plan 4,5 GB, rezerv 0,5 GB, ilk indirme hedefi 300–500 MB. Mobil cihaz ölçümü bekliyor. Bkz. PERFORMANCE_BUDGET.md.
+
 ## Proje varlık boyutları (Assets/_Game, kaynak dosya; build boyutu değil)
 | Kategori | MB | Bütçe (MB) |
 |---|---|---|

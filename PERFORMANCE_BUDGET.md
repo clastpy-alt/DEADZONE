@@ -7,9 +7,9 @@ Bu belge KALICI bir kuraldır. Her yeni varlık, özellik ve faz bu bütçeye g�
 - Android öncelikli (iOS sonra). Minimum cihaz: **4 GB RAM**.
 - Kare hızı: **düşük kalite 30 FPS**, **yüksek kalite 60 FPS** (hedef).
 - Portrait 1080x1920, izometrik 3D kamera, URP.
-- İlk indirme: **300–500 MB**. Geri kalan içerik sonradan (Addressables) iner.
+- İlk indirme hedefi **300–500 MB**. Kalan içerik Addressables üzerinden sonradan indirilebilir.
 
-## 2. Toplam depolama bütçesi: 5 GB (güncel karar; eski 3 GB tablosu geçersiz)
+## 2. Mobilde kurulu toplam tavanı 5 GB
 | Kalem | Bütçe (MB) |
 |---|---|
 | Doku / materyal | 1350 |
@@ -21,9 +21,9 @@ Bu belge KALICI bir kuraldır. Her yeni varlık, özellik ve faz bu bütçeye g�
 | Motor, kod ve platform bileşenleri | 250 |
 | Cihazda tutulan oyun verisi ve önbellek | 300 |
 | Gelecek güncellemeler (rezerv) | 500 |
-| **Toplam** | **5000** (5.000.000.000 bayt; cihazda kurulu oyun + indirilebilir içerik) |
+| **Toplam** | **5000** (5.000.000.000 bayt) |
 
-Bütçeyi aşan her varlık eklenmeden önce kullanıcıya bildirilir. Faz sonunda gerçek boyutlar `Generate Performance Report` ile raporlanır ve bu tabloyla karşılaştırılır (ölçülen değer / bütçe).
+Planlanan kullanım 4,5 GB, gelecek güncelleme rezervi 0,5 GB. Tavan cihazda kurulu oyun, tüm indirilen oyun içeriği, cihazda tutulan oyun verisi ve önbelleğin toplamına uygulanır. İlk indirme, ilk oynanabilir kurulum, tam içerik kurulumu, güncelleme indirmesi ve geçici boş alan Android ve iOS için ayrı raporlanır. Bütçeyi aşan her varlık eklenmeden önce kullanıcıya bildirilir. Faz sonunda gerçek boyutlar `Generate Performance Report` ile raporlanır ve bu tabloyla karşılaştırılır. Araç kaynak dosya boyutunu raporlar. Kurulu toplam cihazda ölçülür.
 
 ## 3. Çalışma zamanı bütçeleri (hedef; ölçülecek)
 | Metrik | Düşük | Orta | Yüksek |
@@ -55,6 +55,7 @@ Sayılar tasarım hedefidir; gerçek değerler Frame Debugger / Profiler / Andro
 | Ölçüm | Nasıl | Durum |
 |---|---|---|
 | Android development build boyutu | `Tools > DEADZONE > Build Development APK`, APK/AAB boyutu | ÖLÇÜLMEDİ |
+| Android/iOS kurulu toplam (5 GB yayın tavanı) | Cihazda ilk kurulum ve tüm içerik indirilip kurulduktan sonra boyut ölçümü | ÖLÇÜLMEDİ |
 | Gerçek cihaz FPS (düşük/orta/yüksek) | Cihazda Profiler / Unity Stats / `adb shell dumpsys gfxinfo` | ÖLÇÜLMEDİ |
 | RAM kullanımı (4 GB cihaz) | Memory Profiler, `adb shell dumpsys meminfo` | ÖLÇÜLMEDİ |
 | Draw call / üçgen sayısı (editör) | Game > Stats, Frame Debugger — editör değeri, cihaz değeri DEĞİL | Editörde ölçülebilir |

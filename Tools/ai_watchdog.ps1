@@ -1,50 +1,90 @@
-# DEADZONE AI watchdog — yalnız izler ve kaydeder (yeniden başlatma/push/harcama yok).
-# Kullanım: pwsh Tools/ai_watchdog.ps1 [-Cycles 1] [-IntervalSec 60]
-# Kontroller: OmniRoute portu (127.0.0.1:20128), Unity MCP portu (8080, yalnız Unity açıkken),
-# Unity Editor donma (Process.Responding), uyku modu (AC standby). Sınırlı yeniden deneme: 3 deneme, 2 sn ara.
-# Kayıt: Logs/ai_watchdog.log (gizli anahtar yazılmaz).
-param([int]$Cycles = 1, [int]$IntervalSec = 60)
-$ErrorActionPreference = 'Continue'
-$root = Split-Path -Parent $PSScriptRoot
-$logDir = Join-Path $root 'Logs'
-New-Item -ItemType Directory -Force $logDir | Out-Null
+# Tek tarama: pwsh -File Tools/ai_watchdog.ps1
+# Sürekli izleme: pwsh -File Tools/ai_watchdog.ps1 -Continuous -IntervalSec 60
+[CmdletBinding(DefaultParameterSetName = 'Finite')]
+param(
+    [Parameter(ParameterSetName = 'Finite')]
+    [ValidateRange(1, 10080)]
+    [int]$Cycles = 1,
+    [Parameter(Mandatory, ParameterSetName = 'Continuous')]
+    [switch]$Continuous,
+    [ValidateRange(1, 3600)]
+    [int]$IntervalSec = 60
+)
+
+$logDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'Logs'
+New-Item -ItemType Directory -Force -Path $logDir -ErrorAction Stop | Out-Null
 $log = Join-Path $logDir 'ai_watchdog.log'
 
-function Write-Log([string]$level, [string]$msg) {
-    $line = '{0:yyyy-MM-dd HH:mm:ss} [{1}] {2}' -f (Get-Date), $level, $msg
-    Add-Content -Path $log -Value $line -Encoding utf8
+function Write-Log([string]$Level, [string]$Message) {
+    $line = '{0:yyyy-MM-dd HH:mm:ss} [{1}] {2}' -f (Get-Date), $Level, $Message
+    Add-Content -LiteralPath $log -Value $line -Encoding utf8 -ErrorAction Stop
     Write-Output $line
 }
 
-function Test-Port([int]$port) {
-    for ($i = 1; $i -le 3; $i++) {
-        $c = [Net.Sockets.TcpClient]::new()
+function Get-LoopbackProbeAttempt([int]$Port) {
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        if ($attempt -gt 1) { Start-Sleep -Seconds ($attempt - 1) }
+        $client = [Net.Sockets.TcpClient]::new()
         try {
-            if ($c.ConnectAsync('127.0.0.1', $port).Wait(500) -and $c.Connected) { return $true }
-        } catch {} finally { $c.Dispose() }
-        Start-Sleep -Seconds 2
+            if ($client.ConnectAsync('127.0.0.1', $Port).Wait(500) -and $client.Connected) {
+                return $attempt
+            }
+        } catch [System.AggregateException] {
+            # Kapalı bir yerel port ConnectAsync üzerinden bu hatayı döndürür.
+        } catch [System.Net.Sockets.SocketException] {
+            # Sonraki deneme yeni bir TCP bağlantısı açar.
+        } finally {
+            $client.Dispose()
+        }
     }
-    return $false
+    return 0
 }
 
-for ($n = 1; $n -le $Cycles; $n++) {
-    Write-Log $(if (Test-Port 20128) { 'OK' } else { 'WARN' }) 'OmniRoute 127.0.0.1:20128'
+function Write-LocalServiceStatus([string]$Name, [int]$Port) {
+    $attempt = Get-LoopbackProbeAttempt $Port
+    $endpoint = "$Name 127.0.0.1:${Port}"
+    switch ($attempt) {
+        0 { Write-Log 'WARN' "$endpoint üç denemede erişilemedi" }
+        1 { Write-Log 'OK' $endpoint }
+        default { Write-Log 'RECOVERED' "$endpoint $attempt. denemede yeniden erişilebilir" }
+    }
+}
 
-    $unity = Get-Process Unity -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
-    if ($unity) {
-        foreach ($p in $unity) {
-            if ($p.Responding) { Write-Log 'OK' "Unity Editor yanıt veriyor (PID $($p.Id))" }
-            else { Write-Log 'WARN' "Unity Editor DONMUŞ olabilir (PID $($p.Id)); otomatik sonlandırma yapılmaz" }
-        }
-        Write-Log $(if (Test-Port 8080) { 'OK' } else { 'WARN' }) 'Unity MCP 127.0.0.1:8080'
+function Write-AcSleepStatus {
+    $settings = & powercfg.exe /q SCHEME_CURRENT SUB_SLEEP STANDBYIDLE 2>$null
+    $powercfgExit = $LASTEXITCODE
+    $acIndex = $settings | Select-String 'Current AC Power Setting Index:\s*0x([0-9a-f]+)\s*$'
+    if ($powercfgExit -ne 0 -or -not $acIndex) {
+        Write-Log 'WARN' 'AC uyku durumu okunamadı'
+    } elseif ([Convert]::ToUInt32($acIndex.Matches[0].Groups[1].Value, 16) -eq 0) {
+        Write-Log 'OK' 'AC uyku modu kapalı'
     } else {
-        Write-Log 'INFO' 'Unity Editor kapalı (MCP beklenen şekilde kapalı)'
+        Write-Log 'WARN' 'AC uyku modu açık'
+    }
+}
+
+$mode = if ($Continuous) { 'sürekli' } else { "$Cycles tarama" }
+Write-Log 'START' "Watchdog PID $PID · $mode · aralık $IntervalSec sn"
+
+for ($cycle = 1; $Continuous -or $cycle -le $Cycles; $cycle++) {
+    Write-LocalServiceStatus 'OmniRoute' 20128
+
+    $unityWindows = Get-Process -Name Unity -ErrorAction SilentlyContinue |
+        Where-Object { $_.MainWindowHandle -ne 0 }
+    if ($unityWindows) {
+        foreach ($editor in $unityWindows) {
+            if ($editor.Responding) {
+                Write-Log 'OK' "Unity Editor yanıt veriyor (PID $($editor.Id))"
+            } else {
+                Write-Log 'WARN' "Unity Editor yanıt vermiyor (PID $($editor.Id))"
+            }
+        }
+        Write-LocalServiceStatus 'Unity MCP' 8080
+    } else {
+        Write-Log 'INFO' 'Etkileşimli Unity Editor penceresi yok'
     }
 
-    $sleep = powercfg /q SCHEME_CURRENT SUB_SLEEP STANDBYIDLE 2>$null | Select-String 'Current AC Power Setting Index: 0x([0-9a-f]+)'
-    if ($sleep -and [Convert]::ToInt32($sleep.Matches[0].Groups[1].Value, 16) -ne 0) {
-        Write-Log 'WARN' 'AC uyku modu açık: uzun geliştirmede bilgisayar uyuyabilir'
-    } else { Write-Log 'OK' 'AC uyku modu kapalı' }
-
-    if ($n -lt $Cycles) { Start-Sleep -Seconds $IntervalSec }
+    Write-AcSleepStatus
+    Write-Log 'HEARTBEAT' "Tarama $cycle tamamlandı (PID $PID)"
+    if ($Continuous -or $cycle -lt $Cycles) { Start-Sleep -Seconds $IntervalSec }
 }

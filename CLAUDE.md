@@ -26,7 +26,7 @@ Assets/_Game/{Scripts,Scenes,Prefabs,Art,ScriptableObjects,Resources,Tests}
 Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .EditorTools
 
 ## Performans ve görsel kalite (KALICI — PERFORMANCE_BUDGET.md, ART_DIRECTION.md)
-- Bütçe: toplam 5 GB (5.000 MB: doku/materyal 1350, 3D model 900, animasyon+sinematik 450, harita/sahne/ortam 500, müzik/efekt/seslendirme 450, arayüz+yazı tipi+görsel efekt 300, motor+kod+platform 250, cihazda tutulan oyun verisi/önbellek 300, gelecek güncellemeler 500 MB); ilk indirme 300–500 MB. Tavan 5.000.000.000 bayttır ve cihazda kurulu oyun ile indirilebilir içeriği kapsar (karar: 00_DASHBOARD.md).
+- Bütçe: toplam 5 GB (5.000 MB: doku/materyal 1350, 3D model 900, animasyon+sinematik 450, harita/sahne/ortam 500, müzik/efekt/seslendirme 450, arayüz+yazı tipi+görsel efekt 300, motor+kod+platform 250, cihazda tutulan oyun verisi/önbellek 300, gelecek güncellemeler 500 MB). Planlanan kullanım 4,5 GB, rezerv 0,5 GB. İlk indirme 300–500 MB hedefidir. Tavan 5.000.000.000 bayttır ve cihazda kurulu oyun ile tüm indirilen içeriği kapsar (karar: 00_DASHBOARD.md).
 - Android öncelikli, min 4 GB RAM; hedef 30 FPS (düşük) / 60 FPS (yüksek). Sıkıştırma, LOD, instancing, batching, atlas, havuzlama; Addressables'a hazır yapı.
 - Hedefler gerçek cihaz/Android build ölçümüyle doğrulanır. Ölçülmemiş sonuç ASLA başarılı raporlanmaz; editör ölçümü cihaz ölçümü değildir.
 - Yazılım kurma / ücretli hizmet satın alma: yalnız kullanıcı izniyle. Harici varlıklar lisansıyla ASSET_REGISTER.md'ye işlenir.

@@ -1,7 +1,7 @@
 # STRATEGIC_EXPANSION — Stratejik Oynanış Genişlemesi V2 (kalıcı tasarım)
 
 Kayıt tarihi: 2026-11-27. Bu belge kalıcıdır; kararlar burada tutulur, durum TASK_STATUS.md'de izlenir.
-İlke: Warline benzeri strateji oyunlarının **mekanik türlerinden** ilham alınır; isimler, grafikler, karakterler ve ekonomik denge **özgündür**. Mevcut çalışan sistemler yeniden yazılmaz, hedefli genişletilir. Toplam kurulu oyun boyutu en çok 5 GB.
+İlke: Warline benzeri strateji oyunlarının **mekanik türlerinden** ilham alınır; isimler, grafikler, karakterler ve ekonomik denge **özgündür**. Mevcut çalışan sistemler yeniden yazılmaz, hedefli genişletilir. Mobilde tüm indirilen içerik dahil kurulu toplam en çok 5 GB (4,5 GB plan, 0,5 GB rezerv, PERFORMANCE_BUDGET.md).
 
 ## Dürüstlük kuralı (multiplayer)
 Gerçek sunucu otoritesi (hesap, doğrulama, eşzamanlı durum, anti-hile) hazır olmadan hiçbir çok oyunculu sistem "tamamlandı" gösterilmez.

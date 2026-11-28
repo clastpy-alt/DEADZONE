@@ -4,7 +4,7 @@
 - Unity 6000.6.10f1, URP, uGUI/TMP ve yeni Input System mimarisini koru. Kod ve kimlikler İngilizce, dokümanlar Türkçe, UI metinleri Loc üzerinden TR/EN.
 - Statik veriyi ScriptableObject, oyuncu ilerlemesini sürümlü PlayerData içinde tut. Kaynak ödemelerinde ResourceWallet kullan. Kalıcı kimlikleri ve eski kayıtları koru.
 - Mevcut sahne ve prefabları hedefli güncelle. Editor araçları yeniden çalıştırıldığında kopya üretmesin.
-- 5 GB toplam oyun bütçesini koru (00_DASHBOARD.md, PERFORMANCE_BUDGET.md). Testleri silme veya gevşetme. Derleme, Unity testleri ve cihaz ölçümlerini ayrı raporla.
+- Mobilde tüm indirilen içerik dahil kurulu toplam için 5 GB (5.000.000.000 bayt) tavanını koru. Plan 4,5 GB, rezerv 0,5 GB. İlk indirme hedefi 300–500 MB (00_DASHBOARD.md, PERFORMANCE_BUDGET.md). Testleri silme veya gevşetme. Derleme, Unity testleri ve cihaz ölçümlerini ayrı raporla.
 - Git geçmişini koru. Push, gerçek ödeme ve harici yayın için kullanıcı onayı gerekir. Görev durumunu güncelle ve sonraki faza kullanıcı isteğiyle geç.
 
 ## Tam otonom geliştirme modu (KALICI)

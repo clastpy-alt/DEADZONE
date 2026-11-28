@@ -39,7 +39,7 @@ Kural: yalnız resmî kurulum yöntemleri kullanıldı; ücretli hizmet yok; API
 ## Blender MCP (2026-11-27)
 `blender` MCP (mcp-for-blender, yerel kullanici yapilandirmasi, DISABLE_TELEMETRY=true, BLENDER_MCP_SAFE_MODE=1) + Blender 5.3 eklentisi kuruldu; soket testi (ping/get_scene_info) basarili. Claude Code yeniden baslatilinca gorunur. Ayrinti ve uretim hatti: ART_PRODUCTION_PIPELINE.md.
 
-## AI Infrastructure Audit V1 (2026-11-28) — gerçek testlerle
+## AI Infrastructure Audit V1 (2026-11-28) — tarihsel kayıt
 | # | Araç | Sürüm / kurulum | Bağlantı | Sonuç | Kanıt / neden |
 |---|---|---|---|---|---|
 | 01 | Claude Code | 2.1.332 | model + araç çağrısı + dosya erişimi çalışıyor | **PASS** | Bu oturumda araçlar, proje dosyaları ve MCP çağrıları çalıştı |
@@ -54,3 +54,24 @@ Kural: yalnız resmî kurulum yöntemleri kullanıldı; ücretli hizmet yok; API
 | 10 | Watchdog | `Tools/ai_watchdog.ps1` (yeni) | — | **PASS (izleme)** | OmniRoute portu, Unity yanıt/donma, MCP portu, AC uyku modu kontrol edilir (3 deneme, 2 sn ara), `Logs/ai_watchdog.log`'a yazar. Otomatik yeniden başlatma/sonlandırma YOK (bilinçli). Uyku: AC standby = hiçbir zaman |
 
 Notlar: Hostinger MCP sunucuları (8 adet) eskiden beri bağlanamıyor, bu projenin parçası değil, dokunulmadı. Oyun boyutu sınırı 5 GB (5.000.000.000 bayt) olarak kesinleşti (kullanıcı kararı 2026-11-28); CLAUDE.md ve PERFORMANCE_BUDGET.md ile uyumlu, belge değişikliği gerekmedi. Windows build ~128 MB.
+
+## Devralma doğrulaması (28 Kasım 2026)
+
+Unity testleri, `73c5e31` 04.1 UI kaynaklarını içeren ayrı proje kopyasında geçici oyuncu kaydıyla çalıştırıldı. `03454c0` denetimi ile Claude'un sonradan eklediği `3301377`, `82e74ca` ve `4209b56` korundu.
+
+| Bileşen | Sonuç | Doğrulama |
+|---|---|---|
+| Codex CLI | **PASS** | OpenAI'nin resmî npm paketi kullanıcı kapsamına kuruldu. Normal Windows PATH'inde `codex.cmd` bulundu, sürüm 0.172.0. `codex login status` mevcut ChatGPT oturumunu doğruladı. `codex sandbox` ile yerel dosya okundu. İlk `codex exec` denemesinde Windows PowerShell uygulama takma adı politika nedeniyle reddedildi. İkinci denemede kurulu PowerShell yürütülebilir dosyası o komutun PATH'inde öne alındı, `windows.sandbox=mxc` ve salt okunur modda model test dosyasını okuyup beklenen metni döndürdü. Dosya özeti aynı kaldı. |
+| Blender MCP | **PASS** | Blender 5.3.0, eklenti 2.0, MCP istemci sunucusu 1.30.0. Geçici boş GUI sahnesinde panelin `Connect to Claude` işlemi mevcut test betiğiyle çağrıldı. Dinleyici yalnızca `127.0.0.1:9876` üzerinde doğrulandı. Sokette `ping` → pong ve `get_scene_info` → 0 nesne. MCP başlatma ve `tools/call get_scene_info` aynı boş sahneyi döndürdü. |
+| Unity MCP | **PASS** | 6000.6.10f1 ve MCP 10.3.0. Editor iki açılışta da `127.0.0.1:8080` üzerinde otomatik başladı. Her açılışta MCP oturumu, `tools/list` (49), `manage_scene get_active` ve `get_hierarchy` geçti. İlk açılışta kaydedilmemiş boş sahnede 2 kök nesne, yeniden açılışta Base sahnesinde 12 kök nesne okundu. İki logda da 0 C# derleme hatası. |
+| Unity AI Assistant | **PARTIAL** | `com.unity.ai.assistant` 2.22.0-pre.1 ilk açılışta `generators.ai.unity.com` kaynaklı beş `NoSubscription` mesajı verdi. Oyun kaynaklarında doğrudan referans bulunmadı. Olası Editor kullanımı doğrulanmadığından paket korundu. MCP ve 04.1 testleri çalıştı. |
+| 04.1 portre arayüzü | **PASS** | Unity Game View 1080×1920, Türkçe, dört inşa edilmiş bina. Gerçek arayüz tıklama konumuna ışın testi ve düğme olaylarıyla Kışla, Tank Fabrikası, Hava Üssü → Birlikler ve Hastane → Hastane doğrulandı. Sekiz kare yakalandı. Tank Fabrikası ve Hava Üssü kartlarında TF/AB harf yer tutucuları görünüyor. Canlı oyuncu kaydı ve sahneler test dışında kaldı. |
+| OmniRoute | **PARTIAL** | `/api/health` HTTP 200, anahtarsız `/v1/models` ve `/api/combos` HTTP 401. Yerel yapılandırmada `deadzone` stratejisi `priority`, `maxRetries=3`. Birincil `cc/claude-sonnet-5-5`, ardından `cx/gpt-6.1-sol-medium`, `gemini/gemini-3.8-flash`, `gemini/gemini-3.1-flash-lite`. Etkin bağlantılar Claude/Codex OAuth ve Gemini API anahtarı. Mevcut `deadzone` çağrı kayıtlarında 28 Kasım 09:22:55'te birincil model HTTP 200. Aynı istek içinde birden fazla rotaya ait gruplanmış kayıt bulunmadı. Ücretsiz kullanım kapsamı doğrulanamadığı için yeni üretim isteği ve zorlanmış fallback testi yapılmadı. |
+| Watchdog | **PASS** | Bilinen iki localhost portunu 500 ms bağlantı sınırıyla ve 1/2 sn artan beklemeyle en çok üç kez yoklar. Üçüncü denemede bağlantı geri gelirse `RECOVERED` kaydı üretir. Geçici portta hemen açık, kapalı ve üçüncü denemede açılan senaryolar geçti. İki taramalık çalıştırma bir `START` ve iki `HEARTBEAT` yazdı. Unity ve OmniRoute süreçlerini yeniden başlatma, sonlandırma, iletişim kutusu onayı ve güç ayarı değiştirme yok. |
+| Claude Code, Obsidian, Serena, Context7, Unity Agent Plugin | **PASS (V1 kanıtı)** | Claude'un yeni yerel belge commit'leri ve Obsidian'da açık proje panosu görüldü. Serena, Context7 ve Unity Agent Plugin sonuçları önceki test kaydından gelir. |
+
+Windows testi Android/iOS ölçümü yerine geçmez. Güncel mobil kurulu toplam tavanı, tüm indirilen içerik dahil **5 GB (5.000.000.000 bayt)**. Planlanan kullanım **4,5 GB**, rezerv **0,5 GB**, ilk indirme hedefi **300–500 MB**. Önceki ölçümler tarihsel olarak korundu. Android ve iOS tam kurulum ölçümü bekliyor.
+
+Watchdog tek tarama için `pwsh -File Tools/ai_watchdog.ps1` ile çalışır. İstenirse `-Continuous -IntervalSec 60` ile açık PowerShell'de başlatılır ve Ctrl+C ile durdurulur. Başlangıç ve tarama kayıtları `Logs/ai_watchdog.log` dosyasında. Kalıcı Windows başlangıç görevi kurulmadı.
+
+Yerel Codex kurulum seçenekleri [OpenAI Codex CLI kılavuzu](https://learn.chatgpt.com/docs/codex/cli) içinde.
