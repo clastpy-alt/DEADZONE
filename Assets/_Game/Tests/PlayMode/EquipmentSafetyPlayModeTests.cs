@@ -127,6 +127,7 @@ namespace Deadzone.Tests.PlayMode
             yield return null;
             yield return null;
 
+            Game.Guide.Skip();                                  // the first-time guide would cover the lower half of the window
             var panel = UnityEngine.Object.FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
             FeatureRouter.Open(HudFeature.Heroes);
             yield return null;
