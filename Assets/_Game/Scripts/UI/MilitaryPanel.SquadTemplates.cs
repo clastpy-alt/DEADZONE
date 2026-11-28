@@ -1,5 +1,6 @@
 using Deadzone.Combat;
 using Deadzone.Core;
+using Deadzone.Heroes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,32 @@ namespace Deadzone.UI
     /// <summary>Squad tab: three saved squad layouts that can be saved and loaded in one tap (04.2.2). Display and button forwarding only.</summary>
     public sealed partial class MilitaryPanel
     {
+        private void DrawQuickAssembly(SquadService squad)
+        {
+            RectTransform card = NewCard(content, 100);
+            NewText(card, Loc.T("squad.quick.hint"), 24, UIColors.TextSecondary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            NewButton(card, Loc.T("squad.quick"), () => Act(QuickAssemble), 260, UIColors.Success);
+        }
+
+        private static void QuickAssemble()
+        {
+            SquadService.QuickAssembly result = Game.Squad.AutoAssemble();
+            if (result.changed) ToastView.Show(L("squad.quick.done", result.heroes, NumberFormatter.Compact(result.troops)));
+            else ToastView.Show(Loc.T("squad.quick.same"));
+        }
+
+        /// <summary>The hero's abilities on one line; the ones the current star level has not unlocked yet say how many stars they need.</summary>
+        private static string HeroAbilityLine(HeroDefinition def, HeroInstanceData hero)
+        {
+            var parts = new System.Collections.Generic.List<string>();
+            foreach (HeroAbility ability in def.abilities)
+            {
+                string name = Loc.T(ability.nameKey);
+                parts.Add(ability.IsUnlocked(hero.stars) ? name : "<color=#8C97A3>" + L("squad.ability.locked", name, ability.requiredStars) + "</color>");
+            }
+            return string.Join("  ·  ", parts);
+        }
+
         private void DrawSquadTemplates(SquadService squad)
         {
             NewText(content, Loc.T("squad.template.title"), 30, UIColors.Gold);

@@ -404,6 +404,7 @@ namespace Deadzone.UI
                 Button b = NewButton(presets, Loc.T("combat.preset." + p.ToString().ToLowerInvariant()), () => Act(() => squad.SetPreset(captured)), 0, squad.Squad.preset == p ? UIColors.Gold : UIColors.MilitaryGreen);
                 b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             }
+            DrawQuickAssembly(squad);
             DrawSquadTemplates(squad);
 
             foreach (HeroInstanceData hero in Game.Heroes.Owned)
@@ -412,7 +413,7 @@ namespace Deadzone.UI
                 if (def == null) continue;
                 bool inSquad = squad.Squad.heroIds.Contains(hero.heroId);
                 RectTransform card = NewCard(content, 100);
-                NewText(card, $"{Loc.T(def.nameKey)}  Lv.{hero.level}  *{hero.stars}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                NewText(card, $"{Loc.T(def.nameKey)}  Lv.{hero.level}  *{hero.stars}\n<size=21>{HeroAbilityLine(def, hero)}</size>", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = hero.heroId;
                 NewButton(card, Loc.T(inSquad ? "mil.hero.remove" : "mil.hero.add"), () => Act(() => { if (inSquad) squad.RemoveHero(id); else if (squad.AddHero(id) != SquadResult.Success) ToastView.Warn(Loc.T("combat.block.EmptySquad")); }), 220, inSquad ? UIColors.Danger : UIColors.Success);
             }
