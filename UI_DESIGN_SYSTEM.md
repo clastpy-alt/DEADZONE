@@ -22,3 +22,10 @@ PrimaryButton, SecondaryButton, IconButton, ResourceCounter, PopupPanel, Confirm
 - Bina bilgisi (layout v3): 220 px canlı önizleme, mevcut/sonraki karşılaştırma, maliyet/süre, gereksinimler, ilerleme; inşaatta Hızlandır.
 - Dünya üstü seviye göstergesi: küçük askeri rozet (kademe rengi 1–7); yalnız yükseltmede ince çubuk + süre.
 - Ayarlar: grafik kalitesi, dil, Şimdi Kaydet.
+
+## İlk okunurluk turu
+
+- Oyuncu değerlendirmesinde hedef okunurluk **8/10**, görsel kalite **5/10**. Üs HUD’u ve envanter ilk kapsam.
+- Üsün yan kısayolları ve alt gezinme koyu yüzeyler kullanır. Seçili Üs göstergesi kehribar kalır. Tüm mevcut gezinme girişleri kullanılabilir.
+- Envanter başlığı solda, kapatma sağ üstte. Kategori genişliği TR/EN etikete göre büyür. Kaynak paketi kartında eşya adı, sağladığı miktar ve eldeki adet ayırt edilir. Mevcut detay ve kullanım akışı geçerli.
+- Telefon kabulü için ilk kez oynayan kullanıcıların radar hedefi, yakıt paketi ve üs savunmasına yardım almadan erişmesini gözle. Okunurluk ile görsel kaliteyi ayrı puanlat.
