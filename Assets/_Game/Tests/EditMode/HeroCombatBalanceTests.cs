@@ -71,8 +71,8 @@ namespace Deadzone.Tests
         [Test]
         public void PrintContributions()
         {
-            var sb = new System.Text.StringBuilder("HERO COMBAT CONTRIBUTION (average of " + Seeds.Length + " seeds)
-");
+            var sb = new System.Text.StringBuilder("HERO COMBAT CONTRIBUTION (average of " + Seeds.Length + " seeds)");
+            sb.AppendLine();
             CombatResult baseline = Fight(null, 1, 1, Seeds[0]);
             sb.AppendLine($"no hero: rounds {baseline.rounds}, zombies killed {baseline.ZombiesKilled()}, troops kept {TroopsSaved(baseline)}");
             foreach (HeroDefinition h in db.definitions.OrderBy(x => (int)x.rarity))
