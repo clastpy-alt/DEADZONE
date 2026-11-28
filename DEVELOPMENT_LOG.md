@@ -295,3 +295,9 @@ HQ_Q, Marcus_Q, Tile_Q (Blender, pişirilmiş tek atlas), QualitySample sahnesi 
 
 ## UNITY PROFESSIONAL TOOLKIT V1.0 (2026-11-28)
 Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, Addressables, Memory Profiler, Cinemachine, Terrain Tools). UnityToolkitTests ile paket başına küçük işlev testi; EditMode 589/589, PlayMode 52/52 (+1 isteğe bağlı). Entities/DOTS eklenmedi. UNITY_TOOLKIT.md güncellendi. Sahne/prefab ve Addressables profili dokunulmadı.
+
+## Dünya haritası 3D yükseltmesi (2026-11-28)
+- Dünya sekmesindeki 32x32 düz tile ızgarası yerine canlı 3D low-poly diorama: `WorldMapView` (RenderTexture + ortografik izometrik kamera, kaydırma/sıkıştırma/tekerlek/+− yakınlaştırma, dokunarak seçim), `WorldMapTerrain` (yükseklik alanı, 384² prosedürel doku: biyom, gölgeleme, yol, tehdit lekesi, 4x4 sektör ızgarası, savaş sisi), `WorldMapMarkers/Shapes/Materials` (primitiflerden `_PH` işaretçiler, malzeme başına birleştirilmiş mesh).
+- Eklenenler: zombi sürüleri (sallanan kalabalık + kırmızı kirlenme), mutant patron (mor parıltı), kaynak mücevherleri, radar dönüşü, laboratuvar/işaret feneri parıltısı, sefer rotası ve hareketli nokta, seçim halkası, hafif sis. Eski düz ızgara, 3D kurulamazsa yedek olarak korundu. Oyun mantığı (WorldMap, MarchService, kayıt) değişmedi.
+- Sınırlar: dokular/modeller yerleşik primitiflerden üretilir, harici varlık yok; "zombi eklentisi" projede bulunamadı, yer tutucu zombi geometrisi `WorldMapMarkers.AddZombie` içinde ve gerçek modelle değiştirilebilir. Android/cihaz ölçümü YOK (masaüstü editör: temel boyama 212 ms, sis yenileme 33 ms, başlangıçta 32 renderer).
+- Testler: EditMode 595/595 (`WorldMapVisualTests` +6), PlayMode 56/56 (+1 isteğe bağlı) (`WorldMapViewPlayModeTests` +4, panel ekran görüntüleri `Docs/Screenshots/worldmap3d/`).

@@ -55,9 +55,11 @@ namespace Deadzone.UI
 
         // ------------------------------------------------------------------ map
 
-        private static Color NodeColor(WorldNode node)
+        private static Color NodeColor(WorldNode node) => KindColor(node.kind);
+
+        private static Color KindColor(WorldNodeKind kind)
         {
-            switch (node.kind)
+            switch (kind)
             {
                 case WorldNodeKind.PlayerBase: return UIColors.Gold;
                 case WorldNodeKind.ResourceNode: return UIColors.Success;
@@ -83,13 +85,74 @@ namespace Deadzone.UI
                 Button b = NewButton(search, Loc.T("world.node." + kind.ToString().ToLowerInvariant()), () =>
                 {
                     List<WorldNode> found = WorldMap.Search(captured, marches.ExploredRadius);
-                    if (found.Count > 0) selectedNodeId = found[0].id;
+                    if (found.Count > 0) { selectedNodeId = found[0].id; mapView?.FocusOn(selectedNodeId); }
                     Refresh();
                 }, 0, UIColors.MilitaryGreen);
                 b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 b.GetComponentInChildren<TMP_Text>().fontSize = 20;
             }
 
+            if (DrawMapView(marches, radius)) DrawMapLegend();
+            else DrawMapGrid(radius);
+
+            WorldNode selected = WorldMap.Get(selectedNodeId);
+            if (selected == null || !WorldMap.IsVisible(selected.x, selected.y, radius))
+            {
+                NewText(content, Loc.T("world.fog"), 26, UIColors.TextSecondary);
+                return;
+            }
+            DrawNodeDetail(selected, marches);
+        }
+
+        // ------------------------------------------------------------------ 3D map view (persistent across redraws)
+
+        private WorldMapView mapView;
+        private bool mapViewFailed;
+        private Transform mapHolder;
+
+        /// <summary>The 3D viewport keeps its camera, zoom and drag state between redraws: it is parked under a hidden holder before the content is cleared.</summary>
+        private void DetachMapView()
+        {
+            if (mapView == null) return;
+            if (mapHolder == null)
+            {
+                var holder = new GameObject("MapHolder", typeof(RectTransform));
+                holder.transform.SetParent(transform, false);
+                holder.SetActive(false);
+                mapHolder = holder.transform;
+            }
+            mapView.Root.SetParent(mapHolder, false);
+        }
+
+        private bool DrawMapView(MarchService marches, int radius)
+        {
+            if (mapView == null && !mapViewFailed)
+            {
+                mapView = WorldMapView.Create(content);
+                if (mapView == null) mapViewFailed = true;
+                else mapView.NodeTapped += id => { selectedNodeId = id; Refresh(); };
+            }
+            if (mapView == null) return false;
+            mapView.Root.SetParent(content, false);
+            mapView.RefreshLabels();
+            mapView.Sync(radius, selectedNodeId, n => marches.IsCleared(n), n => marches.GetRemaining(n) <= 0);
+            return true;
+        }
+
+        private void DrawMapLegend()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (WorldNodeKind kind in new[] { WorldNodeKind.PlayerBase, WorldNodeKind.ResourceNode, WorldNodeKind.Forest, WorldNodeKind.OilField,
+                         WorldNodeKind.ZombieHorde, WorldNodeKind.MutantBoss, WorldNodeKind.StrategicLocation })
+                sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(Color.Lerp(KindColor(kind), Color.white, 0.3f))).Append(">")
+                  .Append(Loc.T("world.node." + kind.ToString().ToLowerInvariant())).Append("</color>    ");
+            sb.Append("<color=#7F8FA0>").Append(Loc.T("world.fog")).Append("</color>");
+            NewText(content, sb.ToString(), 21, UIColors.TextSecondary);
+        }
+
+        /// <summary>Fallback when the 3D view cannot be created: the original flat tile grid.</summary>
+        private void DrawMapGrid(int radius)
+        {
             var gridObject = new GameObject("Grid", typeof(RectTransform), typeof(GridLayoutGroup), typeof(LayoutElement));
             gridObject.transform.SetParent(content, false);
             var grid = gridObject.GetComponent<GridLayoutGroup>();
@@ -123,13 +186,6 @@ namespace Deadzone.UI
                 }
             }
 
-            WorldNode selected = WorldMap.Get(selectedNodeId);
-            if (selected == null || !WorldMap.IsVisible(selected.x, selected.y, radius))
-            {
-                NewText(content, Loc.T("world.fog"), 26, UIColors.TextSecondary);
-                return;
-            }
-            DrawNodeDetail(selected, marches);
         }
 
         private void DrawNodeDetail(WorldNode node, MarchService marches)

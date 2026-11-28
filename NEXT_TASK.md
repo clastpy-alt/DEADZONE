@@ -32,6 +32,9 @@ Toolchain bitince dönülecek işler: (1) yeni oyuncu akışı hataları/dengesi
 
 ## ▶ TOOLCHAIN TAMAMLANDI (2026-11-27): Serena, Context7, Unity Agent Plugin, Unity MCP bağlı (bkz. AI_TOOLCHAIN.md). Oyun geliştirmeye dönüldü; yukarıdaki "Toolchain bitince dönülecek işler" listesi geçerli.
 
+## ✅ Dünya haritası 3D yükseltmesi (2026-11-28)
+Dünya sekmesi artık 3D low-poly diorama (WorldMapView). Sıradaki mantıklı adımlar: gerçek cihazda dokunma/FPS ölçümü, zombi/patron için gerçek model (eklenti projede bulunamadı), yakınlaştırmada isim etiketleri, sefer gönderirken rota önizlemesi. Bkz. DEVELOPMENT_LOG.
+
 ## ✅ UNITY PROFESSIONAL TOOLKIT V1.0 (2026-11-28)
 Tamamlandı: ProBuilder, AI Navigation, Animation Rigging, Addressables, Memory Profiler, Cinemachine, Terrain Tools + Burst/Shader Graph. UNITY_TOOLKIT.md, UnityToolkitTests. Entities/DOTS ana projeye eklenmedi. Oyun geliştirmesine dönüldü — sıra: PHASE 09.5 onayı / grafik kalite örneği.
 

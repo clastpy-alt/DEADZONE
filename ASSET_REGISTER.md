@@ -31,4 +31,6 @@
 31	
 32	- [PLACEHOLDER] Art/Effects/SoftDot_PH.png, Fx_Additive_PH.mat ve Prefabs/Effects/Fx_*_PH.prefab: MobileEffectsTools ile uretilen mobil parcacik efektleri; kendi icerigimiz. Harici doku/model/animasyon (Mixamo, Poly Haven, ambientCG, Meshy) henuz EKLENMEDI.
 33	- PHASE 09.5 kalite ornegi (kendi uretimimiz, harici varlik/lisansli doku YOK; Tools/Blender/build_*.py ile Blender 5.3'te uretilir, dokular Cycles ile pisirilir): Art/Showcase/HQ/Headquarters_Q.fbx (+ _BaseMap/_Emission.png), Art/Showcase/Tile/Tile_Q.fbx (+ dokular), Art/Characters/Marcus_Q/Marcus_Q.fbx (+ _BaseMap.png; mevcut Marcus iskeleti ve animasyonlari korunur). Durum: ONAY BEKLIYOR; oyundaki prefab/sahneler degistirilmedi.
-34	
+34
+
+- [PLACEHOLDER] Dünya haritası 3D (WorldMapView/Terrain/Markers): tüm geometri ve doku çalışma zamanında koddan üretilir (primitifler, prosedürel doku); harici varlık, lisans veya kurulum boyutu etkisi yok. Gerçek zombi/bina modelleri PHASE 09'da `WorldMapMarkers` içinde değiştirilir.

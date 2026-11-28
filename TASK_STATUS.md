@@ -147,4 +147,8 @@
 147	
 148	Obsidian: [[OBSIDIAN_TEST]] · [[AI_TOOLCHAIN]] · [[EXTERNAL_REFERENCES]] · [[NEXT_TASK]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]
 149	
-150	
+150
+
+## Dünya haritası 3D yükseltmesi (2026-11-28)
+- COMPLETED  Dünya sekmesi canlı 3D low-poly harita: arazi yüksekliği, sektör ızgarası, savaş sisi (kısmen keşif), yol, kaynak/orman/petrol/şehir/hastane/kamp/lab/stratejik/zombi/patron işaretçileri, seviye noktaları, sefer rotaları, hafif animasyonlar, seçim halkası, yakınlaştırma/kaydırma/dokunma. Yedek: eski düz ızgara. EditMode 595/595, PlayMode 56/56 (+1 isteğe bağlı).
+- TEST_REQUIRED  Gerçek cihazda dokunma/sıkıştırma ve FPS ölçülmedi; "zombi eklentisi" projede yok (yer tutucu zombiler)

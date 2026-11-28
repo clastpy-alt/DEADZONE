@@ -214,6 +214,7 @@ namespace Deadzone.UI
                 pair.Value.color = pair.Key == tab ? UIColors.Gold : UIColors.MilitaryGreen;
             foreach (KeyValuePair<Tab, GameObject> pair in tabDots) pair.Value.SetActive(HasClaimable(pair.Key));
 
+            DetachMapView(); // the 3D map keeps its camera state: parked before the content is cleared
             ReleaseTiles(); // pooled map tiles go back before their parent is destroyed
             for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
             switch (tab)
