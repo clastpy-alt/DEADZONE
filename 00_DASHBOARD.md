@@ -137,8 +137,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ### PHASE 03.3 — Ekipman
 
 - **+** **03.3.1 · Ekipman çekirdeği.** Altı yuva, donatma, çıkarma, karşılaştırma ve kaynakla güçlendirme hazır. İstatistikler kahraman gücüne yansıyor.
-- **-** **03.3.2 · Ekipman ilerlemesi.** Üretim, sökme, set bonusu ve kaynak iadesi tasarımını tamamla. Güçlendirme maliyetini test et.
-- **-** **03.3.3 · Kullanım güvenliği.** Kilit, favori, toplu işlem ve yanlış parçalamayı önleyen onayları tasarla ve test et.
+- **-** **03.3.2 · Ekipman ilerlemesi.** Üretim, sökme, set bonusu ve kaynak iadesi tasarımını tamamla. Güçlendirme maliyetini test et. **Sökme ve iade tamam** (`EquipmentSafetyTests`): iade = parçanın nadirliğine bağlı sabit hurda + harcanan geliştirmelerin %50'si (`EquipmentConfig`), önizleme ödemeye eşit, harcanandan fazlası asla dönmez. Kalan: üretim ve set bonusu.
+- **+** **03.3.3 · Kullanım güvenliği.** Kilit, favori, toplu işlem ve yanlış parçalamayı önleyen onayları tasarla ve test et. **Tamam** (`EquipmentSafetyTests` 14 + `EquipmentSafetyPlayModeTests`): ekipman ekranında Kilitle / Sök / Boştakileri Sök (SR ve altı). Sökme iki dokunuşludur (önce iade önizlemesi), takılı ve kilitli parça asla sökülmez (tek ya da toplu), çift dokunuş iki kez ödemez, depo doluysa parça korunur, kilit kayıtta kalır (eski kayıt = kilitsiz). Ayrı "favori" bayrağı yok: kilit aynı korumayı verir. Yerleşim 1080×1920'de pencere içinde ve Kapat'a binmez (test + ekran görüntüsü).
 
 > **Görev notu · 03.3.2–03.3.3.** `EquipmentService` ve `EquipmentConfig` üzerinden tek örnek reçete ve tek örnek setle başla. Sökmeden önce iade önizlemesi ver. Takılı, kilitli ve favori eşyaları toplu işlemde koru. Yetersiz kaynak, işlem tekrarı ve kaydı yeniden açma testlerinde eşya ve bakiye tutarlı kalmalı.
 
@@ -156,7 +156,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ### PHASE 04.1 — Asker üretimi
 
 - **+** **04.1.1 · Birlik kataloğu.** 160 birlik tanımı, eğitim, iptal, hızlandırma, terfi ve güç hesabı hazır.
-- **-** **04.1.2 · Branş dengesi.** Piyade, zırhlı, hava ve destek rollerini maliyet, üretim süresi ve karşıt birliklere göre oyna ve doğrula. Savaş matrisi testleri var (`BranchBalanceTests` 5 test: zırhlı/hava karşıtlıkları, hiçbir branş baskın değil, keşif helikopteri destek birimi). Maliyet ve süre karşılaştırması ile destek rolü açık.
+- **-** **04.1.2 · Branş dengesi.** Piyade, zırhlı, hava ve destek rollerini maliyet, üretim süresi ve karşıt birliklere göre oyna ve doğrula. Savaş matrisi testleri var (`BranchBalanceTests` 5 test: zırhlı/hava karşıtlıkları, hiçbir branş baskın değil, keşif helikopteri destek birimi). Maliyet ve süre karşılaştırması eklendi (`BranchCostTests`, 10 test): güç/kaynak ve güç/eğitim saniyesi dört branşta 2×/2,5× içinde, kademeden kademeye aynı, hava birimleri piyadeden pahalı ve ≥1,5× hızlı. Destek rolü açık.
 
 > **Görev notu · 04.1.2.** Mevcut birlik kataloğunu kullan. Aynı teknoloji, kademe ve bütçede branş başına eğitim süresi, maliyet, karşıtlık ve kaybı karşılaştır. Dengesizliği tekrar üretmeden veri değerlerini değiştirme. `04.1-UI` girişleri `73c5e31` ile eklendi, regresyon için dört bina rotasını koru.
 
