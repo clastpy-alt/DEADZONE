@@ -20,6 +20,8 @@
 
 ### Cloud Codex ve Claude Code için görev seçimi
 
+**Araç kurulumu.** Beads 1.3.4, Unity Addressables örnekleri, GameCI ve Nakama geliştirme ortamının kurulum/kanıt adımları [[CLOUD_TOOL_SETUP]] belgesinde.
+
 1. **Dal ve kaynak kontrolü.** `git status --short --branch` ve `git log -1 --oneline` çalıştır. Bu panodaki 28 Kasım referansı yerel `238130c` commit’idir. O commit sonrasındaki bir dal da uygundur. Seçtiğin görevin ön koşulu olan dosya ve commit’leri bul. Cloud’da yalnızca eski `origin/main` görünüyorsa hangi kaynakların eksik olduğunu raporla. Bu panodaki ilerlemeyi eski dalda yeniden yazma.
 2. **Bir görev seç.** Kullanıcı kimlik verdiyse o görevi al. Aksi durumda `NEXT_TASK.md` ile aşağıdaki sırayı birlikte oku, güncel commit’lerle karşılaştır ve bir sonraki uygulanabilir açık işi seç. Faz altındaki not ve varsa görev promptu kapsamı belirler. Onay veya harici donanım bekleyen işte sıradaki bağımsız işi değerlendir.
 3. **Başlangıç durumunu doğrula.** `AGENTS.md`, `CLAUDE.md`, ilgili `TASK_STATUS.md` bölümünü ve `DEVELOPMENT_LOG.md` son kayıtlarını oku. Mevcut kodu ve testleri bul. Commit dışı kullanıcı değişikliklerini koru. `+` işleri yalnızca seçilen görevin regresyonu için kontrol et.

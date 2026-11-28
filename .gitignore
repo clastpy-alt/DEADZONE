@@ -48,3 +48,6 @@ service-account*.json
 
 # QA report archive (tools/qa_all.ps1 writes here)
 /Reports/
+
+# Workspace-local agent tools, Beads database and external Unity samples
+/.cloud-tools/
