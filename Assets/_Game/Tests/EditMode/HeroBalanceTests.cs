@@ -32,7 +32,7 @@ namespace Deadzone.Tests
             {
                 sb.Append($"{h.heroId,-10} {h.rarity,-9} {h.heroClass,-18} start {Power(h, 1, 1)}");
                 foreach ((string name, int level, int stars) in Checkpoints.Skip(1)) sb.Append($" | {name} {Power(h, level, stars)}");
-                sb.Append($" | base A{h.baseAttack} D{h.baseDefense} H{h.baseHealth} L{h.baseLeadership} grow {h.attackGrowth:0.##}/{h.defenseGrowth:0.##}/{h.healthGrowth:0.##}\n");
+                sb.Append($" | base A{h.baseAttack} D{h.baseDefense} H{h.baseHealth} L{h.baseLeadership} growth {h.levelGrowth} starBonus {h.starBonus}\n");
             }
             TestContext.WriteLine(sb.ToString());
             Assert.Pass();
