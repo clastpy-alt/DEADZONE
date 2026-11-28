@@ -218,13 +218,13 @@ namespace Deadzone.UI
             bulkButton.onClick.AddListener(bulkAction);
         }
 
-        private static Button CloneRowButton(Button template, string name, float xMin, float xMax, float left, float right, out TMP_Text label, float top = 1326f)
+        private static Button CloneRowButton(Button template, string name, float xMin, float xMax, float left, float right, out TMP_Text label, float top = 1320f)
         {
             Button clone = Instantiate(template, template.transform.parent);
             clone.name = name;
             clone.onClick.RemoveAllListeners();
             var rect = (RectTransform)clone.transform;
-            const float Height = 100f;
+            const float Height = 84f;   // the main action row ends at 1310 and the window's Close button starts near 1420 below it
             float Top = top;
             rect.anchorMin = new Vector2(xMin, 1f);
             rect.anchorMax = new Vector2(xMax, 1f);

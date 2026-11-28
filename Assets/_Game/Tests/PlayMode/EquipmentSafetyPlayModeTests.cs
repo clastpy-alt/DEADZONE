@@ -47,6 +47,7 @@ namespace Deadzone.Tests.PlayMode
 
         private static void AssertNoOverlap(params Button[] buttons)
         {
+            buttons = buttons.Where(b => b != null).ToArray();
             var rects = new Rect[buttons.Length];
             for (int i = 0; i < buttons.Length; i++)
             {
@@ -146,7 +147,8 @@ namespace Deadzone.Tests.PlayMode
             AssertInsideWindow(lockButton);
             AssertInsideWindow(dismantle);
             AssertInsideWindow(Find(panel, "BulkDismantleButton"));
-            AssertNoOverlap(lockButton, dismantle, Find(panel, "BulkDismantleButton"), Find(panel, "UpgradeButton"));
+            AssertNoOverlap(lockButton, dismantle, Find(panel, "BulkDismantleButton"), Find(panel, "UpgradeButton"), Find(panel, "UnequipButton"), Find(panel, "EquipButton"),
+                panel.GetComponentsInChildren<Button>(false).FirstOrDefault(b => b.name == "CloseButton"));
             SavePicture("equipment_safety_view");
             int pieces = Game.Player.equipment.Count;
 
