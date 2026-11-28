@@ -1,0 +1,162 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using Deadzone.Buildings;
+using Deadzone.Core;
+using Deadzone.Data;
+using Deadzone.UI;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Deadzone.Tests.PlayMode
+{
+    /// <summary>
+    /// 06.7 localization layout: every military-panel tab and the main panels are opened in Turkish and English at the 1080x1920 portrait layout, and
+    /// every visible text must fit its box (no clipped or overflowing text). A report with each problem is written to Logs/loc_layout_report.txt.
+    /// </summary>
+    public sealed class LocalizationLayoutPlayModeTests
+    {
+        private sealed class TestClock : IGameClock
+        {
+            public long Now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            public long UtcNowSeconds => Now;
+        }
+
+        private string saveDirectory;
+        private Camera camera;
+        private RenderTexture target;
+        private Language startLanguage;
+
+        [SetUp]
+        public void SetUp()
+        {
+            saveDirectory = Path.Combine(Path.GetTempPath(), "deadzone-loc-" + Guid.NewGuid().ToString("N"));
+            Game.ResetForTests(saveDirectory, new TestClock());
+            startLanguage = Loc.Current;
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Loc.SetLanguage(startLanguage);
+            var panel = UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>();
+            if (panel != null) UnityEngine.Object.Destroy(panel.gameObject);
+            if (camera != null) UnityEngine.Object.Destroy(camera.gameObject);
+            if (target != null) target.Release();
+            Game.ResetForTests(null, null);
+            if (Directory.Exists(saveDirectory)) Directory.Delete(saveDirectory, true);
+        }
+
+        private void EnsureCamera()
+        {
+            if (camera != null) return;
+            var go = new GameObject("LocLayoutCamera");
+            camera = go.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.black;
+            target = new RenderTexture(1080, 1920, 24, RenderTextureFormat.ARGB32);
+            camera.targetTexture = target;
+        }
+
+        /// <summary>Puts every overlay canvas on the 1080x1920 render texture so its layout is the portrait layout, whatever the Game view size is.</summary>
+        private void Retarget()
+        {
+            EnsureCamera();
+            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = 1f;
+            }
+        }
+
+        private struct Issue
+        {
+            public string screen, path, text, why;
+        }
+
+        private static string PathOf(Transform t)
+        {
+            var sb = new StringBuilder(t.name);
+            for (Transform p = t.parent; p != null && sb.Length < 120; p = p.parent) sb.Insert(0, p.name + "/");
+            return sb.ToString();
+        }
+
+        private static void Scan(string screen, List<Issue> issues)
+        {
+            foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
+            {
+                if (!text.gameObject.activeInHierarchy || string.IsNullOrWhiteSpace(text.text)) continue;
+                Canvas canvas = text.canvas;
+                if (canvas == null || !canvas.isActiveAndEnabled) continue;
+                text.ForceMeshUpdate();
+                Rect rect = text.rectTransform.rect;
+                if (rect.width < 1f || rect.height < 1f) continue;
+                Vector2 size = text.textBounds.size;
+                string why = null;
+                if (text.isTextTruncated) why = "truncated";
+                else if (!text.enableAutoSizing && size.y > rect.height + 2f) why = $"taller than its box ({size.y:0}>{rect.height:0})";
+                else if (!text.enableAutoSizing && !text.enableWordWrapping && size.x > rect.width + 2f) why = $"wider than its box ({size.x:0}>{rect.width:0})";
+                if (why == null) continue;
+                string content = text.text.Replace('\n', ' ');
+                issues.Add(new Issue { screen = screen, path = PathOf(text.transform), text = content.Length > 60 ? content.Substring(0, 60) + "…" : content, why = why });
+            }
+        }
+
+        private IEnumerator Frames(int count)
+        {
+            for (int i = 0; i < count; i++) yield return null;
+        }
+
+        private IEnumerator OpenGame()
+        {
+            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            while (!load.isDone) yield return null;
+            yield return null;
+            Game.Wallet.Add(ResourceType.Energy, 500);
+        }
+
+        [UnityTest]
+        public IEnumerator EveryScreenFitsItsText_InTurkishAndEnglish()
+        {
+            yield return OpenGame();
+            var issues = new List<Issue>();
+            foreach (Language language in new[] { Language.Turkish, Language.English })
+            {
+                Loc.SetLanguage(language);
+                yield return Frames(2);
+                Retarget();
+                yield return Frames(3);
+                Scan(language + "/HUD", issues);
+
+                foreach (MilitaryPanel.Tab tab in Enum.GetValues(typeof(MilitaryPanel.Tab)))
+                {
+                    MilitaryPanel.Open(tab);
+                    Retarget();
+                    yield return Frames(3);
+                    Scan(language + "/Military." + tab, issues);
+                }
+                MilitaryPanel.Close();
+
+                HeroesPanel.Open(); Retarget(); yield return Frames(3); Scan(language + "/Heroes", issues);
+                InventoryPanel.Open(); Retarget(); yield return Frames(3); Scan(language + "/Inventory", issues);
+                ConstructionQueuePanel.Open(); Retarget(); yield return Frames(3); Scan(language + "/ConstructionQueue", issues);
+            }
+
+            var report = new StringBuilder($"Localization layout report: {issues.Count} problem(s)\n");
+            foreach (Issue issue in issues) report.AppendLine($"[{issue.screen}] {issue.why} :: \"{issue.text}\" :: {issue.path}");
+            string folder = Path.Combine(Application.dataPath, "..", "Logs");
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "loc_layout_report.txt"), report.ToString());
+            Debug.Log(report.ToString());
+            Assert.IsEmpty(issues, report.ToString());
+        }
+    }
+}
