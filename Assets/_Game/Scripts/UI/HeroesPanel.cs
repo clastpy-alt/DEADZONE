@@ -282,10 +282,13 @@ namespace Deadzone.UI
             var sb = new StringBuilder();
             foreach (ResourceAmount line in cost)
             {
-                bool enough = Game.Wallet.Get(line.type) >= line.amount;
+                long have = Game.Wallet.Get(line.type);
+                bool enough = have >= line.amount;
                 if (sb.Length > 0) sb.Append("  ");
+                // A shortage is also written as "have/needed", so the cost reads the same without telling green from red (02.5.6).
+                string amount = enough ? NumberFormatter.Compact(line.amount) : NumberFormatter.Compact(have) + "/" + NumberFormatter.Compact(line.amount);
                 sb.Append("<color=").Append(enough ? Green : Red).Append('>')
-                  .Append(Loc.T("res." + line.type.ToString().ToLowerInvariant())).Append(' ').Append(NumberFormatter.Compact(line.amount)).Append("</color>");
+                  .Append(Loc.T("res." + line.type.ToString().ToLowerInvariant())).Append(' ').Append(amount).Append("</color>");
             }
             return sb.ToString();
         }
