@@ -216,15 +216,22 @@ namespace Deadzone.UI
 
         private void EnsureSafetyButtons()
         {
-            if (lockButton != null || w.equip.unequipButton == null) return;
-            SetBand(w.equip.reasonText.rectTransform, ReasonTop, ReasonHeight);
-            foreach (Button main in new[] { w.equip.equipButton, w.equip.unequipButton, w.equip.upgradeButton }) SetBand((RectTransform)main.transform, ActionTop, ActionHeight);
-            lockButton = CloneRowButton(w.equip.unequipButton, "LockButton", 0f, 0.34f, 28f, 6f, out lockLabel);
-            dismantleButton = CloneRowButton(w.equip.unequipButton, "DismantleButton", 0.34f, 0.67f, 6f, 6f, out dismantleLabel);
-            bulkButton = CloneRowButton(w.equip.unequipButton, "BulkDismantleButton", 0.67f, 1f, 6f, 28f, out bulkLabel);
-            lockAction = OnToggleLock;
-            dismantleAction = OnDismantle;
-            bulkAction = OnBulkDismantle;
+            if (w.equip.unequipButton == null) return;
+            if (lockButton == null)
+            {
+                SetBand(w.equip.reasonText.rectTransform, ReasonTop, ReasonHeight);
+                foreach (Button main in new[] { w.equip.equipButton, w.equip.unequipButton, w.equip.upgradeButton }) SetBand((RectTransform)main.transform, ActionTop, ActionHeight);
+                lockButton = CloneRowButton(w.equip.unequipButton, "LockButton", 0f, 0.34f, 28f, 6f, out lockLabel);
+                dismantleButton = CloneRowButton(w.equip.unequipButton, "DismantleButton", 0.34f, 0.67f, 6f, 6f, out dismantleLabel);
+                bulkButton = CloneRowButton(w.equip.unequipButton, "BulkDismantleButton", 0.67f, 1f, 6f, 28f, out bulkLabel);
+                lockAction = OnToggleLock;
+                dismantleAction = OnDismantle;
+                bulkAction = OnBulkDismantle;
+            }
+            // The panel can be disabled and enabled again (OnDisable removes the listeners), so wiring happens on every enable, once each.
+            lockButton.onClick.RemoveListener(lockAction);
+            dismantleButton.onClick.RemoveListener(dismantleAction);
+            bulkButton.onClick.RemoveListener(bulkAction);
             lockButton.onClick.AddListener(lockAction);
             dismantleButton.onClick.AddListener(dismantleAction);
             bulkButton.onClick.AddListener(bulkAction);

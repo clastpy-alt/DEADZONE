@@ -207,5 +207,35 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(0, Game.Equipment.Spare(Rarity.Epic).Count, "nothing spare is left");
             Assert.IsFalse(bulk.interactable);
         }
+
+        [UnityTest]
+        public IEnumerator TheSafetyButtons_StillWork_AfterThePanelWasDisabledAndEnabledAgain()
+        {
+            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            while (!load.isDone) yield return null;
+            yield return null;
+            yield return null;
+            Game.Guide.Skip();
+            Game.Guide.SetTipsEnabled(false);
+
+            var panel = UnityEngine.Object.FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
+            FeatureRouter.Open(HudFeature.Heroes);
+            yield return null;
+            panel.enabled = false;                                  // OnDisable removes the listeners ...
+            yield return null;
+            panel.enabled = true;                                   // ... OnEnable must wire them again
+            yield return null;
+
+            panel.GetComponentsInChildren<HeroRowView>(false).First(r => r.gameObject.activeInHierarchy).Button.onClick.Invoke();
+            yield return null;
+            panel.GetComponentsInChildren<EquipmentSlotView>(true).First(s => s.name == "Slot0").Button.onClick.Invoke();
+            yield return null;
+
+            Assert.AreEqual(1, panel.GetComponentsInChildren<Button>(true).Count(b => b.name == "LockButton"), "re-enabling does not build a second row");
+            Assert.AreEqual(0, Game.Player.equipment.Count(e => e.locked));
+            Find(panel, "LockButton").onClick.Invoke();
+            yield return null;
+            Assert.AreEqual(1, Game.Player.equipment.Count(e => e.locked), "the lock button still works after the panel was re-enabled, and fires once");
+        }
     }
 }
