@@ -16,7 +16,7 @@
 
 **Bu pano ana yol haritası.** [[NEXT_TASK]] sıradaki işi, [[TASK_STATUS]] teknik ilerleme kaydını, [[DEVELOPMENT_LOG]] yapılan değişiklikleri tutar. [[ROADMAP]] ve [[STRATEGIC_EXPANSION]] önceki planlara referans verir. Geçerli mobil tavan 5 GB. Bütçe ve ölçüm yöntemi [[PERFORMANCE_BUDGET]] belgesinde.
 
-**Kayıtlı doğrulama.** EditMode **664/664** (`238130c`). En son kayıtlı PlayMode **56 başarılı, 1 isteğe bağlı atlandı** (dünya haritası ve teknoloji ekranı oturumu). `06.3–06.5` sonrasında PlayMode tekrar çalıştırılmadı. Android/iOS kurulu boyutu ve mobil FPS ölçülmedi. Ayrıntılar [[DEVELOPMENT_LOG]].
+**Kayıtlı doğrulama.** Temiz klonda `Tools/qa_quick.ps1` (28 Kasım 23:29, commit `4df15be`, Unity 6000.6.10f1, Windows masaüstü): EditMode **737/737**, PlayMode **57 başarılı, 1 isteğe bağlı atlandı**. Android/iOS kurulu boyutu ve mobil FPS ölçülmedi. Ayrıntılar [[DEVELOPMENT_LOG]] ve [[TASK_STATUS]].
 
 ### Cloud Codex ve Claude Code için görev seçimi
 
