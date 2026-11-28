@@ -336,3 +336,11 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Test**: `MailAndNotificationTests` 29 test; EditMode toplam 640/640 geçti. PlayMode bu oturumda tekrar koşulmadı.
 - **Bulunan hata**: `MailService.Sync` ilk çağrıda çalışmıyordu (`long.MinValue` çıkarma taşması); `Sync_IsThrottled` testi yakaladı, düzeltildi. Ayrıca arayüz yazı tipinde "●" yok (`UiGlyphTests` kuralı), okunmamış işareti "!" ile gösteriliyor.
 - **Sınır**: gerçek telefon bildirimi YOK; yalnızca kural/planlama ve `NullNotificationScheduler`. Mobile Notifications paketi, izin istemi ve cihaz denemesi yapılmadı. Sunucudan posta yok. Ekran yalnızca masaüstü editörde değerlendirildi.
+
+## PHASE 06.5 — Oyuncu rehberi (2026-11-28)
+
+- **Servis** (`GuideService`, `GuideCatalog`): 7 adımlık atlanabilir eğitim (sayaçla kendiliğinden ilerler, kaldığı yerden sürer, Yardım'dan yeniden izlenir; tecrübeli kayıt sormadan tamamlandı sayılır), 7 bağlamsal ipucu (eğitimde yok, bir kez, 180 sn arayla, günde 3, koşul bitince geri çekilir, kapatılabilir), geri dönen oyuncu özeti (3+ gün, günde bir). Kayıt: `ProgressSaveData.guide`; eski kayıt varsayılanla açılır.
+- **Arayüz**: Hesap > **Yardım** sekmesi (`MilitaryPanel.Help`), kendi katmanında `GuideOverlay` (koç kartı / ince şerit / ipucu kartı / "Tekrar hoş geldin" ekranı). Metinler `Loc.LiveOps` içinde TR/EN (+79 anahtar). Belge: `PLAYER_GUIDE.md`.
+- **Test**: `GuideServiceTests` 24 test; EditMode toplam 664/664 geçti. PlayMode bu oturumda tekrar koşulmadı.
+- **Bulunan hatalar**: (1) Testlerde sınıf örneği paylaşıldığı için bir testin açtığı ipucu koşulları sonrakine sızdı (3 test kırmızı); SetUp'ta sıfırlandı, test gevşetilmedi. (2) Play'de: ipucu ana menüde görünüyordu, Yardım düğmesi paneli kapatınca tıklama alttaki binaya geçiyordu, koç kartı bina penceresinin Geliştir düğmesini örtüyordu; üçü de düzeltildi (sahne sınırı + test, özet panelin üstünde, bina seçiliyken saklanma).
+- **Sınır**: yalnızca masaüstü editörde gözle doğrulandı; dokunulacak yeri vurgulayan ok/spotlight yok; ölçüm kancası (`Report`) boş, toplama 06.6'da; eğitim metinleri taslak, EN metinler anadili konuşan biri tarafından okunmadı.

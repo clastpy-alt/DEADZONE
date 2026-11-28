@@ -109,6 +109,8 @@ namespace Deadzone.Progress
         public MailSaveData mail = new MailSaveData();
         /// <summary>Notification choices and what was already scheduled (PHASE 06.4).</summary>
         public NotificationSettingsData notifications = new NotificationSettingsData();
+        /// <summary>Tutorial, tips and welcome-back state (PHASE 06.5).</summary>
+        public GuideSaveData guide = new GuideSaveData();
     }
 
     [Serializable]

@@ -58,6 +58,7 @@ namespace Deadzone.Core
         public static ArmsRaceService ArmsRace { get; private set; }
         public static MailService Mail { get; private set; }
         public static NotificationService Notifications { get; private set; }
+        public static GuideService Guide { get; private set; }
         public static AllianceService Alliance { get; private set; }
         public static TerritoryService Territory { get; private set; }
         public static SeasonalService Season { get; private set; }
@@ -130,6 +131,7 @@ namespace Deadzone.Core
             ArmsRace = null;
             Mail = null;
             Notifications = null;
+            Guide = null;
             Alliance = null;
             Territory = null;
             Season = null;
@@ -187,7 +189,9 @@ namespace Deadzone.Core
             finally { GameEvents.ConstructionCompleted -= Remember; }
             Buildings.AccrueAll();
             Buildings.RecalculatePower();
+            Guide.RegisterSession(Player.lastLoginUtc);
             Daily.RegisterLogin(Player.lastLoginUtc);
+            Guide.EnsureStarted();
             Quests.Refresh();
             Profile.Refresh();
             Pass.EnsureSeason();
@@ -231,6 +235,8 @@ namespace Deadzone.Core
             Events.Observe();
             ArmsRace.Observe();
             Mail.Sync();
+            Guide.Refresh();
+            Guide.TickTips();
             Alliance.Process();
             Territory.Process();
             Season.Process();
@@ -239,12 +245,36 @@ namespace Deadzone.Core
             Buildings.AccrueAll();
         }
 
+        /// <summary>What the guide may ask the running game (tips and the welcome-back summary). Read-only questions, no side effects.</summary>
+        private static GuideContext BuildGuideContext() => new GuideContext
+        {
+            ConstructionIdle = () => Player.constructionQueue.Count == 0,
+            ResearchIdle = () => !Player.world.hasResearchJob,
+            StorageNearlyFull = () =>
+            {
+                foreach (ResourceType type in Enum.GetValues(typeof(ResourceType)))
+                {
+                    if (type == ResourceType.Diamonds) continue;
+                    long capacity = Wallet.GetCapacity(type);
+                    if (capacity > 0 && Wallet.Get(type) * 100 >= capacity * 95) return true;
+                }
+                return false;
+            },
+            RewardsWaiting = () => Quests.ClaimableCount() > 0 || Events.ClaimableCount() > 0 || Daily.CanClaimLogin || Daily.CanClaimChest,
+            InjuredWaiting = () => Player.healingQueue.Count == 0 && Player.injured.Exists(s => s.count > 0),
+            MarchSlotFree = () => Player.world.marches.Count < Marches.MaxMarches && Player.troops.Exists(s => s.count > 0),
+            ReturnPackReady = () => Daily.CanClaimReturn,
+            RunningEvents = () => Events.GetInstances().FindAll(e => e.status == EventStatus.Active).Count,
+            UnreadMail = () => Mail.UnreadCount
+        };
+
         public static void StartNewGame()
         {
             EnsureInitialized();
             Saves.DeleteAll();
             Bind(PlayerData.CreateNew(Config, Clock.UtcNowSeconds));
             Daily.RegisterLogin(0);
+            Guide.EnsureStarted();
             Save(false);
 
             Buildings.RecalculatePower();
@@ -332,6 +362,7 @@ namespace Deadzone.Core
             LiveOpsDef liveOps = LiveOpsDef.Current;
             Mail = new MailService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false)) { EventSource = () => Events.GetInstances(), LiveOps = liveOps };
             Notifications = new NotificationService(Player, () => Clock.UtcNowSeconds, utc => LocaleFormat.LocalOffsetMinutes(utc), new NullNotificationScheduler(), () => Events.GetInstances(), () => Save(false));
+            Guide = new GuideService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false)) { Context = BuildGuideContext() };
             var allianceContext = new AllianceContext
             {
                 data = Player, wallet = Wallet, tracker = Progress, now = () => Clock.UtcNowSeconds, onChanged = SaveCombatChange, battles = Battles,

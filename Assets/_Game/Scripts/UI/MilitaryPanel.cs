@@ -21,7 +21,7 @@ namespace Deadzone.UI
     /// </summary>
     public sealed partial class MilitaryPanel : MonoBehaviour
     {
-        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Mail, Vip, Shop, Pass, Alliance, Season, Convoy }
+        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Mail, Help, Vip, Shop, Pass, Alliance, Season, Convoy }
 
         private static MilitaryPanel instance;
 
@@ -49,7 +49,7 @@ namespace Deadzone.UI
             new KeyValuePair<string, Tab[]>("nav.group.army", new[] { Tab.Troops, Tab.Squad, Tab.Battle, Tab.Hospital }),
             new KeyValuePair<string, Tab[]>("nav.group.world", new[] { Tab.Map, Tab.Marches, Tab.Radar, Tab.Convoy, Tab.Alliance, Tab.Season }),
             new KeyValuePair<string, Tab[]>("nav.group.growth", new[] { Tab.Research, Tab.Quests, Tab.Daily, Tab.Events, Tab.Calendar, Tab.Pass }),
-            new KeyValuePair<string, Tab[]>("nav.group.account", new[] { Tab.Profile, Tab.Mail, Tab.Vip, Tab.Shop })
+            new KeyValuePair<string, Tab[]>("nav.group.account", new[] { Tab.Profile, Tab.Mail, Tab.Help, Tab.Vip, Tab.Shop })
         };
 
         private static int GroupOf(Tab t)
@@ -66,6 +66,9 @@ namespace Deadzone.UI
             instance.gameObject.SetActive(true);
             instance.Refresh();
         }
+
+        /// <summary>True while the command centre covers the base view (overlays that sit on the base hide themselves then).</summary>
+        public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
 
         public static void Close()
         {
@@ -208,6 +211,7 @@ namespace Deadzone.UI
                 case Tab.Calendar: return "calendar.title";
                 case Tab.Profile: return "profile.title";
                 case Tab.Mail: return "mail.title";
+                case Tab.Help: return "help.title";
                 case Tab.Vip: return "vip.title";
                 case Tab.Shop: return "shop.title";
                 case Tab.Pass: return "pass.title";
@@ -313,6 +317,7 @@ namespace Deadzone.UI
                 case Tab.Calendar: DrawCalendar(); break;
                 case Tab.Profile: DrawProfile(); break;
                 case Tab.Mail: DrawMail(); break;
+                case Tab.Help: DrawHelp(); break;
                 case Tab.Vip: DrawVip(); break;
                 case Tab.Shop: DrawShop(); break;
                 case Tab.Pass: DrawPass(); break;
