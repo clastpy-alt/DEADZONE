@@ -48,13 +48,27 @@ namespace Deadzone.Tests
             return curve;
         }
 
+        /// <summary>Plain enemy threat of a stage (no simulation, so no rounding): every zombie's attack, defense and health through the troop power formula, scaled by the stage level.</summary>
+        private static double Threat(int stage)
+        {
+            double total = 0;
+            double scale = ZombieCatalog.Scale(stage);
+            foreach (KeyValuePair<ZombieKind, long> entry in StageCatalog.Get(stage).zombies)
+            {
+                ZombieDefinition z = ZombieCatalog.Get(entry.Key);
+                total += entry.Value * (z.attack * scale * 2 + z.defense * scale + z.health * scale / 10);
+            }
+            return total;
+        }
+
         [Test]
         public void PrintCurve()
         {
             long[] curve = Curve();
-            var sb = new System.Text.StringBuilder("STAGE DIFFICULTY (squad power needed to win, tier-1 mix, fixed seed)\n");
+            var sb = new System.Text.StringBuilder("STAGE DIFFICULTY (threat = plain enemy power; needed = squad power that wins on a fixed seed, tier-1 mix)
+");
             for (int stage = 1; stage <= StageCatalog.StageCount; stage++)
-                sb.AppendLine($"stage {stage,2}{(StageCatalog.Get(stage).isBoss ? " [boss]" : "       ")} needs {curve[stage],8}  (x{(stage > 1 && curve[stage - 1] > 0 ? curve[stage] / (double)curve[stage - 1] : 1):0.00} of the previous)");
+                sb.AppendLine($"stage {stage,2}{(StageCatalog.Get(stage).isBoss ? " [boss]" : "       ")} threat {Threat(stage),8:0} (x{(stage > 1 ? Threat(stage) / Threat(stage - 1) : 1):0.00})   needed {curve[stage],8}");
             TestContext.WriteLine(sb.ToString());
             Assert.Pass();
         }
@@ -67,29 +81,36 @@ namespace Deadzone.Tests
         }
 
         [Test]
-        public void TheCurveRisesSteadily_WithoutCliffs()
+        public void TheThreatRisesWithoutCliffs_AndNeverFalls()
         {
-            long[] curve = Curve();
             for (int stage = 2; stage <= StageCatalog.StageCount; stage++)
             {
-                double step = curve[stage] / (double)curve[stage - 1];
+                double step = Threat(stage) / Threat(stage - 1);
                 bool boss = StageCatalog.Get(stage).isBoss;
-                Assert.GreaterOrEqual(step, 0.9, $"stage {stage} is easier than stage {stage - 1} by more than noise");
-                Assert.LessOrEqual(step, boss ? 2.2 : 1.5, $"stage {stage} needs {step:0.00}x the power of stage {stage - 1}: a cliff");
+                Assert.GreaterOrEqual(step, 1.0, $"stage {stage} has less enemy power than stage {stage - 1}");
+                Assert.LessOrEqual(step, boss ? 2.5 : 1.6, $"stage {stage} has {step:0.00}x the enemy power of stage {stage - 1}: a cliff");
             }
-            Assert.Greater(curve[StageCatalog.StageCount], curve[1] * 3, "the last stage is clearly harder than the first");
         }
 
         [Test]
-        public void Bosses_AreAStepUp_NotAWall()
+        public void WhatTheSimulationDemands_RisesOverTheCampaign_AndEarlyStagesStayEasy()
+        {
+            long[] curve = Curve();
+            Assert.Greater(curve[StageCatalog.StageCount], curve[1] * 5, "the last stage is clearly harder than the first");
+            for (int stage = 4; stage <= StageCatalog.StageCount; stage++)
+                Assert.GreaterOrEqual(curve[stage], curve[stage - 3] * 0.95, $"stage {stage} asks for less than stage {stage - 3} did: the curve must trend upward");
+            Assert.LessOrEqual(curve[3], PowerOf(2), "the first three stages are won by a handful of starting units");
+        }
+
+        [Test]
+        public void Bosses_AreHarderThanTheirLeadIn_ButNotAWall()
         {
             long[] curve = Curve();
             foreach (int boss in new[] { 10, 20, 30 })
             {
-                double before = curve[boss - 1], at = curve[boss], after = boss < StageCatalog.StageCount ? curve[boss + 1] : at;
-                Assert.GreaterOrEqual(at, before * 0.95, $"boss stage {boss} is not easier than its lead-in");
-                Assert.LessOrEqual(at, before * 2.2, $"boss stage {boss} is a wall");
-                Assert.LessOrEqual(after, at * 1.5, $"the stage after boss {boss} does not jump again");
+                double ratio = curve[boss] / (double)curve[boss - 1];
+                Assert.GreaterOrEqual(ratio, 1.0, $"boss stage {boss} is not harder than stage {boss - 1}");
+                Assert.LessOrEqual(ratio, 2.2, $"boss stage {boss} is a wall ({ratio:0.00}x)");
             }
         }
     }

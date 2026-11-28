@@ -80,7 +80,7 @@ namespace Deadzone.Equipment
                     foreach (EquipmentDefinition item in definitions) if (item != null && item.setId == set.setId) slots.Add(item.slot);
                     int top = 0;
                     foreach (EquipmentConfig.SetTier tier in set.tiers) if (tier != null) top = System.Math.Max(top, tier.pieces);
-                    if (slots.Count < top) problems.Add($"set {set.setId}: its top step needs {top} pieces but only {slots.Count} slots have one");
+                    if (slots.Count > 0 && slots.Count < top) problems.Add($"set {set.setId}: its top step needs {top} pieces but only {slots.Count} slots have one");
                 }
             return problems;
         }
