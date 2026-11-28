@@ -4,33 +4,40 @@
 
 | Başlık | Güncel karar |
 | --- | --- |
-| Motor | Unity 6 URP |
+| Motor | Unity `6000.6.10f1` · URP · Unity sürümü için `ProjectSettings/ProjectVersion.txt` |
 | Hedef platform | Android ve iOS, portre ekran |
-| Oynanabilir sürüm | Windows Playtest **v0.12.1** |
+| Oynanabilir sürüm | Son kayıtlı Windows Playtest **v0.13.1** (`847cb83`) · daha yeni kaynak değişiklikleri ayrı |
 | Maksimum oyun boyutu | **5 GB (5.000.000.000 bayt)**, cihazda kurulu oyun ve indirilebilir oyun içeriği dahil |
 | Kalite ve akıcılık hedefi | **Rise of Kingdoms** düzeyinde görsel tutarlılık, okunabilir arayüz, akıcı harita ve anlaşılır büyük savaşlar. DEADZONE kendi kıyamet sonrası dünyasını, karakterlerini ve görsel kimliğini kullanır. |
-| Aktif iş | **PHASE 09** profesyonel grafik kalite örneği, **PHASE 10.6** mobil ölçüm hazırlığı, **PHASE 08** gerçek sunucu kapsamı |
-| Durum fotoğrafı | **27 Kasım 2026** · Bina ve üretim testi `8662a94` · Grafik üretim hattı `cff455c` |
+| Aktif iş | **09.5** görsel örnek incelemesi · bağımsız kod işi **06.6** yerel ölçüm · **10.6** mobil hazırlık · **08.01** sunucu taslağı |
+| Referans | **28 Kasım 2026** · yerel kaynak `238130c` · güncel kayıt biçimi **Save V15** (`SaveService.CurrentVersion`) |
 
-**Kullanım.** `+` tamamlandı ve kapsamına uygun kanıtı var. `-` bekliyor, devam ediyor veya doğrulama gerekiyor. Bir satırın durumunu değiştirirken kısa bir kanıt ekle (commit, test sonucu, cihaz ölçümü veya onaylanan varlık). Görev numaraları bu panoda düzenlendi. Eski iş kayıtları mevcut numaralarıyla arşivde durur. Her görev tek satır. Yeni satır ekleyebilir, gereksiz satırı silebilir ve mevcut kimlikleri koruyabilirsin.
+**Görev durumları.** `+` satırda yazan kapsam tamamlandı. `-` uygulama, doğrulama veya onay bekliyor. `-` ile işaretli bir görevin kodu hazır olabilir. Altındaki notu ve commit’i kontrol et. `+` eklediğinde kısa bir kanıt yaz. Görev kimliklerinde bu pano esas alınır. Tarihî kayıtlarda numaralar farklı olabilir, bu yüzden kimliği başlığıyla birlikte kullan.
 
 **Bu pano ana yol haritası.** [[NEXT_TASK]] sıradaki işi, [[TASK_STATUS]] teknik ilerleme kaydını, [[DEVELOPMENT_LOG]] yapılan değişiklikleri tutar. [[ROADMAP]] ve [[STRATEGIC_EXPANSION]] önceki planlara referans verir. Geçerli mobil tavan 5 GB. Bütçe ve ölçüm yöntemi [[PERFORMANCE_BUDGET]] belgesinde.
 
-**Güncel doğrulama.** Oyun çekirdeğine ilişkin son doğrulanan toplam **526 EditMode ve 43 PlayMode başarılı**, 1 isteğe bağlı PlayMode testi atlandı. Grafik hattı bundan sonra ayrı bir commit ile eklendi. Kurulu Android/iOS boyutu ve mobil FPS henüz ölçülmedi. Windows ölçümleri PC’ye ait.
+**Kayıtlı doğrulama.** EditMode **664/664** (`238130c`). En son kayıtlı PlayMode **56 başarılı, 1 isteğe bağlı atlandı** (dünya haritası ve teknoloji ekranı oturumu). `06.3–06.5` sonrasında PlayMode tekrar çalıştırılmadı. Android/iOS kurulu boyutu ve mobil FPS ölçülmedi. Ayrıntılar [[DEVELOPMENT_LOG]].
 
-> [!todo] Sıradaki oynanabilir teslim · 09.5
-> **Claude Code’un işi.** Karargâh, Marcus ve küçük bir harita bölgesini tek oynanabilir örnekte birleştir.
-> **Oyuncunun deneyeceği akış.** Karargâhtan haritaya geç, bir sefer hedefi seç, kısa zombi savaşını tamamla ve ödülle üsse dön.
-> **`+` koymak için.** Akış güncel Windows Playtest’te baştan sona çalışsın. Üs, kahraman ve haritayı aynı kamera açılarından önce/sonra görüntüle, test sonucunu kaydet ve görsel örneği proje sahibine sun. Mobil ölçümü varsa cihaz ve grafik profiliyle birlikte yaz.
+### Cloud Codex ve Claude Code için görev seçimi
 
-### Sıradaki işler
+1. **Dal ve kaynak kontrolü.** `git status --short --branch` ve `git log -1 --oneline` çalıştır. Bu panodaki 28 Kasım referansı yerel `238130c` commit’idir. O commit sonrasındaki bir dal da uygundur. Seçtiğin görevin ön koşulu olan dosya ve commit’leri bul. Cloud’da yalnızca eski `origin/main` görünüyorsa hangi kaynakların eksik olduğunu raporla. Bu panodaki ilerlemeyi eski dalda yeniden yazma.
+2. **Bir görev seç.** Kullanıcı kimlik verdiyse o görevi al. Aksi durumda `NEXT_TASK.md` ile aşağıdaki sırayı birlikte oku, güncel commit’lerle karşılaştır ve bir sonraki uygulanabilir açık işi seç. Faz altındaki not ve varsa görev promptu kapsamı belirler. Onay veya harici donanım bekleyen işte sıradaki bağımsız işi değerlendir.
+3. **Başlangıç durumunu doğrula.** `AGENTS.md`, `CLAUDE.md`, ilgili `TASK_STATUS.md` bölümünü ve `DEVELOPMENT_LOG.md` son kayıtlarını oku. Mevcut kodu ve testleri bul. Commit dışı kullanıcı değişikliklerini koru. `+` işleri yalnızca seçilen görevin regresyonu için kontrol et.
+4. **Kanıtla kapat.** İlgili testleri çalıştır. Unity sürümü, commit, test türü ve sonucu, derleme hedefi ve ölçüm varsa cihaz/profil yaz. Unity, lisans, SDK, cihaz veya test sunucusu eksikse bunu `BUG_TRACKER.md` ve teslim notuyla kaydet. Statik kontrolü veya PC ölçümünü mobil kabul kanıtı olarak kullanma.
+5. **Devret.** Görev satırını, `NEXT_TASK.md`, `TASK_STATUS.md` ve `DEVELOPMENT_LOG.md` kaydını sonuçla eşitle. İlgili dosyalardan yerel commit oluştur. Push, harcama, gerçek ödeme, hesap açma ve canlı dağıtım için proje sahibi onayı gerekir.
 
-1. **09.5** — Marcus, bir üs binası ve bir harita karesinden yayın kalitesi örneği çıkar. Üçü de onaylandığında diğer varlıklara geç.
-2. **10.6** — Android ve iOS derleme ortamlarını hazırla. Gerçek cihazda ilk açılış, kurulu boyut, FPS, bellek ve ısınma ölçümlerini al.
-3. **08.01–08.04** — Sunucu kapsamını belirle ve iki gerçek hesapla çalışan küçük bir test ortamı kur.
-4. **10.1** — Sosyal hesaplar ve marka dosyaları için hazırlığa başla. Herkese açık hesap açma ve ilk paylaşım proje sahibi onayıyla yapılır.
+### Öncelik sırası
 
-**09.5 sonrası.** Aynı harita bölgesinde riskli sefer → radar uyarısı → üs savunması akışını `05.08` ve `04.3.4` ile dene. Görsel yön onaylandıktan sonra `09.15–09.17` ile oyunun açılışını tamamla.
+| Görev | Nereden başla | Kapatma koşulu |
+| --- | --- | --- |
+| **09.5 · Görsel kalite örneği** | `QualitySample.unity`, mevcut üç varlık ve `Docs/Screenshots/09.5/`. Mevcut riskli seferi oynanış referansı olarak kullan. | Portre öncesi/sonrası, Windows’ta üs → sefer → kısa savaş → ödül akışının kanıtı ve görsel yön için proje sahibi onayı. |
+| **06.6 · Yerel ölçüm** | `GuideService.Report` boş. Eğitim, sefer, geri dönüş ve etkinlik sinyallerini mevcut servislerden bağla. | Yerel kayıt, tekrarlı olay testi ve beta ölçüm tanımları. Gerçek oyuncu sonuçları beta sırasında toplanır. |
+| **10.6.3–10.6.6 · Mobil doğrulama** | Android ortamı ve ölçüm şablonu önce hazırlanır. iOS için macOS/Xcode ve fiziksel cihaz gerekir. | Android ve iOS sonuçları ayrı. İmzalı test kurulumu, kurulu boyut ve cihaz profiliyle ölçüm. |
+| **08.01 · Sunucu taslağı** | `SERVER_ARCHITECTURE.md` üzerinden kapsam, seçenek, maliyet varsayımı ve karar noktalarını hazırla. | `08.01` için karar kaydı. `08.02–08.04` için yetkili test ortamı ve iki ayrı hesapla doğrulama. |
+| **10.1.1 · Hesap listesi** | Kanal, dil, kullanıcı adı ve içerik önceliğini taslakla. | İncelenebilir liste. Hesap açma ve paylaşım ayrı onayla ilerler. |
+
+> [!note] Görevi Cloud Codex’e tek mesajla ver
+> `00_DASHBOARD.md` ve `AGENTS.md` dosyalarını oku. Uygulanabilir sıradaki açık görevden yalnızca birini seç. Görev kimliğini, başlangıç commit’ini ve ön koşullarını doğrula. İlgili fazın altındaki notu ve varsa promptu uygula. Mevcut kayıtları ve kullanıcı değişikliklerini koru. Sonucu test kanıtıyla belgele, ilgili dosyalardan yerel commit oluştur ve Türkçe kısa rapor ver. Push yapma.
 
 ### 5 GB boyut bütçesi
 
@@ -72,6 +79,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **01.7 · Ortamlar ve sır yönetimi.** Geliştirme, test ve canlı ortam ayarlarını ayır. İmzalama bilgilerini ve servis anahtarlarını güvenli sakla. Yedekten yeni çalışma ortamı kurmayı dene.
 - **+** **01.8 · Doküman eşitleme.** [[AGENTS]], [[CLAUDE]], [[PERFORMANCE_BUDGET]], [[MASTER_PROMPT]] ve ilgili tasarım notları 5 GB kararını kullanıyor. Cihaz ölçümü 10.6.5'te bekliyor.
 
+> **Görev notu · 01.6–01.7.** Önce `ProjectVersion.txt`, mevcut test giriş noktaları ve `build_windows.ps1` üzerinden temiz checkout doğrulamasını tasarla. Her Unity koşusu için log/XML çıktısı sakla. Lisans veya platform modülü eksikse koşuyu engelli olarak işaretle. Ortam şablonlarına örnek değerler koy ve temiz kurulum yönergesini dene. Gerçek anahtarlar, sertifikalar ve kullanıcı kayıtları repoya girmez.
+
 ## PHASE 02 — Askerî üs, ekonomi ve ilk oturum
 
 - **+** **02.01 · Bina çekirdeği.** Bina kimlikleri, seviyeler, güç, üretim, maliyet ve gereksinim verileri hazır.
@@ -82,10 +91,12 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **02.06 · İlk hedef ipucu.** Yeni oyuncunun sıradaki adımı arayüzde görünür.
 - **-** **02.07 · İlk 15 dakika.** İlk yükseltme, ilk toplama, ilk eğitim ve ilk harita seferini gerçek oyuncularla izle. Takılma noktalarını düzelt.
 - **-** **02.08 · Ekonomi dengesi.** 1., 7. ve 30. gün kaynak giriş/çıkışı, darboğazlar, güç artışı ve ücretsiz oyuncu ilerlemesi için test senaryoları oluştur.
-- **-** **02.09 · Bina kapsamı.** Kalan planlı binaların oyun döngüsündeki amacını belirle. İşlevselleştirilecekleri, ertelenecekleri ve kaldırılacakları kaydet.
+- **+** **02.09 · Bina kapsamı.** `BUILDING_SCOPE.md` hazır. Enerji Santrali ve Gözetleme Kulesi işlevleri eklendi (`9c78ee8`).
 - **-** **02.10 · Mobil üs kullanımı.** Küçük ekranda bina seçimi, seçim çakışması, yükseltme geri bildirimi, kaydırma ve çentikli ekranı doğrula.
-- **-** **02.11 · Konvoy Garajı.** Üsse hafif ve ağır araç seçimi sunan bir bina ekle. İlk sürümde `05.08` kapsamındaki tek yakıt deposu seferinde oyuncuya kalkıştan önce hafif aracın hızını, ağır aracın yük kapasitesini ve seçilen rotanın riskini göster. Bina açılışını, araç seçiminin süre ve ganimete etkisini ve sefer ödülünün bir kez teslim edildiğini test et.
-- **-** **02.12 · Hurda Atölyesi.** Seferden dönen hurdaları envantere ekle ve üs içinde tek bir başlangıç reçetesiyle bir araç iyileştirme parçasına dönüştür. Ekranda gereken hurdayı ve çıkacak parçayı göster. Yetersiz hurda, çift tıklama ve kaydı yeniden yükleme sırasında malzeme ile ödülün tutarlı kaldığını test et.
+- **+** **02.11 · Konvoy Garajı.** Yakıt seferinde hafif/ağır araç seçimi, araç kilidi, süre ve yük etkisi var (`bac46fc`, `FuelRunTests`).
+- **+** **02.12 · Hurda Atölyesi.** Sefer hurdasından araç parçası üretme, dolu envanter ve kayıt korumaları eklendi (`bac46fc`, `FuelRunTests`, `FuelRunPlayModeTests`).
+
+> **Görev notu · 02.07–02.10.** Temiz test kaydıyla ilk yükseltme → toplama → eğitim → sefer akışını izle. Gözlem süresi, ilk takılma ve ilgili ekranı kaydet. Ekonomi testlerinde sabit saat ve aynı başlangıç konfigürasyonuyla 1/7/30. gün kaynak, bekleme ve güç farkını karşılaştır. Bina kimliklerini, `ResourceWallet` akışını ve başlangıç ilerlemesini koru. `02.10` kapanışı için küçük ve çentikli ekranda dokunma/harita hareketi kanıtı ekle.
 
 ## PHASE 02.5 — HUD, kamera ve erişilebilirlik
 
@@ -98,6 +109,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **02.5.7 · Arayüz durumları.** Yükleniyor, boş, kilitli, beklemede, bağlantı koptu ve tekrar dene durumlarını tasarla. Bildirimleri önem sırasına koy.
 - **-** **02.5.8 · Kamera hissi.** Harita/üs geçişini, yakınlaştırma eşiklerini ve seçim tepkisini cihazda ölç. Hareket takılmalarını ve yanlış dokunuşları gider.
 
+> **Görev notu · 02.5.5–02.5.8.** `UI_DESIGN_SYSTEM.md`, mevcut HUD ve Input System ile başla. Her değişikliği bir ekranda dene. TR/EN uzun metin, Safe Area, dokunma alanı, sürükleme sonrası yanlış seçim ve renk dışı durum işareti için önce/sonra kanıtı ekle. Efektler azaltıldığında temel bilgiler okunabilmeli. Kamera hissini gerçek cihazda doğrula.
+
 ## PHASE 03 — Kahraman, envanter, ekipman ve alım
 
 ### PHASE 03.1 — Kahramanlar
@@ -107,17 +120,23 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **03.1.3 · Yayın kadrosu.** Her kahraman için özgün görünüm, portre, karakter hikâyesi, animasyon, ses ve savaş rolü tamamla.
 - **-** **03.1.4 · Kahraman dengesi.** Etkin takım dizilimlerini, kullanılmayan kahramanları ve güç farklarını başlangıç, orta ve son oyunda test et.
 
+> **Görev notu · 03.1.3–03.1.4.** Altı mevcut kahramanın kimliğini, kayıt ilerlemesini ve bağlı portre/animatörleri koru. Sanat için `09.5` onayı ve `09.6` üretim kapsamını kullan. Denge için eşit seviye ve ekipmanla sabit tohumlu rol karşılaştırmaları yap. Başlangıç, orta ve ileri seviye için dizilim, sonuç ve değişen değerleri kaydet.
+
 ### PHASE 03.2 — Envanter
 
 - **+** **03.2.1 · Envanter çekirdeği.** Eşya tanımları, oyuncu envanteri, kayıt entegrasyonu ve temel eşya kullanımı hazır.
 - **+** **03.2.2 · Eşya ekranı.** Kategori filtresi, hedef seçimi, kaynak paketi, XP kitabı ve çoklu kullanım test edildi.
 - **-** **03.2.3 · Ödül izlenebilirliği.** Eşya kaynağını, kullanım alanını ve süresini göster. Yeni katalogla yığın sınırı, taşma ve eski kayıtları test et.
 
+> **Görev notu · 03.2.3.** `ItemDatabase` ve `InventoryService` ile bir mevcut ödül türünde başla. Kaynak, kullanım hedefi ve varsa süreyi TR/EN eşya detayında göster. Dolu envanter, yığın sınırı, aynı ödülün yeniden gelmesi ve eski kayıtta eksik alan için sonucu doğrula.
+
 ### PHASE 03.3 — Ekipman
 
 - **+** **03.3.1 · Ekipman çekirdeği.** Altı yuva, donatma, çıkarma, karşılaştırma ve kaynakla güçlendirme hazır. İstatistikler kahraman gücüne yansıyor.
 - **-** **03.3.2 · Ekipman ilerlemesi.** Üretim, sökme, set bonusu ve kaynak iadesi tasarımını tamamla. Güçlendirme maliyetini test et.
 - **-** **03.3.3 · Kullanım güvenliği.** Kilit, favori, toplu işlem ve yanlış parçalamayı önleyen onayları tasarla ve test et.
+
+> **Görev notu · 03.3.2–03.3.3.** `EquipmentService` ve `EquipmentConfig` üzerinden tek örnek reçete ve tek örnek setle başla. Sökmeden önce iade önizlemesi ver. Takılı, kilitli ve favori eşyaları toplu işlemde koru. Yetersiz kaynak, işlem tekrarı ve kaydı yeniden açma testlerinde eşya ve bakiye tutarlı kalmalı.
 
 ### PHASE 03.4 — Kahraman alımı
 
@@ -126,6 +145,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **03.4.3 · Alım adaleti.** Olasılık gösterimi, garantili açma, tekrarlı ödül, havuz takvimi ve ücretsiz ilerleme dengesini doğrula.
 - **-** **03.4.4 · Canlı alım güvenilirliği.** Sonuçları gerçek sunucuda kaydet. Kopan bağlantı veya yinelenen istek aynı bilet ya da ödülü ikinci kez tüketmesin.
 
+> **Görev notu · 03.4.3–03.4.4.** `HeroProgressionConfig` ve `HeroProgressionService` üzerinden gösterilen oranı etkin havuzla karşılaştır. Tekli/10’lu, günlük UTC yenilemesi, tekrar parçaları ve garantinin ilerleyişi için sabit tohumlu test ekle. Ücretsiz bilet ilerlemesini koru. Canlı alımın ön koşulu `08.03`. Aynı işlem kimliğiyle tekrar isteğinde aynı sonuç dönmeli ve bilet bir kez tüketilmeli.
+
 ## PHASE 04 — Birlikler, zombi yapay zekâsı ve savaş
 
 ### PHASE 04.1 — Asker üretimi
@@ -133,17 +154,23 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **04.1.1 · Birlik kataloğu.** 160 birlik tanımı, eğitim, iptal, hızlandırma, terfi ve güç hesabı hazır.
 - **-** **04.1.2 · Branş dengesi.** Piyade, zırhlı, hava ve destek rollerini maliyet, üretim süresi ve karşıt birliklere göre oyna ve doğrula.
 
+> **Görev notu · 04.1.2.** Mevcut birlik kataloğunu kullan. Aynı teknoloji, kademe ve bütçede branş başına eğitim süresi, maliyet, karşıtlık ve kaybı karşılaştır. Dengesizliği tekrar üretmeden veri değerlerini değiştirme. `04.1-UI` girişleri `73c5e31` ile eklendi, regresyon için dört bina rotasını koru.
+
 ### PHASE 04.2 — Birlik formasyonu
 
 - **+** **04.2.1 · Takım kurma.** Kahraman ve birliklerle takım, formasyon ve savaş paneli oluşturulabiliyor.
 - **-** **04.2.2 · Komuta deneyimi.** Takım şablonları, pozisyon geri bildirimi, hızlı seçim, yetenek kontrolü ve formasyonu bozma kuralları yayın kalitesinde doğrulanacak.
+
+> **Görev notu · 04.2.2.** Mevcut takım panelinde ön/arka hat seçimi ve bir şablonla başla. Dolu kapasiteyi, aynı kahramanın iki yuvaya seçilmesini ve geçersiz formasyonda geri bildirimi doğrula. Bir takım düzenlemesinin kaydedilip yeniden açıldığını ve savaş önizlemesinde aynı dizilimin kullanıldığını göster.
 
 ### PHASE 04.3 — Zombi yapay zekâsı
 
 - **+** **04.3.1 · Zombi çekirdeği.** Zombi kataloğu, hedef seçimi ve üs savunma dalgaları hazır.
 - **-** **04.3.2 · Düşman çeşitliliği.** Sürü, elit ve patron rolleri için ayırt edilebilir saldırı uyarıları, zayıflıklar ve zorluk eğrisi hazırla.
 - **-** **04.3.3 · Stres testi.** Kalabalık dalgalarda takılma, yol bulma, hedef kaybı ve aynı karede doğan düşmanların performansını ölç.
-- **-** **04.3.4 · Zombi tehdidi üsse yansısın.** Riskli seferden dönen oyuncuya radardan erken uyarı ver. Üretimi sürdürme, savunmayı güçlendirme veya yaralıları tedavi etme kararını tek bir zombi dalgasıyla dene. Red Alert ve radar sistemini kullan, tehdidi ve sonucunu açıkça göster.
+- **+** **04.3.4 · Zombi tehdidi üsse yansısın.** Yakıt seferi pususu → radar uyarısı → hazırlık kararı → tek dalga (`bac46fc`, `FuelRunPlayModeTests`).
+
+> **Görev notu · 04.3.2–04.3.3.** Çalışan pusu akışını regresyon senaryosu olarak kullan. Sürü, elit ve patron için birer ayırt edilir uyarı ve karşı hamleyle başla. Aynı dalgayı sabit tohumla tekrar oynat. Hedef kaybını, yol tıkanmasını ve eşzamanlı doğuşu gözle. Profiler koşusunda düşman sayısı, hedef cihaz, kare süresi ve düşen kareleri yaz.
 
 ### PHASE 04.4 — Savaş sistemi
 
@@ -152,7 +179,9 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **04.4.3 · Savaş sunumu.** Birlik silüetleri, hedef işaretleri, isabet hissi, kamera seçimleri, ses ve mobil efekt yoğunluğu düzenlenecek.
 - **-** **04.4.4 · Büyük savaş doğrulaması.** Yoğun karşılaşmalarda simülasyon doğruluğu, performans, senkronizasyon ve tekrar izleme tutarlılığını test et.
 - **-** **04.4.5 · Savaş ekonomisi.** Yaralı kapasitesi, tedavi, ganimet, yenilgi sonrası toparlanma ve yeni oyuncu korumasını dengele.
-- **-** **04.4.6 · Savaş raporu yol göstersin.** Savaş verisinden çıkan bir nedeni sade dille göster. Örneğin ön hat erken düştüyse oyuncu tekrarın ilgili turunu açabilsin ve takımını yeniden düzenleyebilsin.
+- **+** **04.4.6 · Savaş raporu yol göstersin.** Ön hat çöküşü veriden saptanıyor, tekrar ilgili tura açılıyor ve takım düzenlenebiliyor (`348c4cf`, `BattleAdvisorTests`, `BattleAdvicePlayModeTests`).
+
+> **Görev notu · 04.4.3–04.4.5.** Savaş sunumunu mevcut `CombatEngine` sonucuna bağla. Küçük ve yoğun senaryolarda aynı tohumla sonuç, tekrar ve kayıp tutarlılığını karşılaştır. Yaralı kapasitesi ve yenilgi sonrası toparlanmayı eski kayıtla kontrol et. Senkronizasyon kabulü için `08.03–08.04` test ortamı gerekir.
 
 ## PHASE 05 — Dünya haritası, sefer ve araştırma
 
@@ -163,7 +192,9 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **05.05 · Sefer kontrolü.** Çoklu sefer, rota değişikliği, geri çağırma, çarpışma/sınır kuralları ve ağ kopmasından sonra toparlanmayı doğrula.
 - **-** **05.06 · Dünya içeriği.** Biyom, geçit, karantina alanı, kaynak düğümü, keşif ve harita işaretleri için özgün içerik üret.
 - **-** **05.07 · Harita deneyimi.** Hızlı kaydırma, yakınlaştırma, kalabalık ikonlar, sefer seçimi ve üs-dünya geçişine yönelik cihaz testi yap.
-- **-** **05.08 · Seferde risk seçimi.** Radarın bulduğu bir yakıt deposu için güvenli uzun rota ve yüksek ödüllü riskli kısa rota ekle. Göndermeden önce süreyi, beklenen ödülü ve sürü tehdidini göster. İlk örneği tek hedefle sınayıp `04.3.4` ile bağla. Bu görev, `02.11` Konvoy Garajı’nın ilk araç seçimi senaryosu olsun.
+- **+** **05.08 · Seferde risk seçimi.** Radar yakıt deposunda güvenli/riskli rota teklifi, konvoy ve dönüş ödülü var (`bac46fc`, `FuelRunTests`, `FuelRunPlayModeTests`).
+
+> **Görev notu · 05.04–05.07.** `WorldMapView` 3D görünümü (`cc0f2db`, `b25ba9e`) ve `FuelRunService` ile başla. Görünür alan yüklemesini ve işaretleri mevcut `WorldMap`/`MarchService` verisinden besle. Önce/sonra aynı yakınlıkta aynı rota ve seçimi dene. Geri çağırma ve yeniden yüklemede bir sefer bir kez sonuçlanmalı. Cihazda kaydırma, iki parmakla yakınlaştırma ve üs geçişi için kanıt ekle.
 
 ### PHASE 05.5 — İleri seviye gelişim
 
@@ -172,15 +203,21 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **05.5.3 · İlerleme dengesi.** Oyuncu verisiyle yükseltme sürelerini, depo kapasitesini, geç oyun kaynak birikimini ve teknoloji dallarını ayarla.
 - **-** **05.5.4 · İlerleme rehberi.** Kilit nedenleri, ön koşula gitme, teknoloji dalları ve sonraki açılımlar mobilde okunabilir olsun.
 
+> **Görev notu · 05.5.3–05.5.4.** `ResearchService` ve mevcut `TechTreeScreen` üzerinden ilerle (`ba9805a`, `e8fef0d`). Kademelere göre kilit nedeni ve ön koşula gitme yolunu kontrol et. Aynı planla HQ 1→35 ilerlemesini simüle et. Erişilemeyen ön koşulu, değişen bekleme sürelerini ve depo dolumunu kaydet. Yeni bir ağaç oluşturmadan mevcut bileşenleri güncelle.
+
 ## PHASE 06 — Görevler, etkinlikler ve oyuncu deneyimi
 
 - **+** **06.1 · Görev ve profil.** Günlük ödüller, görev takibi, profil, istatistikler ve etkinlik takvimi hazır.
 - **+** **06.2 · Etkinlik prototipleri.** Arms Race, Red Alert ve radar ödül tabloları veri üzerinden çalışıyor.
-- **-** **06.3 · Canlı etkinlik planı.** Açılış ayı için hedef, takvim, bölgesel saat, puan, ödül, tekrar ve bakım senaryoları oluştur.
-- **-** **06.4 · Posta ve bildirimler.** Oyun içi posta, ödül alımı, mesaj süresi, silme, bildirim izni, sessiz saatler ve tekrar gönderme kuralları.
-- **-** **06.5 · Oyuncu rehberi.** Duruma göre ipucu, atlanabilir eğitim, tekrar bakılabilen yardım ve geri dönen oyuncu akışı hazırla.
+- **+** **06.3 · Canlı etkinlik planı.** Çevrimdışı açılış ayı takvimi, bölgeler, bakım ve telafi kuralı hazır (`923bce8`, `LIVE_OPS_PLAN.md`). Canlı uygulama `08.03` sonrasında.
+- **-** **06.4 · Posta ve bildirimler.** Yerel posta ve bildirim planlama hazır (`cb963ad`, `MAIL_AND_NOTIFICATIONS.md`). Android/iOS gerçek bildirim, izin akışı ve cihaz testi bekliyor.
+- **+** **06.5 · Oyuncu rehberi.** Eğitim, Yardım sekmesi, bağlamsal ipucu ve geri dönüş özeti hazır (`238130c`, `PLAYER_GUIDE.md`). Cihaz ve dil turu `06.7` ve `10.5` kapsamında.
 - **-** **06.6 · Ölçüm.** İlk eğitim bitirme, ilk sefer, günlük dönüş ve etkinlik terk noktalarını ölç. D1/D7/D30 hedeflerini beta öncesinde belirle.
 - **-** **06.7 · Yerelleştirme testi.** TR ve EN tüm ekranları, tarih/saat/para biçimleri, taşmalar ve mağaza metinleri dahil kontrol et.
+
+> **Cloud Codex promptu · 06.6.** `PLAYER_GUIDE.md`, `GuideService.Report`, sefer, etkinlik ve günlük dönüş servislerini incele. Eğitim başladı/tamamlandı/atlandı, ilk sefer, günlük dönüş ve etkinlik başlama/bitirme sinyallerini mevcut akışlardan ölç. Olay adlarını, izin verilen alanları ve tekrar kurallarını `ANALYTICS_PLAN.md` içinde tanımla. Önce yerel test alıcısı ve örnek rapor kullan. D1/D7/D30 için başlangıç zamanı, pay, payda ve saat kuralını yaz. Aynı kaydı yeniden açınca ilk sefer/ilk tamamlamanın tekrar sayılmadığını ve eğitim atlamanın tamamlama sayılmadığını test et. Harici veri aktarımı için proje sahibi onayı gerekir. Beta hedeflerini ölçüm sonucu gibi raporlama.
+
+> **Görev notu · 06.4 ve 06.7.** Gerçek bildirimde `NotificationPlanner` kurallarını koru, `NullNotificationScheduler` yerine platform bağdaştırıcısını test ortamında doğrula. İzin reddi, sessiz saat, iptal ve yeniden açmayı fiziksel cihazda dene. TR/EN turunda `LocaleFormat` ve `Loc` ile küçük ekranda tarih/saat/para, uzun metin ve glifleri kontrol et.
 
 ## PHASE 07 — VIP, mağaza ve savaş bileti
 
@@ -190,6 +227,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **07.4 · Gerçek ödeme.** Proje sahibi onayıyla mağaza IAP ürünleri, sunucu taraflı işlem doğrulaması ve satın alma/geri yükleme entegrasyonu.
 - **-** **07.5 · Makbuz ve iade.** Yinelenen bildirim, bekleyen işlem, iade, iptal, cihaz değişimi ve müşteri desteği senaryoları.
 - **-** **07.6 · Mağaza testi.** Android ve iOS test ortamlarında ürün, fiyat, verilecek içerik ve işlem sonrası teslimi doğrula. Lansman ürünlerini ekranda tek tek kontrol et.
+
+> **Görev notu · 07.3–07.6.** Önce mevcut katalog ve sahte sağlayıcı üzerinden ücretsiz ilerleme ve kozmetik teklif tablosunu hazırla. `07.4` onaylandıktan sonra sandbox mağaza ve `08.03` sunucu doğrulamasıyla ilerle. Aynı makbuz tekrarında tek teslim, iade ve yeniden yüklemede doğru hak, cihaz değişiminde tutarlı katalog/fiyat göster. Platform başına ayrı test kanıtı ekle.
 
 ## PHASE 08 — Hesap, gerçek çok oyunculu altyapı ve ittifak
 
@@ -204,6 +243,10 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **08.08 · Yük ve işletim.** Yoğun giriş, eşzamanlı rally, yedek, veri geri yükleme, bakım penceresi ve olay uyarılarını test et.
 - **-** **08.09 · İttifak kurtarma seferi.** `08.04` sonrasında iki gerçek hesapla bir konvoy kurtarmayı dene. Bir oyuncu geçidi açar, diğeri konvoyu çıkarır. Katkı, ödül ve bağlantı kopması durumlarını doğrula.
 
+> **Cloud Codex promptu · 08.01.** `SERVER_ARCHITECTURE.md` ve mevcut çevrimdışı ittifak/bölge/sezon servislerini incele. Temel seçenekleri bölge, hedef eşzamanlı oyuncu, tahmini maliyet varsayımları, veri sahipliği, geliştirme/test/canlı ortam, yedek ve geri yükleme ile kıyasla. Önerilen çözümü, alternatifini ve onay gerektiren kararları taslakta yaz. `08.04` için iki ayrı test hesabının aynı dünyada yardım ve seferi tamamladığı, birinin bağlantı sonrası aynı duruma döndüğü kabul akışını çiz. Bu aşamanın teslimi karar belgesi. Servis kurulumu ve harcama ayrı onayla ilerler.
+
+> **Görev notu · 08.02–08.09.** Karar sonrasında ilk dilimi hesap bağlama ve tek ortak dünya ile sınırla. Sunucu zaman, üyelik, kaynak ve ödülü doğrular. Yetkisiz işlem, bağlantı tekrarı, paralel istek ve geri yükleme testleri ekle. `08.05–08.09` kapsamını iki hesapla ilk dilim kanıtlandıktan sonra genişlet.
+
 ### PHASE 08.5 — Bölge kontrolü
 
 - **+** **08.5.1 · Bölge simülasyonu.** 12 bölge, komşuluk işgali, ileri üs, garnizon, rakip baskını ve haftalık puan çevrimdışı çalışıyor.
@@ -211,13 +254,15 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **08.5.3 · Rekabet dengesi.** Güçlü ittifakların haritayı erken kilitlemesi, düşük nüfus, saat farkı, yeni ittifak koruması ve karşı hamle seçeneklerini sınayarak dengele.
 - **-** **08.5.4 · Çok oyunculu kabul.** Bağımsız ittifaklar ve farklı cihazlarla sahiplik değişimini, eşzamanlı saldırıyı ve kesinleşen skoru doğrula.
 
+> **Görev notu · 08.5.2–08.5.4.** `08.03–08.04` tamamlandıktan sonra tek bölgeyle başla. İki bağımsız ittifakla sınır, koruma süresi, aynı anda işgal, bağlantı dönüşü ve ödülün tek teslimini doğrula. Mevcut 12 bölgeli yerel simülasyonu regresyon referansı olarak kullan.
+
 ## PHASE 09 — Profesyonel grafikler, animasyon ve ses
 
 - **+** **09.1 · Sanat yönü ve envanter.** Görsel yön, 3D ihtiyaç listesi, kaynak dosya düzeni ve varlık kayıt yapısı mevcut.
 - **+** **09.2 · Blender → Unity hattı.** Blender bağlantısı doğrulandı. İnceleme, temizleme, LOD, FBX aktarımı ve Unity içe aktarma kuralları eklendi.
 - **+** **09.3 · Karakter teknik prototipi.** Marcus Humanoid prototipi, ortak animasyon sistemi ve karakter önizleme sahnesi hazır (`cff455c`).
 - **+** **09.4 · Ses ve efekt temeli.** Yer tutucu müzik/efekt altyapısı, ses ayarları, mobil VFX ve PBR materyal aracı mevcut.
-- **-** **09.5 · Kalite örneği.** Bir yayın kalitesinde kahraman, bir ana üs binası ve bir harita karesi üret. Aydınlatma, kamera, silüet, doku, animasyon ve telefon ekranı okunurluğunu onayla.
+- **-** **09.5 · Kalite örneği.** Marcus, Karargâh ve bir harita karesi `QualitySample` sahnesinde hazır (`9d34786`). Oynanış kanıtı ve görsel yön onayı bekliyor.
 - **-** **09.6 · Kahraman ve düşman setleri.** Yayın kadrosunu yüksek/düşük ayrıntı, rig, yüz/poz, portre, animasyon ve renk paletiyle tamamla.
 - **-** **09.7 · Bina ve araç setleri.** Üs bina kademeleri, piyade, tank, uçak, savunma, hasar ve yıkım görünümleri. Uzak kamerada tanınabilirlik testi.
 - **-** **09.8 · Dünya sanat setleri.** Biyomlar, geçitler, yıkıntılar, yollar, bitki ve arazi dokuları, harita sis/ışık katmanları. Var olan prototipleri üretim varlıklarıyla değiştir.
@@ -229,9 +274,15 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **09.14 · Üssün gelişimi görünür olsun.** Karargâh için erken, orta ve ileri seviye görünümleri hazırla. Geçici bariyerlerden beton tahkimata, ardından radar kulesi ve aydınlatılmış girişe geçiş normal oyun kamerasında ayırt edilsin. Bina kimliği ve mevcut kayıtla uyumu doğrula.
 - **-** **09.15 · DEADZONE logosu ve oyun ikonu.** Ana yazı logosu, küçük ekran için sade amblem, açık/koyu zemin sürümleri ve uygulama ikonunu hazırla. Düzenlenebilir kaynak dosyasını sakla. Logoyu açılış, ana menü, küçük ikon ve mağaza önizlemesinde kontrol et.
 - **-** **09.16 · Oyun giriş animasyonu.** Mevcut başlangıç akışına kısa, atlanabilir bir açılış ekle. Örnek sahne, radar taraması ve acil durum ışığıyla görünen DEADZONE logosu. Ses kapalı ve hareket azaltılmış sürümü destekle. Tekrar açılışta oyuna giriş gecikmesin.
-- **-** **09.17 · Yükleme ekranı ve geçişler.** Mevcut `LoadingScreen` ekranını logo, üs illüstrasyonu ve okunabilir TR/EN durum metinleriyle yenile. Ölçülebilen yüklerde gerçek ilerlemeyi, diğerlerinde bekleme göstergesini kullan. Uzun yükleme, bağlantı kopması ve yeniden denemeyi göster. İlk açılış, kayıt yükleme ve üs–harita geçişinde görüntüyü ve süreyi kontrol et.
+- **-** **09.17 · Yükleme ekranı ve geçişler.** `LoadingOverlay` gerçek ilerleme, uzun bekleme ve hata/yeniden denemeyi destekliyor (`bea10b0`, `LoadingScreenPlayModeTests`). Son marka görselleri ve cihaz geçiş ölçümü bekliyor.
+
+> **Cloud Codex promptu · 09.5.** `ART_PRODUCTION_PIPELINE.md`, `Assets/_Game/Scenes/QualitySample.unity`, `Docs/Screenshots/09.5/` ve `QualitySamplePlayModeTests` ile başla. Mevcut Marcus, Karargâh ve harita karesini 1080×1920’de aynı kamera açısıyla karşılaştır. Silüet, malzeme, doku ve animasyonda gördüğün sorunları kaydet. Üs → harita → sefer → kısa zombi savaşı → ödül akışını mevcut `05.08` ve `04.3.4` sistemleriyle güncel Windows Playtest’te doğrula. Görselleri oynanışla aynı teslimde göstermek için gerektiğinde ve yalnızca bu örnek kapsamında önizleme sahnesini geliştir. Normal oyunun prefablarını ve kayıt kimliklerini koru. Ekran görüntülerini, test çıktısını ve kullanılan build’i raporla. `09.6–09.10` toplu üretimi için görsel yön onayı beklenir.
+
+> **Görev notu · 09.6–09.17.** Önce bir varlıkla import, materyal, rig, collider, LOD, cihaz bütçesi ve kaynak/lisans kaydını doğrula (`09.12–09.13`). Bina kademelerinde aynı kimlikle normal kamera görünümünü karşılaştır (`09.14`). Açılış sırası `09.15` logo → `09.16` atlanabilir giriş → `09.17` mevcut `SceneLoader`/`LoadingOverlay` ile marka uygulaması. İlk açılış, devam, uzun yük, hata/yeniden deneme, sessiz ve azaltılmış hareket seçenekleri için portre doğrulaması ekle.
 
 ## PHASE 10 — Yayına hazırlık, mobil optimizasyon ve lansman
+
+> **Öncelik.** Önce `10.6` ile mobil derleme ve cihaz ölçümü, ardından `10.5` ile sürüm adayı doğrulaması. Mağaza ve tanıtım taslakları eşzamanlı hazırlanabilir. `10.7–10.8` dağıtımı doğrulama ve proje sahibi onayı gerektirir.
 
 ### PHASE 10.1 — Sosyal medya hesapları açma
 
@@ -240,12 +291,16 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **10.1.3 · Profilleri hazırlama.** Avatar, kapak, kısa oyun açıklaması ve ortak bağlantıyı ekle. Örnek ilk paylaşım, üs kurma ve zombi dalgası gösteren 20–30 saniyelik oynanış klibi.
 - **-** **10.1.4 · Topluluk yönetimi.** Discord kanalları, kurallar, moderatör rolleri, bildirimler, şikâyet yöntemi ve haftalık içerik takvimi hazırla.
 
+> **Görev notu · 10.1.1–10.1.4.** Önce kanal, hedef kitle, TR/EN dili, kullanıcı adı ve sorumlu tablosu hazırla. Avatar/kapak, ilk paylaşım ve moderasyon metinlerini taslak teslim et. Hesap açma, profil değiştirme veya paylaşım için onay beklenir. Hesap erişimi ve kurtarma bilgileri proje dosyalarına girmez.
+
 ### PHASE 10.2 — Web sitesi, tanıtım ve topluluk büyümesi
 
 - **-** **10.2.1 · Tanıtım sayfası.** Oyun açıklaması, özgün ekran görüntüleri, fragman, platform bağlantıları, destek ve basın iletişim bilgisi.
 - **-** **10.2.2 · Basın paketi.** Logo, ana sanat, ekran görüntüsü, kısa/uzun açıklama, oynanış videosu, yayıncı bilgisi ve iletişim kiti.
 - **-** **10.2.3 · İlk tanıtım paketi.** Dikey kısa videolar, duyuru fragmanı, geliştirici günlüğü, beta davet metni ve içerik üreticisi listesi.
 - **-** **10.2.4 · Kampanya ölçümü.** Bağlantıları takip et, tanıtım → mağaza → kurulum dönüşümünü izle. Reklam bütçesi ve içerik ortaklıkları onaydan sonra.
+
+> **Görev notu · 10.2.1–10.2.4.** Onaylı logo ve mevcut oyundan doğrulanabilir görüntüyle çevrimdışı önizleme hazırla. Basın paketine kaynak, kullanım hakkı ve sürüm ekle. Tanıtım → mağaza → kurulum ölçümünde anonim bağlantı etiketleri ve test verisiyle örnek rapor üret. Siteyi yayınlama veya içerik üreticilerine ulaşma adımı proje sahibi onayıyla başlar.
 
 ### PHASE 10.3 — Mağaza hesapları ve sürüm altyapısı
 
@@ -254,12 +309,16 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **10.3.3 · Sürüm hattı.** Test ve canlı sürüm tanımları, sürüm numarası, paket doğrulama, değişiklik notu ve iç test dağıtım yolu.
 - **-** **10.3.4 · Mağaza sayfaları.** TR/EN açıklamalar, anahtar görsel, ikon, ekran görüntüleri, önizleme videosu, destek/gizlilik bağlantıları ve mağaza arama metinleri.
 
+> **Görev notu · 10.3.1–10.3.4.** Önce paket kimliği, sürüm artışı, imzalama, iç test dağıtımı ve ekip yetkilerini tabloya al. Android ve iOS için ayrı kurulum/yükseltme provası ve TR/EN mağaza materyali kontrolü hazırla. Resmî mağaza gereksinimlerini uygulama sırasında yeniden doğrula. Hesap, sertifika veya yükleme işlemi için yetkili erişim gerekir.
+
 ### PHASE 10.4 — Gizlilik, lisans ve mağaza uyumu
 
 - **-** **10.4.1 · Veri envanteri.** Giriş, ödeme, sohbet, telemetri, hata raporu ve destek sisteminin işlediği verileri ve saklama süresini kaydet.
 - **-** **10.4.2 · Yayın metinleri.** Gizlilik, kullanım koşulları, topluluk kuralları, hesap/veri silme, yaş derecelendirmesi ve destek akışını incele.
 - **-** **10.4.3 · Mağaza beyanları.** Platformların güncel veri güvenliği, gizlilik, içerik derecelendirmesi, gerçek ödeme ve bölge gerekliliklerini doğrula.
 - **-** **10.4.4 · Haklar ve lisanslar.** Model, doku, yazı tipi, müzik, ses, marka, harici araç ve açık kaynak bağımlılıklarının ticari kullanıma uygunluğunu kontrol et.
+
+> **Görev notu · 10.4.1–10.4.4.** Gerçek veri akışını kod, servis ayarı ve kullanılan SDK’lardan çıkar. Her veri için amaç, saklama, silme ve erişim sorumluluğu yaz. Beyan taslağını resmî mağaza kaynaklarıyla, varlıkları `ASSET_REGISTER.md` ve lisans dosyalarıyla karşılaştır. Açık maddeleri sorumlu ve kanıtla teslim et. Nihai beyan ve yayın metinleri inceleme gerektirir.
 
 ### PHASE 10.5 — QA, erişilebilirlik ve yayın kalitesi
 
@@ -270,6 +329,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **10.5.5 · Görsel ve dil turu.** Gerçek cihazlarda ekran görüntüsü karşılaştırması, metin taşması, Safe Area, renk dışı durum işaretleri ve görsel tutarlılık.
 - **-** **10.5.6 · Hata yönetimi.** Kritik hata tanımı, yeniden üretim adımları, düzeltme sahibi, regresyon testi ve yayın öncesi son kontrol.
 - **-** **10.5.7 · İlk oturumu dışarıdan birine oynat.** Oyunu ilk kez gören birkaç kişiye yönlendirmeden 15 dakika ver. Nerede takıldıklarını, neye bastıklarını ve hangi kararı hatırladıklarını kaydet. Tekrarlanan sorunlar için düzeltme görevi aç.
+
+> **Görev notu · 10.5.2–10.5.7.** Test satırına build, cihaz/OS, ekran oranı, kayıt durumu, adımlar, beklenen ve gözlenen sonucu ekle. Temiz kurulum, eski kayıt, zayıf ağ ve arka plan senaryolarını aynı test matrisiyle takip et. Ödeme ve hesap gibi çevrimiçi akışlar için sandbox/test ortamı kullan. `02.07` ilk oturum adımlarını dış oyuncu testinde tekrar kullan ve tekrar eden sorunlara `BUG_TRACKER.md` kaydı aç.
 
 ### PHASE 10.6 — Mobil derleme, 5 GB bütçe ve akıcılık
 
@@ -282,12 +343,18 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **10.6.7 · Darboğaz düzeltmeleri.** Profil verisine göre gölgeler, saydam efektler, animasyon, çizim çağrıları, fizik, varlık yükleme ve harita yoğunluğunu optimize et. Düzeltme sonrası yeniden ölç.
 - **-** **10.6.8 · Boyut ve performans kapısı.** Sürüm adayı cihaz sonuçlarıyla 5 GB tavanını doğrula. Hedef cihazlarda ölçülen başarısız senaryolara düzeltme görevi aç.
 
+> **Cloud Codex promptu · 10.6.3–10.6.6.** `PERFORMANCE_BUDGET.md`, `BuildTools.cs`, `PerformanceProbe` ve `UNITY_TOOLKIT.md` ile başla. Bir alt görev seç ve önce erişilebilir SDK, imzalama ve cihazı doğrula. Android’i önce ele al. Mevcut Addressables paketini ve grupları incele. Paketleme gerekiyorsa tek içerik grubuyla indirme, duraklat/devam et ve önbellek davranışını sınamaya başla. Aynı sürüm için ilk indirme, ilk oynanabilir kurulum, tam kurulum, güncelleme indirmesi ve gerekli geçici boş alanı bayt cinsinden ayrı kaydet. Üs, harita ve savaşta 20–30 dakikalık oturumda cihaz/OS/profil, FPS, kare süreleri, RAM, ısınma, pil ve yükleme sürelerini ölç. Kurulu toplam tavanı 5.000.000.000 bayt. iOS için macOS/Xcode ve fiziksel cihaz gerekir. Cihaz yoksa tekrar edilebilir komutları ve ölçüm formunu hazırla, ilgili doğrulama görevini açık bırak.
+
+> **Görev notu · 10.6.7–10.6.8.** Profiler verisine göre en belirgin darboğazı seç. Tek değişiklikten önce ve sonra aynı cihaz, sahne, kayıt ve kalite ayarıyla ölç. Sürüm adayında kurulu toplam ve kare sürelerini yeniden doğrula. Windows, Editor ve her mobil platform ayrı raporlanır.
+
 ### PHASE 10.7 — Alpha, beta ve sınırlı yayın
 
 - **-** **10.7.1 · İç alpha.** Hata bildirim kanalı, test hesabı, test dünyası, sıfırlama kuralları ve ekip deneme programı.
 - **-** **10.7.2 · Kapalı beta.** Android test grubu ve TestFlight, hedef cihazlar, geri bildirim formu ve sürüm iyileştirme turları.
 - **-** **10.7.3 · Sınırlı yayın.** Bölge ve kapasite seçimi, sunucu yükü, eğitim bitirme, D1/D7 geri dönüş, çökme, ödeme başarısı ve destek hacmi hedefleri.
 - **-** **10.7.4 · Yayına geçiş kararı.** Performans ve beta bulgularından sonra durdurma, bekletme veya genişletme koşullarını proje sahibiyle kararlaştır.
+
+> **Görev notu · 10.7.1–10.7.4.** Önce test dünyası, test hesapları, silme/sıfırlama etkisi ve hata toplama planını yaz. Android ve iOS kapalı testlerinin koşullarını ayrı takip et. Beta verilerinde eğitim bitirme, D1/D7, çökme ve destek yükü için örneklem ve zaman aralığı belirt. Dağıtım ve genişletme kararı proje sahibine ait.
 
 ### PHASE 10.8 — Global lansman ve ilk hafta
 
@@ -296,6 +363,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **10.8.3 · Yayın kararı ve dağıtım.** Onaylanan ülke, saat, kademeli dağıtım ve duyuru takvimi. Durdurma yetkisi ve sorumluluklar net olsun.
 - **-** **10.8.4 · İlk hafta operasyonu.** Hata, sunucu, ödeme, puanlama, destek yükü ve mağaza yorumlarını izle. Acil düzeltme ve oyuncu iletişimi hazır olsun.
 
+> **Görev notu · 10.8.1–10.8.4.** İmzalı aday build, `10.5` QA, `10.6.8` cihaz kanıtı, mağaza materyali ve sunucu hazırlığını tek prova kaydında topla. Sürümü geri alma, eski istemci, yedekten geri yükleme ve durdurma sorumlusunu test ortamında doğrula. Canlı dağıtım ve oyuncu duyurusu onaydan sonra.
+
 ## PHASE 11 — Sezonluk fetih ve uzun vadeli rekabet
 
 - **+** **11.1 · Sezon simülasyonu.** Black Cargo, haftalık cephe, karantina, mutant avı, simüle sıralama, sezon mağazası ve kalıcı ilerlemeyi koruyan sezon geçişi hazır.
@@ -303,6 +372,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **11.3 · Rekabet kuralları.** Sezon eşleştirmesi, nüfus dengesi, yeni oyuncu katılımı, ittifak/sunucu transferi, saatler ve terk durumları.
 - **-** **11.4 · Canlı sezon provası.** Bir sezonun açılışını, son günü, ödül tekrarını, bakım kesintisini ve sonraki sezona geçişi test sunucusunda tamamla.
 - **-** **11.5 · İçerik takvimi.** İlk sezonun kahraman, kozmetik, gündelik etkinlik, ödül ve hikâye paketini planla. İkinci sezon için veri ve kaynak payı ayır.
+
+> **Görev notu · 11.2–11.5.** `11.1` yerel simülasyonunu ve `08.03–08.04` doğrulamasını referans al. Test sunucusunda tek sezonun ilk gününü, son günü, kesinleşen sıralamayı ve bir kez verilen ödülü hızlandırılmış saatle doğrula. Sıfırlanan sezon verisini ve korunan bina, kahraman, araştırma, birlik, envanter ve kozmetik ilerlemesini ayrı karşılaştır. Kesinti ve yeniden açma kanıtını ekle.
 
 ## PHASE 12 — Canlı operasyon ve yayın sonrası büyüme
 
@@ -313,6 +384,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **-** **12.5 · Oyun sağlığı.** Oyuncu tutma, ekonomi enflasyonu, rekabet adaleti, topluluk davranışı, erişilebilirlik ve cihaz performansını düzenli değerlendir.
 - **-** **12.6 · Büyüme.** Yeni dil, bölge, topluluk etkinliği, içerik üreticisi programı ve yeni içerik kararı. Etkisini beta ve canlı oyuncu verisiyle ölç.
 - **-** **12.7 · Bakım ve sürdürülebilirlik.** İçerik üretim kapasitesi, sunucu maliyeti, yedek geri yükleme tatbikatı, eskimiş SDK güncellemeleri ve 5 GB bütçesinin sürüm bazında kontrolü.
+
+> **Görev notu · 12.1–12.7.** `08.03` yetki ve işlem modelini, `10.8` lansman provasını ve `06.6` ölçüm tanımlarını kullan. Test ortamında önce yetkisi sınırlı bir destek işlemi, işlem günlüğü, tekil hediye ve kontrollü veri geri alma senaryosu doğrula. Canlı ölçüm, içerik sürümü, cihaz bütçesi ve geri yükleme kanıtını sürüm kimliğiyle kaydet.
 
 ---
 
@@ -334,6 +407,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ## Onaylanan Stratejik Oyun Sistemleri — Tasarım / Roadmap
 
 **Durum · Planlandı, henüz uygulanmadı.** Aşağıdaki durum, bu bölümde tanımlanan kapsamı ifade eder. Panodaki çevrimdışı prototip kayıtları kendi kapsamları için geçerlidir.
+
+> **Görev notu.** Bu bölüm tasarım referansıdır. Uygulanabilir bir görev kimliği için ilgili `08`, `08.5` veya `11` satırına dön. Kapsamı seçtiğin tek oyuncu akışı ya da tek test senaryosuyla başlat. Komutan uzmanlıklarını mevcut karakter rolleriyle karşılaştır, çelişkileri tasarım kararı olarak kaydet.
 
 ### 1. TITAN HUNT
 

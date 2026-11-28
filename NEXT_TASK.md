@@ -1,8 +1,17 @@
 # NEXT_TASK — Sıradaki görev
 
-Güncelleme 2026-11-28 · v0.13.x · UNITY_TOOLKIT V1.0 tamamlandı (EditMode 589/589, PlayMode 52/52 +1 isteğe bağlı) · 04.1-UI tamam · kalan: PHASE 09 gerçek sanat/ses, Android ölçümü, sunucu kararı, Komutan Profili WIP (commit dışı).
+Güncelleme 2026-11-28 · Windows Playtest v0.13.1 (`847cb83`) · kaynak referansı `238130c` · Save V15. Son kayıtlı EditMode 664/664. Son kayıtlı PlayMode 56 başarılı, 1 isteğe bağlı atlandı. `06.3–06.5` sonrasında PlayMode tekrar koşulmadı.
 
 Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
+
+## Güncel görev seçimi
+
+- **09.5** · Mevcut `QualitySample` varlıklarını, öncesi/sonrası görüntülerini ve oynanış akışını doğrula. Görsel yön proje sahibi onayı bekliyor.
+- **06.6** · Görsel onay veya Windows ortamı bekleniyorsa bağımsız kod işi olarak yerel ölçüm. `GuideService.Report` mevcut, olayların toplanması açık.
+- **10.6** · Android/iOS ölçüm hazırlığı. SDK ve cihaz erişimini kontrol et. Gerçek cihaz sonuçları ayrı kaydedilir.
+- **08.01** · `SERVER_ARCHITECTURE.md` karar taslağı. `08.02–08.04` yetkili test ortamı gerektirir.
+
+Faz altı promptlar, ön koşullar ve kabul ölçütleri [[00_DASHBOARD]] içinde. Cloud checkout’unda ilgili kaynak commit’lerini doğrula, eksikse eski dalda tamamlanmış işi baştan yazma. `05.08`, `02.11`, `02.12`, `04.3.4` (`bac46fc`) ve `04.4.6` (`348c4cf`) mevcut. `09.17` yükleme altyapısı hazır (`bea10b0`). Komutan Profili’nin commit dışı değişikliklerini koru.
 
 ## 28 Kasım devralma
 
@@ -19,9 +28,6 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.
 
 Animasyon testi düzeltildi (PlayMode 34/34). PHASE 04–07, 05.5, 06-Etkinlikler tamam; PHASE 08, 08.5 ve 11 çevrimdışı SİMÜLASYON olarak bitti (v0.10.0, gerçek sunucu YOK; tamamlandı sayılmaz). Sıradaki bağımsız işler: (1) PHASE 10 optimizasyon: Windows build üzerinde ölçüm ve statik rapor (Android/cihaz ölçümü için cihaz gerekir); (2) PHASE 09 grafik/ses: harici sanatçı varlığı/yazılım kurulumu gerekir, kullanıcı izniyle; (3) gerçek sunucu mimarisi (PHASE 08/08.5/11 için yetkili backend) — kullanıcı kararı. Yayın, push, harcama yapılmaz. Oynatmak için masaüstü `DEADZONE - PLAY`.
-
-.1-UI tamamlandı. Sonraki fazlarda panodaki onay ve cihaz doğrulama koşulları geçerli.
-
 
 Obsidian: [[OBSIDIAN_TEST]] · [[TASK_STATUS]] · [[DEVELOPMENT_LOG]] · [[00_DASHBOARD]]
 
