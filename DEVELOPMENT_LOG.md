@@ -316,3 +316,5 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Üs ekranı**: sol HUD sütununun altında çalışan araştırma çipi (`HudQueueChip`, süre + ilerleme, dokununca Teknoloji); sahne dosyasına dokunulmadı.
 - Görseller kodla üretilmiş yer tutucudur (`_PH`); nihai sanat için ressam varlığı gerekir. Cihazda ölçüm yapılmadı.
 - Test: EditMode 599/599 (ilk koşuda 1 başarısız, sonraki iki koşuda 0; sebep belirlenemedi), PlayMode 56 geçti / 1 atlandı. Yeni ekranlar için otomatik test yazılmadı; elle Play'de doğrulandı.
+- **Teknoloji ağacı görünümü**: kategoriye girince liste yerine ağaç (kademe satırları, bağlantı çizgileri, altıgen düğümler, "Maksimum" / n/5 etiketi, kilit, çalışan araştırmada hale); düğüme dokununca alt panel (etki, maliyet, süre, engel, Araştır). Başka kategoriden ön koşul kısa çizgiyle gösterilir.
+- **Güç kazanımı efekti** (`PowerGainEffect`): savaş gücü artınca (araştırma bitti, birlik eğitildi, bina yükseldi) halka darbesi, kıvılcımlar ve sayan "+N" bandı; en üst katmanda, girişi engellemez. Araştırma için başlık ayrı ("Araştırma Tamamlandı · Güç"). Play'de 150 güçle doğrulandı.

@@ -67,7 +67,10 @@ namespace Deadzone.UI
 
         private readonly List<Tile> tiles = new List<Tile>();
         private ScrollRect scroll;
-        private RectTransform gridRoot, listRoot, queueHolder, infoOverlay;
+        private RectTransform gridRoot, treeRoot, queueHolder, infoOverlay, sheet;
+        private Image wash;
+        private string selectedTech;
+        private Sprite washSprite;
         private TMP_Text titleText, subtitleText, labText, powerText;
         private TMP_Text timerText, jobNameText;
         private RectTransform barFill;
@@ -96,6 +99,12 @@ namespace Deadzone.UI
             background.raycastTarget = true;
             MilitaryPanel.Stretch(background.rectTransform, 0, 0, 0, 0);
 
+            wash = MilitaryPanel.NewImage("Wash", transform, new Color(1, 1, 1, 0f));
+            wash.sprite = WashSprite();
+            wash.raycastTarget = false;
+            wash.rectTransform.anchorMin = new Vector2(0, 1); wash.rectTransform.anchorMax = new Vector2(1, 1); wash.rectTransform.pivot = new Vector2(0.5f, 1);
+            wash.rectTransform.sizeDelta = new Vector2(0, 560); wash.rectTransform.anchoredPosition = Vector2.zero;
+
             BuildScroll();
             BuildTopBar();
             BuildBottomBar();
@@ -118,6 +127,21 @@ namespace Deadzone.UI
             return backgroundSprite;
         }
 
+        /// <summary>White-to-transparent vertical ramp, tinted per category as the banner behind the tree.</summary>
+        private Sprite WashSprite()
+        {
+            if (washSprite != null) return washSprite;
+            var tex = new Texture2D(4, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "TechWash_PH" };
+            for (int y = 0; y < 64; y++)
+            {
+                float a = Mathf.SmoothStep(0f, 1f, y / 63f); // y = 63 is the top
+                for (int x = 0; x < 4; x++) tex.SetPixel(x, y, new Color(1, 1, 1, a));
+            }
+            tex.Apply(false, true);
+            washSprite = Sprite.Create(tex, new Rect(0, 0, 4, 64), new Vector2(0.5f, 0.5f), 100f);
+            return washSprite;
+        }
+
         private void BuildScroll()
         {
             var scrollObject = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect));
@@ -134,18 +158,8 @@ namespace Deadzone.UI
 
             gridRoot = NewContent("Grid", viewport, FirstRow + 6 * RowStep + HexH * 0.5f + 40f);
 
-            var listObject = new GameObject("List", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
-            listObject.transform.SetParent(viewport, false);
-            listRoot = (RectTransform)listObject.transform;
-            listRoot.anchorMin = new Vector2(0, 1); listRoot.anchorMax = new Vector2(1, 1); listRoot.pivot = new Vector2(0.5f, 1);
-            listRoot.offsetMin = listRoot.offsetMax = Vector2.zero;
-            var column = listObject.GetComponent<VerticalLayoutGroup>();
-            column.padding = new RectOffset(32, 32, 16, 40);
-            column.spacing = 14;
-            column.childControlWidth = true; column.childControlHeight = true;
-            column.childForceExpandWidth = true; column.childForceExpandHeight = false;
-            listObject.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            listObject.SetActive(false);
+            treeRoot = NewContent("Tree", viewport, 1500f);
+            treeRoot.gameObject.SetActive(false);
 
             scroll = scrollObject.GetComponent<ScrollRect>();
             scroll.viewport = viewport;
@@ -254,11 +268,13 @@ namespace Deadzone.UI
         public void BackToGrid()
         {
             selected = null;
+            selectedTech = null;
             RebuildAll();
         }
 
         private void OnBack()
         {
+            if (selectedTech != null) { selectedTech = null; BuildSheet(); return; }
             if (selected.HasValue) BackToGrid();
             else Closed?.Invoke();
         }
@@ -269,10 +285,13 @@ namespace Deadzone.UI
             stateKey = StateKey();
             bool list = selected.HasValue;
             gridRoot.gameObject.SetActive(!list);
-            listRoot.gameObject.SetActive(list);
-            scroll.content = list ? listRoot : gridRoot;
+            treeRoot.gameObject.SetActive(list);
+            scroll.content = list ? treeRoot : gridRoot;
             scroll.verticalNormalizedPosition = 1f;
-            if (list) BuildList(selected.Value); else BuildGrid();
+            if (list) BuildTree(selected.Value); else BuildGrid();
+            Color tint = list ? Accents[selected.Value] : new Color(0.35f, 0.45f, 0.3f);
+            wash.color = new Color(tint.r, tint.g, tint.b, list ? 0.26f : 0.14f);
+            BuildSheet();
             BuildQueue();
             RefreshTexts();
         }
@@ -446,70 +465,231 @@ namespace Deadzone.UI
             t.rectTransform.sizeDelta = new Vector2(0, 46); t.rectTransform.anchoredPosition = new Vector2(0, bottom);
         }
 
-        // ------------------------------------------------------------------ category list
+        // ------------------------------------------------------------------ technology tree
 
-        private void BuildList(ResearchCategory category)
+        private const float NodeW = 200f, NodeH = 231f, TierPitch = 440f, TreeTop = 190f;
+
+        private static int GlyphFor(ResearchEffect effect)
         {
-            for (int i = listRoot.childCount - 1; i >= 0; i--) Destroy(listRoot.GetChild(i).gameObject);
+            switch (effect)
+            {
+                case ResearchEffect.GatherSpeed: case ResearchEffect.RewardBonus: return 1;
+                case ResearchEffect.TroopAttack: case ResearchEffect.InfantryAttack: case ResearchEffect.CriticalChance: return 4;
+                case ResearchEffect.TroopDefense: return 5;
+                case ResearchEffect.TroopHealth: case ResearchEffect.HealingSpeed: case ResearchEffect.BioDefense: return 3;
+                case ResearchEffect.CarryCapacity: case ResearchEffect.StorageCapacity: return 7;
+                case ResearchEffect.MarchSpeed: case ResearchEffect.AirAttack: return 8;
+                case ResearchEffect.TrainingSpeed: return 2;
+                case ResearchEffect.ArmorAttack: return 6;
+                case ResearchEffect.EventPoints: return 9;
+                default: return 0; // research / production / construction speed: gear
+            }
+        }
+
+        private void BuildTree(ResearchCategory category)
+        {
+            for (int i = treeRoot.childCount - 1; i >= 0; i--) Destroy(treeRoot.GetChild(i).gameObject);
             ResearchService research = Game.Research;
             Color accent = Accents[category];
-            foreach (ResearchDefinition d in ResearchCatalog.Definitions)
+
+            var defs = new List<ResearchDefinition>();
+            foreach (ResearchDefinition d in ResearchCatalog.Definitions) if (d.category == category) defs.Add(d);
+            var tiers = new SortedDictionary<int, List<ResearchDefinition>>();
+            foreach (ResearchDefinition d in defs)
             {
-                if (d.category != category) continue;
-                int level = research.GetLevel(d.techId);
-                ResearchBlockReason reason = research.CanStart(d.techId);
-                string id = d.techId;
+                if (!tiers.TryGetValue(d.tier, out List<ResearchDefinition> row)) tiers[d.tier] = row = new List<ResearchDefinition>();
+                row.Add(d);
+            }
 
-                RectTransform card = MilitaryPanel.NewCard(listRoot, 250);
-                Image bar = MilitaryPanel.NewImage("Accent", card, accent);
-                bar.gameObject.AddComponent<LayoutElement>().preferredWidth = 10;
+            // Layout: one row per tier, nodes spread evenly around the centre line.
+            var centres = new Dictionary<string, Vector2>();
+            int rowIndex = 0;
+            foreach (KeyValuePair<int, List<ResearchDefinition>> row in tiers)
+            {
+                int n = row.Value.Count;
+                float spacing = n <= 1 ? 0f : Mathf.Min(490f, 700f / (n - 1));
+                for (int i = 0; i < n; i++)
+                    centres[row.Value[i].techId] = new Vector2((i - (n - 1) * 0.5f) * spacing, TreeTop + NodeH * 0.5f + rowIndex * TierPitch);
+                rowIndex++;
+            }
+            treeRoot.sizeDelta = new Vector2(0, Mathf.Max(900f, TreeTop + rowIndex * TierPitch + 120f));
 
-                var column = new GameObject("Info", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(LayoutElement));
-                column.transform.SetParent(card, false);
-                column.GetComponent<LayoutElement>().flexibleWidth = 1;
-                var layout = column.GetComponent<VerticalLayoutGroup>();
-                layout.spacing = 6; layout.padding = new RectOffset(10, 0, 0, 0);
-                layout.childControlWidth = true; layout.childControlHeight = true;
-                layout.childForceExpandWidth = true; layout.childForceExpandHeight = false;
-                layout.childAlignment = TextAnchor.MiddleLeft;
+            // Connectors first so the nodes sit on top of them.
+            foreach (ResearchDefinition d in defs)
+            {
+                if (string.IsNullOrEmpty(d.prerequisiteId) || !centres.TryGetValue(d.prerequisiteId, out Vector2 from)) continue;
+                Vector2 to = centres[d.techId];
+                if (from.y >= to.y) continue;
+                bool lit = research.GetLevel(d.prerequisiteId) >= d.prerequisiteLevel;
+                Color color = lit ? Color.Lerp(accent, Color.white, 0.45f) : UIColors.WithAlpha(UIColors.Silver, 0.28f);
+                float startY = from.y + NodeH * 0.5f + 84f, endY = to.y - NodeH * 0.5f - 8f, midY = (startY + endY) * 0.5f;
+                AddLine(new Vector2(from.x, startY), new Vector2(from.x, midY), color);
+                if (!Mathf.Approximately(from.x, to.x)) AddLine(new Vector2(from.x, midY), new Vector2(to.x, midY), color);
+                AddLine(new Vector2(to.x, midY), new Vector2(to.x, endY), color);
+            }
 
-                TMP_Text name = MilitaryPanel.NewText(column.transform, "<b>" + Loc.T(d.nameKey) + "</b>   <size=26><color=#D4AF63>" + MilitaryPanel.L("research.level", level, d.maxLevel) + "</color></size>", 34, UIColors.TextPrimary);
-                name.gameObject.AddComponent<LayoutElement>().preferredHeight = 44;
+            // A prerequisite from another category shows as a short stub above the node (the detail sheet names it).
+            foreach (ResearchDefinition d in defs)
+            {
+                if (string.IsNullOrEmpty(d.prerequisiteId) || centres.ContainsKey(d.prerequisiteId)) continue;
+                Vector2 c = centres[d.techId];
+                bool lit = research.GetLevel(d.prerequisiteId) >= d.prerequisiteLevel;
+                AddLine(new Vector2(c.x, c.y - NodeH * 0.5f - 70f), new Vector2(c.x, c.y - NodeH * 0.5f - 8f), lit ? Color.Lerp(accent, Color.white, 0.45f) : UIColors.WithAlpha(UIColors.Silver, 0.28f));
+            }
 
-                RectTransform pips = MilitaryPanel.NewRow(column.transform, 14);
-                pips.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleLeft;
-                pips.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-                for (int i = 0; i < d.maxLevel; i++)
+            ResearchJobData job = research.Job;
+            foreach (ResearchDefinition d in defs) AddNode(d, centres[d.techId], accent, job != null && job.techId == d.techId);
+        }
+
+        private void AddLine(Vector2 a, Vector2 b, Color color)
+        {
+            const float thickness = 6f;
+            Image line = MilitaryPanel.NewImage("Line", treeRoot, color);
+            line.raycastTarget = false;
+            RectTransform r = line.rectTransform;
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 1f);
+            Vector2 mid = (a + b) * 0.5f;
+            r.anchoredPosition = new Vector2(mid.x, -mid.y);
+            r.sizeDelta = new Vector2(Mathf.Abs(b.x - a.x) + (Mathf.Approximately(a.x, b.x) ? thickness : 0f), Mathf.Abs(b.y - a.y) + (Mathf.Approximately(a.y, b.y) ? thickness : 0f));
+        }
+
+        private void AddNode(ResearchDefinition d, Vector2 centre, Color accent, bool running)
+        {
+            ResearchService research = Game.Research;
+            int level = research.GetLevel(d.techId);
+            bool maxed = level >= d.maxLevel;
+            bool locked = !string.IsNullOrEmpty(d.prerequisiteId) && research.GetLevel(d.prerequisiteId) < d.prerequisiteLevel;
+            string id = d.techId;
+
+            var nodeObject = new GameObject("Node_" + id, typeof(RectTransform));
+            nodeObject.transform.SetParent(treeRoot, false);
+            var node = (RectTransform)nodeObject.transform;
+            node.anchorMin = node.anchorMax = new Vector2(0.5f, 1f); node.pivot = new Vector2(0.5f, 0.5f);
+            node.sizeDelta = new Vector2(NodeW, NodeH);
+            node.anchoredPosition = new Vector2(centre.x, -centre.y);
+
+            if (maxed || running || selectedTech == id)
+            {
+                Image glow = MilitaryPanel.NewImage("Glow", node, selectedTech == id ? Color.white : UIColors.WithAlpha(UIColors.Gold, running ? 1f : 0.7f));
+                glow.sprite = HexArt.Glow(); glow.raycastTarget = false;
+                MilitaryPanel.Stretch(glow.rectTransform, 0, 0, 0, 0);
+                glow.rectTransform.localScale = Vector3.one * 1.14f;
+            }
+
+            Image fill = MilitaryPanel.NewImage("Fill", node, locked ? new Color(0.5f, 0.52f, 0.52f, 1f) : Color.white);
+            fill.sprite = HexArt.Fill(GlyphFor(d.effect), accent);
+            MilitaryPanel.Stretch(fill.rectTransform, 0, 0, 0, 0);
+            var button = nodeObject.AddComponent<Button>();
+            button.targetGraphic = fill;
+            button.onClick.AddListener(() => SelectTech(id));
+
+            if (locked)
+            {
+                Sprite lockSprite = UiIcons.Get("hud_lock");
+                if (lockSprite != null)
                 {
-                    Image pip = MilitaryPanel.NewImage("Pip", pips, i < level ? UIColors.Gold : UIColors.WithAlpha(UIColors.Silver, 0.25f));
-                    var pe = pip.gameObject.AddComponent<LayoutElement>();
-                    pe.preferredWidth = 46; pe.preferredHeight = 12;
-                }
-
-                var sb = new StringBuilder();
-                sb.Append(Loc.T("research.effect." + d.effect.ToString().ToLowerInvariant())).Append(" +").Append(FormatPercent(d.percentPerLevel * level)).Append('%');
-                if (level < d.maxLevel)
-                {
-                    sb.Append("  →  +").Append(FormatPercent(d.percentPerLevel * (level + 1))).Append("%\n");
-                    foreach (ResourceAmount c in research.NextCost(id)) sb.Append(NumberFormatter.Compact(c.amount)).Append(' ').Append(Loc.T("res." + c.type.ToString().ToLowerInvariant())).Append("  ");
-                    sb.Append("· ").Append(NumberFormatter.Duration(TimeSpan.FromSeconds(research.NextDurationSeconds(id))));
-                }
-                if (reason == ResearchBlockReason.PrerequisiteMissing || reason == ResearchBlockReason.LabLevelTooLow || reason == ResearchBlockReason.LabMissing)
-                {
-                    ResearchDefinition need = ResearchCatalog.Get(d.prerequisiteId);
-                    string detail = reason == ResearchBlockReason.PrerequisiteMissing && need != null ? ": " + Loc.T(need.nameKey) + " " + d.prerequisiteLevel
-                        : reason == ResearchBlockReason.LabLevelTooLow ? ": " + ResearchCatalog.RequiredLabLevel(level + 1) : "";
-                    sb.Append("\n<color=#D94B4B>").Append(Loc.T("research.block." + reason)).Append(detail).Append("</color>");
-                }
-                TMP_Text info = MilitaryPanel.NewText(column.transform, "<size=24><color=#C9D2DA>" + sb + "</color></size>", 24, UIColors.TextSecondary);
-                info.gameObject.AddComponent<LayoutElement>().preferredHeight = 110;
-
-                if (level < d.maxLevel)
-                {
-                    Button start = MilitaryPanel.NewButton(card, Loc.T("research.start"), () => StartResearch(id), 190, reason == ResearchBlockReason.None ? UIColors.Success : UIColors.TextSecondary);
-                    start.GetComponentInChildren<TMP_Text>().fontSize = 30;
+                    Image icon = MilitaryPanel.NewImage("Lock", node, UIColors.TextSecondary);
+                    icon.sprite = lockSprite; icon.raycastTarget = false; icon.preserveAspect = true;
+                    icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = icon.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                    icon.rectTransform.sizeDelta = new Vector2(48, 48); icon.rectTransform.anchoredPosition = new Vector2(0, 22);
                 }
             }
+
+            // Status chip over the lower edge of the hexagon: "Maksimum" or level/max.
+            Image chip = MilitaryPanel.NewImage("Chip", node, UIColors.WithAlpha(UIColors.Background, 0.9f));
+            chip.raycastTarget = false;
+            chip.rectTransform.anchorMin = chip.rectTransform.anchorMax = chip.rectTransform.pivot = new Vector2(0.5f, 0f);
+            chip.rectTransform.sizeDelta = new Vector2(maxed ? 150 : 112, 38); chip.rectTransform.anchoredPosition = new Vector2(0, 28);
+            TMP_Text chipText = MilitaryPanel.NewText(chip.transform, maxed ? Loc.T("tech.max") : level + "/" + d.maxLevel, 26, maxed || level > 0 ? UIColors.Gold : UIColors.TextSecondary, TextAlignmentOptions.Center);
+            chipText.fontStyle = FontStyles.Bold; chipText.raycastTarget = false;
+            MilitaryPanel.Stretch(chipText.rectTransform, 0, 0, 0, 0);
+
+            TMP_Text label = MilitaryPanel.NewText(node, Loc.T(d.nameKey), 28, locked ? UIColors.TextSecondary : UIColors.TextPrimary, TextAlignmentOptions.Top);
+            label.raycastTarget = false;
+            label.rectTransform.anchorMin = label.rectTransform.anchorMax = label.rectTransform.pivot = new Vector2(0.5f, 1f);
+            label.rectTransform.sizeDelta = new Vector2(330, 76); label.rectTransform.anchoredPosition = new Vector2(0, -NodeH - 2);
+
+            if (running)
+            {
+                Image badge = MilitaryPanel.NewImage("Running", node, UIColors.Gold);
+                badge.raycastTarget = false;
+                badge.rectTransform.anchorMin = badge.rectTransform.anchorMax = badge.rectTransform.pivot = new Vector2(0.9f, 0.88f);
+                badge.rectTransform.sizeDelta = new Vector2(46, 46);
+                TMP_Text one = MilitaryPanel.NewText(badge.transform, "1", 30, UIColors.Background, TextAlignmentOptions.Center);
+                one.fontStyle = FontStyles.Bold; one.raycastTarget = false;
+                MilitaryPanel.Stretch(one.rectTransform, 0, 0, 0, 0);
+            }
+        }
+
+        private void SelectTech(string techId)
+        {
+            selectedTech = selectedTech == techId ? null : techId;
+            if (selected.HasValue) BuildTree(selected.Value);
+            BuildSheet();
+        }
+
+        /// <summary>Detail sheet above the bottom bar for the tapped technology: effect, cost, time, block reason and the start button.</summary>
+        private void BuildSheet()
+        {
+            if (sheet != null) { Destroy(sheet.gameObject); sheet = null; }
+            ResearchDefinition d = selectedTech != null ? ResearchCatalog.Get(selectedTech) : null;
+            if (d == null || !selected.HasValue) return;
+            ResearchService research = Game.Research;
+            int level = research.GetLevel(d.techId);
+            ResearchBlockReason reason = research.CanStart(d.techId);
+
+            Image panel = MilitaryPanel.NewImage("Sheet", transform, UIColors.WithAlpha(UIColors.Panel, 0.985f));
+            sheet = panel.rectTransform;
+            sheet.anchorMin = new Vector2(0, 0); sheet.anchorMax = new Vector2(1, 0); sheet.pivot = new Vector2(0.5f, 0);
+            sheet.offsetMin = new Vector2(24, BottomBar + 6); sheet.offsetMax = new Vector2(-24, BottomBar + 6 + 330);
+            Image edge = MilitaryPanel.NewImage("Edge", sheet, Accents[selected.Value]);
+            edge.raycastTarget = false;
+            edge.rectTransform.anchorMin = new Vector2(0, 1); edge.rectTransform.anchorMax = new Vector2(1, 1); edge.rectTransform.pivot = new Vector2(0.5f, 1);
+            edge.rectTransform.sizeDelta = new Vector2(0, 6);
+
+            var column = new GameObject("Column", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            column.transform.SetParent(sheet, false);
+            MilitaryPanel.Stretch((RectTransform)column.transform, 26, 20, 26, 18);
+            var layout = column.GetComponent<VerticalLayoutGroup>();
+            layout.spacing = 8; layout.childControlWidth = true; layout.childControlHeight = true; layout.childForceExpandWidth = true; layout.childForceExpandHeight = false;
+
+            TMP_Text title = MilitaryPanel.NewText(column.transform, "<b>" + Loc.T(d.nameKey) + "</b>   <size=28><color=#D4AF63>" + MilitaryPanel.L("research.level", level, d.maxLevel) + "</color></size>", 38, UIColors.TextPrimary);
+            title.gameObject.AddComponent<LayoutElement>().preferredHeight = 50;
+
+            var sb = new StringBuilder();
+            sb.Append(Loc.T("research.effect." + d.effect.ToString().ToLowerInvariant())).Append(" +").Append(FormatPercent(d.percentPerLevel * level)).Append('%');
+            if (level < d.maxLevel) sb.Append("  →  +").Append(FormatPercent(d.percentPerLevel * (level + 1))).Append('%');
+            TMP_Text effect = MilitaryPanel.NewText(column.transform, sb.ToString(), 30, UIColors.Success);
+            effect.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
+
+            if (level < d.maxLevel)
+            {
+                var cost = new StringBuilder();
+                foreach (ResourceAmount c in research.NextCost(d.techId)) cost.Append(NumberFormatter.Compact(c.amount)).Append(' ').Append(Loc.T("res." + c.type.ToString().ToLowerInvariant())).Append("   ");
+                cost.Append("· ").Append(NumberFormatter.Duration(TimeSpan.FromSeconds(research.NextDurationSeconds(d.techId))));
+                TMP_Text costText = MilitaryPanel.NewText(column.transform, cost.ToString(), 28, UIColors.TextSecondary);
+                costText.gameObject.AddComponent<LayoutElement>().preferredHeight = 38;
+            }
+
+            if (reason == ResearchBlockReason.PrerequisiteMissing || reason == ResearchBlockReason.LabLevelTooLow || reason == ResearchBlockReason.LabMissing)
+            {
+                ResearchDefinition need = ResearchCatalog.Get(d.prerequisiteId);
+                string detail = reason == ResearchBlockReason.PrerequisiteMissing && need != null ? ": " + Loc.T(need.nameKey) + " " + d.prerequisiteLevel
+                    : reason == ResearchBlockReason.LabLevelTooLow ? ": " + ResearchCatalog.RequiredLabLevel(level + 1) : "";
+                TMP_Text block = MilitaryPanel.NewText(column.transform, "<color=#D94B4B>" + Loc.T("research.block." + reason) + detail + "</color>", 26, UIColors.Danger);
+                block.gameObject.AddComponent<LayoutElement>().preferredHeight = 36;
+            }
+
+            RectTransform row = MilitaryPanel.NewRow(column.transform, 92);
+            string id = d.techId;
+            if (level < d.maxLevel)
+            {
+                Button start = MilitaryPanel.NewButton(row, Loc.T("research.start"), () => StartResearch(id), 0, reason == ResearchBlockReason.None ? UIColors.Success : UIColors.TextSecondary);
+                start.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                start.GetComponentInChildren<TMP_Text>().fontSize = 34;
+            }
+            Button close = MilitaryPanel.NewButton(row, Loc.T("tech.close"), () => { selectedTech = null; BuildTree(selected.Value); BuildSheet(); }, 220, UIColors.MilitaryGreen);
+            close.GetComponentInChildren<TMP_Text>().fontSize = 30;
         }
 
         private static string FormatPercent(float value) => Math.Abs(value - Mathf.Round(value)) < 0.001f ? ((int)Mathf.Round(value)).ToString() : value.ToString("0.#");
@@ -518,6 +698,7 @@ namespace Deadzone.UI
         {
             ResearchBlockReason reason = Game.Research.Start(techId);
             if (reason != ResearchBlockReason.None) { ToastView.Show(Loc.T("research.block." + reason)); return; }
+            selectedTech = null;
             RebuildAll();
             ActionDone?.Invoke();
         }

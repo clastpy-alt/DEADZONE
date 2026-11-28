@@ -24,7 +24,9 @@ namespace Deadzone.UI
 
         public static Sprite Fill(int glyph, Color accent)
         {
-            if (Fills.TryGetValue(glyph, out Sprite cached) && cached != null) return cached;
+            Color32 key32 = accent;
+            int key = glyph * 16777216 + (key32.r << 16 | key32.g << 8 | key32.b); // glyph + tint identify a baked sprite
+            if (Fills.TryGetValue(key, out Sprite cached) && cached != null) return cached;
             var tex = new Texture2D(Width, Height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "HexFill_PH_" + glyph };
             var pixels = new Color32[Width * Height];
             float cx = Width * 0.5f - 0.5f, cy = Height * 0.5f - 0.5f;
@@ -57,7 +59,7 @@ namespace Deadzone.UI
             tex.Apply(false, true);
             Sprite sprite = Sprite.Create(tex, new Rect(0, 0, Width, Height), new Vector2(0.5f, 0.5f), 100f);
             sprite.name = tex.name;
-            Fills[glyph] = sprite;
+            Fills[key] = sprite;
             return sprite;
         }
 
