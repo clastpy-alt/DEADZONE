@@ -35,3 +35,5 @@
 - **TOOL-004 (açık, düşük)** Context7 anahtarsız çalışıyor (düşük hız sınırı). Ücretsiz anahtar hesap girişi gerektirir: kullanıcı isterse `npx ctx7 setup --claude`.
 
 - **TOOL-005 (açık)** OmniRoute deadzone birincil rota HTTP 200 ve yedek sıra doğrulandı. Tek istekte fallback kanıtı veya tüm zincir için ücretsiz kullanım güvencesi bulunamadı. Canlı test mevcut kullanım sınırları doğrulanınca yapılabilir.
+
+- **TOOL-006 (açık, 10.6.3–10.6.6 engelleyici)** Android derleme ortamı yok: Unity `PlaybackEngines` yalnızca `windowsstandalonesupport`, `ANDROID_HOME`/`JAVA_HOME` ve `adb` bulunamadı, fiziksel cihaz yok. Android Build Support, SDK/NDK/JDK kurulumu yazılım kurulumudur ve kullanıcı izni ister. İzin ve cihaz gelene kadar mobil boyut ve FPS ölçümü başlatılamaz; Windows/Editor ölçümü mobil kanıt sayılmaz. (2026-11-28)

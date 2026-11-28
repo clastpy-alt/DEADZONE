@@ -9,7 +9,7 @@
 | Oynanabilir sürüm | Son kayıtlı Windows Playtest **v0.13.1** (`847cb83`) · daha yeni kaynak değişiklikleri ayrı |
 | Maksimum oyun boyutu | **5 GB (5.000.000.000 bayt)**, cihazda kurulu oyun ve indirilebilir oyun içeriği dahil |
 | Kalite ve akıcılık hedefi | **Rise of Kingdoms** düzeyinde görsel tutarlılık, okunabilir arayüz, akıcı harita ve anlaşılır büyük savaşlar. DEADZONE kendi kıyamet sonrası dünyasını, karakterlerini ve görsel kimliğini kullanır. |
-| Aktif iş | **09.5** görsel örnek incelemesi · bağımsız kod işi **06.6** yerel ölçüm · **10.6** mobil hazırlık · **08.01** sunucu taslağı |
+| Aktif iş | **09.5** görsel örnek incelemesi (onay bekliyor) · **10.6** mobil hazırlık (Android derleme ortamı kurulu değil, `TOOL-006`) · **08.01** sunucu karar belgesi hazır, ürün sahibi kararı bekliyor ([[SERVER_DECISION]]) · **06.6** yerel ölçüm hazır (`c84bf4a`), hedef onayı bekliyor |
 | Referans | **28 Kasım 2026** · yerel kaynak `238130c` · güncel kayıt biçimi **Save V15** (`SaveService.CurrentVersion`) |
 
 **Görev durumları.** `+` satırda yazan kapsam tamamlandı. `-` uygulama, doğrulama veya onay bekliyor. `-` ile işaretli bir görevin kodu hazır olabilir. Altındaki notu ve commit’i kontrol et. `+` eklediğinde kısa bir kanıt yaz. Görev kimliklerinde bu pano esas alınır. Tarihî kayıtlarda numaralar farklı olabilir, bu yüzden kimliği başlığıyla birlikte kullan.
@@ -212,7 +212,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **06.3 · Canlı etkinlik planı.** Çevrimdışı açılış ayı takvimi, bölgeler, bakım ve telafi kuralı hazır (`923bce8`, `LIVE_OPS_PLAN.md`). Canlı uygulama `08.03` sonrasında.
 - **-** **06.4 · Posta ve bildirimler.** Yerel posta ve bildirim planlama hazır (`cb963ad`, `MAIL_AND_NOTIFICATIONS.md`). Android/iOS gerçek bildirim, izin akışı ve cihaz testi bekliyor.
 - **+** **06.5 · Oyuncu rehberi.** Eğitim, Yardım sekmesi, bağlamsal ipucu ve geri dönüş özeti hazır (`238130c`, `PLAYER_GUIDE.md`). Cihaz ve dil turu `06.7` ve `10.5` kapsamında.
-- **-** **06.6 · Ölçüm.** İlk eğitim bitirme, ilk sefer, günlük dönüş ve etkinlik terk noktalarını ölç. D1/D7/D30 hedeflerini beta öncesinde belirle.
+- **-** **06.6 · Ölçüm.** İlk eğitim bitirme, ilk sefer, günlük dönüş ve etkinlik terk noktalarını ölç. D1/D7/D30 hedeflerini beta öncesinde belirle. Yerel ölçüm kodu ve plan hazır (`c84bf4a`, `ANALYTICS_PLAN.md`, `AnalyticsServiceTests` 30 test). Hedefler bir öneridir, ürün sahibi onayı bekliyor.
 - **-** **06.7 · Yerelleştirme testi.** TR ve EN tüm ekranları, tarih/saat/para biçimleri, taşmalar ve mağaza metinleri dahil kontrol et.
 
 > **Cloud Codex promptu · 06.6.** `PLAYER_GUIDE.md`, `GuideService.Report`, sefer, etkinlik ve günlük dönüş servislerini incele. Eğitim başladı/tamamlandı/atlandı, ilk sefer, günlük dönüş ve etkinlik başlama/bitirme sinyallerini mevcut akışlardan ölç. Olay adlarını, izin verilen alanları ve tekrar kurallarını `ANALYTICS_PLAN.md` içinde tanımla. Önce yerel test alıcısı ve örnek rapor kullan. D1/D7/D30 için başlangıç zamanı, pay, payda ve saat kuralını yaz. Aynı kaydı yeniden açınca ilk sefer/ilk tamamlamanın tekrar sayılmadığını ve eğitim atlamanın tamamlama sayılmadığını test et. Harici veri aktarımı için proje sahibi onayı gerekir. Beta hedeflerini ölçüm sonucu gibi raporlama.
@@ -233,7 +233,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 ## PHASE 08 — Hesap, gerçek çok oyunculu altyapı ve ittifak
 
 - **+** **08.00 · İttifak simülasyonu.** R1–R5, yardım, bağış, teknoloji, ittifak mağazası, rally, garnizon, Titan Hunt ve haftalık rekabet çevrimdışı prototipte çalışıyor.
-- **-** **08.01 · Sunucu kararı.** Hedef oyuncu sayısı, bölge, çalışma maliyeti, veri tabanı, barındırma, veri sahipliği ve geliştirme/test/canlı ortam kararlarını yaz.
+- **-** **08.01 · Sunucu kararı.** Hedef oyuncu sayısı, bölge, çalışma maliyeti, veri tabanı, barındırma, veri sahipliği ve geliştirme/test/canlı ortam kararlarını yaz. Karar belgesi hazır: [[SERVER_DECISION]] (seçenek karşılaştırması, öneri Nakama kendi barındırma, alternatif ASP.NET Core, `08.04` kabul akışı, D1–D10 karar tablosu). Kararlar ürün sahibinde, maliyetler varsayım.
 - **-** **08.02 · Hesap akışı.** Misafir, hesap bağlama, giriş/çıkış, cihaz değişimi, kurtarma, hesap silme ve bulut kayıt çakışması.
 - **-** **08.03 · Sunucu otoritesi.** Kaynak, ödül, zaman, hareket ve savaş kararlarını sunucuya taşı. Bağlantı tekrarı ve yarış durumlarında kayıp veya çoğaltma oluşmasın.
 - **-** **08.04 · Gerçek iki oyunculu dilim.** İki hesapla aynı dünyayı gör, ittifaka katıl, yardım iste, sefer başlat, bağlantıyı kesip geri dön.

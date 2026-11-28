@@ -1,5 +1,7 @@
 # SERVER_ARCHITECTURE — gerçek sunucu geçiş planı (taslak, KULLANICI KARARI GEREKİR)
 
+> **08.01 karar belgesi:** [[SERVER_DECISION]] (seçenek karşılaştırması, öneri, maliyet varsayımları, `08.04` kabul akışı ve D1–D10 karar tablosu). Bu belge ilkeler ve modül taslağını tutar.
+
 Durum: PHASE 08 (İttifak), 08.5 (Bölge) ve 11 (Sezon) şu an **çevrimdışı simülasyondur** (bkz. STRATEGIC_EXPANSION.md). Bu belge simülasyondan gerçek, yetkili (authoritative) sunucuya geçiş planıdır. Hiçbir sunucu kurulmadı, hiçbir hizmet satın alınmadı, hiçbir canlı sunucuya bağlanılmadı. Aday: heroiclabs/nakama (açık kaynak, kendi sunucunda çalışabilir) — EXTERNAL_REFERENCES.md.
 
 ## İlkeler

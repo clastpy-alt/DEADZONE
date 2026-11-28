@@ -355,3 +355,11 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Bulunan hata**: `JsonlFileSink_ReportsFailureInsteadOfThrowing` ilk yazımda geçersiz karakterli yol kuruyordu; `Path.Combine` sink'e varmadan atıyordu (test hatası, üretim kodu doğruydu). Dosyanın altında klasör açılamayan gerçek bir yazma hatası üretecek biçimde yeniden yazıldı, beklenen sonuç (false döner, atmaz) değişmedi.
 - **Play doğrulaması**: onay kartı ilk açılışta çıkıyor, Kabul sonrası olaylar dosyaya gidiyor (Yardım'da "Kaydedilen" 9, sonraki oturumda 11), Kapat "Kapalı" gösteriyor, yeniden Aç çalışıyor (aynı noktaya art arda tık bir kez işlemedi, fare oynatılınca çalıştı; otomasyon etkisi sanılıyor).
 - **Sınır**: dosyanın içeriği gerçek `persistentDataPath` altında okunmadı (yazmanın başarılı olduğunu sayaç gösteriyor, dosya biçimini birim testleri denetliyor); sunucu ve kişisel veri yönetimi yok; onay kartı metni taslak, hukuki metin değil; EN metinler anadili konuşan biri tarafından okunmadı; hedef rakamlar ürün onayı bekliyor.
+
+## 08.01 Sunucu kararı (2026-11-28)
+- **Seçim**: `00_DASHBOARD.md` öncelik tablosunda 09.5 ürün sahibi onayı, 06.6 zaten `c84bf4a` ile kodlanmış, 10.6.3 Android ortamı eksik olduğu için uygulanabilir sıradaki iş 08.01 oldu.
+- **Teslim**: `SERVER_DECISION.md` (karar belgesi, kod yok). Önerilen: Nakama kendi barındırma (hazır ittifak/sıralama/sohbet, veri bizde, kilitlenme düşük); alternatif: ASP.NET Core + PostgreSQL ile paylaşılan C# kural kütüphanesi. Savaş motoru (`CombatEngine`, 359 satır) TypeScript'e taşınırsa kural sapması riski altın test vektörleriyle azaltılır. Teknik iddialar Nakama ve Unity Gaming Services resmî belgeleriyle (Context7) kontrol edildi.
+- **Bulgu**: 32×32 dünya ortak çok oyunculu için yetmez, `05.04` ile birlikte planlanmalı (belgede D4).
+- **Sınır**: maliyetler varsayım, teklif/fiyat doğrulanmadı; hiçbir hizmet kurulmadı, hesap açılmadı, harcama yok; kararlar ürün sahibinde.
+- **Belge onarımı**: önceki oturumlarımda `AI_TOOLCHAIN.md`, `ASSET_REGISTER.md` ve `TASK_STATUS.md` yazılırken her satırın başına okuma aracının satır numarası (`12	`) yanlışlıkla işlenmişti (`b829949` içinde). Üç dosyadan önekler temizlendi, içerik değişmedi.
+- **Test**: kod değişmedi, test koşulmadı (son kayıtlı EditMode 664/664, PlayMode 56/56).

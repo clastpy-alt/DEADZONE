@@ -7,9 +7,9 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 ## Güncel görev seçimi
 
 - **09.5** · Mevcut `QualitySample` varlıklarını, öncesi/sonrası görüntülerini ve oynanış akışını doğrula. Görsel yön proje sahibi onayı bekliyor.
-- **06.6** · Görsel onay veya Windows ortamı bekleniyorsa bağımsız kod işi olarak yerel ölçüm. `GuideService.Report` mevcut, olayların toplanması açık.
-- **10.6** · Android/iOS ölçüm hazırlığı. SDK ve cihaz erişimini kontrol et. Gerçek cihaz sonuçları ayrı kaydedilir.
-- **08.01** · `SERVER_ARCHITECTURE.md` karar taslağı. `08.02–08.04` yetkili test ortamı gerektirir.
+- **06.6** · Yerel ölçüm kodu ve plan hazır (`c84bf4a`). Kalan: D1/D7/D30 hedeflerinin ürün sahibi onayı ve beta ölçümü.
+- **10.6** · Android/iOS ölçümü ENGELLİ: Android Build Support, SDK/NDK/JDK ve cihaz yok (`BUG_TRACKER.md` `TOOL-006`). Yazılım kurulumu için kullanıcı izni gerekir.
+- **08.01** · Karar belgesi hazır: [[SERVER_DECISION]] (öneri Nakama kendi barındırma, alternatif ASP.NET Core, `08.04` kabul akışı, D1–D10). Kararlar ürün sahibinde. `08.02–08.04` onaydan sonra, yetkili test ortamı ister.
 
 Faz altı promptlar, ön koşullar ve kabul ölçütleri [[00_DASHBOARD]] içinde. Cloud checkout’unda ilgili kaynak commit’lerini doğrula, eksikse eski dalda tamamlanmış işi baştan yazma. `05.08`, `02.11`, `02.12`, `04.3.4` (`bac46fc`) ve `04.4.6` (`348c4cf`) mevcut. `09.17` yükleme altyapısı hazır (`bea10b0`). Komutan Profili’nin commit dışı değişikliklerini koru.
 
