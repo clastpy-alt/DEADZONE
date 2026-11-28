@@ -72,3 +72,6 @@ Her ölçüm yapıldığında bu tabloya tarih, cihaz modeli, Android sürümü,
 
 ## 7. PHASE 02.5 statik analiz (PERFORMANCE_REPORT.md, editör; cihaz ölçümü DEĞİL)
 Assets/_Game kaynak boyutu 15,2 MB (bütçe 5000 MB). Base sahnesi: 593 aktif MeshRenderer, 191.676 üçgen (LOD0, tüm katmanlar), 51 materyal. Draw call/FPS/RAM: ÖLÇÜLMEDİ. Low/Medium/High ayarları (hedef 30/45/60 FPS, LOD bias 0,7/1,0/1,4) uygulanır ama hedefler cihazda doğrulanmadı.
+
+## PC ölçümü: 3D dünya haritası (2026-11-28, v0.13.1, YALNIZ PC)
+Windows geliştirme derlemesi, Radeon RX 580, 540×960, Yüksek kalite, Dünya sekmesi açık (3D harita), 15 sn: ortalama **60,0 FPS**, p95 16,67 ms, p99 16,67 ms, en kötü kare 16,98 ms, ayrılan bellek 188 MB. Değerler 60 Hz dikey eşitlemeye (vsync) takılı, yani üst sınırı belli değil. Başlangıç yarıçapında 32 renderer (`WorldMapViewPlayModeTests` ölçer). **Bu mobil ölçüm değildir**; Android/iOS FPS, bellek ve ısınma `10.6.5–10.6.6` ile cihazda ölçülecek.

@@ -378,3 +378,5 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Bulgular**: (1) elmas paketlerinde hacim bonusu yok, büyük paket çok az daha kötü değer (veri değişmedi, öneri `MONETIZATION_DESIGN.md` M5). (2) Android derleme ortamı yok (`TOOL-006`). (3) PlayMode, Unity MCP ile açık Editor'de başlamadı (derleme hatası + odak); bu yüzden `qa_quick.ps1` yazıldı.
 - **Olay**: commit zaman damgalarında 14:23 → 23:24 arası 9 saatlik bir boşluk var, planlanan 10 saatlik çalışmanın büyük kısmı yapılamadı. Neden belirlenemedi: masaüstü bilgisayar, AC uyku ayarı "hiçbir zaman" (`powercfg`), olay günlüğünde güç olayı bulunamadı; araç çağrısı beklemesi veya askıya alma olabilir. Kalan süre için en değerli işler yapıldı.
 - **Sınır**: masaüstü Windows testleri; Android/iOS ölçümü yok. Push yok.
+
+- **PC ölçümü (3D harita)**: `-perfprobe 15 -perfscene Base -perftab Map`: 60,0 FPS (vsync), p99 16,67 ms, 188 MB, RX 580 (mobil değil). `PERFORMANCE_BUDGET.md`'ye işlendi.
