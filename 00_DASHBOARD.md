@@ -223,7 +223,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 
 - **+** **07.1 · Yerel mağaza.** 22 ürünlük katalog, VIP, satış limitleri, üyelik ve savaş bileti prototipi hazır.
 - **+** **07.2 · Sahte ödeme.** Başarı, iptal, hata, bekleme, mükerrer işlem ve geri yükleme yerel test sağlayıcısında kapsanıyor.
-- **-** **07.3 · Gelir tasarımı.** Ücretsiz ve ücretli ilerleme yolları, kozmetik seçenekler, bölgesel fiyatlandırma ve teklif sıklığı için denge kuralları yaz.
+- **-** **07.3 · Gelir tasarımı.** Ücretsiz ve ücretli ilerleme yolları, kozmetik seçenekler, bölgesel fiyatlandırma ve teklif sıklığı için denge kuralları yaz. Kurallar yazıldı: [[MONETIZATION_DESIGN]] (zaman satılır güç satılmaz, sınır ve sıfırlama, fiyat noktaları, mağaza fiyatı, teklif sıklığı önerisi) ve gerçek katalogda `MonetizationRulesTests` (8 test). Bulgu: elmas paketlerinde hacim bonusu yok, büyük paket çok az daha kötü değer. Kararlar M1–M6 ürün sahibinde.
 - **-** **07.4 · Gerçek ödeme.** Proje sahibi onayıyla mağaza IAP ürünleri, sunucu taraflı işlem doğrulaması ve satın alma/geri yükleme entegrasyonu.
 - **-** **07.5 · Makbuz ve iade.** Yinelenen bildirim, bekleyen işlem, iade, iptal, cihaz değişimi ve müşteri desteği senaryoları.
 - **-** **07.6 · Mağaza testi.** Android ve iOS test ortamlarında ürün, fiyat, verilecek içerik ve işlem sonrası teslimi doğrula. Lansman ürünlerini ekranda tek tek kontrol et.

@@ -103,7 +103,7 @@ namespace Deadzone.Tests.PlayMode
                 string why = null;
                 if (text.isTextTruncated) why = "truncated";
                 else if (!text.enableAutoSizing && size.y > rect.height + 2f) why = $"taller than its box ({size.y:0}>{rect.height:0})";
-                else if (!text.enableAutoSizing && !text.enableWordWrapping && size.x > rect.width + 2f) why = $"wider than its box ({size.x:0}>{rect.width:0})";
+                else if (!text.enableAutoSizing && text.textWrappingMode == TextWrappingModes.NoWrap && size.x > rect.width + 2f) why = $"wider than its box ({size.x:0}>{rect.width:0})";
                 if (why == null) continue;
                 string content = text.text.Replace('\n', ' ');
                 issues.Add(new Issue { screen = screen, path = PathOf(text.transform), text = content.Length > 60 ? content.Substring(0, 60) + "…" : content, why = why });
