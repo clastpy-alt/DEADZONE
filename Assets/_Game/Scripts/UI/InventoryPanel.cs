@@ -263,6 +263,15 @@ namespace Deadzone.UI
             return list;
         }
 
+        /// <summary>Where the item can come from; an item with only the starter gift says that nothing else gives it yet.</summary>
+        private static string SourceLine(ItemDefinition item)
+        {
+            if (ItemSources.StarterOnly(item)) return Loc.T("inventory.sources.none");
+            var names = new List<string>();
+            foreach (ItemSource source in ItemSources.For(item)) names.Add(Loc.T(ItemSources.KeyOf(source)));
+            return names.Count == 0 ? string.Empty : string.Format(Loc.T("inventory.sources"), string.Join(", ", names));
+        }
+
         private void RefreshDetail()
         {
             if (!Game.IsInitialized || string.IsNullOrEmpty(selectedItemId)) return;
@@ -275,7 +284,7 @@ namespace Deadzone.UI
             w.nameText.text = item.GetName();
             w.nameText.color = rarity;
             w.metaText.text = Loc.T(item.CategoryKey) + "  ·  <color=#" + ColorUtility.ToHtmlStringRGB(rarity) + ">" + Loc.T(item.RarityKey) + "</color>";
-            w.descriptionText.text = item.GetDescription();
+            w.descriptionText.text = item.GetDescription() + "\n<color=#8C97A3>" + SourceLine(item) + "</color>";
             w.ownedText.text = string.Format(Loc.T("inventory.owned"), count);
 
             // Target choice (heroes / running constructions).
