@@ -406,6 +406,7 @@ namespace Deadzone.UI
             }
             DrawFormationAdvice(squad);
             DrawQuickAssembly(squad);
+            DrawPresetEffect(squad);
             DrawSquadTemplates(squad);
 
             foreach (HeroInstanceData hero in Game.Heroes.Owned)

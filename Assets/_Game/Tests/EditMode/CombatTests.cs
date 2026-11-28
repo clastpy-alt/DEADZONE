@@ -299,7 +299,9 @@ namespace Deadzone.Tests
             Assert.AreEqual(baseAttack * 1.03, squad.BuildCombatGroups().First(g => !g.isHero).attack, 1e-6);
 
             squad.SetPreset(FormationPreset.Assault);
-            Assert.AreEqual(baseAttack * 1.03 * 1.10, squad.BuildCombatGroups().First(g => !g.isHero).attack, 1e-6);
+            SquadService.PresetScales(FormationPreset.Assault, out double assaultAttack, out _);
+            Assert.Greater(assaultAttack, 1.0, "the assault formation raises attack");
+            Assert.AreEqual(baseAttack * 1.03 * assaultAttack, squad.BuildCombatGroups().First(g => !g.isHero).attack, 1e-6);
             Assert.AreEqual(2, squad.BuildCombatGroups().Count(g => g.isHero));
         }
 

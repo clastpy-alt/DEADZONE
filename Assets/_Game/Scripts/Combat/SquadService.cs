@@ -112,14 +112,37 @@ namespace Deadzone.Combat
         /// <summary>Default row for a branch: tanks and infantry hold the front, aircraft and support stay behind.</summary>
         public static CombatRow DefaultRow(TroopBranch branch) => branch == TroopBranch.Infantry || branch == TroopBranch.Tank ? CombatRow.Front : CombatRow.Back;
 
+        /// <summary>
+        /// Formation presets as trades (balance measured in FormationPresetBalanceTests): Assault kills faster but loses more, Fortress holds longer but kills
+        /// slower. Attack and defense come from here, health from <see cref="PresetHealthScale"/>; Balanced is the neutral baseline.
+        /// </summary>
         public static void PresetScales(FormationPreset preset, out double attack, out double defense)
         {
             switch (preset)
             {
-                case FormationPreset.Assault: attack = 1.10; defense = 0.90; break;
-                case FormationPreset.Fortress: attack = 0.90; defense = 1.10; break;
+                case FormationPreset.Assault: attack = 1.20; defense = 0.90; break;
+                case FormationPreset.Fortress: attack = 0.90; defense = 1.15; break;
                 default: attack = 1.0; defense = 1.0; break;
             }
+        }
+
+        /// <summary>Health multiplier of a preset (Assault trades some toughness for damage, Fortress the other way round).</summary>
+        public static double PresetHealthScale(FormationPreset preset)
+        {
+            switch (preset)
+            {
+                case FormationPreset.Assault: return 0.85;
+                case FormationPreset.Fortress: return 1.08;
+                default: return 1.0;
+            }
+        }
+
+        private static void ScaleHealth(CombatGroup group, double scale)
+        {
+            if (Math.Abs(scale - 1.0) < 1e-9) return;
+            group.hpPerUnit *= scale;
+            group.totalHp *= scale;
+            group.hpMultiplier *= scale;
         }
 
         /// <summary>+3% attack and defense for every distinct hero class beyond the first.</summary>
@@ -381,6 +404,7 @@ namespace Deadzone.Combat
         public List<CombatGroup> BuildCombatGroups()
         {
             PresetScales(data.squad.preset, out double presetAttack, out double presetDefense);
+            double presetHealth = PresetHealthScale(data.squad.preset);
             double synergy = 1 + SynergyPercent / 100.0;
             var groups = new List<CombatGroup>();
 
@@ -389,7 +413,9 @@ namespace Deadzone.Combat
                 HeroDefinition definition = heroes.GetDefinition(id);
                 HeroInstanceData instance = heroes.Get(id);
                 if (definition == null || instance == null) continue;
-                groups.Add(HeroGroup(definition, instance, heroes.GetStats(id), presetAttack * synergy, presetDefense * synergy));
+                CombatGroup heroGroup = HeroGroup(definition, instance, heroes.GetStats(id), presetAttack * synergy, presetDefense * synergy);
+                ScaleHealth(heroGroup, presetHealth);
+                groups.Add(heroGroup);
             }
 
             foreach (SquadSlotData slot in data.squad.slots)
@@ -399,6 +425,7 @@ namespace Deadzone.Combat
                 if (d == null || count <= 0) continue;
                 CombatGroup troopGroup = CombatGroup.FromTroop(d, count, slot.row, presetAttack * synergy, presetDefense * synergy);
                 ResearchEffects.Apply(troopGroup, d, Research);
+                ScaleHealth(troopGroup, presetHealth);
                 groups.Add(troopGroup);
             }
             return groups;

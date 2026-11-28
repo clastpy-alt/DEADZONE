@@ -31,6 +31,24 @@ namespace Deadzone.UI
             }
         }
 
+        /// <summary>What the chosen formation does, from the same numbers the battle uses, so the buttons are not a blind choice.</summary>
+        private void DrawPresetEffect(SquadService squad)
+        {
+            FormationPreset preset = squad.Squad.preset;
+            SquadService.PresetScales(preset, out double attack, out double defense);
+            var parts = new System.Collections.Generic.List<string>();
+            void Add(string key, double scale)
+            {
+                int percent = (int)System.Math.Round((scale - 1.0) * 100.0);
+                if (percent != 0) parts.Add(Loc.T(key) + " " + (percent > 0 ? "+" : "-") + System.Math.Abs(percent) + "%");
+            }
+            Add("heroes.stat.attack", attack);
+            Add("heroes.stat.defense", defense);
+            Add("heroes.stat.health", SquadService.PresetHealthScale(preset));
+            string effect = parts.Count == 0 ? Loc.T("combat.preset.neutral") : string.Join("  ·  ", parts);
+            NewText(content, L("combat.preset.effect", Loc.T("combat.preset." + preset.ToString().ToLowerInvariant()), effect), 22, UIColors.TextSecondary);
+        }
+
         private void DrawQuickAssembly(SquadService squad)
         {
             RectTransform card = NewCard(content, 100);
