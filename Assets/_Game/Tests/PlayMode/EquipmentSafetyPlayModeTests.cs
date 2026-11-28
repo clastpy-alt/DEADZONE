@@ -151,6 +151,12 @@ namespace Deadzone.Tests.PlayMode
             AssertNoOverlap(lockButton, dismantle, Find(panel, "BulkDismantleButton"), Find(panel, "UpgradeButton"), Find(panel, "UnequipButton"), Find(panel, "EquipButton"),
                 panel.GetComponentsInChildren<Button>(false).FirstOrDefault(b => b.name == "CloseButton"));
             SavePicture("equipment_safety_view");
+
+            // 03.3.2: the selected weapon (the SR sniper rifle) belongs to the Recon set; the comparison shows the set, how many pieces would be worn and the steps.
+            string viewText = string.Join("\n", panel.GetComponentsInChildren<TMP_Text>(false).Select(t => t.text));
+            Assert.IsTrue(viewText.Contains(Loc.T("equip.set.recon")), "the selected piece's set is named");
+            Assert.IsTrue(viewText.Contains("(1/5)"), "one of five pieces of the set would be worn");
+            Assert.IsTrue(viewText.Contains(string.Format(Loc.T("equip.set.tier"), 2, string.Empty).TrimEnd()), "the 2-piece step is listed");
             int pieces = Game.Player.equipment.Count;
 
             // Lock: the piece is protected and the button says so.
