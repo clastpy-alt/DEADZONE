@@ -23,6 +23,11 @@ namespace Deadzone.Visuals
         public readonly WorldMapShapes.PartSet Statics = new WorldMapShapes.PartSet();
         public readonly WorldMapShapes.PartSet ZombiesA = new WorldMapShapes.PartSet();
         public readonly WorldMapShapes.PartSet ZombiesB = new WorldMapShapes.PartSet();
+        public readonly WorldMapShapes.PartSet ZombiesC = new WorldMapShapes.PartSet();
+        public readonly WorldMapShapes.PartSet TreesA = new WorldMapShapes.PartSet();      // swaying foliage (two halves with different phases)
+        public readonly WorldMapShapes.PartSet TreesB = new WorldMapShapes.PartSet();
+        public readonly WorldMapShapes.PartSet PumpHeads = new WorldMapShapes.PartSet();   // nodding pumpjack beams
+        public readonly WorldMapShapes.PartSet Flames = new WorldMapShapes.PartSet();      // flickering flare-stack flames
         public readonly WorldMapShapes.PartSet Bosses = new WorldMapShapes.PartSet();
         public readonly WorldMapShapes.PartSet Gems = new WorldMapShapes.PartSet();
         public readonly WorldMapShapes.PartSet Radar = new WorldMapShapes.PartSet();
@@ -48,7 +53,43 @@ namespace Deadzone.Visuals
                 if (node.kind == WorldNodeKind.PlayerBase) result.BasePosition = origin;
                 else result.Picks.Add(new MapPick { nodeId = node.id, position = origin + Vector3.up * 0.3f });
             }
+            result.AddScenery(exploredRadius);
             return result;
+        }
+
+        /// <summary>Loose trees and rocks on explored open land so the map feels lived-in. Deterministic, merged into the existing static sets (no extra draw calls).</summary>
+        private void AddScenery(int exploredRadius)
+        {
+            for (int y = 0; y < WorldMap.Size; y++)
+            {
+                for (int x = 0; x < WorldMap.Size; x++)
+                {
+                    if (!WorldMap.IsVisible(x, y, exploredRadius) || NodeNear(x, y) || WorldMap.Distance(x, y) < 2) continue;
+                    float roll = Hash(x * 7 + 3, y * 11 + 5);
+                    if (roll > 0.2f) continue;
+                    float fx = x + 0.15f + Hash(x, y + 70) * 0.7f, fy = y + 0.15f + Hash(x + 90, y) * 0.7f;
+                    var p = new Vector3(fx, WorldMapTerrain.HeightAt(fx, fy), fy);
+                    if (roll < 0.14f)
+                    {
+                        float ts = 0.2f + Hash(x + 5, y + 5) * 0.16f;
+                        Statics.Add("wood", WorldMapShapes.Cylinder, p + new Vector3(0, 0.05f, 0), new Vector3(0.04f, 0.1f, 0.04f));
+                        Statics.Add(roll < 0.05f ? "treeDark" : roll < 0.1f ? "tree" : "treeLight", WorldMapShapes.Cone, p + new Vector3(0, 0.1f + ts * 0.7f, 0), new Vector3(ts, ts * 1.4f, ts), Hash(x, y) * 90f);
+                    }
+                    else
+                    {
+                        float rs = 0.1f + Hash(x + 8, y + 2) * 0.14f;
+                        Statics.Add("rock", WorldMapShapes.Cube, p + new Vector3(0, rs * 0.3f, 0), new Vector3(rs * 1.3f, rs * 0.7f, rs), Hash(x + 1, y) * 180f, 8f, 6f);
+                    }
+                }
+            }
+        }
+
+        private static bool NodeNear(int x, int y)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                    if (WorldMap.InBounds(x + dx, y + dy) && WorldMap.At(x + dx, y + dy) != null) return true;
+            return false;
         }
 
         private static float Hash(int a, int b)
@@ -97,27 +138,44 @@ namespace Deadzone.Visuals
                 }
 
                 case WorldNodeKind.Forest:
-                    for (int i = 0; i < 6; i++)
+                    s.Add("oliveDark", WorldMapShapes.Cylinder, o + new Vector3(0, 0.015f, 0), new Vector3(1.05f, 0.03f, 1.05f));   // mossy ground patch
+                    for (int i = 0; i < 9; i++)
                     {
-                        float a = Hash(seed, i) * Mathf.PI * 2f, r = 0.12f + Hash(seed, i + 9) * 0.3f;
-                        float ts = 0.28f + Hash(seed, i + 3) * 0.2f;
+                        float a = Hash(seed, i) * Mathf.PI * 2f, r = 0.1f + Hash(seed, i + 9) * 0.36f;
+                        float ts = 0.26f + Hash(seed, i + 3) * 0.2f;
                         var p = o + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r);
-                        s.Add("wood", WorldMapShapes.Cylinder, p + new Vector3(0, 0.06f, 0), new Vector3(0.05f, 0.12f, 0.05f));
-                        s.Add(i % 2 == 0 ? "tree" : "treeDark", WorldMapShapes.Cone, p + new Vector3(0, 0.12f + ts * 0.5f, 0), new Vector3(ts, ts * 1.5f, ts));
+                        var crown = i % 2 == 0 ? TreesA : TreesB;
+                        string tone = i % 3 == 0 ? "treeLight" : i % 3 == 1 ? "tree" : "treeDark";
+                        s.Add("wood", WorldMapShapes.Cylinder, p + new Vector3(0, 0.07f, 0), new Vector3(0.05f, 0.14f, 0.05f));
+                        crown.Add(tone, WorldMapShapes.Cone, p + new Vector3(0, 0.14f + ts * 0.45f, 0), new Vector3(ts * 1.15f, ts * 1.1f, ts * 1.15f), Hash(seed, i + 5) * 90f);
+                        crown.Add(tone, WorldMapShapes.Cone, p + new Vector3(0, 0.14f + ts * 0.95f, 0), new Vector3(ts * 0.8f, ts * 1.0f, ts * 0.8f), Hash(seed, i + 6) * 90f);
                     }
+                    s.Add("wood", WorldMapShapes.Cylinder, o + new Vector3(0.38f, 0.04f, -0.3f), new Vector3(0.07f, 0.34f, 0.07f), 25f, 0f, 90f);   // fallen log
+                    s.Add("rock", WorldMapShapes.Cube, o + new Vector3(-0.4f, 0.06f, -0.34f), new Vector3(0.16f, 0.1f, 0.13f), 30f);
                     if (!depleted) Gems.Add("gemWood", WorldMapShapes.Diamond, o + new Vector3(0, 0.85f, 0), new Vector3(0.26f, 0.32f, 0.26f));
                     top = 0.95f;
                     break;
 
                 case WorldNodeKind.OilField:
                     s.Add("concreteDark", WorldMapShapes.Cube, o + new Vector3(0, 0.03f, 0), new Vector3(0.95f, 0.06f, 0.95f));
-                    s.Add("oil", WorldMapShapes.Cylinder, o + new Vector3(-0.28f, 0.17f, -0.2f), new Vector3(0.22f, 0.22f, 0.22f));
-                    s.Add("rust", WorldMapShapes.Cylinder, o + new Vector3(-0.28f, 0.17f, 0.12f), new Vector3(0.22f, 0.22f, 0.22f));
-                    s.Add("steel", WorldMapShapes.Cube, o + new Vector3(0.22f, 0.36f, 0.05f), new Vector3(0.06f, 0.64f, 0.06f), 0f, 0f, 8f);
-                    s.Add("steel", WorldMapShapes.Cube, o + new Vector3(0.22f, 0.62f, 0.05f), new Vector3(0.4f, 0.05f, 0.05f), 0f, 0f, 14f);
-                    s.Add("oil", WorldMapShapes.Cube, o + new Vector3(0.22f, 0.12f, 0.05f), new Vector3(0.2f, 0.12f, 0.2f));
-                    if (!depleted) Gems.Add("gemFuel", WorldMapShapes.Diamond, o + new Vector3(0, 0.88f, 0), new Vector3(0.26f, 0.32f, 0.26f));
-                    top = 0.95f;
+                    s.Add("oilPatch", WorldMapShapes.Cylinder, o + new Vector3(0.1f, 0.065f, -0.34f), new Vector3(0.5f, 0.012f, 0.34f));   // spilled oil
+                    s.Add("oil", WorldMapShapes.Cylinder, o + new Vector3(-0.3f, 0.17f, -0.22f), new Vector3(0.24f, 0.24f, 0.24f));
+                    s.Add("rust", WorldMapShapes.Cylinder, o + new Vector3(-0.3f, 0.17f, 0.1f), new Vector3(0.24f, 0.24f, 0.24f));
+                    s.Add("steel", WorldMapShapes.Cylinder, o + new Vector3(-0.3f, 0.3f, -0.22f), new Vector3(0.1f, 0.03f, 0.1f));
+                    // Pumpjack: static frame + a nodding beam with a horsehead.
+                    s.Add("steel", WorldMapShapes.Cube, o + new Vector3(0.18f, 0.1f, 0.12f), new Vector3(0.34f, 0.08f, 0.22f));
+                    s.Add("steel", WorldMapShapes.Cube, o + new Vector3(0.1f, 0.34f, 0.12f), new Vector3(0.04f, 0.5f, 0.04f), 0f, 0f, 14f);
+                    s.Add("steel", WorldMapShapes.Cube, o + new Vector3(0.26f, 0.34f, 0.12f), new Vector3(0.04f, 0.5f, 0.04f), 0f, 0f, -14f);
+                    var ph = PumpHeads;
+                    ph.Add("rust", WorldMapShapes.Cube, o + new Vector3(0.18f, 0.6f, 0.12f), new Vector3(0.52f, 0.05f, 0.07f), 0f, 0f, 6f);
+                    ph.Add("steel", WorldMapShapes.Cone, o + new Vector3(0.43f, 0.55f, 0.12f), new Vector3(0.1f, 0.16f, 0.1f), 0f, 0f, 90f);
+                    ph.Add("concreteDark", WorldMapShapes.Cube, o + new Vector3(-0.06f, 0.55f, 0.12f), new Vector3(0.12f, 0.14f, 0.1f));
+                    // Flare stack with a flickering flame.
+                    s.Add("steel", WorldMapShapes.Cylinder, o + new Vector3(0.38f, 0.32f, -0.32f), new Vector3(0.04f, 0.64f, 0.04f));
+                    s.Add("rust", WorldMapShapes.Cylinder, o + new Vector3(0.38f, 0.08f, -0.32f), new Vector3(0.1f, 0.16f, 0.1f));
+                    Flames.Add("flame", WorldMapShapes.Cone, o + new Vector3(0.38f, 0.76f, -0.32f), new Vector3(0.1f, 0.2f, 0.1f));
+                    if (!depleted) Gems.Add("gemFuel", WorldMapShapes.Diamond, o + new Vector3(0, 0.98f, 0), new Vector3(0.26f, 0.32f, 0.26f));
+                    top = 1.05f;
                     break;
 
                 case WorldNodeKind.AbandonedCity:
@@ -183,7 +241,7 @@ namespace Deadzone.Visuals
                         {
                             float a = Hash(seed, i + 20) * Mathf.PI * 2f, r = 0.08f + Hash(seed, i + 40) * 0.36f;
                             var p = o + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r);
-                            AddZombie(i % 2 == 0 ? ZombiesA : ZombiesB, p, Hash(seed, i + 60) * 360f, 1.3f);
+                            AddZombie(i % 3 == 0 ? ZombiesA : i % 3 == 1 ? ZombiesB : ZombiesC, p, Hash(seed, i + 60) * 360f, 1.3f);
                             HordeZombies++;
                         }
                     }
@@ -227,11 +285,14 @@ namespace Deadzone.Visuals
 
         private static void AddZombie(WorldMapShapes.PartSet set, Vector3 p, float yaw, float scale)
         {
-            set.Add("zombie", WorldMapShapes.Cylinder, p + new Vector3(0, 0.12f * scale, 0), new Vector3(0.12f, 0.24f, 0.1f) * scale, yaw);
-            set.Add("zombieSkin", WorldMapShapes.Cube, p + new Vector3(0, 0.28f * scale, 0), new Vector3(0.1f, 0.1f, 0.1f) * scale, yaw);
             Quaternion q = Quaternion.Euler(0, yaw, 0);
-            set.Add("zombieSkin", WorldMapShapes.Cube, p + q * new Vector3(0.07f, 0.2f, 0.09f) * scale, new Vector3(0.035f, 0.035f, 0.17f) * scale, yaw);
-            set.Add("zombieSkin", WorldMapShapes.Cube, p + q * new Vector3(-0.07f, 0.2f, 0.09f) * scale, new Vector3(0.035f, 0.035f, 0.17f) * scale, yaw);
+            // Hunched torso leaning forward, head ahead of it, arms stretched out, glowing eyes.
+            set.Add("zombie", WorldMapShapes.Cylinder, p + q * new Vector3(0, 0.12f, 0.01f) * scale, new Vector3(0.12f, 0.24f, 0.1f) * scale, yaw, 12f);
+            set.Add("zombieSkin", WorldMapShapes.Cube, p + q * new Vector3(0, 0.275f, 0.05f) * scale, new Vector3(0.1f, 0.1f, 0.1f) * scale, yaw);
+            set.Add("zombieSkin", WorldMapShapes.Cube, p + q * new Vector3(0.075f, 0.2f, 0.1f) * scale, new Vector3(0.035f, 0.035f, 0.18f) * scale, yaw, 8f);
+            set.Add("zombieSkin", WorldMapShapes.Cube, p + q * new Vector3(-0.075f, 0.2f, 0.1f) * scale, new Vector3(0.035f, 0.035f, 0.18f) * scale, yaw, 8f);
+            set.Add("zombieEye", WorldMapShapes.Cube, p + q * new Vector3(0.025f, 0.285f, 0.1f) * scale, new Vector3(0.02f, 0.02f, 0.01f) * scale, yaw);
+            set.Add("zombieEye", WorldMapShapes.Cube, p + q * new Vector3(-0.025f, 0.285f, 0.1f) * scale, new Vector3(0.02f, 0.02f, 0.01f) * scale, yaw);
         }
     }
 }

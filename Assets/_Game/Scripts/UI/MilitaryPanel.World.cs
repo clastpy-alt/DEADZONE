@@ -52,12 +52,14 @@ namespace Deadzone.UI
             activeTiles.Clear();
         }
         private string selectedNodeId;
+        private WorldNodeKind? lastSearchKind;
+        private int searchIndex = -1;
 
         // ------------------------------------------------------------------ map
 
         private static Color NodeColor(WorldNode node) => KindColor(node.kind);
 
-        private static Color KindColor(WorldNodeKind kind)
+        internal static Color KindColor(WorldNodeKind kind)
         {
             switch (kind)
             {
@@ -84,8 +86,13 @@ namespace Deadzone.UI
                 WorldNodeKind captured = kind;
                 Button b = NewButton(search, Loc.T("world.node." + kind.ToString().ToLowerInvariant()), () =>
                 {
+                    // Nearest first; pressing the same button again flies to the next one of that kind and zooms in on its model.
                     List<WorldNode> found = WorldMap.Search(captured, marches.ExploredRadius);
-                    if (found.Count > 0) { selectedNodeId = found[0].id; mapView?.FocusOn(selectedNodeId); }
+                    if (found.Count == 0) { ToastView.Show(Loc.T("world.fog")); return; }
+                    searchIndex = lastSearchKind == captured ? (searchIndex + 1) % found.Count : 0;
+                    lastSearchKind = captured;
+                    selectedNodeId = found[searchIndex].id;
+                    mapView?.FocusOn(selectedNodeId, true);
                     Refresh();
                 }, 0, UIColors.MilitaryGreen);
                 b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
@@ -188,6 +195,43 @@ namespace Deadzone.UI
 
         }
 
+        /// <summary>Sends the current squad to a location (shared by the old detail card and the full-screen map).</summary>
+        internal static void SendArmy(string nodeId)
+        {
+            var army = new List<TroopStackData>();
+            foreach (SquadSlotData slot in Game.Squad.Squad.slots)
+            {
+                long n = Math.Min(slot.count, Game.Troops.GetCount(slot.troopId));
+                if (n > 0) army.Add(new TroopStackData { troopId = slot.troopId, count = n });
+            }
+            MarchBlockReason reason = Game.Marches.Dispatch(nodeId, army, out _);
+            if (reason != MarchBlockReason.None) ToastView.Show(Loc.T("world.block." + reason));
+        }
+
+        // ------------------------------------------------------------------ full-screen map
+
+        private WorldMapScreen mapScreen;
+
+        /// <summary>The world tab is a full-screen map with its own search sheet. Returns false when the 3D view cannot be built (the flat grid is used then).</summary>
+        private bool ShowMapScreen()
+        {
+            if (mapScreen == null && !mapViewFailed)
+            {
+                mapScreen = WorldMapScreen.Create(transform);
+                if (mapScreen == null) mapViewFailed = true;
+                else
+                {
+                    mapScreen.Closed += Close;
+                    mapScreen.MarchesRequested += () => { tab = Tab.Marches; Refresh(); };
+                    mapScreen.SelectionChanged += id => selectedNodeId = id;
+                    mapScreen.ActionDone += () => { refreshTimer = 0f; Refresh(); };
+                }
+            }
+            if (mapScreen == null) return false;
+            mapScreen.Show(selectedNodeId);
+            return true;
+        }
+
         private void DrawNodeDetail(WorldNode node, MarchService marches)
         {
             var sb = new System.Text.StringBuilder();
@@ -202,17 +246,7 @@ namespace Deadzone.UI
             RectTransform card = NewCard(content, 150);
             NewText(card, sb.ToString(), 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             string id = node.id;
-            NewButton(card, Loc.T("world.send"), () => Act(() =>
-            {
-                var army = new List<TroopStackData>();
-                foreach (SquadSlotData slot in Game.Squad.Squad.slots)
-                {
-                    long n = Math.Min(slot.count, Game.Troops.GetCount(slot.troopId));
-                    if (n > 0) army.Add(new TroopStackData { troopId = slot.troopId, count = n });
-                }
-                MarchBlockReason reason = Game.Marches.Dispatch(id, army, out _);
-                if (reason != MarchBlockReason.None) ToastView.Show(Loc.T("world.block." + reason));
-            }), 230, UIColors.Success);
+            NewButton(card, Loc.T("world.send"), () => Act(() => SendArmy(id)), 230, UIColors.Success);
             NewText(content, Loc.T("world.use.squad"), 22, UIColors.TextSecondary);
         }
 

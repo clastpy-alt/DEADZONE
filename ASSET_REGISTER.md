@@ -34,3 +34,5 @@
 34
 
 - [PLACEHOLDER] Dünya haritası 3D (WorldMapView/Terrain/Markers): tüm geometri ve doku çalışma zamanında koddan üretilir (primitifler, prosedürel doku); harici varlık, lisans veya kurulum boyutu etkisi yok. Gerçek zombi/bina modelleri PHASE 09'da `WorldMapMarkers` içinde değiştirilir.
+
+- [HARICI, KULLANILMIYOR] Assets/Mountain Terrain rocks and tree/ (Jermesa Studio, Unity Asset Store "Mountain Terrain, Rocks and Tree" 3.0, ücretsiz; kullanıcı hesabından 2026-11-28 alındı, yaklaşık 56 MB): 4 kaya seti, dağ arazisi, 1 ağaç, PBR dokular, örnek sahne ve kamera scriptleri. Standard/Built-in malzemeler (URP'de pembe olabilir). Henüz oyunda kullanılmıyor; kullanılacaksa URP malzeme dönüşümü ve doku küçültme gerekir. Lisans: Asset Store EULA, ticari kullanım için lisans metni onaylanmalı.

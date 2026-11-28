@@ -31,6 +31,15 @@ namespace Deadzone.UI
         private static readonly string[] GemKeys = { "gemFood", "gemGold", "gemSteel", "gemWood", "gemFuel" };
 
         public event Action<string> NodeTapped;
+        public event Action EmptyTapped;
+        public float Zoom => zoom;
+        public Vector3 BasePosition => markers != null ? markers.BasePosition : Vector3.zero;
+        public IReadOnlyList<MapPick> Picks => markers != null ? (IReadOnlyList<MapPick>)markers.Picks : Array.Empty<MapPick>();
+
+        private bool fullScreen;
+        private int texW = TextureWidth, texH = TextureHeight;
+        private float MaxZ => fullScreen ? 24f : MaxZoom;
+        private float HomeZoom(int radius) => Mathf.Clamp(DefaultZoom(radius) * (fullScreen ? 1.45f : 1f), 6f, MaxZ);
         public RectTransform Root { get; private set; }
         public Camera MapCamera => cam;
         public int VisibleMarkers => markers?.VisibleNodes ?? 0;
@@ -52,7 +61,7 @@ namespace Deadzone.UI
         private string selectedId;
         private WorldMapMarkers markers;
 
-        private Transform zombiesA, zombiesB, bosses, radar;
+        private Transform zombiesA, zombiesB, zombiesC, bosses, radar, treesA, treesB, pumpHeads, flames;
         private readonly Dictionary<string, Transform> gems = new Dictionary<string, Transform>();
         private LineRenderer baseRing, selectRing;
         private readonly List<MarchVisual> marchVisuals = new List<MarchVisual>();
@@ -75,7 +84,7 @@ namespace Deadzone.UI
         // ------------------------------------------------------------------ creation
 
         /// <summary>Creates the viewport under a parent. Returns null (and logs) if the 3D rig cannot be built, so the caller can use the flat grid.</summary>
-        public static WorldMapView Create(Transform parent)
+        public static WorldMapView Create(Transform parent, bool fullScreen = false)
         {
             var root = new GameObject("WorldMapViewport", typeof(RectTransform), typeof(LayoutElement));
             root.transform.SetParent(parent, false);
@@ -83,6 +92,7 @@ namespace Deadzone.UI
             element.preferredHeight = ViewHeight;
             element.minHeight = ViewHeight;
             element.flexibleWidth = 1;
+            if (fullScreen) Stretch(root.GetComponent<RectTransform>());
 
             try
             {
@@ -92,6 +102,8 @@ namespace Deadzone.UI
                 mapObject.transform.SetParent(root.transform, false);
                 Stretch(mapObject.GetComponent<RectTransform>());
                 var view = mapObject.GetComponent<WorldMapView>();
+                view.fullScreen = fullScreen;
+                if (fullScreen) { view.texW = 720; view.texH = 1280; }
                 view.Root = root.GetComponent<RectTransform>();
                 view.Initialize();
                 return view;
@@ -111,7 +123,7 @@ namespace Deadzone.UI
             image.raycastTarget = true;
             materials = new WorldMapMaterials();
 
-            texture = new RenderTexture(TextureWidth, TextureHeight, 24, RenderTextureFormat.ARGB32) { name = "WorldMapView", antiAliasing = 1, filterMode = FilterMode.Bilinear };
+            texture = new RenderTexture(texW, texH, 24, RenderTextureFormat.ARGB32) { name = "WorldMapView", antiAliasing = 1, filterMode = FilterMode.Bilinear };
             image.texture = texture;
 
             rig = new GameObject("WorldMapRig");
@@ -124,9 +136,12 @@ namespace Deadzone.UI
             Spawn("Soil", rig.transform, WorldMapTerrain.BuildSideMesh(), materials.Soil());
             mistTexture = BuildMistTexture();
             mistMaterial = materials.Mist(mistTexture);
-            var mist = Spawn("Mist", rig.transform, BuildQuad(0f, WorldMap.Size), mistMaterial);
-            mist.transform.localPosition = new Vector3(0, 1.7f, 0);
-            mistMaterial.SetTextureScale("_BaseMap", new Vector2(1.4f, 1.4f));
+            if (mistMaterial != null)   // null in a build without the map pack: an opaque mist would cover the whole map
+            {
+                var mist = Spawn("Mist", rig.transform, BuildQuad(0f, WorldMap.Size), mistMaterial);
+                mist.transform.localPosition = new Vector3(0, 1.7f, 0);
+                mistMaterial.SetTextureScale("_BaseMap", new Vector2(1.4f, 1.4f));
+            }
 
             markerRoot = new GameObject("Markers").transform;
             markerRoot.SetParent(rig.transform, false);
@@ -154,7 +169,7 @@ namespace Deadzone.UI
             cam.enabled = isActiveAndEnabled;
             rig.SetActive(isActiveAndEnabled);
 
-            BuildControls();
+            if (!fullScreen) BuildControls();   // the full-screen map gets its buttons from WorldMapScreen
             focusTarget = focus;
             ApplyCamera(true);
         }
@@ -163,7 +178,7 @@ namespace Deadzone.UI
         {
             MakeButton("Zoom+", "+", new Vector2(1, 1), new Vector2(-16, -16), () => ZoomBy(0.78f));
             MakeButton("Zoom-", "-", new Vector2(1, 1), new Vector2(-16, -112), () => ZoomBy(1.28f));
-            MakeButton("Center", Loc.T("world.node.playerbase"), new Vector2(0, 0), new Vector2(16, 16), CenterOnBase, 150f);
+            MakeButton("Center", Loc.T("world.node.playerbase"), new Vector2(0, 0), new Vector2(16, 16), ToggleBaseOverview, 150f);
         }
 
         private void MakeButton(string name, string label, Vector2 anchor, Vector2 offset, Action onClick, float width = 84f)
@@ -266,7 +281,7 @@ namespace Deadzone.UI
                 bool first = paintedRadius < 0;
                 WorldMapTerrain.Paint(terrainTexture, exploredRadius);
                 paintedRadius = exploredRadius;
-                if (first) { zoomTarget = zoom = DefaultZoom(exploredRadius); }
+                if (first) { zoomTarget = zoom = HomeZoom(exploredRadius); }
             }
 
             string newSignature = BuildSignature(exploredRadius, cleared, depleted);
@@ -300,7 +315,7 @@ namespace Deadzone.UI
                 Destroy(child.gameObject);
             }
             gems.Clear();
-            zombiesA = zombiesB = bosses = radar = null;
+            zombiesA = zombiesB = zombiesC = bosses = radar = treesA = treesB = pumpHeads = flames = null;
 
             markers = WorldMapMarkers.Build(radius, cleared, depleted);
             int renderers = 3;
@@ -312,6 +327,11 @@ namespace Deadzone.UI
             }
             zombiesA = BuildGroup("ZombiesA", markers.ZombiesA, ref renderers);
             zombiesB = BuildGroup("ZombiesB", markers.ZombiesB, ref renderers);
+            zombiesC = BuildGroup("ZombiesC", markers.ZombiesC, ref renderers);
+            treesA = BuildGroup("TreesA", markers.TreesA, ref renderers);
+            treesB = BuildGroup("TreesB", markers.TreesB, ref renderers);
+            pumpHeads = BuildGroup("PumpHeads", markers.PumpHeads, ref renderers);
+            flames = BuildGroup("Flames", markers.Flames, ref renderers);
             bosses = BuildGroup("Bosses", markers.Bosses, ref renderers);
             foreach (string key in markers.Gems.Keys)
             {
@@ -366,11 +386,25 @@ namespace Deadzone.UI
             if (centerLabel != null) centerLabel.text = Loc.T("world.node.playerbase");
         }
 
-        public void FocusOn(string nodeId)
+        /// <summary>Moves the camera to a location. closeUp also zooms in so the animated model fills the view.</summary>
+        public void FocusOn(string nodeId, bool closeUp = false)
         {
             WorldNode node = WorldMap.Get(nodeId);
             if (node == null) return;
             focusTarget = new Vector2(node.x + 0.5f, node.y + 0.5f);
+            if (closeUp) zoomTarget = CloseUpZoom;
+        }
+
+        public const float CloseUpZoom = 5.2f;
+
+        /// <summary>The "Üs" button: first press flies back to the base, a second press (already there) pulls out to show the whole map.</summary>
+        public void ToggleBaseOverview()
+        {
+            var baseCenter = new Vector2(WorldMapTerrain.BaseCenter, WorldMapTerrain.BaseCenter);
+            float home = HomeZoom(paintedRadius < 0 ? WorldMap.StartRadius : paintedRadius);
+            bool atBase = Vector2.Distance(focusTarget, baseCenter) < 0.6f && Mathf.Abs(zoomTarget - home) < 0.8f;
+            if (atBase) { zoomTarget = MaxZ; return; }
+            CenterOnBase();
         }
 
         /// <summary>Zoom that frames the explored area (a small start area is shown large, the full map fits at the maximum).</summary>
@@ -379,10 +413,10 @@ namespace Deadzone.UI
         public void CenterOnBase()
         {
             focusTarget = new Vector2(WorldMapTerrain.BaseCenter, WorldMapTerrain.BaseCenter);
-            zoomTarget = DefaultZoom(paintedRadius < 0 ? WorldMap.StartRadius : paintedRadius);
+            zoomTarget = HomeZoom(paintedRadius < 0 ? WorldMap.StartRadius : paintedRadius);
         }
 
-        public void ZoomBy(float factor) => zoomTarget = Mathf.Clamp(zoomTarget * factor, MinZoom, MaxZoom);
+        public void ZoomBy(float factor) => zoomTarget = Mathf.Clamp(zoomTarget * factor, MinZoom, MaxZ);
 
         private void ApplyCamera(bool snap)
         {
@@ -406,8 +440,8 @@ namespace Deadzone.UI
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, eventData.position, null, out Vector2 now)) return;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, eventData.position - eventData.delta, null, out Vector2 before);
             Vector2 d = now - before;
-            float dx = d.x / rect.rect.width * TextureWidth, dy = d.y / rect.rect.height * TextureHeight;
-            float unitsPerPixel = 2f * zoom / TextureHeight;
+            float dx = d.x / rect.rect.width * texW, dy = d.y / rect.rect.height * texH;
+            float unitsPerPixel = 2f * zoom / texH;
             Vector3 forward = cam.transform.forward; forward.y = 0f; forward.Normalize();
             Vector3 move = (cam.transform.right * dx + forward * (dy / Mathf.Sin(Pitch * Mathf.Deg2Rad))) * unitsPerPixel;
             focusTarget -= new Vector2(move.x, move.z);
@@ -423,6 +457,7 @@ namespace Deadzone.UI
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, eventData.position, null, out Vector2 local)) return;
             var viewport = new Vector2((local.x - rect.rect.xMin) / rect.rect.width, (local.y - rect.rect.yMin) / rect.rect.height);
             if (TryPick(viewport, out string id)) NodeTapped?.Invoke(id);
+            else EmptyTapped?.Invoke();
         }
 
         /// <summary>Finds the revealed location nearest to a viewport point (0..1) within a finger-sized radius.</summary>
@@ -435,11 +470,21 @@ namespace Deadzone.UI
             {
                 Vector3 vp = cam.WorldToViewportPoint(rig.transform.position + pick.position);
                 if (vp.z <= 0f) continue;
-                float dx = (vp.x - viewport.x) * TextureWidth, dy = (vp.y - viewport.y) * TextureHeight;
+                float dx = (vp.x - viewport.x) * texW, dy = (vp.y - viewport.y) * texH;
                 float d = dx * dx + dy * dy;
                 if (d < best) { best = d; nodeId = pick.nodeId; }
             }
             return nodeId != null;
+        }
+
+        /// <summary>Viewport position (0..1) of a point given in map space (used to pin level badges onto the 3D map).</summary>
+        public bool Project(Vector3 mapPosition, out Vector2 viewport)
+        {
+            viewport = default;
+            if (cam == null) return false;
+            Vector3 vp = cam.WorldToViewportPoint(rig.transform.position + mapPosition);
+            viewport = new Vector2(vp.x, vp.y);
+            return vp.z > 0f;
         }
 
         /// <summary>Viewport position (0..1) of a node marker for the current camera (used by tests and focus logic).</summary>
@@ -494,9 +539,18 @@ namespace Deadzone.UI
             ApplyCamera(false);
             float t = Time.unscaledTime;
 
-            if (zombiesA != null) zombiesA.localPosition = new Vector3(Mathf.Sin(t * 1.7f) * 0.012f, Mathf.Abs(Mathf.Sin(t * 3.1f)) * 0.04f, Mathf.Cos(t * 1.3f) * 0.012f);
-            if (zombiesB != null) zombiesB.localPosition = new Vector3(Mathf.Sin(t * 1.5f + 2f) * 0.012f, Mathf.Abs(Mathf.Sin(t * 2.7f + 1.7f)) * 0.04f, Mathf.Cos(t * 1.1f + 1f) * 0.012f);
-            if (bosses != null) bosses.localPosition = new Vector3(0, Mathf.Sin(t * 2f) * 0.025f, 0);
+            // Zombie crowds shamble: three thirds of every horde drift on small loops and hop at different rhythms.
+            if (zombiesA != null) zombiesA.localPosition = new Vector3(Mathf.Sin(t * 1.7f) * 0.05f, Mathf.Abs(Mathf.Sin(t * 3.1f)) * 0.06f, Mathf.Cos(t * 1.3f) * 0.05f);
+            if (zombiesB != null) zombiesB.localPosition = new Vector3(Mathf.Sin(t * 1.5f + 2f) * 0.05f, Mathf.Abs(Mathf.Sin(t * 2.7f + 1.7f)) * 0.06f, Mathf.Cos(t * 1.1f + 1f) * 0.05f);
+            if (zombiesC != null) zombiesC.localPosition = new Vector3(Mathf.Cos(t * 1.9f + 4f) * 0.05f, Mathf.Abs(Mathf.Sin(t * 3.4f + 3f)) * 0.06f, Mathf.Sin(t * 1.2f + 2f) * 0.05f);
+            if (bosses != null) bosses.localPosition = new Vector3(0, Mathf.Sin(t * 2f) * 0.04f, 0);
+            // Forests sway in the wind, pumpjacks nod, flare flames flicker.
+            if (treesA != null) treesA.localPosition = new Vector3(Mathf.Sin(t * 1.3f) * 0.03f, 0, Mathf.Cos(t * 1.1f) * 0.018f);
+            if (treesB != null) treesB.localPosition = new Vector3(Mathf.Sin(t * 1.3f + 1.7f) * 0.03f, 0, Mathf.Cos(t * 1.1f + 1.2f) * 0.018f);
+            if (pumpHeads != null) pumpHeads.localPosition = new Vector3(0, Mathf.Sin(t * 2.4f) * 0.075f, 0);
+            if (flames != null) flames.localPosition = new Vector3(Mathf.Sin(t * 13f) * 0.006f, Mathf.Sin(t * 9f) * 0.03f, 0);
+            materials.SetGlow("flame", 0.6f + 0.4f * Mathf.Abs(Mathf.Sin(t * 11f) * Mathf.Sin(t * 5.3f + 1f)) + 0.2f);
+            materials.SetGlow("zombieEye", 0.7f + 0.3f * Mathf.Sin(t * 4.5f));
             if (radar != null) radar.localRotation = Quaternion.Euler(0, t * 70f, 0);
             foreach (KeyValuePair<string, Transform> gem in gems)
                 if (gem.Value != null) gem.Value.localPosition = new Vector3(0, 0.05f + Mathf.Sin(t * 2.2f + gem.Key.Length) * 0.05f, 0);
@@ -508,7 +562,7 @@ namespace Deadzone.UI
             float pulse = 0.5f + 0.5f * Mathf.Sin(t * 3f);
             if (baseRing != null) baseRing.widthMultiplier = 0.05f + 0.05f * pulse;
             if (selectRing != null && selectRing.gameObject.activeSelf) selectRing.widthMultiplier = 0.05f + 0.07f * (0.5f + 0.5f * Mathf.Sin(t * 6f));
-            mistMaterial.SetTextureOffset("_BaseMap", new Vector2(t * 0.012f, t * 0.006f));
+            if (mistMaterial != null) mistMaterial.SetTextureOffset("_BaseMap", new Vector2(t * 0.012f, t * 0.006f));
 
             UpdateMarches();
         }

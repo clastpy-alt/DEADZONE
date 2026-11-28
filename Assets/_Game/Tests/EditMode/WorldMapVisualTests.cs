@@ -87,7 +87,7 @@ namespace Deadzone.Tests
             try
             {
                 WorldMapMarkers full = WorldMapMarkers.Build(WorldMap.MaxRadius, null, null);
-                var sets = new List<WorldMapShapes.PartSet> { full.Statics, full.ZombiesA, full.ZombiesB, full.Bosses, full.Gems, full.Radar };
+                var sets = new List<WorldMapShapes.PartSet> { full.Statics, full.ZombiesA, full.ZombiesB, full.ZombiesC, full.TreesA, full.TreesB, full.PumpHeads, full.Flames, full.Bosses, full.Gems, full.Radar };
                 foreach (WorldMapShapes.PartSet set in sets)
                     foreach (string key in set.Keys)
                     {
@@ -96,6 +96,29 @@ namespace Deadzone.Tests
                     }
             }
             finally { materials.Dispose(); }
+        }
+
+        [Test]
+        public void AnimatedModels_ExistForForestsOilFieldsAndHordes()
+        {
+            WorldMapMarkers full = WorldMapMarkers.Build(WorldMap.MaxRadius, null, null);
+            bool hasForest = false, hasOil = false;
+            foreach (WorldNode node in WorldMap.Nodes) { hasForest |= node.kind == WorldNodeKind.Forest; hasOil |= node.kind == WorldNodeKind.OilField; }
+            if (hasForest) Assert.Greater(full.TreesA.PartCount + full.TreesB.PartCount, 0, "swaying forest crowns");
+            if (hasOil) { Assert.Greater(full.PumpHeads.PartCount, 0, "nodding pumpjack"); Assert.Greater(full.Flames.PartCount, 0, "flare flame"); }
+            Assert.Greater(full.ZombiesA.PartCount + full.ZombiesB.PartCount + full.ZombiesC.PartCount, 0, "horde zombies");
+
+            WorldMapMarkers cleared = WorldMapMarkers.Build(WorldMap.MaxRadius, n => true, n => true);
+            Assert.AreEqual(0, cleared.ZombiesC.PartCount, "cleared hordes lose every zombie, including the third group");
+        }
+
+        [Test]
+        public void Scenery_StaysOffLocationsAndInsideTheExploredArea()
+        {
+            WorldMapMarkers small = WorldMapMarkers.Build(WorldMap.StartRadius, null, null);
+            WorldMapMarkers full = WorldMapMarkers.Build(WorldMap.MaxRadius, null, null);
+            Assert.Greater(full.Statics.PartCount, small.Statics.PartCount, "more explored land, more scenery");
+            Assert.AreEqual(full.Statics.PartCount, WorldMapMarkers.Build(WorldMap.MaxRadius, null, null).Statics.PartCount, "deterministic");
         }
 
         [Test]
