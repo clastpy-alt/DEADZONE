@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Deadzone.Core;
+using Deadzone.Data;
 using NUnit.Framework;
 using UnityEngine;
 
