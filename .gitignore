@@ -31,3 +31,20 @@ crashlytics-build.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Secrets and signing material (never committed; see ENVIRONMENTS.md)
+*.keystore
+*.jks
+*.p12
+*.pem
+*.pfx
+.env
+.env.*
+!.env.example
+/env/*.local*
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# QA report archive (tools/qa_all.ps1 writes here)
+/Reports/

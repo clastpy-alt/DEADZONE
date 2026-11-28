@@ -75,8 +75,8 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **01.3 · Kaynak cüzdanı.** Harcamalar ve ödüller merkezi sistemden işleniyor.
 - **+** **01.4 · Windows geliştirme paketi.** Yerelde derleme, sürüm etiketi ve `DEADZONE - PLAY` akışı hazır.
 - **+** **01.5 · Geliştirme araçları.** Serena, Context7, Unity Agent Plugin ve Unity MCP kurulumu kayda geçti.
-- **-** **01.6 · Otomatik kalite kontrolü.** Temiz ortamda derleme, EditMode/PlayMode, rapor arşivi ve merge öncesi kontrolleri otomatikleştir.
-- **-** **01.7 · Ortamlar ve sır yönetimi.** Geliştirme, test ve canlı ortam ayarlarını ayır. İmzalama bilgilerini ve servis anahtarlarını güvenli sakla. Yedekten yeni çalışma ortamı kurmayı dene.
+- **-** **01.6 · Otomatik kalite kontrolü.** Temiz ortamda derleme, EditMode/PlayMode, rapor arşivi ve merge öncesi kontrolleri otomatikleştir. Araç hazır: `Tools/qa_all.ps1` (-Clean temiz klon, PASS/FAIL/BLOCKED, `Reports/qa/` arşivi) ve `RepoHygieneTests` (6 test). Uzak CI ayrı onay bekliyor. Bkz. [[ENVIRONMENTS]].
+- **-** **01.7 · Ortamlar ve sır yönetimi.** Geliştirme, test ve canlı ortam ayarlarını ayır. İmzalama bilgilerini ve servis anahtarlarını güvenli sakla. Yedekten yeni çalışma ortamı kurmayı dene. Şablonlar ve kurallar hazır: [[ENVIRONMENTS]], `env/*.example.env`, `.gitignore` sır kapsamı, sır tarayan test. Gerçek ortam, imzalama anahtarı ve yedekten kurma provası bekliyor.
 - **+** **01.8 · Doküman eşitleme.** [[AGENTS]], [[CLAUDE]], [[PERFORMANCE_BUDGET]], [[MASTER_PROMPT]] ve ilgili tasarım notları 5 GB kararını kullanıyor. Cihaz ölçümü 10.6.5'te bekliyor.
 
 > **Görev notu · 01.6–01.7.** Önce `ProjectVersion.txt`, mevcut test giriş noktaları ve `build_windows.ps1` üzerinden temiz checkout doğrulamasını tasarla. Her Unity koşusu için log/XML çıktısı sakla. Lisans veya platform modülü eksikse koşuyu engelli olarak işaretle. Ortam şablonlarına örnek değerler koy ve temiz kurulum yönergesini dene. Gerçek anahtarlar, sertifikalar ve kullanıcı kayıtları repoya girmez.
