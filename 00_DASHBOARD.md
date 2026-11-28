@@ -167,7 +167,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 
 - **+** **04.3.1 · Zombi çekirdeği.** Zombi kataloğu, hedef seçimi ve üs savunma dalgaları hazır.
 - **-** **04.3.2 · Düşman çeşitliliği.** Sürü, elit ve patron rolleri için ayırt edilebilir saldırı uyarıları, zayıflıklar ve zorluk eğrisi hazırla.
-- **-** **04.3.3 · Stres testi.** Kalabalık dalgalarda takılma, yol bulma, hedef kaybı ve aynı karede doğan düşmanların performansını ölç.
+- **-** **04.3.3 · Stres testi.** Kalabalık dalgalarda takılma, yol bulma, hedef kaybı ve aynı karede doğan düşmanların performansını ölç. Durum makinesi tarafı doğrulandı (`LargeBattleTests`: 10.000 beyin × 600 kare, hedef kaybı, aynı kare doğuş, kesin ölüm). Görsel yol bulma/profiler ve cihaz kare süresi bekliyor.
 - **+** **04.3.4 · Zombi tehdidi üsse yansısın.** Yakıt seferi pususu → radar uyarısı → hazırlık kararı → tek dalga (`bac46fc`, `FuelRunPlayModeTests`).
 
 > **Görev notu · 04.3.2–04.3.3.** Çalışan pusu akışını regresyon senaryosu olarak kullan. Sürü, elit ve patron için birer ayırt edilir uyarı ve karşı hamleyle başla. Aynı dalgayı sabit tohumla tekrar oynat. Hedef kaybını, yol tıkanmasını ve eşzamanlı doğuşu gözle. Profiler koşusunda düşman sayısı, hedef cihaz, kare süresi ve düşen kareleri yaz.
@@ -177,7 +177,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **04.4.1 · Savaş çekirdeği.** Kara savaşı, 30 bölüm, üs savunması, ödüller, kayıplar, yaralılar, tedavi ve raporlar mevcut.
 - **+** **04.4.2 · Yerel savaş tekrarı.** Tur tur zaman çizelgesi ve grup güç çubuklarıyla tekrar izleme eklendi.
 - **-** **04.4.3 · Savaş sunumu.** Birlik silüetleri, hedef işaretleri, isabet hissi, kamera seçimleri, ses ve mobil efekt yoğunluğu düzenlenecek.
-- **-** **04.4.4 · Büyük savaş doğrulaması.** Yoğun karşılaşmalarda simülasyon doğruluğu, performans, senkronizasyon ve tekrar izleme tutarlılığını test et.
+- **-** **04.4.4 · Büyük savaş doğrulaması.** Yoğun karşılaşmalarda simülasyon doğruluğu, performans, senkronizasyon ve tekrar izleme tutarlılığını test et. Simülasyon tarafı doğrulandı (`LargeBattleTests` 11 test: 100 bin birimlik yığınlar, 10¹² sayılar, aynı tohum aynı sonuç, tekrar zaman çizelgesi tutarlı, daha çok birlik daha az kazanmaz). Masaüstü süreleri; cihaz ve sunucu senkronizasyonu (`08.03`) bekliyor.
 - **-** **04.4.5 · Savaş ekonomisi.** Yaralı kapasitesi, tedavi, ganimet, yenilgi sonrası toparlanma ve yeni oyuncu korumasını dengele.
 - **+** **04.4.6 · Savaş raporu yol göstersin.** Ön hat çöküşü veriden saptanıyor, tekrar ilgili tura açılıyor ve takım düzenlenebiliyor (`348c4cf`, `BattleAdvisorTests`, `BattleAdvicePlayModeTests`).
 
