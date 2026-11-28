@@ -55,6 +55,19 @@ namespace Deadzone.Core
             { "equip.toast.equipped", new[] { "{0} takıldı.", "{0} equipped." } },
             { "equip.toast.unequipped", new[] { "{0} çıkarıldı.", "{0} unequipped." } },
             { "equip.toast.upgraded", new[] { "{0} geliştirildi: Sv. {1}", "{0} upgraded: Lv. {1}" } },
+            // ---- lock and dismantle (03.3.3)
+            { "equip.lock", new[] { "Kilitle", "Lock" } },
+            { "equip.unlock", new[] { "Kilidi Aç", "Unlock" } },
+            { "equip.dismantle", new[] { "Sök", "Dismantle" } },
+            { "equip.dismantle.confirm", new[] { "Onayla: Sök", "Confirm Dismantle" } },
+            { "equip.dismantle.preview", new[] { "Sökülürse iade: {0}. Onaylamak için tekrar dokun.", "Refund if dismantled: {0}. Tap again to confirm." } },
+            { "equip.locked.tag", new[] { "Kilitli", "Locked" } },
+            { "equip.reason.locked", new[] { "Kilitli parça sökülemez; önce kilidi aç.", "A locked piece cannot be dismantled; unlock it first." } },
+            { "equip.reason.inuse", new[] { "Takılı parça sökülemez; önce çıkar.", "A worn piece cannot be dismantled; unequip it first." } },
+            { "equip.reason.storagefull", new[] { "Depo dolu: iade sığmıyor.", "Storage is full: the refund would not fit." } },
+            { "equip.toast.dismantled", new[] { "{0} söküldü. İade: {1}", "{0} dismantled. Refund: {1}" } },
+            { "equip.toast.locked", new[] { "{0} kilitlendi.", "{0} locked." } },
+            { "equip.toast.unlocked", new[] { "{0} kilidi açıldı.", "{0} unlocked." } },
         };
     }
 }

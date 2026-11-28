@@ -25,6 +25,12 @@ namespace Deadzone.UI
             public EquipmentRowView rowTemplate;
         }
 
+        // Lock and dismantle row (03.3.3). The buttons are cloned from the generated unequip button at run time, so the prefab is untouched.
+        private Button lockButton, dismantleButton;
+        private TMP_Text lockLabel, dismantleLabel;
+        private string dismantleArmedId;
+        private UnityEngine.Events.UnityAction lockAction, dismantleAction;
+
         private EquipmentSlot? equipSlot;
         private string equipPieceId;
         private readonly List<GameObject> equipRows = new List<GameObject>();
@@ -48,6 +54,7 @@ namespace Deadzone.UI
             if (w.equip.equipButton != null) w.equip.equipButton.onClick.AddListener(OnEquip);
             if (w.equip.unequipButton != null) w.equip.unequipButton.onClick.AddListener(OnUnequip);
             if (w.equip.upgradeButton != null) w.equip.upgradeButton.onClick.AddListener(OnUpgrade);
+            EnsureSafetyButtons();
             slotActions.Clear();
             for (int i = 0; i < w.slotViews.Length; i++)
             {
@@ -65,6 +72,8 @@ namespace Deadzone.UI
             if (w.equip.equipButton != null) w.equip.equipButton.onClick.RemoveListener(OnEquip);
             if (w.equip.unequipButton != null) w.equip.unequipButton.onClick.RemoveListener(OnUnequip);
             if (w.equip.upgradeButton != null) w.equip.upgradeButton.onClick.RemoveListener(OnUpgrade);
+            if (lockButton != null) lockButton.onClick.RemoveListener(lockAction);
+            if (dismantleButton != null) dismantleButton.onClick.RemoveListener(dismantleAction);
             for (int i = 0; i < slotActions.Count && i < w.slotViews.Length; i++) w.slotViews[i].Button.onClick.RemoveListener(slotActions[i]);
             slotActions.Clear();
         }
@@ -73,6 +82,7 @@ namespace Deadzone.UI
         {
             equipSlot = null;
             equipPieceId = null;
+            dismantleArmedId = null;
             if (w.equip != null && w.equip.view != null) w.equip.view.SetActive(false);
         }
 
@@ -141,7 +151,7 @@ namespace Deadzone.UI
                 }
                 row.Set(service.GetDefinition(piece), piece, service, wornBy, piece.instanceId == equipPieceId);
                 string id = piece.instanceId;
-                row.Button.onClick.AddListener(() => { equipPieceId = id; RefreshEquip(); });
+                row.Button.onClick.AddListener(() => { equipPieceId = id; dismantleArmedId = null; RefreshEquip(); });
                 equipRows.Add(row.gameObject);
             }
 
@@ -155,6 +165,7 @@ namespace Deadzone.UI
             w.equip.unequipLabel.text = Loc.T("equip.unequip");
             w.equip.upgradeLabel.text = Loc.T("equip.upgrade");
 
+            if (dismantleArmedId != null && (piece == null || piece.instanceId != dismantleArmedId)) dismantleArmedId = null;
             if (piece == null)
             {
                 w.equip.compareText.text = Loc.T("equip.pick");
@@ -163,6 +174,7 @@ namespace Deadzone.UI
                 w.equip.equipButton.interactable = false;
                 w.equip.unequipButton.interactable = false;
                 w.equip.upgradeButton.interactable = false;
+                RefreshSafetyButtons(service, null);
                 return;
             }
 
@@ -181,6 +193,116 @@ namespace Deadzone.UI
             if (canEquip == EquipmentResult.EquippedElsewhere) reasonKey = "equip.reason.elsewhere";
             else if (canUpgrade == EquipmentResult.NotEnoughResources) reasonKey = "equip.reason.resources";
             w.equip.reasonText.text = string.IsNullOrEmpty(reasonKey) ? string.Empty : Loc.T(reasonKey);
+            RefreshSafetyButtons(service, piece);
+        }
+
+        // ------------------------------------------------------------------ lock and dismantle
+
+        private void EnsureSafetyButtons()
+        {
+            if (lockButton != null || w.equip.unequipButton == null) return;
+            lockButton = CloneRowButton(w.equip.unequipButton, "LockButton", 0f, 0.5f, 28f, 6f, out lockLabel);
+            dismantleButton = CloneRowButton(w.equip.unequipButton, "DismantleButton", 0.5f, 1f, 6f, 28f, out dismantleLabel);
+            lockAction = OnToggleLock;
+            dismantleAction = OnDismantle;
+            lockButton.onClick.AddListener(lockAction);
+            dismantleButton.onClick.AddListener(dismantleAction);
+        }
+
+        private static Button CloneRowButton(Button template, string name, float xMin, float xMax, float left, float right, out TMP_Text label)
+        {
+            Button clone = Instantiate(template, template.transform.parent);
+            clone.name = name;
+            clone.onClick.RemoveAllListeners();
+            var rect = (RectTransform)clone.transform;
+            const float Top = 1326f, Height = 100f;
+            rect.anchorMin = new Vector2(xMin, 1f);
+            rect.anchorMax = new Vector2(xMax, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.offsetMin = new Vector2(left, -(Top + Height));
+            rect.offsetMax = new Vector2(-right, -Top);
+            label = clone.GetComponentInChildren<TMP_Text>(true);
+            return clone;
+        }
+
+        private void RefreshSafetyButtons(EquipmentService service, EquipmentInstanceData piece)
+        {
+            if (lockButton == null || dismantleButton == null) return;
+            bool has = piece != null;
+            lockButton.interactable = has;
+            lockLabel.text = Loc.T(has && piece.locked ? "equip.unlock" : "equip.lock");
+            EquipmentResult can = has ? service.CanDismantle(piece.instanceId) : EquipmentResult.UnknownEquipment;
+            dismantleButton.interactable = can == EquipmentResult.Success;
+            bool armed = has && dismantleArmedId == piece.instanceId;
+            dismantleLabel.text = Loc.T(armed ? "equip.dismantle.confirm" : "equip.dismantle");
+
+            if (armed && can == EquipmentResult.Success)
+                w.equip.reasonText.text = string.Format(Loc.T("equip.dismantle.preview"), FormatGain(service.DismantleRefund(piece)));
+            else if (has && string.IsNullOrEmpty(w.equip.reasonText.text) && (can == EquipmentResult.Locked || can == EquipmentResult.StorageFull))
+                w.equip.reasonText.text = Loc.T(DismantleReasonKey(can));
+        }
+
+        private static string DismantleReasonKey(EquipmentResult result)
+        {
+            switch (result)
+            {
+                case EquipmentResult.Locked: return "equip.reason.locked";
+                case EquipmentResult.InUse: return "equip.reason.inuse";
+                case EquipmentResult.StorageFull: return "equip.reason.storagefull";
+                default: return null;
+            }
+        }
+
+        private static string FormatGain(List<ResourceAmount> lines)
+        {
+            var sb = new StringBuilder();
+            foreach (ResourceAmount line in lines)
+            {
+                if (sb.Length > 0) sb.Append("  ");
+                sb.Append(Loc.T("res." + line.type.ToString().ToLowerInvariant())).Append(' ').Append(NumberFormatter.Compact(line.amount));
+            }
+            return sb.ToString();
+        }
+
+        private void OnToggleLock()
+        {
+            if (!Game.IsInitialized || string.IsNullOrEmpty(equipPieceId)) return;
+            EquipmentInstanceData piece = Game.Equipment.Get(equipPieceId);
+            if (piece == null) return;
+            bool lockIt = !piece.locked;
+            dismantleArmedId = null;
+            if (Game.Equipment.SetLocked(equipPieceId, lockIt) != EquipmentResult.Success) { ShowEquipFailure(EquipmentResult.UnknownEquipment); return; }
+            ToastView.Show(string.Format(Loc.T(lockIt ? "equip.toast.locked" : "equip.toast.unlocked"), Loc.T(Game.Equipment.GetDefinition(piece).nameKey)));
+            RefreshEquip();
+        }
+
+        /// <summary>First tap shows the refund and arms the button; the second tap on the same piece dismantles it.</summary>
+        private void OnDismantle()
+        {
+            if (!Game.IsInitialized || string.IsNullOrEmpty(equipPieceId)) return;
+            EquipmentInstanceData piece = Game.Equipment.Get(equipPieceId);
+            if (piece == null) return;
+            EquipmentResult can = Game.Equipment.CanDismantle(equipPieceId);
+            if (can != EquipmentResult.Success) { RefreshEquip(); return; }
+
+            if (dismantleArmedId != equipPieceId)
+            {
+                dismantleArmedId = equipPieceId;
+                RefreshEquip();
+                return;
+            }
+
+            string name = Loc.T(Game.Equipment.GetDefinition(piece).nameKey);
+            string gain = FormatGain(Game.Equipment.DismantleRefund(piece));
+            dismantleArmedId = null;
+            EquipmentResult result = Game.Equipment.Dismantle(equipPieceId);
+            if (result == EquipmentResult.Success)
+            {
+                equipPieceId = null;
+                ToastView.Show(string.Format(Loc.T("equip.toast.dismantled"), name, gain));
+            }
+            else ShowEquipFailure(result);
+            RefreshEquip();
         }
 
         private string BuildComparison(EquipmentService service, EquipmentSlot slot, EquipmentInstanceData piece)
@@ -257,6 +379,9 @@ namespace Deadzone.UI
                 case EquipmentResult.AlreadyEquipped: key = "equip.reason.worn"; break;
                 case EquipmentResult.NotEnoughResources: key = "equip.reason.resources"; break;
                 case EquipmentResult.MaxLevel: key = "equip.reason.max"; break;
+                case EquipmentResult.Locked: key = "equip.reason.locked"; break;
+                case EquipmentResult.InUse: key = "equip.reason.inuse"; break;
+                case EquipmentResult.StorageFull: key = "equip.reason.storagefull"; break;
                 default: key = "equip.reason.failed"; break;
             }
             ToastView.Show(Loc.T(key));

@@ -42,6 +42,7 @@ namespace Deadzone.UI
                 + string.Format(Loc.T("equip.level"), piece.level, service.MaxLevel)
                 + "  " + string.Format(Loc.T("heroes.power"), NumberFormatter.Compact(service.GetPower(piece)));
             if (!string.IsNullOrEmpty(wornBy)) info += "  <color=#D4AF63>" + string.Format(Loc.T("equip.worn_by"), wornBy) + "</color>";
+            if (piece.locked) info += "  <color=#8FEBFF>[" + Loc.T("equip.locked.tag") + "]</color>";
             infoText.text = info;
             bonusText.text = EquipmentText.StatsLine(service.GetStats(piece));
             if (background != null) background.color = selected ? UIColors.MilitaryGreen : UIColors.Panel;
