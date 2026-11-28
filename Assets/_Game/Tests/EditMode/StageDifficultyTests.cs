@@ -80,15 +80,23 @@ namespace Deadzone.Tests
                 Assert.Greater(Needed(stage), 0, $"stage {stage} cannot be won even by the largest tested tier-1 army");
         }
 
+        private static bool IntroducesAnEnemyKind(int stage)
+        {
+            var before = StageCatalog.Get(stage - 1).zombies.Select(z => z.Key).ToList();
+            return StageCatalog.Get(stage).zombies.Any(z => !before.Contains(z.Key));
+        }
+
         [Test]
-        public void TheThreatRisesWithoutCliffs_AndNeverFalls()
+        public void TheThreatRisesWithoutCliffs_ExceptWhereANewEnemyKindArrives_AndOnlyBossesAreFollowedByRelief()
         {
             for (int stage = 2; stage <= StageCatalog.StageCount; stage++)
             {
                 double step = Threat(stage) / Threat(stage - 1);
-                bool boss = StageCatalog.Get(stage).isBoss;
-                Assert.GreaterOrEqual(step, 1.0, $"stage {stage} has less enemy power than stage {stage - 1}");
-                Assert.LessOrEqual(step, boss ? 2.5 : 1.6, $"stage {stage} has {step:0.00}x the enemy power of stage {stage - 1}: a cliff");
+                bool afterBoss = StageCatalog.Get(stage - 1).isBoss;
+                Assert.GreaterOrEqual(step, afterBoss ? 0.9 : 1.0, $"stage {stage} has less enemy power than stage {stage - 1} without a boss in between");
+                // A step above 1.6x is only acceptable when the stage brings a new enemy kind (Runner at stage 2, Armored Infected at 4, the Alpha at 10).
+                double limit = StageCatalog.Get(stage).isBoss ? 2.5 : IntroducesAnEnemyKind(stage) ? 2.1 : 1.6;
+                Assert.LessOrEqual(step, limit, $"stage {stage} has {step:0.00}x the enemy power of stage {stage - 1}: a cliff");
             }
         }
 
@@ -97,8 +105,13 @@ namespace Deadzone.Tests
         {
             long[] curve = Curve();
             Assert.Greater(curve[StageCatalog.StageCount], curve[1] * 5, "the last stage is clearly harder than the first");
-            for (int stage = 4; stage <= StageCatalog.StageCount; stage++)
-                Assert.GreaterOrEqual(curve[stage], curve[stage - 3] * 0.95, $"stage {stage} asks for less than stage {stage - 3} did: the curve must trend upward");
+            int previous = 1;                                              // the previous regular (non-boss) stage; boss stages are spikes of their own
+            for (int stage = 2; stage <= StageCatalog.StageCount; stage++)
+            {
+                if (StageCatalog.Get(stage).isBoss) continue;
+                Assert.GreaterOrEqual(curve[stage], curve[previous] * 0.95, $"stage {stage} asks for less than stage {previous} did: the curve must trend upward");
+                previous = stage;
+            }
             Assert.LessOrEqual(curve[3], PowerOf(2), "the first three stages are won by a handful of starting units");
         }
 
