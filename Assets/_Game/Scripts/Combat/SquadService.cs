@@ -333,11 +333,45 @@ namespace Deadzone.Combat
             return new TemplateLoad(SquadResult.Success, skipped, cut);
         }
 
+        /// <summary>Infantry commanders and heavy weapons stand in the front row; the other classes support from behind.</summary>
+        public static CombatRow HeroRow(HeroClass heroClass) =>
+            heroClass == HeroClass.InfantryCommander || heroClass == HeroClass.HeavyWeapons ? CombatRow.Front : CombatRow.Back;
+
+        /// <summary>Position feedback for the squad as it is now (04.2.2): hints from the same row rules the battle uses. Nothing is changed.</summary>
+        public List<FormationAdvice> Advice()
+        {
+            long front = 0, back = 0;
+            foreach (SquadSlotData slot in data.squad.slots)
+            {
+                long n = Effective(slot);
+                if (slot.row == CombatRow.Front) front += n; else back += n;
+            }
+
+            int heroCount = 0, frontHeroes = 0;
+            var classes = new HashSet<HeroClass>();
+            foreach (string id in data.squad.heroIds)
+            {
+                HeroDefinition definition = heroes.GetDefinition(id);
+                if (definition == null) continue;
+                heroCount++;
+                classes.Add(definition.heroClass);
+                if (HeroRow(definition.heroClass) == CombatRow.Front) frontHeroes++;
+            }
+
+            long spare = 0;
+            foreach (TroopStackData stack in troops.Stock)
+            {
+                SquadSlotData slot = data.squad.slots.Find(s => s.troopId == stack.troopId);
+                spare += Math.Max(0, stack.count - (slot == null ? 0 : Effective(slot)));
+            }
+            return FormationAdvisor.Analyze(new FormationFacts(front, back, heroCount, frontHeroes, classes.Count, Capacity, spare));
+        }
+
         /// <summary>One hero as a battle group: front or back row by class, snipers and drone operators skip the front line.</summary>
         public static CombatGroup HeroGroup(HeroDefinition definition, HeroInstanceData instance, HeroStats stats, double attackScale, double defenseScale) => new CombatGroup
         {
             id = definition.heroId, nameKey = definition.nameKey, side = CombatSide.Player, isHero = true, hero = definition, heroData = instance, heroStars = instance.stars,
-            row = definition.heroClass == HeroClass.InfantryCommander || definition.heroClass == HeroClass.HeavyWeapons ? CombatRow.Front : CombatRow.Back,
+            row = HeroRow(definition.heroClass),
             initialCount = 1, hpPerUnit = Math.Max(1, stats.health), totalHp = Math.Max(1, stats.health),
             attack = stats.attack * attackScale, defense = stats.defense * defenseScale,
             ignoresFrontline = definition.heroClass == HeroClass.Sniper || definition.heroClass == HeroClass.DroneOperator, critChancePercent = 8

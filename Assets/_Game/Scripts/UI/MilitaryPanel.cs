@@ -404,6 +404,7 @@ namespace Deadzone.UI
                 Button b = NewButton(presets, Loc.T("combat.preset." + p.ToString().ToLowerInvariant()), () => Act(() => squad.SetPreset(captured)), 0, squad.Squad.preset == p ? UIColors.Gold : UIColors.MilitaryGreen);
                 b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             }
+            DrawFormationAdvice(squad);
             DrawQuickAssembly(squad);
             DrawSquadTemplates(squad);
 

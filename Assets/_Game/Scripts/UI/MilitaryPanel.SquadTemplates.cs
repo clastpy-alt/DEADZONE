@@ -10,6 +10,27 @@ namespace Deadzone.UI
     /// <summary>Squad tab: three saved squad layouts that can be saved and loaded in one tap (04.2.2). Display and button forwarding only.</summary>
     public sealed partial class MilitaryPanel
     {
+        /// <summary>Position feedback under the capacity line: what is wrong or still free in the squad's formation (hints only).</summary>
+        private void DrawFormationAdvice(SquadService squad)
+        {
+            foreach (FormationAdvice advice in squad.Advice())
+            {
+                string key;
+                switch (advice.kind)
+                {
+                    case FormationAdviceKind.EmptySquad: key = "squad.advice.empty"; break;
+                    case FormationAdviceKind.NoHeroes: key = "squad.advice.noheroes"; break;
+                    case FormationAdviceKind.NoFrontline: key = "squad.advice.nofront"; break;
+                    case FormationAdviceKind.ThinFrontline: key = "squad.advice.thinfront"; break;
+                    case FormationAdviceKind.UnusedCapacity: key = "squad.advice.spare"; break;
+                    default: key = "squad.advice.nosynergy"; break;
+                }
+                bool info = advice.kind == FormationAdviceKind.UnusedCapacity || advice.kind == FormationAdviceKind.NoSynergy || advice.kind == FormationAdviceKind.EmptySquad;
+                bool hasNumber = advice.kind == FormationAdviceKind.ThinFrontline || advice.kind == FormationAdviceKind.UnusedCapacity;
+                NewText(content, hasNumber ? L(key, NumberFormatter.Compact(advice.number)) : Loc.T(key), 23, info ? UIColors.TextSecondary : UIColors.Gold);
+            }
+        }
+
         private void DrawQuickAssembly(SquadService squad)
         {
             RectTransform card = NewCard(content, 100);
