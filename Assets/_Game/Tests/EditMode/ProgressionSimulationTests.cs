@@ -41,7 +41,9 @@ namespace Deadzone.Tests
             public ResourceType? bottleneck;
         }
 
-        private List<DayState> Simulate(int days, int visitsPerDay)
+        private static readonly int[] DefaultSampleDays = { 1, 7, 14, 30 };
+
+        private List<DayState> Simulate(int days, int visitsPerDay, int[] sampleDays = null)
         {
             dir = Path.Combine(Path.GetTempPath(), "deadzone-sim-" + Guid.NewGuid().ToString("N"));
             var clock = new SimClock();
@@ -85,7 +87,7 @@ namespace Deadzone.Tests
                         if (reason == UpgradeBlockReason.AlreadyUpgrading || reason == UpgradeBlockReason.QueueFull) break;
                     }
                 }
-                if (day == 1 || day == 7 || day == 14 || day == 30)
+                if ((sampleDays ?? DefaultSampleDays).Contains(day))
                 {
                     var state = new DayState { day = day, hq = Game.Buildings.GetLevel("headquarters"), totalLevels = Game.Buildings.Instances.Sum(b => b.level), upgrades = upgrades, blocks = new Dictionary<string, int>(blocks) };
                     foreach (ResourceType t in Enum.GetValues(typeof(ResourceType))) state.stock[t] = Game.Wallet.Get(t);
@@ -118,6 +120,25 @@ namespace Deadzone.Tests
             Debug.Log(sb.ToString());
             Assert.AreEqual(4, days.Count);
             for (int i = 1; i < days.Count; i++) Assert.Greater(days[i].totalLevels, days[i - 1].totalLevels, "progress between day " + days[i - 1].day + " and " + days[i].day);
+        }
+
+        [Test]
+        public void ALongFreePlayerRun_KeepsGrowing_AndTheHeadquartersPaceIsRecorded()
+        {
+            int[] samples = { 7, 30, 60, 90, 120 };
+            List<DayState> days = Simulate(120, 4, samples);
+            var sb = new StringBuilder("LONG PROGRESSION (free player, 4 visits/day, cheapest-upgrade policy)" + (char)10);
+            foreach (DayState d in days)
+                sb.Append("day ").Append(d.day).Append(": HQ ").Append(d.hq).Append(", total levels ").Append(d.totalLevels).Append(", upgrades ").Append(d.upgrades)
+                  .Append(", bottleneck ").Append(d.bottleneck?.ToString() ?? "-").Append(", blocks ").Append(string.Join("/", d.blocks.Select(p => p.Key + "=" + p.Value))).Append((char)10);
+            Debug.Log(sb.ToString());
+            Assert.AreEqual(samples.Length, days.Count);
+            for (int i = 1; i < days.Count; i++)
+            {
+                Assert.GreaterOrEqual(days[i].hq, days[i - 1].hq, "the headquarters never goes down between day " + days[i - 1].day + " and " + days[i].day);
+                Assert.Greater(days[i].totalLevels, days[i - 1].totalLevels, "something was still being built between day " + days[i - 1].day + " and " + days[i].day);
+            }
+            Assert.Greater(days[days.Count - 1].hq, days[0].hq, "four months of play move the headquarters forward");
         }
     }
 }
