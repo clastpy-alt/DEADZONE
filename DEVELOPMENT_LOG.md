@@ -308,3 +308,11 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - Animasyonlu modeller: sallanan ağaçlar, sallanan petrol pompası + alev, çömelmiş zombiler (parlayan gözler), arazi dağılımı (ağaç/kaya). Hepsi koddan üretilmiş `_PH` geometri; gerçek sanatçı modeli DEĞİL.
 - Testler: EditMode 599/599, PlayMode 56/56 (Test Runner sayıları görünümler arasında 56-58 oynadı; ilk EditMode koşusunda 1 test kırmızıydı, derleme yarışından sonra tekrar koşuda hepsi yeşil; kırmızı testin adı yakalanamadı). Cihaz/Android ölçümü YOK.
 - Kullanıcının yüklediği varlık: Jermesa Studio "Mountain Terrain, Rocks and Tree" (ücretsiz, Asset Store) `Assets/Mountain Terrain rocks and tree/` altına alındı; gerçekçi PBR/Standard malzemeli, düşük-poli haritaya uymadığı ve ağır dokular (4K) taşıdığı için henüz haritada KULLANILMADI.
+
+## Teknoloji ekranı (altıgen ağ), Komuta Merkezi sadeleştirme, araştırma çipi (2026-11-28)
+
+- **Teknoloji ekranı** (`TechTreeScreen`, `HexArt`): Araştırma sekmesi artık tam ekran bal peteği; 10 kategori altıgeni (yüzde, kilit, çalışan araştırmada altın hale + "1" rozeti), kategoriye dokununca teknoloji kartları (seviye noktaları, bonus, maliyet, süre, engel nedeni, "Araştır"), altta çalışan araştırma (süre, ilerleme, elmasla bitir, iptal), laboratuvar seviyesi ve araştırma gücü, sağ üstte "Güçlendirme Bilgileri" (aktif bonus dökümü). Kurallar `ResearchService`'te kalır; ekran sadece gösterir ve düğmeleri iletir.
+- **Komuta Merkezi**: 19 düğmelik ızgara yerine iki kademeli gezinme (Ordu / Dünya / Gelişim / Hesap + seçili grubun sekmeleri); seçili sekme okunur renkte; bekleyen ödül noktası grup düzeyinde de görünür.
+- **Üs ekranı**: sol HUD sütununun altında çalışan araştırma çipi (`HudQueueChip`, süre + ilerleme, dokununca Teknoloji); sahne dosyasına dokunulmadı.
+- Görseller kodla üretilmiş yer tutucudur (`_PH`); nihai sanat için ressam varlığı gerekir. Cihazda ölçüm yapılmadı.
+- Test: EditMode 599/599 (ilk koşuda 1 başarısız, sonraki iki koşuda 0; sebep belirlenemedi), PlayMode 56 geçti / 1 atlandı. Yeni ekranlar için otomatik test yazılmadı; elle Play'de doğrulandı.

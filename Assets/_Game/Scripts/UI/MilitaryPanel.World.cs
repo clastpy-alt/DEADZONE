@@ -232,6 +232,21 @@ namespace Deadzone.UI
             return true;
         }
 
+        private TechTreeScreen techScreen;
+
+        /// <summary>The research tab is the full-screen technology honeycomb (TechTreeScreen).</summary>
+        private bool ShowTechScreen()
+        {
+            if (techScreen == null)
+            {
+                techScreen = TechTreeScreen.Create(transform);
+                techScreen.Closed += () => { techScreen.Hide(); Close(); };
+                techScreen.ActionDone += () => { refreshTimer = 0f; };
+            }
+            techScreen.Show();
+            return true;
+        }
+
         private void DrawNodeDetail(WorldNode node, MarchService marches)
         {
             var sb = new System.Text.StringBuilder();

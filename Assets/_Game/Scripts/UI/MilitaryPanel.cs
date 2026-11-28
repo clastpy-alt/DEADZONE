@@ -37,6 +37,26 @@ namespace Deadzone.UI
         private BattleReportData lastReport;
         private readonly Dictionary<Tab, Image> tabImages = new Dictionary<Tab, Image>();
         private readonly Dictionary<Tab, GameObject> tabDots = new Dictionary<Tab, GameObject>();
+        private readonly Dictionary<Tab, TMP_Text> tabLabels = new Dictionary<Tab, TMP_Text>();
+        private readonly List<Image> groupImages = new List<Image>();
+        private readonly List<TMP_Text> groupLabels = new List<TMP_Text>();
+        private readonly List<GameObject> groupDots = new List<GameObject>();
+        private readonly List<GameObject> subRows = new List<GameObject>();
+
+        /// <summary>Two-level navigation: four groups on top, the tabs of the active group below (instead of twenty buttons at once).</summary>
+        private static readonly KeyValuePair<string, Tab[]>[] Groups =
+        {
+            new KeyValuePair<string, Tab[]>("nav.group.army", new[] { Tab.Troops, Tab.Squad, Tab.Battle, Tab.Hospital }),
+            new KeyValuePair<string, Tab[]>("nav.group.world", new[] { Tab.Map, Tab.Marches, Tab.Radar, Tab.Convoy, Tab.Alliance, Tab.Season }),
+            new KeyValuePair<string, Tab[]>("nav.group.growth", new[] { Tab.Research, Tab.Quests, Tab.Daily, Tab.Events, Tab.Calendar, Tab.Pass }),
+            new KeyValuePair<string, Tab[]>("nav.group.account", new[] { Tab.Profile, Tab.Vip, Tab.Shop })
+        };
+
+        private static int GroupOf(Tab t)
+        {
+            for (int i = 0; i < Groups.Length; i++) if (Array.IndexOf(Groups[i].Value, t) >= 0) return i;
+            return 0;
+        }
 
         public static void Open(Tab start = Tab.Troops)
         {
@@ -123,29 +143,7 @@ namespace Deadzone.UI
             header.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             NewButton(top, "X", Close, 90, UIColors.Danger);
 
-            RectTransform tabs = NewRow(safe, 90);
-            AddTab(tabs, Tab.Troops, "troop.title");
-            AddTab(tabs, Tab.Squad, "combat.squad");
-            AddTab(tabs, Tab.Battle, "combat.title");
-            AddTab(tabs, Tab.Hospital, "combat.hospital");
-            RectTransform tabs2 = NewRow(safe, 90);
-            AddTab(tabs2, Tab.Map, "world.title");
-            AddTab(tabs2, Tab.Marches, "world.marches");
-            AddTab(tabs2, Tab.Radar, "radar.title");
-            AddTab(tabs2, Tab.Convoy, "fuelrun.title");
-            AddTab(tabs2, Tab.Research, "research.title");
-            RectTransform tabs3 = NewRow(safe, 90);
-            AddTab(tabs3, Tab.Quests, "quests.title");
-            AddTab(tabs3, Tab.Daily, "daily.title");
-            AddTab(tabs3, Tab.Events, "events.title");
-            AddTab(tabs3, Tab.Calendar, "calendar.title");
-            AddTab(tabs3, Tab.Profile, "profile.title");
-            RectTransform tabs4 = NewRow(safe, 90);
-            AddTab(tabs4, Tab.Vip, "vip.title");
-            AddTab(tabs4, Tab.Shop, "shop.title");
-            AddTab(tabs4, Tab.Pass, "pass.title");
-            AddTab(tabs4, Tab.Alliance, "alliance.title");
-            AddTab(tabs4, Tab.Season, "season.title");
+            BuildNavigation(safe);
 
             var scroll = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
             scroll.transform.SetParent(safe, false);
@@ -165,15 +163,62 @@ namespace Deadzone.UI
             rect.viewport = viewport; rect.content = content; rect.horizontal = false; rect.movementType = ScrollRect.MovementType.Elastic;
         }
 
-        private void AddTab(RectTransform parent, Tab value, string key)
+        private void BuildNavigation(RectTransform safe)
         {
-            Button button = NewButton(parent, Loc.T(key), () => { tab = value; Refresh(); }, 0, UIColors.MilitaryGreen);
-            button.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
-            tabImages[value] = button.GetComponent<Image>();
-            button.GetComponentInChildren<TMP_Text>().gameObject.AddComponent<LocalizedText>().SetKey(key);
+            RectTransform groupRow = NewRow(safe, 96);
+            for (int g = 0; g < Groups.Length; g++)
+            {
+                int index = g;
+                string key = Groups[g].Key;
+                Button chip = NewButton(groupRow, Loc.T(key), () => { tab = Groups[index].Value[0]; Refresh(); }, 0, UIColors.MilitaryGreen);
+                chip.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+                TMP_Text label = chip.GetComponentInChildren<TMP_Text>();
+                label.fontSize = 32; label.fontStyle = FontStyles.Bold;
+                label.gameObject.AddComponent<LocalizedText>().SetKey(key);
+                groupImages.Add(chip.GetComponent<Image>());
+                groupLabels.Add(label);
+                groupDots.Add(AddDot(chip.transform));
+            }
 
-            // Red dot: something is waiting to be claimed in this tab.
-            Image dot = NewImage("Dot", button.transform, UIColors.Danger);
+            for (int g = 0; g < Groups.Length; g++)
+            {
+                RectTransform row = NewRow(safe, 78);
+                row.gameObject.SetActive(false);
+                subRows.Add(row.gameObject);
+                foreach (Tab t in Groups[g].Value) AddTab(row, t, TabKey(t));
+            }
+        }
+
+        private static string TabKey(Tab t)
+        {
+            switch (t)
+            {
+                case Tab.Troops: return "troop.title";
+                case Tab.Squad: return "combat.squad";
+                case Tab.Battle: return "combat.title";
+                case Tab.Hospital: return "combat.hospital";
+                case Tab.Map: return "world.title";
+                case Tab.Marches: return "world.marches";
+                case Tab.Radar: return "radar.title";
+                case Tab.Convoy: return "fuelrun.title";
+                case Tab.Research: return "research.title";
+                case Tab.Quests: return "quests.title";
+                case Tab.Daily: return "daily.title";
+                case Tab.Events: return "events.title";
+                case Tab.Calendar: return "calendar.title";
+                case Tab.Profile: return "profile.title";
+                case Tab.Vip: return "vip.title";
+                case Tab.Shop: return "shop.title";
+                case Tab.Pass: return "pass.title";
+                case Tab.Alliance: return "alliance.title";
+                default: return "season.title";
+            }
+        }
+
+        private static GameObject AddDot(Transform parent)
+        {
+            // Red dot: something is waiting to be claimed here.
+            Image dot = NewImage("Dot", parent, UIColors.Danger);
             dot.raycastTarget = false;
             RectTransform dotRect = dot.rectTransform;
             dotRect.anchorMin = dotRect.anchorMax = new Vector2(1f, 1f);
@@ -181,7 +226,20 @@ namespace Deadzone.UI
             dotRect.anchoredPosition = new Vector2(-6f, -6f);
             dotRect.sizeDelta = new Vector2(20f, 20f);
             dot.gameObject.SetActive(false);
-            tabDots[value] = dot.gameObject;
+            return dot.gameObject;
+        }
+
+        private void AddTab(RectTransform parent, Tab value, string key)
+        {
+            Button button = NewButton(parent, Loc.T(key), () => { tab = value; Refresh(); }, 0, UIColors.MilitaryGreen);
+            button.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+            tabImages[value] = button.GetComponent<Image>();
+            TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+            label.fontSize = 26;
+            label.enableAutoSizing = true; label.fontSizeMin = 18; label.fontSizeMax = 26;
+            label.gameObject.AddComponent<LocalizedText>().SetKey(key);
+            tabLabels[value] = label;
+            tabDots[value] = AddDot(button.transform);
         }
 
         /// <summary>True when the tab has a reward waiting. Cheap checks only: it runs on every refresh.</summary>
@@ -210,12 +268,30 @@ namespace Deadzone.UI
             Progress.QuestView? goal = Game.Quests.NextGoal();
             if (goal.HasValue)
                 header.text += "\n<size=22><color=#D4AF63>" + Loc.T("goal.next") + ": " + Loc.T(goal.Value.definition.nameKey) + " (" + NumberFormatter.Compact(goal.Value.progress) + "/" + NumberFormatter.Compact(goal.Value.definition.target) + ")" + (goal.Value.Claimable ? " OK" : "") + "</color></size>";
+            int group = GroupOf(tab);
+            for (int g = 0; g < Groups.Length; g++)
+            {
+                bool active = g == group;
+                groupImages[g].color = active ? UIColors.Gold : UIColors.MilitaryGreen;
+                groupLabels[g].color = active ? UIColors.Background : UIColors.TextPrimary;
+                subRows[g].SetActive(active);
+                bool pending = false;
+                foreach (Tab t in Groups[g].Value) pending |= HasClaimable(t);
+                groupDots[g].SetActive(pending && !active);
+            }
             foreach (KeyValuePair<Tab, Image> pair in tabImages)
-                pair.Value.color = pair.Key == tab ? UIColors.Gold : UIColors.MilitaryGreen;
+            {
+                bool selected = pair.Key == tab;
+                pair.Value.color = selected ? UIColors.WithAlpha(UIColors.Gold, 0.22f) : UIColors.WithAlpha(UIColors.MilitaryGreen, 0.55f);
+                tabLabels[pair.Key].color = selected ? UIColors.Gold : UIColors.TextPrimary;
+                tabLabels[pair.Key].fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
+            }
             foreach (KeyValuePair<Tab, GameObject> pair in tabDots) pair.Value.SetActive(HasClaimable(pair.Key));
 
             if (tab == Tab.Map && ShowMapScreen()) return;   // the world tab is the full-screen map
             if (mapScreen != null) mapScreen.Hide();
+            if (tab == Tab.Research && ShowTechScreen()) return;   // the research tab is the full-screen technology honeycomb
+            if (techScreen != null) techScreen.Hide();
 
             DetachMapView(); // the 3D map keeps its camera state: parked before the content is cleared
             ReleaseTiles(); // pooled map tiles go back before their parent is destroyed
@@ -513,7 +589,7 @@ namespace Deadzone.UI
             go.transform.SetParent(parent, false);
             var tmp = go.GetComponent<TextMeshProUGUI>();
             tmp.text = text; tmp.fontSize = size; tmp.color = color; tmp.alignment = align;
-            tmp.textWrappingMode = TextWrappingModes.Normal; tmp.overflowMode = TextOverflowModes.Ellipsis; tmp.richText = true;
+            tmp.textWrappingMode = TextWrappingModes.Normal; tmp.overflowMode = TextOverflowModes.Truncate; tmp.richText = true;
             return tmp;
         }
 
