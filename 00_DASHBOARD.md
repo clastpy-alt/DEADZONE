@@ -142,7 +142,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 
 - **+** **03.4.1 · Alım döngüsü.** Altı kahraman, günlük ücretsiz bilet, nadirlik tablosu ve parçayla açma hazır.
 - **+** **03.4.2 · Yıldız ve yetenekler.** Yıldız, aktif/pasif yetenek, mükerrer kahramanın parçaya dönüşmesi ve kayıt ilerlemesi çalışıyor.
-- **-** **03.4.3 · Alım adaleti.** Olasılık gösterimi, garantili açma, tekrarlı ödül, havuz takvimi ve ücretsiz ilerleme dengesini doğrula.
+- **-** **03.4.3 · Alım adaleti.** Olasılık gösterimi, garantili açma, tekrarlı ödül, havuz takvimi ve ücretsiz ilerleme dengesini doğrula. Gerçek veriyle doğrulandı (`RecruitmentFairnessTests` 5 test): gösterilen oranlar çekilişteki ağırlıklarla aynı (60/30/9/1), her nadirlikte kahraman var, 100.000 çekilişte oranlar ve kahraman dağılımı tutuyor (ki-kare), yalnız günlük ücretsiz çekilişle tüm kadro en geç 20 günde açılıyor, günlük yenileme UTC gece yarısı saniyesine kadar doğru. Havuz takvimi ve canlı alım (`03.4.4`, `08.03`) bekliyor.
 - **-** **03.4.4 · Canlı alım güvenilirliği.** Sonuçları gerçek sunucuda kaydet. Kopan bağlantı veya yinelenen istek aynı bilet ya da ödülü ikinci kez tüketmesin.
 
 > **Görev notu · 03.4.3–03.4.4.** `HeroProgressionConfig` ve `HeroProgressionService` üzerinden gösterilen oranı etkin havuzla karşılaştır. Tekli/10’lu, günlük UTC yenilemesi, tekrar parçaları ve garantinin ilerleyişi için sabit tohumlu test ekle. Ücretsiz bilet ilerlemesini koru. Canlı alımın ön koşulu `08.03`. Aynı işlem kimliğiyle tekrar isteğinde aynı sonuç dönmeli ve bilet bir kez tüketilmeli.
