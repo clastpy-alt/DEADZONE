@@ -85,48 +85,50 @@ namespace Deadzone.Tests
             Assert.Pass();
         }
 
-        private static readonly string[] Candidates =
-        {
-            "raven.eagle_eye=20@1;raven.headshot=600;nyx.nyx_triage=10;nyx.nyx_resolve=6;viktor.barrage=300;viktor.armor_plating=24;engineer.engineer_reinforce=32;engineer.engineer_support=26;mira.mira_scan=40;mira.mira_watch=20",
-            "raven.eagle_eye=22@1;raven.headshot=600;nyx.nyx_triage=11;nyx.nyx_resolve=6;viktor.barrage=300;viktor.armor_plating=24;engineer.engineer_reinforce=32;engineer.engineer_support=28;mira.mira_scan=40;mira.mira_watch=20"
-        };
+        private double[] Row(HeroDefinition hero) => Checkpoints.Select(c => Contribution(hero, c.level, c.stars)).ToArray();
 
         [Test]
-        public void SweepAbilityValues()
+        public void TheStartingHeroes_HelpFromTheFirstFight()
         {
-            var sb = new System.Text.StringBuilder("SWEEP");
-            sb.AppendLine();
-            foreach (string candidate in Candidates)
+            foreach (HeroDefinition hero in db.definitions.Where(h => h.startsOwned))
+                Assert.GreaterOrEqual(Contribution(hero, 1, 1), 30, hero.heroId + " is worth almost nothing at level 1: a new player would feel no hero");
+        }
+
+        [Test]
+        public void EveryHero_HelpsTheFight_AtMidAndMaxInvestment()
+        {
+            foreach (HeroDefinition hero in db.definitions)
             {
-                sb.AppendLine("== " + candidate);
-                var clones = new List<HeroDefinition>();
-                foreach (HeroDefinition source in db.definitions)
-                {
-                    HeroDefinition clone = UnityEngine.Object.Instantiate(source);
-                    clones.Add(clone);
-                }
-                foreach (string change in candidate.Split(';'))
-                {
-                    if (change == "none") continue;
-                    string[] lhs = change.Split('=')[0].Split('.');
-                    string[] rhs = change.Split('=')[1].Split('@');
-                    HeroAbility ability = clones.First(c => c.heroId == lhs[0]).abilities.First(x => x.abilityId == lhs[1]);
-                    ability.value = float.Parse(rhs[0], System.Globalization.CultureInfo.InvariantCulture);
-                    if (rhs.Length > 1) ability.requiredStars = int.Parse(rhs[1]);
-                }
-                var rows = new List<(HeroDefinition hero, double[] values)>();
-                foreach (HeroDefinition clone in clones.OrderBy(x => (int)x.rarity))
-                {
-                    double[] values = Checkpoints.Select(c => Contribution(clone, c.level, c.stars)).ToArray();
-                    rows.Add((clone, values));
-                    sb.AppendLine($"{clone.heroId,-9} {clone.rarity,-9} | start {values[0],6:0} | mid {values[1],6:0} | max {values[2],6:0}");
-                }
-                foreach (var group in rows.GroupBy(r => r.hero.rarity))
-                    sb.AppendLine($"  avg {group.Key,-9} | start {group.Average(r => r.values[0]),6:0} | mid {group.Average(r => r.values[1]),6:0} | max {group.Average(r => r.values[2]),6:0}");
-                foreach (HeroDefinition clone in clones) UnityEngine.Object.DestroyImmediate(clone);
+                double[] row = Row(hero);
+                Assert.GreaterOrEqual(row[1], 100, hero.heroId + " at mid investment");
+                Assert.GreaterOrEqual(row[2], 150, hero.heroId + " at max investment");
             }
-            TestContext.WriteLine(sb.ToString());
-            Assert.Pass();
+        }
+
+        [Test]
+        public void CombatContribution_FollowsRarity_AtMidAndMaxInvestment()
+        {
+            var rows = db.definitions.Select(h => (hero: h, values: Row(h))).ToList();
+            foreach (int checkpoint in new[] { 1, 2 })
+            {
+                var averages = rows.GroupBy(r => r.hero.rarity).OrderBy(g => (int)g.Key).Select(g => (rarity: g.Key, average: g.Average(r => r.values[checkpoint]))).ToList();
+                TestContext.WriteLine(Checkpoints[checkpoint].name + ": " + string.Join("  ", averages.Select(a => $"{a.rarity} {a.average:0}")));
+                for (int i = 1; i < averages.Count; i++)
+                    Assert.Greater(averages[i].average, averages[i - 1].average, $"{Checkpoints[checkpoint].name}: {averages[i].rarity} heroes must change a fight more than {averages[i - 1].rarity} ones");
+            }
+        }
+
+        [Test]
+        public void NoHeroCarriesOrTrailsItsRarityByMoreThanAThird_InCombat()
+        {
+            var rows = db.definitions.Select(h => (hero: h, values: Row(h))).ToList();
+            foreach (int checkpoint in new[] { 1, 2 })
+                foreach (var group in rows.GroupBy(r => r.hero.rarity).Where(g => g.Count() > 1))
+                {
+                    double average = group.Average(r => r.values[checkpoint]);
+                    foreach (var row in group)
+                        Assert.That(row.values[checkpoint] / average, Is.InRange(0.7, 1.3), $"{row.hero.heroId} at {Checkpoints[checkpoint].name} against the average {group.Key} hero");
+                }
         }
     }
 }

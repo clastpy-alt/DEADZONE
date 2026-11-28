@@ -34,7 +34,7 @@ MonoBehaviour:
     descKey: ability.nyx_triage.desc
     kind: 0
     effect: 3
-    value: 15
+    value: 10
     durationSeconds: 20
     cooldownSeconds: 70
     requiredStars: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     descKey: ability.nyx_resolve.desc
     kind: 1
     effect: 2
-    value: 8
+    value: 6
     durationSeconds: 0
     cooldownSeconds: 0
     requiredStars: 2

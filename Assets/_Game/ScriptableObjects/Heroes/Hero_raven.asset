@@ -34,7 +34,7 @@ MonoBehaviour:
     descKey: ability.headshot.desc
     kind: 0
     effect: 5
-    value: 250
+    value: 600
     durationSeconds: 0
     cooldownSeconds: 60
     requiredStars: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     descKey: ability.eagle_eye.desc
     kind: 1
     effect: 7
-    value: 12
+    value: 20
     durationSeconds: 0
     cooldownSeconds: 0
-    requiredStars: 2
+    requiredStars: 1

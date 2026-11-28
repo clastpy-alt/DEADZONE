@@ -34,7 +34,7 @@ MonoBehaviour:
     descKey: ability.barrage.desc
     kind: 0
     effect: 6
-    value: 180
+    value: 300
     durationSeconds: 0
     cooldownSeconds: 75
     requiredStars: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     descKey: ability.armor_plating.desc
     kind: 1
     effect: 2
-    value: 12
+    value: 24
     durationSeconds: 0
     cooldownSeconds: 0
     requiredStars: 2
