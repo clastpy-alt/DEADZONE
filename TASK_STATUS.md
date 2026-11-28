@@ -1,8 +1,8 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 Aktif faz: PHASE 09/10 kullanıcı onayı gerektirmeyen kısımlar bitti (v0.11.0); kalan işler harici araç/cihaz/sunucu/izin ister
-Son güncelleme: 2026-11-27
+Son güncelleme: 2026-11-28
 
-Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 219/219, PlayMode 34/34 (+1 isteğe bağlı ekran görüntüsü testi).
+Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 566/566, PlayMode 52/52 (+1 isteğe bağlı atlandı) — 2026-11-28 batch.
 
 ## PHASE 02 görevleri
 - COMPLETED      02.00 Cila: bilgi sayfası yerleşimi, toast konumu, kamera yakınlığı, TMP taşma

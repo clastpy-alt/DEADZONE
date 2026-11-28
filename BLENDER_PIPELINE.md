@@ -1,9 +1,10 @@
 # BLENDER_PIPELINE — DEADZONE: LAST EMPIRE (PHASE 02.5)
 
-## 1. Durum (dürüst rapor)
-- **Blender bu bilgisayarda TESPİT EDİLEMEDİ.** Açık uygulama listesinde yok; `C:\Program Files` altındaki kurulumu klasör erişim isteği reddedildiği için kontrol EDİLEMEDİ (erişim kısıtını aşmaya çalışılmadı). Yani "yüklü değil" kesin değil: "görülemedi".
-- Hiçbir yazılım izinsiz kurulmaz, ücretli hizmet satın alınmaz. Blender ücretsiz ve açık kaynaktır (GPL); yine de **kurulum kullanıcı iznine bağlıdır**.
-- Bu nedenle PHASE 02.5 modelleri **Unity içinde, Editor kodu ile prosedürel/primitif-birleşimli** üretilir (idempotent menü araçları). Bu yöntem gerçek bir sanatçı modeli kalitesine ULAŞMAZ; PBR materyaller, katmanlı gövdeler, detay kümeleri ve LOD ile "düz kutu"dan belirgin biçimde iyi, ancak PHASE 09'da elle modellenmiş varlıklarla değiştirilmesi gereken **ara çözümdür**.
+## 1. Durum (2026-11-28, doğrulandı)
+- **Blender 5.3.0 kurulu**: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`; `blender --background --version` çalışıyor (komut satırı doğrulandı).
+- Blender MCP (`mcp-for-blender`) süreci çalışıyor ancak canlı Blender bağlantısı (localhost:9876) KURULAMADI: Blender açık değil veya eklenti sunucusu başlatılmamış (3D Viewport kenar çubuğu → MCP for Blender → Connect). Canlı MCP testi bu yüzden henüz yapılmadı.
+- Mevcut bina modelleri Blender'dan değil, Unity içinde Editor koduyla primitif birleşimden üretildi (PHASE 02.54). Gerçek sanatçı kalitesine ULAŞMAZ; Blender hattı PHASE 09 içindir.
+- Hiçbir yazılım izinsiz kurulmaz, ücretli hizmet satın alınmaz; üretken 3D (generate_3d) kredi harcayabilir, yalnız onayla.
 
 ## 2. Blender kullanılabilirse (kullanıcı onaylarsa)
 Kurulum (kullanıcı yapar veya izin verir): https://www.blender.org/download/ — LTS sürüm, Windows x64. Kurulumdan sonra:
