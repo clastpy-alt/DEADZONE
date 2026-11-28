@@ -7,7 +7,7 @@ using Deadzone.World;
 
 namespace Deadzone.Combat
 {
-    public enum SquadResult { Success, UnknownHero, NotOwned, SquadFull, AlreadyInSquad, NotInSquad, UnknownTroop, NotEnoughTroops, OverCapacity, InvalidQuantity }
+    public enum SquadResult { Success, UnknownHero, NotOwned, SquadFull, AlreadyInSquad, NotInSquad, UnknownTroop, NotEnoughTroops, OverCapacity, InvalidQuantity, InvalidTemplate, EmptyTemplate }
 
     /// <summary>
     /// Squad building: heroes, troop slots (frontline/backline), formation presets, hero synergy and capacity.
@@ -150,6 +150,88 @@ namespace Deadzone.Combat
         }
 
         public bool IsEmpty => data.squad.heroIds.Count == 0 && TroopCount == 0;
+
+        // ------------------------------------------------------------------ templates (04.2.2)
+
+        public const int TemplateSlots = 3;
+
+        /// <summary>Outcome of loading a template: what could not be restored exactly (a hero no longer owned, fewer troops in stock, less capacity).</summary>
+        public readonly struct TemplateLoad
+        {
+            public readonly SquadResult result;
+            public readonly int heroesSkipped;
+            public readonly long troopsCut;
+            public TemplateLoad(SquadResult result, int heroesSkipped, long troopsCut) { this.result = result; this.heroesSkipped = heroesSkipped; this.troopsCut = troopsCut; }
+            public bool Adjusted => heroesSkipped > 0 || troopsCut > 0;
+        }
+
+        /// <summary>The saved template of a slot (0..2), or null when the slot is empty.</summary>
+        public SquadTemplateData GetTemplate(int index)
+        {
+            if (index < 0 || index >= TemplateSlots || data.squad.templates == null || index >= data.squad.templates.Count) return null;
+            SquadTemplateData t = data.squad.templates[index];
+            return t != null && t.used ? t : null;
+        }
+
+        public static long TemplateTroops(SquadTemplateData template)
+        {
+            long n = 0;
+            if (template != null) foreach (SquadSlotData s in template.slots) n += Math.Max(0, s.count);
+            return n;
+        }
+
+        /// <summary>Stores the current squad (formation, heroes, troop slots with rows) in a slot. The stock and the squad itself are not changed.</summary>
+        public SquadResult SaveTemplate(int index)
+        {
+            if (index < 0 || index >= TemplateSlots) return SquadResult.InvalidTemplate;
+            if (data.squad.heroIds.Count == 0 && data.squad.slots.Count == 0) return SquadResult.EmptyTemplate;
+            if (data.squad.templates == null) data.squad.templates = new List<SquadTemplateData>();
+            while (data.squad.templates.Count < TemplateSlots) data.squad.templates.Add(new SquadTemplateData());
+
+            var template = new SquadTemplateData { used = true, preset = data.squad.preset };
+            template.heroIds.AddRange(data.squad.heroIds);
+            foreach (SquadSlotData s in data.squad.slots)
+                template.slots.Add(new SquadSlotData { troopId = s.troopId, count = s.count, row = s.row });
+            data.squad.templates[index] = template;
+            Changed();
+            return SquadResult.Success;
+        }
+
+        /// <summary>
+        /// Applies a saved layout. Heroes that are no longer owned are skipped, troop counts are cut to the stock and the squad capacity, so the
+        /// result is always a valid squad; the returned report says what was adjusted. Nothing is spent.
+        /// </summary>
+        public TemplateLoad LoadTemplate(int index)
+        {
+            if (index < 0 || index >= TemplateSlots) return new TemplateLoad(SquadResult.InvalidTemplate, 0, 0);
+            SquadTemplateData template = GetTemplate(index);
+            if (template == null) return new TemplateLoad(SquadResult.EmptyTemplate, 0, 0);
+
+            data.squad.heroIds.Clear();
+            int skipped = 0;
+            foreach (string id in template.heroIds)
+            {
+                if (heroes.Get(id) != null && data.squad.heroIds.Count < MaxHeroes && !data.squad.heroIds.Contains(id)) data.squad.heroIds.Add(id);
+                else skipped++;
+            }
+
+            data.squad.slots.Clear();
+            long cut = 0;
+            foreach (SquadSlotData s in template.slots)
+            {
+                if (TroopCatalog.Get(s.troopId) == null || s.count <= 0) continue;
+                long count = Math.Min(s.count, troops.GetCount(s.troopId));
+                cut += s.count - count;
+                if (count > 0) data.squad.slots.Add(new SquadSlotData { troopId = s.troopId, count = count, row = s.row });
+            }
+            data.squad.preset = template.preset;
+
+            long before = TroopCount;
+            TrimToCapacity();
+            cut += before - TroopCount;
+            Changed();
+            return new TemplateLoad(SquadResult.Success, skipped, cut);
+        }
 
         /// <summary>Builds the player's side of a battle from the current squad, preset and synergy.</summary>
         public List<CombatGroup> BuildCombatGroups()

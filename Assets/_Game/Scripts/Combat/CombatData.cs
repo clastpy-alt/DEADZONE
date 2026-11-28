@@ -23,6 +23,18 @@ namespace Deadzone.Combat
         public List<string> heroIds = new List<string>();
         public List<SquadSlotData> slots = new List<SquadSlotData>();
         public FormationPreset preset = FormationPreset.Balanced;
+        /// <summary>Saved squad layouts (04.2.2). Optional: saves without the list load with none.</summary>
+        public List<SquadTemplateData> templates = new List<SquadTemplateData>();
+    }
+
+    /// <summary>A saved squad layout: formation, heroes and troop slots with their rows. Counts are wishes; loading checks them against the stock.</summary>
+    [Serializable]
+    public sealed class SquadTemplateData
+    {
+        public bool used;
+        public FormationPreset preset = FormationPreset.Balanced;
+        public List<string> heroIds = new List<string>();
+        public List<SquadSlotData> slots = new List<SquadSlotData>();
     }
 
     [Serializable]
