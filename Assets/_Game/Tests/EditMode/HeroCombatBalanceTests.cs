@@ -87,9 +87,8 @@ namespace Deadzone.Tests
 
         private static readonly string[] Candidates =
         {
-            "none",
-            "raven.eagle_eye=15@1;raven.headshot=600;nyx.nyx_triage=12;viktor.barrage=400;viktor.armor_plating=16;engineer.engineer_reinforce=30;engineer.engineer_support=20;mira.mira_scan=35;mira.mira_watch=15",
-            "raven.eagle_eye=15@1;raven.headshot=600;nyx.nyx_triage=10;nyx.nyx_resolve=6;viktor.barrage=300;viktor.armor_plating=14;engineer.engineer_reinforce=30;engineer.engineer_support=18;mira.mira_scan=40;mira.mira_watch=20"
+            "raven.eagle_eye=20@1;raven.headshot=600;nyx.nyx_triage=8;nyx.nyx_resolve=6;viktor.barrage=400;viktor.armor_plating=16;engineer.engineer_reinforce=30;engineer.engineer_support=22;mira.mira_scan=35;mira.mira_watch=15",
+            "raven.eagle_eye=20@1;raven.headshot=600;nyx.nyx_triage=10;nyx.nyx_resolve=6;viktor.barrage=450;viktor.armor_plating=18;engineer.engineer_reinforce=30;engineer.engineer_support=24;mira.mira_scan=35;mira.mira_watch=15"
         };
 
         [Test]
