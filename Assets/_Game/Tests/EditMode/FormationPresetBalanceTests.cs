@@ -75,35 +75,37 @@ namespace Deadzone.Tests
         [Test]
         public void PrintCandidates()
         {
-            var sets = new (string name, (double a, double d, double h) balanced, (double a, double d, double h) assault, (double a, double d, double h) fortress)[]
+            var sets = new (string name, (double a, double d, double h) assault, (double a, double d, double h) fortress)[]
             {
-                ("A current", (1, 1, 1), (1.10, 0.90, 1.00), (0.90, 1.10, 1.00)),
-                ("B", (1, 1, 1), (1.15, 0.90, 0.95), (0.92, 1.15, 1.20)),
-                ("C", (1, 1, 1), (1.20, 0.85, 0.90), (0.90, 1.20, 1.30)),
+                ("D", (1.10, 0.90, 0.90), (0.90, 1.10, 1.15)),
+                ("E", (1.12, 0.92, 0.88), (0.92, 1.08, 1.20)),
+                ("F", (1.10, 0.95, 0.92), (0.92, 1.05, 1.12)),
+                ("G", (1.15, 0.90, 0.88), (0.88, 1.15, 1.25)),
             };
-            var sb = new System.Text.StringBuilder("PRESET CANDIDATES: survivors/killed/wins of 5");
+            var sb = new System.Text.StringBuilder("PRESET CANDIDATES: survivors difference to Balanced (+ better) per cell, 5 seeds");
             sb.AppendLine();
             foreach (var set in sets)
             {
-                sb.AppendLine("== " + set.name);
-                foreach (int perType in new[] { 150, 400 })
+                var assault = new List<double>(); var fortress = new List<double>();
+                foreach (int perType in new[] { 100, 150, 250, 400 })
                     foreach (var scenario in Scenarios)
                     {
-                        var parts = new List<string>();
-                        foreach (var (label, t) in new[] { ("Bal", set.balanced), ("Ass", set.assault), ("For", set.fortress) })
+                        double Survivors((double a, double d, double h) t)
                         {
-                            double survivors = 0, killed = 0; int wins = 0;
+                            double total = 0;
                             foreach (int seed in Seeds)
                             {
                                 CombatResult r = CombatEngine.Run(ScaledArmy(t.a, t.d, t.h, perType), Horde(scenario.mix.Select(m => (m.Item1, m.Item2)).ToArray()), seed);
-                                survivors += r.groups.Where(g => g.side == CombatSide.Player).Sum(g => g.survivors);
-                                killed += r.ZombiesKilled();
-                                if (r.victory) wins++;
+                                total += r.groups.Where(g => g.side == CombatSide.Player).Sum(g => g.survivors);
                             }
-                            parts.Add($"{label} {survivors / Seeds.Length,6:0}/{killed / Seeds.Length,5:0}/{wins}");
+                            return total / Seeds.Length;
                         }
-                        sb.AppendLine($"{perType,4}/type {scenario.name,-13} " + string.Join("   ", parts));
+                        double balanced = Survivors((1, 1, 1));
+                        assault.Add(Survivors(set.assault) - balanced);
+                        fortress.Add(Survivors(set.fortress) - balanced);
                     }
+                sb.AppendLine($"{set.name}: Assault  " + string.Join(" ", assault.Select(v => $"{v,5:0}")));
+                sb.AppendLine($"{set.name}: Fortress " + string.Join(" ", fortress.Select(v => $"{v,5:0}")));
             }
             TestContext.WriteLine(sb.ToString());
             Assert.Pass();
