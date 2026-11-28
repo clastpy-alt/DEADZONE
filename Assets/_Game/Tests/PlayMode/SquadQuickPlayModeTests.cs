@@ -64,6 +64,8 @@ namespace Deadzone.Tests.PlayMode
             Assert.IsTrue(allText.Contains(Loc.T("ability.veteran")), "the hero card lists the abilities");
             Assert.IsTrue(allText.Contains("*2"), "an ability that needs 2 stars says so while the hero has 1");
 
+            Assert.IsTrue(allText.Contains(Loc.T("squad.advice.empty")), "an empty squad is told to use Quick Squad");
+
             Button quick = Press(Loc.T("squad.quick"));
             Assert.IsNotNull(quick, "the Quick Squad button is on the squad tab");
             quick.onClick.Invoke();
@@ -73,6 +75,10 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(Game.Squad.Capacity, Game.Squad.TroopCount, "the squad is filled to capacity");
             Assert.AreEqual(5000, Game.Troops.GetCount("recruit_t1"), "no troops were spent");
             Assert.IsNotNull(ToastView.CurrentMessage);
+
+            string afterText = string.Join("\n", UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>().GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));
+            Assert.IsFalse(afterText.Contains(Loc.T("squad.advice.empty")), "the empty-squad hint is gone");
+            Assert.IsFalse(afterText.Contains(Loc.T("squad.advice.nofront")), "the quick squad holds the front (an infantry commander and front-row troops)");
 
             string first = ToastView.CurrentMessage;
             Press(Loc.T("squad.quick")).onClick.Invoke();                 // a second tap changes nothing and says so
