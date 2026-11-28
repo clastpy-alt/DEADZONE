@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_helmet_tactical_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: helmet_tactical
+  setId: recon
   nameKey: equip.helmet_tactical
   slot: 1
   rarity: 4

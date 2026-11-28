@@ -20,6 +20,7 @@ namespace Deadzone.EditorTools
         private sealed class Seed
         {
             public string Id;
+            public string SetId;
             public EquipmentSlot Slot;
             public Rarity Rarity;
             public int Attack, Defense, Health, Leadership, Power;
@@ -28,17 +29,17 @@ namespace Deadzone.EditorTools
         // Level 1 values (design seeds). Rarity R/SR/SSR/UR = Rare/Epic/Legendary/Mythic.
         private static readonly Seed[] Seeds =
         {
-            new Seed { Id = "rifle_m4", Slot = EquipmentSlot.Weapon, Rarity = Rarity.Rare, Attack = 30 },
-            new Seed { Id = "sniper_x9", Slot = EquipmentSlot.Weapon, Rarity = Rarity.Epic, Attack = 58, Leadership = 4, Power = 20 },
-            new Seed { Id = "helmet_combat", Slot = EquipmentSlot.Helmet, Rarity = Rarity.Rare, Defense = 12, Health = 120 },
-            new Seed { Id = "helmet_tactical", Slot = EquipmentSlot.Helmet, Rarity = Rarity.Legendary, Defense = 28, Health = 260, Leadership = 8, Power = 50 },
-            new Seed { Id = "vest_kevlar", Slot = EquipmentSlot.Armor, Rarity = Rarity.Rare, Defense = 25, Health = 300 },
+            new Seed { Id = "rifle_m4", SetId = "patrol", Slot = EquipmentSlot.Weapon, Rarity = Rarity.Rare, Attack = 30 },
+            new Seed { Id = "sniper_x9", SetId = "recon", Slot = EquipmentSlot.Weapon, Rarity = Rarity.Epic, Attack = 58, Leadership = 4, Power = 20 },
+            new Seed { Id = "helmet_combat", SetId = "patrol", Slot = EquipmentSlot.Helmet, Rarity = Rarity.Rare, Defense = 12, Health = 120 },
+            new Seed { Id = "helmet_tactical", SetId = "recon", Slot = EquipmentSlot.Helmet, Rarity = Rarity.Legendary, Defense = 28, Health = 260, Leadership = 8, Power = 50 },
+            new Seed { Id = "vest_kevlar", SetId = "patrol", Slot = EquipmentSlot.Armor, Rarity = Rarity.Rare, Defense = 25, Health = 300 },
             new Seed { Id = "armor_titan", Slot = EquipmentSlot.Armor, Rarity = Rarity.Mythic, Defense = 70, Health = 800, Attack = 10, Power = 120 },
-            new Seed { Id = "gloves_field", Slot = EquipmentSlot.Gloves, Rarity = Rarity.Rare, Attack = 8, Defense = 8 },
-            new Seed { Id = "gloves_assault", Slot = EquipmentSlot.Gloves, Rarity = Rarity.Epic, Attack = 20, Defense = 14, Power = 20 },
-            new Seed { Id = "boots_patrol", Slot = EquipmentSlot.Boots, Rarity = Rarity.Rare, Defense = 5, Health = 150, Leadership = 3 },
-            new Seed { Id = "boots_recon", Slot = EquipmentSlot.Boots, Rarity = Rarity.Legendary, Attack = 10, Health = 300, Leadership = 8, Power = 50 },
-            new Seed { Id = "radio_field", Slot = EquipmentSlot.Accessory, Rarity = Rarity.Epic, Leadership = 18, Power = 20 },
+            new Seed { Id = "gloves_field", SetId = "patrol", Slot = EquipmentSlot.Gloves, Rarity = Rarity.Rare, Attack = 8, Defense = 8 },
+            new Seed { Id = "gloves_assault", SetId = "recon", Slot = EquipmentSlot.Gloves, Rarity = Rarity.Epic, Attack = 20, Defense = 14, Power = 20 },
+            new Seed { Id = "boots_patrol", SetId = "patrol", Slot = EquipmentSlot.Boots, Rarity = Rarity.Rare, Defense = 5, Health = 150, Leadership = 3 },
+            new Seed { Id = "boots_recon", SetId = "recon", Slot = EquipmentSlot.Boots, Rarity = Rarity.Legendary, Attack = 10, Health = 300, Leadership = 8, Power = 50 },
+            new Seed { Id = "radio_field", SetId = "recon", Slot = EquipmentSlot.Accessory, Rarity = Rarity.Epic, Leadership = 18, Power = 20 },
             new Seed { Id = "medal_valor", Slot = EquipmentSlot.Accessory, Rarity = Rarity.Mythic, Leadership = 40, Attack = 20, Health = 200, Power = 120 },
         };
 
@@ -74,6 +75,7 @@ namespace Deadzone.EditorTools
                     piece = ScriptableObject.CreateInstance<EquipmentDefinition>();
                     piece.equipmentId = seed.Id;
                     piece.nameKey = "equip." + seed.Id;
+                    piece.setId = seed.SetId;
                     piece.slot = seed.Slot;
                     piece.rarity = seed.Rarity;
                     piece.attack = seed.Attack;

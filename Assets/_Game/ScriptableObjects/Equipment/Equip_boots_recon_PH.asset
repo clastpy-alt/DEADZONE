@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_boots_recon_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: boots_recon
+  setId: recon
   nameKey: equip.boots_recon
   slot: 4
   rarity: 4

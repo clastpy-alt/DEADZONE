@@ -55,6 +55,11 @@ namespace Deadzone.Core
             { "equip.toast.equipped", new[] { "{0} takıldı.", "{0} equipped." } },
             { "equip.toast.unequipped", new[] { "{0} çıkarıldı.", "{0} unequipped." } },
             { "equip.toast.upgraded", new[] { "{0} geliştirildi: Sv. {1}", "{0} upgraded: Lv. {1}" } },
+            // ---- sets (03.3.2)
+            { "equip.set.patrol", new[] { "Devriye Takımı", "Patrol Set" } },
+            { "equip.set.recon", new[] { "Keşif Takımı", "Recon Set" } },
+            { "equip.set.line", new[] { "{0} ({1}/{2})", "{0} ({1}/{2})" } },
+            { "equip.set.tier", new[] { "{0} parça: {1}", "{0} pieces: {1}" } },
             // ---- lock and dismantle (03.3.3)
             { "equip.lock", new[] { "Kilitle", "Lock" } },
             { "equip.unlock", new[] { "Kilidi Aç", "Unlock" } },

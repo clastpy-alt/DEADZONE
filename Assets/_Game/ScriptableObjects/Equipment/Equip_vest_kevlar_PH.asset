@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_vest_kevlar_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: vest_kevlar
+  setId: patrol
   nameKey: equip.vest_kevlar
   slot: 2
   rarity: 2

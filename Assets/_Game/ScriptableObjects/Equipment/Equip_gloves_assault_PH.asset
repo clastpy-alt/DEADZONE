@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_gloves_assault_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: gloves_assault
+  setId: recon
   nameKey: equip.gloves_assault
   slot: 3
   rarity: 3

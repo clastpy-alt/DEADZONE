@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_gloves_field_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: gloves_field
+  setId: patrol
   nameKey: equip.gloves_field
   slot: 3
   rarity: 2

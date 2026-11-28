@@ -45,6 +45,8 @@ namespace Deadzone.UI
             if (piece.locked) info += "  <color=#8FEBFF>[" + Loc.T("equip.locked.tag") + "]</color>";
             infoText.text = info;
             bonusText.text = EquipmentText.StatsLine(service.GetStats(piece));
+            EquipmentConfig.EquipmentSet set = service.Config.GetSet(definition.setId);
+            if (set != null) bonusText.text += "  <color=#8FEBFF>[" + Loc.T(set.nameKey) + "]</color>";
             if (background != null) background.color = selected ? UIColors.MilitaryGreen : UIColors.Panel;
             if (frame != null) frame.effectColor = UIColors.WithAlpha(selected ? UIColors.Gold : rarity, selected ? 1f : 0.7f);
         }

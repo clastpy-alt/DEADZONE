@@ -68,7 +68,20 @@ namespace Deadzone.Equipment
                 if (item.rarity < Deadzone.Data.Rarity.Rare) problems.Add($"{item.equipmentId}: rarity must be R, SR, SSR or UR");
                 if (item.attack < 0 || item.defense < 0 || item.health < 0 || item.leadership < 0 || item.powerBonus < 0) problems.Add($"{item.equipmentId}: negative bonus");
                 if (item.attack + item.defense + item.health + item.leadership + item.powerBonus <= 0) problems.Add($"{item.equipmentId}: no bonus at all");
+                if (!string.IsNullOrEmpty(item.setId) && Config.GetSet(item.setId) == null) problems.Add($"{item.equipmentId}: unknown set '{item.setId}'");
             }
+
+            // A set can only reach a step if enough pieces of different slots exist for it (a hero wears one piece per slot).
+            if (Config.sets != null)
+                foreach (EquipmentConfig.EquipmentSet set in Config.sets)
+                {
+                    if (set == null || set.tiers == null || set.tiers.Count == 0) continue;
+                    var slots = new HashSet<EquipmentSlot>();
+                    foreach (EquipmentDefinition item in definitions) if (item != null && item.setId == set.setId) slots.Add(item.slot);
+                    int top = 0;
+                    foreach (EquipmentConfig.SetTier tier in set.tiers) if (tier != null) top = System.Math.Max(top, tier.pieces);
+                    if (slots.Count < top) problems.Add($"set {set.setId}: its top step needs {top} pieces but only {slots.Count} slots have one");
+                }
             return problems;
         }
     }

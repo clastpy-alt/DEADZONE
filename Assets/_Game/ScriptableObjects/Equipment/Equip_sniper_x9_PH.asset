@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_sniper_x9_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: sniper_x9
+  setId: recon
   nameKey: equip.sniper_x9
   slot: 0
   rarity: 3

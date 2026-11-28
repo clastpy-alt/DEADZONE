@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_radio_field_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: radio_field
+  setId: recon
   nameKey: equip.radio_field
   slot: 5
   rarity: 3

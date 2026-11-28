@@ -388,12 +388,28 @@ namespace Deadzone.UI
             sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(rarity)).Append("><b>").Append(Loc.T(definition.nameKey)).Append("</b></color>  ")
               .Append(string.Format(Loc.T("equip.level"), piece.level, service.MaxLevel)).Append('\n');
             sb.Append(Loc.T("equip.bonus")).Append(": ").Append(EquipmentText.StatsLine(service.GetStats(piece))).Append('\n');
+            AppendSetInfo(sb, service, slot, piece, definition);
             AppendCompare(sb, "heroes.stat.attack", now.attack, after.attack);
             AppendCompare(sb, "heroes.stat.defense", now.defense, after.defense);
             AppendCompare(sb, "heroes.stat.health", now.health, after.health);
             AppendCompare(sb, "heroes.stat.leadership", now.leadership, after.leadership);
             sb.Append(string.Format(Loc.T("equip.compare"), NumberFormatter.Compact(powerNow), NumberFormatter.Compact(powerAfter)));
             return sb.ToString();
+        }
+
+        /// <summary>The set the piece belongs to, how many pieces the hero would wear with it, and which bonus steps that reaches.</summary>
+        private void AppendSetInfo(StringBuilder sb, EquipmentService service, EquipmentSlot slot, EquipmentInstanceData piece, EquipmentDefinition definition)
+        {
+            EquipmentConfig.EquipmentSet set = service.Config.GetSet(definition.setId);
+            if (set == null) return;
+            int worn = piece.equippedHeroId == selectedId ? service.SetPieces(selectedId, set.setId) : service.SetPieces(selectedId, set.setId, slot, piece);
+            sb.Append("<color=#8FEBFF>").Append(string.Format(Loc.T("equip.set.line"), Loc.T(set.nameKey), worn, service.SetSize(set.setId))).Append("</color>\n");
+            foreach (EquipmentConfig.SetTier tier in set.tiers)
+            {
+                var stats = new HeroStats { attack = tier.attack, defense = tier.defense, health = tier.health, leadership = tier.leadership };
+                sb.Append("<color=").Append(worn >= tier.pieces ? Green : "#8C97A3").Append('>')
+                  .Append(string.Format(Loc.T("equip.set.tier"), tier.pieces, EquipmentText.StatsLine(stats))).Append("</color>\n");
+            }
         }
 
         private static void AppendCompare(StringBuilder sb, string key, int now, int after)

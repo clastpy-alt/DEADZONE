@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_boots_patrol_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: boots_patrol
+  setId: patrol
   nameKey: equip.boots_patrol
   slot: 4
   rarity: 2

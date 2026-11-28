@@ -145,6 +145,11 @@ namespace Deadzone.Equipment
         {
             HeroStats total = default;
             if (string.IsNullOrEmpty(heroId)) return total;
+            var setCounts = new Dictionary<string, int>();
+            void CountSet(EquipmentDefinition d)
+            {
+                if (d != null && !string.IsNullOrEmpty(d.setId)) setCounts[d.setId] = (setCounts.TryGetValue(d.setId, out int n) ? n : 0) + 1;
+            }
             foreach (EquipmentInstanceData piece in data.equipment)
             {
                 if (piece.equippedHeroId != heroId) continue;
@@ -152,9 +157,41 @@ namespace Deadzone.Equipment
                 if (definition == null) continue;
                 if (replacedSlot.HasValue && definition.slot == replacedSlot.Value) continue;
                 total = HeroRules.Add(total, definition.GetStats(piece.level, Config));
+                CountSet(definition);
             }
-            if (replacement != null) total = HeroRules.Add(total, GetStats(replacement));
+            if (replacement != null)
+            {
+                total = HeroRules.Add(total, GetStats(replacement));
+                CountSet(GetDefinition(replacement));
+            }
+            foreach (KeyValuePair<string, int> entry in setCounts) total = HeroRules.Add(total, Config.SetBonus(Config.GetSet(entry.Key), entry.Value));
             return total;
+        }
+
+        /// <summary>How many pieces the set has in the game (the 'n' of "2/5").</summary>
+        public int SetSize(string setId)
+        {
+            int n = 0;
+            foreach (EquipmentDefinition definition in database.definitions) if (definition != null && definition.setId == setId) n++;
+            return n;
+        }
+
+        /// <summary>How many pieces of a set the hero would wear, optionally if 'replacement' took its slot (the equipment screen's preview).</summary>
+        public int SetPieces(string heroId, string setId, EquipmentSlot? replacedSlot = null, EquipmentInstanceData replacement = null)
+        {
+            if (string.IsNullOrEmpty(heroId) || string.IsNullOrEmpty(setId)) return 0;
+            int count = 0;
+            foreach (EquipmentInstanceData piece in data.equipment)
+            {
+                if (piece.equippedHeroId != heroId) continue;
+                EquipmentDefinition definition = database.Get(piece.definitionId);
+                if (definition == null || definition.setId != setId) continue;
+                if (replacedSlot.HasValue && definition.slot == replacedSlot.Value) continue;
+                count++;
+            }
+            EquipmentDefinition replacementDefinition = GetDefinition(replacement);
+            if (replacementDefinition != null && replacementDefinition.setId == setId) count++;
+            return count;
         }
 
         private long SumFlatPower(string heroId, EquipmentSlot? replacedSlot, EquipmentInstanceData replacement)

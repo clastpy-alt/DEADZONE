@@ -10,6 +10,8 @@ namespace Deadzone.Equipment
     {
         public string equipmentId;
         public string nameKey;
+        [Tooltip("Equipment set this piece belongs to (an id from EquipmentConfig.sets); empty = no set.")]
+        public string setId;
         public EquipmentSlot slot;
         /// <summary>Equipment ranks: Rare = R, Epic = SR, Legendary = SSR, Mythic = UR (same as heroes).</summary>
         public Rarity rarity = Rarity.Rare;

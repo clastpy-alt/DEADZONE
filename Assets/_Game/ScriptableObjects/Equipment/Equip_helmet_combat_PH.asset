@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_helmet_combat_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: helmet_combat
+  setId: patrol
   nameKey: equip.helmet_combat
   slot: 1
   rarity: 2

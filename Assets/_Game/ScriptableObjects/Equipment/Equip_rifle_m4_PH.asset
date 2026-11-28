@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Equip_rifle_m4_PH
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Equipment.EquipmentDefinition
   equipmentId: rifle_m4
+  setId: patrol
   nameKey: equip.rifle_m4
   slot: 0
   rarity: 2
