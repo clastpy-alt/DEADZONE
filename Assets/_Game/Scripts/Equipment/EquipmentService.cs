@@ -267,6 +267,147 @@ namespace Deadzone.Equipment
             finally { busy = false; }
         }
 
+        // ------------------------------------------------------------------ safety: lock and dismantle (03.3.3)
+
+        /// <summary>Locks or unlocks a piece. Idempotent; a locked piece survives every dismantle, single or bulk.</summary>
+        public EquipmentResult SetLocked(string instanceId, bool locked)
+        {
+            EquipmentInstanceData piece = Get(instanceId);
+            if (piece == null) return EquipmentResult.UnknownEquipment;
+            if (piece.locked == locked) return EquipmentResult.Success;
+            piece.locked = locked;
+            Changed(null);
+            return EquipmentResult.Success;
+        }
+
+        /// <summary>The refund preview shown before the player confirms: exactly what Dismantle would pay.</summary>
+        public List<ResourceAmount> DismantleRefund(EquipmentInstanceData piece)
+        {
+            EquipmentDefinition definition = GetDefinition(piece);
+            return definition == null ? new List<ResourceAmount>() : Config.DismantleRefund(definition.rarity, piece.level);
+        }
+
+        /// <summary>Merged refund of several pieces (bulk preview). Pieces that Dismantle would refuse are left out.</summary>
+        public List<ResourceAmount> DismantleRefund(IEnumerable<string> instanceIds)
+        {
+            var totals = new Dictionary<ResourceType, long>();
+            var seen = new HashSet<string>();
+            foreach (string id in instanceIds)
+            {
+                if (id == null || !seen.Add(id)) continue;
+                EquipmentInstanceData piece = Get(id);
+                if (piece == null || piece.IsEquipped || piece.locked) continue;
+                foreach (ResourceAmount line in DismantleRefund(piece))
+                    totals[line.type] = (totals.TryGetValue(line.type, out long now) ? now : 0) + line.amount;
+            }
+            return Merge(totals);
+        }
+
+        private static List<ResourceAmount> Merge(Dictionary<ResourceType, long> totals)
+        {
+            var result = new List<ResourceAmount>();
+            foreach (KeyValuePair<ResourceType, long> entry in totals) result.Add(new ResourceAmount { type = entry.Key, amount = entry.Value });
+            result.Sort((a, b) => ((int)a.type).CompareTo((int)b.type));
+            return result;
+        }
+
+        public EquipmentResult CanDismantle(string instanceId)
+        {
+            EquipmentInstanceData piece = Get(instanceId);
+            if (piece == null) return EquipmentResult.UnknownEquipment;
+            if (GetDefinition(piece) == null) return EquipmentResult.UnknownDefinition;
+            if (piece.IsEquipped) return EquipmentResult.InUse;
+            if (piece.locked) return EquipmentResult.Locked;
+            foreach (ResourceAmount line in DismantleRefund(piece))
+                if (wallet.GetCapacity(line.type) - wallet.Get(line.type) < line.amount) return EquipmentResult.StorageFull;
+            return EquipmentResult.Success;
+        }
+
+        /// <summary>
+        /// Removes the piece and pays the refund shown by DismantleRefund, all or nothing. Worn and locked pieces are refused, and a second
+        /// call for the same piece finds nothing, so a double tap never pays twice.
+        /// </summary>
+        public EquipmentResult Dismantle(string instanceId)
+        {
+            if (busy) return EquipmentResult.Busy;
+            busy = true;
+            try { return DismantleOne(instanceId); }
+            finally { busy = false; }
+        }
+
+        private EquipmentResult DismantleOne(string instanceId)
+        {
+            EquipmentResult check = CanDismantle(instanceId);
+            if (check != EquipmentResult.Success) return check;
+            EquipmentInstanceData piece = Get(instanceId);
+            List<ResourceAmount> refund = DismantleRefund(piece);
+            data.equipment.Remove(piece);
+            foreach (ResourceAmount line in refund) wallet.Add(line.type, line.amount);
+            Changed(null);
+            return EquipmentResult.Success;
+        }
+
+        /// <summary>What a bulk dismantle did: how many pieces went, what was protected and the refund actually paid.</summary>
+        public readonly struct BulkDismantle
+        {
+            public readonly int dismantled, skippedInUse, skippedLocked, skippedStorage, skippedUnknown;
+            public readonly List<ResourceAmount> refund;
+
+            public BulkDismantle(int dismantled, int inUse, int locked, int storage, int unknown, List<ResourceAmount> refund)
+            {
+                this.dismantled = dismantled; skippedInUse = inUse; skippedLocked = locked; skippedStorage = storage; skippedUnknown = unknown; this.refund = refund;
+            }
+
+            public int Skipped => skippedInUse + skippedLocked + skippedStorage + skippedUnknown;
+        }
+
+        /// <summary>
+        /// Dismantles several pieces (each id once). Worn and locked pieces are always kept; a piece whose refund would not fit is kept too.
+        /// Pieces are checked one by one, so the result is exact even when an earlier refund fills the storage.
+        /// </summary>
+        public BulkDismantle DismantleMany(IEnumerable<string> instanceIds)
+        {
+            var refund = new Dictionary<ResourceType, long>();
+            int done = 0, inUse = 0, locked = 0, storage = 0, unknown = 0;
+            if (busy || instanceIds == null) return new BulkDismantle(0, 0, 0, 0, 0, new List<ResourceAmount>());
+            busy = true;
+            try
+            {
+                var seen = new HashSet<string>();
+                foreach (string id in new List<string>(instanceIds))
+                {
+                    if (id == null || !seen.Add(id)) continue;
+                    EquipmentInstanceData piece = Get(id);
+                    List<ResourceAmount> lines = piece == null ? null : DismantleRefund(piece);
+                    switch (DismantleOne(id))
+                    {
+                        case EquipmentResult.Success:
+                            done++;
+                            foreach (ResourceAmount line in lines) refund[line.type] = (refund.TryGetValue(line.type, out long now) ? now : 0) + line.amount;
+                            break;
+                        case EquipmentResult.InUse: inUse++; break;
+                        case EquipmentResult.Locked: locked++; break;
+                        case EquipmentResult.StorageFull: storage++; break;
+                        default: unknown++; break;
+                    }
+                }
+            }
+            finally { busy = false; }
+            return new BulkDismantle(done, inUse, locked, storage, unknown, Merge(refund));
+        }
+
+        /// <summary>Pieces a "dismantle the spare ones" action may offer: in the bag, not locked, at most the given rarity.</summary>
+        public List<EquipmentInstanceData> Spare(Rarity upTo)
+        {
+            var list = new List<EquipmentInstanceData>();
+            foreach (EquipmentInstanceData piece in data.equipment)
+            {
+                EquipmentDefinition definition = GetDefinition(piece);
+                if (definition != null && !piece.IsEquipped && !piece.locked && definition.rarity <= upTo) list.Add(piece);
+            }
+            return list;
+        }
+
         private void Changed(string heroId)
         {
             GameEvents.RaiseEquipmentChanged();

@@ -37,6 +37,15 @@ namespace Deadzone.Equipment
             new CostLine { resource = ResourceType.Gold, baseAmount = 10, perLevel = 5 }
         };
 
+        [Tooltip("Share (0-100) of every resource spent on upgrades that a dismantled piece gives back.")]
+        [Range(0, 100)] public int dismantleRefundPercent = 50;
+        [Tooltip("Flat salvage a dismantled piece always yields, scaled by the rarity multiplier (perLevel is ignored).")]
+        public List<CostLine> dismantleSalvage = new List<CostLine>
+        {
+            new CostLine { resource = ResourceType.Steel, baseAmount = 30 },
+            new CostLine { resource = ResourceType.Gold, baseAmount = 5 }
+        };
+
         public int MaxLevel => Mathf.Clamp(maxLevel, 1, AbsoluteMaxLevel);
 
         public float CostMultiplier(Rarity rarity)
@@ -60,6 +69,34 @@ namespace Deadzone.Equipment
             return result;
         }
 
+        /// <summary>
+        /// What dismantling a piece of 'rarity' at 'level' returns: the rarity-scaled flat salvage plus dismantleRefundPercent of every upgrade
+        /// already paid (levels 1 to level-1), rounded down per resource and merged by type.
+        /// </summary>
+        public List<ResourceAmount> DismantleRefund(Rarity rarity, int level)
+        {
+            level = Mathf.Clamp(level, 1, AbsoluteMaxLevel);
+            var totals = new Dictionary<ResourceType, long>();
+            void Add(ResourceType type, long amount) { if (amount > 0) totals[type] = (totals.TryGetValue(type, out long now) ? now : 0) + amount; }
+
+            float multiplier = CostMultiplier(rarity);
+            if (dismantleSalvage != null)
+                foreach (CostLine line in dismantleSalvage)
+                    if (line != null) Add(line.resource, (long)Math.Round(line.baseAmount * (double)multiplier));
+
+            int percent = Mathf.Clamp(dismantleRefundPercent, 0, 100);
+            var spent = new Dictionary<ResourceType, long>();
+            for (int from = 1; from < level; from++)
+                foreach (ResourceAmount paid in UpgradeCost(rarity, from))
+                    spent[paid.type] = (spent.TryGetValue(paid.type, out long now) ? now : 0) + paid.amount;
+            foreach (KeyValuePair<ResourceType, long> entry in spent) Add(entry.Key, entry.Value * percent / 100);
+
+            var result = new List<ResourceAmount>();
+            foreach (KeyValuePair<ResourceType, long> entry in totals) result.Add(new ResourceAmount { type = entry.Key, amount = entry.Value });
+            result.Sort((a, b) => ((int)a.type).CompareTo((int)b.type));
+            return result;
+        }
+
         /// <summary>Multiplier applied to an item's base stats at 'level'.</summary>
         public double LevelMultiplier(int level) => 1.0 + statGrowthPerLevel * (Mathf.Clamp(level, 1, AbsoluteMaxLevel) - 1);
 
@@ -76,6 +113,7 @@ namespace Deadzone.Equipment
             if (statGrowthPerLevel < 0f) problems.Add("negative statGrowthPerLevel");
             if (rarityCostMultiplier == null || rarityCostMultiplier.Length != 4) problems.Add("rarityCostMultiplier needs 4 entries (R, SR, SSR, UR)");
             if (upgradeCost == null || upgradeCost.Count == 0) problems.Add("no upgradeCost lines");
+            if (dismantleRefundPercent < 0 || dismantleRefundPercent > 100) problems.Add("dismantleRefundPercent must be 0..100");
             return problems;
         }
     }

@@ -22,6 +22,12 @@ namespace Deadzone.Equipment
         NotEquipped,
         MaxLevel,
         NotEnoughResources,
-        Busy
+        Busy,
+        /// <summary>Dismantling is refused for a piece a hero wears.</summary>
+        InUse,
+        /// <summary>The piece is locked by the player and is skipped by every dismantle.</summary>
+        Locked,
+        /// <summary>The refund would not fit in storage; nothing is dismantled so nothing is lost.</summary>
+        StorageFull
     }
 }

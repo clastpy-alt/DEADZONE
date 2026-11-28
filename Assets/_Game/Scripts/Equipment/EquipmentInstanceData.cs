@@ -14,6 +14,8 @@ namespace Deadzone.Equipment
         public int level = 1;
         /// <summary>Empty = in the bag.</summary>
         public string equippedHeroId;
+        /// <summary>Player lock (03.3.3): a locked piece is never dismantled, alone or in bulk. Missing in older saves = false.</summary>
+        public bool locked;
 
         public bool IsEquipped => !string.IsNullOrEmpty(equippedHeroId);
     }
