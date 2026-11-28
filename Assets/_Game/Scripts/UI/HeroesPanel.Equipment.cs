@@ -204,9 +204,21 @@ namespace Deadzone.UI
 
         // ------------------------------------------------------------------ lock and dismantle
 
+        // Offsets from the top of the equipment view. The generated layout has the action row at 1210 and the window's Close button from
+        // about 1374 down, which leaves no room for a second row, so the reason line and the action row move up a little (the prefab is untouched).
+        private const float ReasonTop = 1098f, ReasonHeight = 52f, ActionTop = 1156f, ActionHeight = 84f, SafetyTop = 1248f;
+
+        private static void SetBand(RectTransform rect, float top, float height)
+        {
+            rect.offsetMin = new Vector2(rect.offsetMin.x, -(top + height));
+            rect.offsetMax = new Vector2(rect.offsetMax.x, -top);
+        }
+
         private void EnsureSafetyButtons()
         {
             if (lockButton != null || w.equip.unequipButton == null) return;
+            SetBand(w.equip.reasonText.rectTransform, ReasonTop, ReasonHeight);
+            foreach (Button main in new[] { w.equip.equipButton, w.equip.unequipButton, w.equip.upgradeButton }) SetBand((RectTransform)main.transform, ActionTop, ActionHeight);
             lockButton = CloneRowButton(w.equip.unequipButton, "LockButton", 0f, 0.34f, 28f, 6f, out lockLabel);
             dismantleButton = CloneRowButton(w.equip.unequipButton, "DismantleButton", 0.34f, 0.67f, 6f, 6f, out dismantleLabel);
             bulkButton = CloneRowButton(w.equip.unequipButton, "BulkDismantleButton", 0.67f, 1f, 6f, 28f, out bulkLabel);
@@ -218,14 +230,13 @@ namespace Deadzone.UI
             bulkButton.onClick.AddListener(bulkAction);
         }
 
-        private static Button CloneRowButton(Button template, string name, float xMin, float xMax, float left, float right, out TMP_Text label, float top = 1320f)
+        private static Button CloneRowButton(Button template, string name, float xMin, float xMax, float left, float right, out TMP_Text label)
         {
             Button clone = Instantiate(template, template.transform.parent);
             clone.name = name;
             clone.onClick.RemoveAllListeners();
             var rect = (RectTransform)clone.transform;
-            const float Height = 84f;   // the main action row ends at 1310 and the window's Close button starts near 1420 below it
-            float Top = top;
+            const float Height = ActionHeight, Top = SafetyTop;
             rect.anchorMin = new Vector2(xMin, 1f);
             rect.anchorMax = new Vector2(xMax, 1f);
             rect.pivot = new Vector2(0.5f, 1f);
