@@ -394,3 +394,8 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - `Core/AccessibilitySettings` (PlayerPrefs, cihaza özel, `Changed` olayı, `AmbientTime`), Profil ekranında seçenek (TR/EN), `WorldMapView` ortam animasyonları `AmbientTime` ile durur, `PowerGainEffect` kıvılcım ve halkayı atlar. Kamera, yürüyen ordular ve ilerleme hareketleri etkilenmez.
 - Test: EditMode 3 + PlayMode 2 (kalabalık durur/oynar, profil düğmesi ayarı değiştirir); temiz klon EditMode 746/746, ilgili PlayMode 4/4, yerleşim denetimi 0 taşma.
 - Açık: yazı boyutu, kontrast, renk dışı durum göstergeleri, titreşim; cihaz testi.
+
+## 02.5.7 Bildirim önceliği (2026-11-29)
+- Sorun: tek yuvalı toast, aynı anda gelen daha az önemli bir mesajla anında değişiyordu (oyuncunun reddedilen işleminin nedeni "bina tamamlandı" ile siliniyordu). Çözüm: `ToastQueue` (saf durum makinesi) + `ToastView.Show/Warn/Background`. Uyarı kesintiye uğratır, aynı seviye değiştirir, düşük seviye bekler; kesilen arka plan mesajı kuyruğun başına döner; kuyruk 3 ile sınırlı, tekrarlar birleşir.
+- 32 engel/kilit mesajı `Warn`, inşaat tamamlandı `Background` oldu. `HudController.cs`'teki başkasının commit dışı değişikliklerine dokunulmadı: yalnız 3 satırım HEAD sürümüne uygulanıp dizine alındı.
+- Test: EditMode 7, PlayMode 1; temiz klon EditMode 753/753, PlayMode 64 + 1 atlanan.

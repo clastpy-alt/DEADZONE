@@ -16,7 +16,7 @@
 
 **Bu pano ana yol haritası.** [[NEXT_TASK]] sıradaki işi, [[TASK_STATUS]] teknik ilerleme kaydını, [[DEVELOPMENT_LOG]] yapılan değişiklikleri tutar. [[ROADMAP]] ve [[STRATEGIC_EXPANSION]] önceki planlara referans verir. Geçerli mobil tavan 5 GB. Bütçe ve ölçüm yöntemi [[PERFORMANCE_BUDGET]] belgesinde.
 
-**Kayıtlı doğrulama.** Temiz klonda `Tools/qa_quick.ps1` (28 Kasım 23:47, commit `922cdd3`, Unity 6000.6.10f1, Windows masaüstü): EditMode **740/740**, PlayMode **61 başarılı, 1 isteğe bağlı atlandı**. Android/iOS kurulu boyutu ve mobil FPS ölçülmedi. Ayrıntılar [[DEVELOPMENT_LOG]] ve [[TASK_STATUS]].
+**Kayıtlı doğrulama.** Temiz klonda `Tools/qa_quick.ps1` (29 Kasım 00:08, commit `0023580`, Unity 6000.6.10f1, Windows masaüstü): EditMode **753/753**, PlayMode **64 başarılı, 1 isteğe bağlı atlandı**. Android/iOS kurulu boyutu ve mobil FPS ölçülmedi. Ayrıntılar [[DEVELOPMENT_LOG]] ve [[TASK_STATUS]].
 
 ### Cloud Codex ve Claude Code için görev seçimi
 
@@ -106,7 +106,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 - **+** **02.5.4 · TR/EN altyapısı.** Yerelleştirme anahtarları, dil paketleri ve temel doğrulama testleri mevcut.
 - **-** **02.5.5 · Mobil arayüz cilası.** Dokunma alanları, tek elle kullanım, Safe Area, uzun çeviriler, düşük çözünürlük ve tablet oranları test edilecek.
 - **-** **02.5.6 · Erişilebilirlik.** Yazı boyutu, kontrast, renk dışı durum göstergeleri, titreşim, ekran sarsıntısı ve yoğun efekt seçenekleri. **Azaltılmış hareket seçeneği eklendi** (`3abe748`): Komuta > Profil ekranında "Hareket: Normal/Azaltılmış"; açıkken dünya haritasının ortam animasyonları (zombi kalabalığı, sallanan ağaçlar, dönen radar, nabız atan halkalar, sis) durur, güç kazanımı efektinin kıvılcım ve halkası kalkar; cihaza özel, kayda girmez (`AccessibilitySettings`, `AccessibilitySettingsTests` 3, `ReduceMotionPlayModeTests` 2). Yazı boyutu, kontrast, renk dışı göstergeler, titreşim ve cihaz testi açık.
-- **-** **02.5.7 · Arayüz durumları.** Yükleniyor, boş, kilitli, beklemede, bağlantı koptu ve tekrar dene durumlarını tasarla. Bildirimleri önem sırasına koy.
+- **-** **02.5.7 · Arayüz durumları.** Yükleniyor, boş, kilitli, beklemede, bağlantı koptu ve tekrar dene durumlarını tasarla. Bildirimleri önem sırasına koy. **Bildirimlerde önem sırası tamam** (`0023580`): `ToastQueue` (Uyarı > Bilgi > Arka plan). Oyuncunun reddedilen işlemi ("yetersiz çelik") aynı anda gelen "bina tamamlandı" ile silinmez, arka plan bildirimleri kaybolmaz ve sıraya girer, aynı seviye eskisi gibi birbirini değiştirir; engel mesajları Uyarı, inşaat bitti bildirimleri Arka plan (`ToastQueueTests` 7, `ToastPriorityPlayModeTests` 1). Yükleniyor/boş/bağlantı koptu/tekrar dene durum tasarımları açık (bağlantı `08.x` ile).
 - **-** **02.5.8 · Kamera hissi.** Harita/üs geçişini, yakınlaştırma eşiklerini ve seçim tepkisini cihazda ölç. Hareket takılmalarını ve yanlış dokunuşları gider.
 
 > **Görev notu · 02.5.5–02.5.8.** `UI_DESIGN_SYSTEM.md`, mevcut HUD ve Input System ile başla. Her değişikliği bir ekranda dene. TR/EN uzun metin, Safe Area, dokunma alanı, sürükleme sonrası yanlış seçim ve renk dışı durum işareti için önce/sonra kanıtı ekle. Efektler azaltıldığında temel bilgiler okunabilmeli. Kamera hissini gerçek cihazda doğrula.
