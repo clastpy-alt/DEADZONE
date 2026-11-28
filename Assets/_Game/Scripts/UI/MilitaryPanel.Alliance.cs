@@ -19,7 +19,6 @@ namespace Deadzone.UI
     public sealed partial class MilitaryPanel
     {
         private int allianceSection;
-        private string donateTech = "gather";
 
         private static void ShowAlliance(AllianceResult result)
         {

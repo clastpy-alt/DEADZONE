@@ -16,7 +16,7 @@ namespace Deadzone.Tests.PlayMode
         {
             yield return SceneManager.LoadSceneAsync(QualitySampleController.SceneName);
             yield return null;
-            var controller = Object.FindFirstObjectByType<QualitySampleController>();
+            var controller = Object.FindAnyObjectByType<QualitySampleController>();
             Assert.IsNotNull(controller, "controller in the scene");
             Assert.IsNotNull(controller.marcus);
             Assert.IsNotNull(controller.marcusAnimator.runtimeAnimatorController, "shared Humanoid controller");
