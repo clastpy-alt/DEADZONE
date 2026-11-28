@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using Deadzone.Buildings;
 using Deadzone.Core;
 using Deadzone.Data;
 using Deadzone.Equipment;
