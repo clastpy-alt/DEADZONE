@@ -95,6 +95,29 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(steel + refund.Where(r => r.type == ResourceType.Steel).Sum(r => r.amount), Game.Wallet.Get(ResourceType.Steel));
             Assert.AreEqual(gold + refund.Where(r => r.type == ResourceType.Gold).Sum(r => r.amount), Game.Wallet.Get(ResourceType.Gold));
             Assert.IsNotNull(ToastView.CurrentMessage);
+
+            // Bulk: keep one spare piece locked; the two taps remove every other spare piece (R and SR), never the locked or the rarer ones.
+            EquipmentInstanceData keep = Game.Equipment.Spare(Rarity.Epic).First();
+            Game.Equipment.SetLocked(keep.instanceId, true);
+            yield return null;
+            Button bulk = Find(panel, "BulkDismantleButton");
+            Assert.IsNotNull(bulk);
+            int spare = Game.Equipment.Spare(Rarity.Epic).Count;
+            int rarer = Game.Player.equipment.Count(e => Game.Equipment.GetDefinition(e).rarity > Rarity.Epic);
+            Assert.Greater(spare, 0);
+            int total = Game.Player.equipment.Count;
+
+            bulk.onClick.Invoke();
+            yield return null;
+            Assert.AreEqual(total, Game.Player.equipment.Count, "the first bulk tap only previews");
+
+            bulk.onClick.Invoke();
+            yield return null;
+            Assert.AreEqual(total - spare, Game.Player.equipment.Count);
+            Assert.IsNotNull(Game.Equipment.Get(keep.instanceId), "the locked piece survives the bulk action");
+            Assert.AreEqual(rarer, Game.Player.equipment.Count(e => Game.Equipment.GetDefinition(e).rarity > Rarity.Epic), "pieces above SR are untouched");
+            Assert.AreEqual(0, Game.Equipment.Spare(Rarity.Epic).Count, "nothing spare is left");
+            Assert.IsFalse(bulk.interactable);
         }
     }
 }

@@ -27,10 +27,12 @@ namespace Deadzone.UI
         }
 
         // Lock and dismantle row (03.3.3). The buttons are cloned from the generated unequip button at run time, so the prefab is untouched.
-        private Button lockButton, dismantleButton;
-        private TMP_Text lockLabel, dismantleLabel;
-        private string dismantleArmedId;
-        private UnityEngine.Events.UnityAction lockAction, dismantleAction;
+        private Button lockButton, dismantleButton, bulkButton;
+        private TMP_Text lockLabel, dismantleLabel, bulkLabel;
+        private string dismantleArmedId, bulkArmedSignature;
+        private UnityEngine.Events.UnityAction lockAction, dismantleAction, bulkAction;
+        /// <summary>The bulk action never touches pieces rarer than this (SR); worn and locked pieces are always kept.</summary>
+        private const Rarity BulkUpTo = Rarity.Epic;
 
         private EquipmentSlot? equipSlot;
         private string equipPieceId;
@@ -75,6 +77,7 @@ namespace Deadzone.UI
             if (w.equip.upgradeButton != null) w.equip.upgradeButton.onClick.RemoveListener(OnUpgrade);
             if (lockButton != null) lockButton.onClick.RemoveListener(lockAction);
             if (dismantleButton != null) dismantleButton.onClick.RemoveListener(dismantleAction);
+            if (bulkButton != null) bulkButton.onClick.RemoveListener(bulkAction);
             for (int i = 0; i < slotActions.Count && i < w.slotViews.Length; i++) w.slotViews[i].Button.onClick.RemoveListener(slotActions[i]);
             slotActions.Clear();
         }
@@ -84,6 +87,7 @@ namespace Deadzone.UI
             equipSlot = null;
             equipPieceId = null;
             dismantleArmedId = null;
+            bulkArmedSignature = null;
             if (w.equip != null && w.equip.view != null) w.equip.view.SetActive(false);
         }
 
@@ -204,19 +208,23 @@ namespace Deadzone.UI
             if (lockButton != null || w.equip.unequipButton == null) return;
             lockButton = CloneRowButton(w.equip.unequipButton, "LockButton", 0f, 0.5f, 28f, 6f, out lockLabel);
             dismantleButton = CloneRowButton(w.equip.unequipButton, "DismantleButton", 0.5f, 1f, 6f, 28f, out dismantleLabel);
+            bulkButton = CloneRowButton(w.equip.unequipButton, "BulkDismantleButton", 0f, 1f, 28f, 28f, out bulkLabel, 1442f);
             lockAction = OnToggleLock;
             dismantleAction = OnDismantle;
+            bulkAction = OnBulkDismantle;
             lockButton.onClick.AddListener(lockAction);
             dismantleButton.onClick.AddListener(dismantleAction);
+            bulkButton.onClick.AddListener(bulkAction);
         }
 
-        private static Button CloneRowButton(Button template, string name, float xMin, float xMax, float left, float right, out TMP_Text label)
+        private static Button CloneRowButton(Button template, string name, float xMin, float xMax, float left, float right, out TMP_Text label, float top = 1326f)
         {
             Button clone = Instantiate(template, template.transform.parent);
             clone.name = name;
             clone.onClick.RemoveAllListeners();
             var rect = (RectTransform)clone.transform;
-            const float Top = 1326f, Height = 100f;
+            const float Height = 100f;
+            float Top = top;
             rect.anchorMin = new Vector2(xMin, 1f);
             rect.anchorMax = new Vector2(xMax, 1f);
             rect.pivot = new Vector2(0.5f, 1f);
@@ -229,6 +237,7 @@ namespace Deadzone.UI
         private void RefreshSafetyButtons(EquipmentService service, EquipmentInstanceData piece)
         {
             if (lockButton == null || dismantleButton == null) return;
+            RefreshBulkButton(service);
             bool has = piece != null;
             lockButton.interactable = has;
             lockLabel.text = Loc.T(has && piece.locked ? "equip.unlock" : "equip.lock");
@@ -241,6 +250,45 @@ namespace Deadzone.UI
                 w.equip.reasonText.text = string.Format(Loc.T("equip.dismantle.preview"), FormatGain(service.DismantleRefund(piece)));
             else if (has && string.IsNullOrEmpty(w.equip.reasonText.text) && (can == EquipmentResult.Locked || can == EquipmentResult.StorageFull))
                 w.equip.reasonText.text = Loc.T(DismantleReasonKey(can));
+        }
+
+        private static string SpareSignature(List<EquipmentInstanceData> spare) => string.Join("|", spare.ConvertAll(p => p.instanceId));
+
+        private void RefreshBulkButton(EquipmentService service)
+        {
+            if (bulkButton == null) return;
+            List<EquipmentInstanceData> spare = service.Spare(BulkUpTo);
+            string signature = SpareSignature(spare);
+            if (bulkArmedSignature != null && bulkArmedSignature != signature) bulkArmedSignature = null;
+            string tier = RarityStyle.HeroCode(BulkUpTo);
+            bulkButton.interactable = spare.Count > 0;
+            bulkLabel.text = bulkArmedSignature != null ? string.Format(Loc.T("equip.bulk.confirm"), spare.Count) : string.Format(Loc.T("equip.bulk"), tier);
+            if (bulkArmedSignature != null)
+            {
+                List<string> ids = spare.ConvertAll(p => p.instanceId);
+                w.equip.reasonText.text = string.Format(Loc.T("equip.bulk.preview"), spare.Count, FormatGain(service.DismantleRefund(ids)));
+            }
+        }
+
+        /// <summary>First tap shows the count and the refund; the second tap, if nothing changed in between, dismantles every spare piece.</summary>
+        private void OnBulkDismantle()
+        {
+            if (!Game.IsInitialized) return;
+            List<EquipmentInstanceData> spare = Game.Equipment.Spare(BulkUpTo);
+            if (spare.Count == 0) { bulkArmedSignature = null; ToastView.Show(Loc.T("equip.bulk.none")); RefreshEquip(); return; }
+            string signature = SpareSignature(spare);
+            if (bulkArmedSignature != signature)
+            {
+                bulkArmedSignature = signature;
+                dismantleArmedId = null;
+                RefreshEquip();
+                return;
+            }
+
+            bulkArmedSignature = null;
+            EquipmentService.BulkDismantle result = Game.Equipment.DismantleMany(spare.ConvertAll(p => p.instanceId));
+            ToastView.Show(string.Format(Loc.T("equip.toast.bulk"), result.dismantled, FormatGain(result.refund)));
+            RefreshEquip();
         }
 
         private static string DismantleReasonKey(EquipmentResult result)
@@ -289,6 +337,7 @@ namespace Deadzone.UI
             if (dismantleArmedId != equipPieceId)
             {
                 dismantleArmedId = equipPieceId;
+                bulkArmedSignature = null;
                 RefreshEquip();
                 return;
             }
