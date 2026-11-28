@@ -85,34 +85,47 @@ namespace Deadzone.Tests
             Assert.Pass();
         }
 
+        private static readonly string[] Candidates =
+        {
+            "none",
+            "raven.eagle_eye=15@1;raven.headshot=600;nyx.nyx_triage=12;viktor.barrage=400;viktor.armor_plating=16;engineer.engineer_reinforce=30;engineer.engineer_support=20;mira.mira_scan=35;mira.mira_watch=15",
+            "raven.eagle_eye=15@1;raven.headshot=600;nyx.nyx_triage=10;nyx.nyx_resolve=6;viktor.barrage=300;viktor.armor_plating=14;engineer.engineer_reinforce=30;engineer.engineer_support=18;mira.mira_scan=40;mira.mira_watch=20"
+        };
+
         [Test]
         public void SweepAbilityValues()
         {
             var sb = new System.Text.StringBuilder("SWEEP");
             sb.AppendLine();
-            void Run(string heroId, string abilityId, params float[] values)
+            foreach (string candidate in Candidates)
             {
-                HeroDefinition source = db.definitions.First(d => d.heroId == heroId);
-                foreach (float v in values)
+                sb.AppendLine("== " + candidate);
+                var clones = new List<HeroDefinition>();
+                foreach (HeroDefinition source in db.definitions)
                 {
                     HeroDefinition clone = UnityEngine.Object.Instantiate(source);
-                    clone.abilities.First(a => a.abilityId == abilityId).value = v;
-                    sb.Append($"{heroId,-9} {abilityId,-18} {v,6}");
-                    foreach ((string name, int level, int stars) in Checkpoints) sb.Append($" | {name} {Contribution(clone, level, stars),6:0}");
-                    sb.AppendLine();
-                    UnityEngine.Object.DestroyImmediate(clone);
+                    clones.Add(clone);
                 }
+                foreach (string change in candidate.Split(';'))
+                {
+                    if (change == "none") continue;
+                    string[] lhs = change.Split('=')[0].Split('.');
+                    string[] rhs = change.Split('=')[1].Split('@');
+                    HeroAbility ability = clones.First(c => c.heroId == lhs[0]).abilities.First(x => x.abilityId == lhs[1]);
+                    ability.value = float.Parse(rhs[0], System.Globalization.CultureInfo.InvariantCulture);
+                    if (rhs.Length > 1) ability.requiredStars = int.Parse(rhs[1]);
+                }
+                var rows = new List<(HeroDefinition hero, double[] values)>();
+                foreach (HeroDefinition clone in clones.OrderBy(x => (int)x.rarity))
+                {
+                    double[] values = Checkpoints.Select(c => Contribution(clone, c.level, c.stars)).ToArray();
+                    rows.Add((clone, values));
+                    sb.AppendLine($"{clone.heroId,-9} {clone.rarity,-9} | start {values[0],6:0} | mid {values[1],6:0} | max {values[2],6:0}");
+                }
+                foreach (var group in rows.GroupBy(r => r.hero.rarity))
+                    sb.AppendLine($"  avg {group.Key,-9} | start {group.Average(r => r.values[0]),6:0} | mid {group.Average(r => r.values[1]),6:0} | max {group.Average(r => r.values[2]),6:0}");
+                foreach (HeroDefinition clone in clones) UnityEngine.Object.DestroyImmediate(clone);
             }
-            Run("raven", "headshot", 250f, 600f, 1000f, 1600f);
-            Run("raven", "eagle_eye", 12f, 20f, 30f);
-            Run("viktor", "barrage", 180f, 400f, 700f);
-            Run("viktor", "armor_plating", 12f, 20f);
-            Run("engineer", "engineer_reinforce", 18f, 30f, 40f);
-            Run("engineer", "engineer_support", 10f, 20f, 30f);
-            Run("nyx", "nyx_triage", 15f, 30f);
-            Run("nyx", "nyx_resolve", 8f, 12f);
-            Run("mira", "mira_scan", 20f, 30f);
-            Run("marcus", "rally_cry", 15f, 25f);
             TestContext.WriteLine(sb.ToString());
             Assert.Pass();
         }
