@@ -362,7 +362,7 @@ namespace Deadzone.UI
             sb.Append("</color></size>");
             if (!marches.IsTargeted(node.id)) sb.Append("\n<size=24><color=#8FEBFF>").Append(RoutePreviewText(node, marches)).Append("</color></size>");
 
-            RectTransform card = MilitaryPanel.NewCard(detailHolder, 160);
+            RectTransform card = MilitaryPanel.NewCard(detailHolder, 180);
             TMP_Text text = MilitaryPanel.NewText(card, sb.ToString(), 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft);
             text.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             string id = node.id;
@@ -374,7 +374,12 @@ namespace Deadzone.UI
         {
             System.Collections.Generic.List<Deadzone.Troops.TroopStackData> army = MilitaryPanel.CurrentSquadArmy();
             if (army.Count == 0) return Loc.T("world.route.noarmy");
-            return MilitaryPanel.L("world.route.preview", WorldMap.Distance(node.x, node.y), NumberFormatter.Duration(System.TimeSpan.FromSeconds(marches.TravelSeconds(node, army))));
+            MarchService.Estimate plan = marches.EstimateMarch(node, army);
+            string oneWay = NumberFormatter.Duration(System.TimeSpan.FromSeconds(plan.travelSeconds));
+            string total = NumberFormatter.Duration(System.TimeSpan.FromSeconds(plan.totalSeconds));
+            return plan.gathers && plan.carried > 0
+                ? MilitaryPanel.L("world.route.preview.gather", WorldMap.Distance(node.x, node.y), oneWay, total, NumberFormatter.Compact(plan.carried))
+                : MilitaryPanel.L("world.route.preview", WorldMap.Distance(node.x, node.y), oneWay, total);
         }
 
         // ------------------------------------------------------------------ badges pinned onto the 3D models

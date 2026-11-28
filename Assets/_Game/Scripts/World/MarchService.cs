@@ -108,6 +108,35 @@ namespace Deadzone.World
             return Math.Max(MinTravelSeconds, (long)Math.Ceiling(seconds));
         }
 
+        /// <summary>What a march would take: one-way travel, working time at a resource node, the whole round trip and the load it would bring home. Read-only.</summary>
+        public readonly struct Estimate
+        {
+            public readonly long travelSeconds, workSeconds, totalSeconds, carried;
+            public readonly bool gathers;
+            public Estimate(long travel, long work, long carried, bool gathers)
+            {
+                travelSeconds = travel; workSeconds = work; totalSeconds = 2 * travel + work; this.carried = carried; this.gathers = gathers;
+            }
+        }
+
+        /// <summary>
+        /// Plans a march without starting it (used by the route preview): the numbers come from the same formulas Dispatch and Arrive use,
+        /// so what the player is told is what happens. Nothing is taken from the stock and no state changes.
+        /// </summary>
+        public Estimate EstimateMarch(WorldNode node, IList<TroopStackData> army)
+        {
+            long travel = TravelSeconds(node, army);
+            if (!node.IsGatherable) return new Estimate(travel, 0, 0, false);
+            long carried = Math.Min(CarryCapacity(army), GetRemaining(node));
+            return new Estimate(travel, GatherSeconds(node, carried), carried, true);
+        }
+
+        private long GatherSeconds(WorldNode node, long amount)
+        {
+            double perHour = GatherPerHourBase * (1 + node.level * 0.1) * research(ResearchEffect.GatherSpeed);
+            return amount <= 0 ? 0 : (long)Math.Ceiling(amount / perHour * 3600.0);
+        }
+
         public MarchBlockReason CanDispatch(string nodeId, IList<TroopStackData> army)
         {
             WorldNode node = WorldMap.Get(nodeId);
@@ -208,8 +237,7 @@ namespace Deadzone.World
                 long amount = Math.Min(CarryCapacity(m.troops), available);
                 state.remaining = available - amount;
                 if (state.remaining == 0) state.respawnUtc = m.arriveUtc + RespawnSeconds * 2;
-                double perHour = GatherPerHourBase * (1 + node.level * 0.1) * research(ResearchEffect.GatherSpeed);
-                long duration = amount <= 0 ? 0 : (long)Math.Ceiling(amount / perHour * 3600.0);
+                long duration = GatherSeconds(node, amount);
                 m.gatherType = node.resource;
                 m.gatherAmount = amount;
                 m.phase = MarchPhase.Working;

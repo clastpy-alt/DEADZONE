@@ -273,6 +273,57 @@ namespace Deadzone.Tests
             Assert.AreEqual(MarchBlockReason.TooManyMarches, marches.Dispatch(a.id, Army("recruit_t1", 5), out _), "limit of one again");
         }
 
+        // ---------------------------------------------------------------- march estimate (route preview numbers)
+
+        [Test]
+        public void Estimate_MatchesWhatActuallyHappens_ForGathering_AndChangesNothing()
+        {
+            WorldNode node = NearestVisible(n => n.IsGatherable);
+            List<TroopStackData> army = Army("recruit_t1", 25);
+            string before = Fingerprint();
+
+            MarchService.Estimate plan = marches.EstimateMarch(node, army);
+            Assert.AreEqual(before, Fingerprint(), "estimating takes nothing and changes nothing");
+            Assert.IsTrue(plan.gathers);
+            Assert.Greater(plan.carried, 0);
+            Assert.AreEqual(2 * plan.travelSeconds + plan.workSeconds, plan.totalSeconds);
+
+            Assert.AreEqual(MarchBlockReason.None, marches.Dispatch(node.id, army, out MarchData march));
+            Assert.AreEqual(plan.travelSeconds, march.arriveUtc - march.startUtc, "travel time as promised");
+            world.Clock.Advance(march.arriveUtc - world.Clock.Now);
+            marches.Process();
+            Assert.AreEqual(plan.carried, marches.Marches[0].gatherAmount, "load as promised");
+            Assert.AreEqual(plan.totalSeconds, marches.Marches[0].returnUtc - march.startUtc, "the whole round trip takes exactly the announced time");
+        }
+
+        [Test]
+        public void Estimate_ForAFight_IsTwoTravelsAndNoLoad()
+        {
+            WorldNode node = WorldMap.Nodes.Where(n => n.IsFightable && WorldMap.IsVisible(n.x, n.y, WorldMap.StartRadius)).OrderBy(n => n.level).First();
+            List<TroopStackData> army = Army("heavy_infantry_t1", 50);
+            MarchService.Estimate plan = marches.EstimateMarch(node, army);
+            Assert.IsFalse(plan.gathers);
+            Assert.AreEqual(0, plan.workSeconds);
+            Assert.AreEqual(0, plan.carried);
+            Assert.AreEqual(2 * plan.travelSeconds, plan.totalSeconds);
+            Assert.AreEqual(marches.TravelSeconds(node, army), plan.travelSeconds);
+        }
+
+        [Test]
+        public void Estimate_CapsTheLoadAtWhatTheNodeHasLeft()
+        {
+            WorldNode node = NearestVisible(n => n.IsGatherable);
+            MarchService.Estimate small = marches.EstimateMarch(node, Army("recruit_t1", 5));
+            MarchService.Estimate huge = marches.EstimateMarch(node, Army("recruit_t1", 100_000));
+            Assert.Less(small.carried, huge.carried);
+            Assert.AreEqual(node.capacity, huge.carried, "an army that can carry everything is announced with the node's full stock");
+            Assert.Greater(huge.workSeconds, small.workSeconds);
+        }
+
+        private string Fingerprint() =>
+            troops.GetCount("recruit_t1") + "|" + troops.GetCount("heavy_infantry_t1") + "|" + marches.Marches.Count + "|" + marches.ExploredRadius + "|"
+            + string.Join(",", System.Enum.GetValues(typeof(ResourceType)).Cast<ResourceType>().Select(t => world.Get(t)));
+
         // ---------------------------------------------------------------- map view progress (3D march dots)
 
         [Test]
