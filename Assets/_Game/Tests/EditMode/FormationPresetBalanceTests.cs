@@ -77,10 +77,10 @@ namespace Deadzone.Tests
         {
             var sets = new (string name, (double a, double d, double h) assault, (double a, double d, double h) fortress)[]
             {
-                ("D", (1.10, 0.90, 0.90), (0.90, 1.10, 1.15)),
-                ("E", (1.12, 0.92, 0.88), (0.92, 1.08, 1.20)),
-                ("F", (1.10, 0.95, 0.92), (0.92, 1.05, 1.12)),
-                ("G", (1.15, 0.90, 0.88), (0.88, 1.15, 1.25)),
+                ("H", (1.10, 0.92, 0.95), (0.95, 1.08, 1.06)),
+                ("I", (1.10, 0.90, 0.95), (0.94, 1.10, 1.07)),
+                ("J", (1.12, 0.90, 0.95), (0.94, 1.10, 1.05)),
+                ("K", (1.10, 0.92, 0.96), (0.95, 1.08, 1.04)),
             };
             var sb = new System.Text.StringBuilder("PRESET CANDIDATES: survivors difference to Balanced (+ better) per cell, 5 seeds");
             sb.AppendLine();
