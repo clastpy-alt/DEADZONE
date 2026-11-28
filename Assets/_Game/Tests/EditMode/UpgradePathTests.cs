@@ -145,5 +145,22 @@ namespace Deadzone.Tests
                 for (int level = 3; level <= def.maxLevel; level++)
                     Assert.GreaterOrEqual(def.GetLevel(level).upgradeDurationSeconds, def.GetLevel(level - 1).upgradeDurationSeconds, $"{def.buildingId} level {level} builds faster than level {level - 1}");
         }
+
+        [Test]
+        public void PrintHeadquartersPace()
+        {
+            BuildingDefinition hq = Definitions.Single(d => d.type == BuildingType.Headquarters);
+            var sb = new System.Text.StringBuilder("HEADQUARTERS UPGRADE TIME (each level and the running total in days of building time, queue of 1)");
+            sb.AppendLine();
+            double total = 0;
+            for (int level = 2; level <= hq.maxLevel; level++)
+            {
+                double days = hq.GetLevel(level).upgradeDurationSeconds / 86400.0;
+                total += days;
+                if (level <= 6 || level % 5 == 0 || level >= 33) sb.AppendLine($"level {level,2}: {days,7:0.0} days   total {total,8:0.0} days");
+            }
+            TestContext.WriteLine(sb.ToString());
+            Assert.Pass();
+        }
     }
 }
