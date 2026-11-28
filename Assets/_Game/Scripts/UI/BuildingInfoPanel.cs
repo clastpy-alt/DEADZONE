@@ -199,6 +199,11 @@ namespace Deadzone.UI
             if (current == null || !Game.IsInitialized) return;
 
             BuildingDefinition definition = Game.Buildings.GetDefinition(current.BuildingId);
+            if (definition != null && MilitaryTabFor(definition, Game.Buildings.GetLevel(current.BuildingId), out MilitaryPanel.Tab militaryTab))
+            {
+                MilitaryPanel.Open(militaryTab);
+                return;
+            }
             long collected = Game.Buildings.Collect(current.BuildingId);
             if (collected > 0 && definition != null)
             {
@@ -309,9 +314,36 @@ namespace Deadzone.UI
             }
         }
 
+        /// <summary>Built training/hospital buildings open the matching military tab instead of collecting.</summary>
+        public static bool MilitaryTabFor(BuildingDefinition definition, int level, out MilitaryPanel.Tab tab)
+        {
+            tab = MilitaryPanel.Tab.Troops;
+            if (definition == null || level < 1) return false;
+            switch (definition.type)
+            {
+                case BuildingType.Barracks:
+                case BuildingType.TankFactory:
+                case BuildingType.AirBase:
+                    return true;
+                case BuildingType.MilitaryHospital:
+                    tab = MilitaryPanel.Tab.Hospital;
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         private void RefreshCollect(BuildingDefinition definition, int level)
         {
             if (collectButton == null) return;
+
+            if (MilitaryTabFor(definition, level, out MilitaryPanel.Tab militaryTab))
+            {
+                collectButton.gameObject.SetActive(true);
+                collectButton.interactable = true;
+                Set(collectLabel, Loc.T(militaryTab == MilitaryPanel.Tab.Hospital ? "combat.hospital" : "troop.train"));
+                return;
+            }
 
             bool producer = level >= 1 && definition.production.producesResource && !definition.production.storageIsGlobal;
             collectButton.gameObject.SetActive(producer);
