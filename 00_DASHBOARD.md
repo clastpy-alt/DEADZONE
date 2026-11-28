@@ -286,7 +286,7 @@ Aşağıdaki dağılım 4,5 GB planlanan kullanım ve 0,5 GB güncelleme rezervi
 
 ### PHASE 10.1 — Sosyal medya hesapları açma
 
-- **-** **10.1.1 · Hesap listesi.** Discord, X, TikTok, Instagram ve YouTube için kanal önceliği, hedef kitle, yayın dili ve ortak kullanıcı adını belirle.
+- **-** **10.1.1 · Hesap listesi.** Discord, X, TikTok, Instagram ve YouTube için kanal önceliği, hedef kitle, yayın dili ve ortak kullanıcı adını belirle. Taslak hazır: [[SOCIAL_ACCOUNTS_PLAN]] (öncelik Discord > YouTube > TikTok > Instagram > X, TR birincil EN ikincil, kullanıcı adı adayları müsaitlik DOĞRULANMADI, hesap güvenliği kuralları). Hesap açma ve paylaşım onay bekliyor.
 - **-** **10.1.2 · Hesapları açma.** Proje adına seçilen hesapları aç. Kurumsal e-posta, 2FA, kurtarma erişimi ve ekip rollerini ayarla.
 - **-** **10.1.3 · Profilleri hazırlama.** Avatar, kapak, kısa oyun açıklaması ve ortak bağlantıyı ekle. Örnek ilk paylaşım, üs kurma ve zombi dalgası gösteren 20–30 saniyelik oynanış klibi.
 - **-** **10.1.4 · Topluluk yönetimi.** Discord kanalları, kurallar, moderatör rolleri, bildirimler, şikâyet yöntemi ve haftalık içerik takvimi hazırla.
