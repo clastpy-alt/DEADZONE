@@ -429,3 +429,4 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - `FormationAdvisor`: saf kural sınıfı + `SquadService.Advice()`; `HeroRow` kahraman satırı kuralı tek yerde.
 - `UpgradePathTests`: bina verisinde döngü/kilitlenme yok, depo kendini yükseltebilir, depo tavanı en pahalı yükseltmenin üstünde.
 - Test: EditMode 847/847, PlayMode 68 + 1 atlanan (798fc18). Birlikte çalışan başka araç aynı QA klonunu kullandığı için derleme/test çakışmaları oldu; ayrı klon `dz-qa-claude` kuruldu (qa_quick `-Work`).
+- Sürüm 0.15.0: ayrı klonda (`dz-qa-claude`, kaynak 66a7695) Windows Playtest derlendi (233 MB, 768 sn), `Builds/Windows/Playtest` yerine kondu, 20 sn başsız açılış hatasız. Renk dışı maliyet göstergesi (kahraman/ekipman ekranı) eklendi.
