@@ -42,7 +42,8 @@ namespace Deadzone.Tests.PlayMode
         private static string CostLine(HeroesPanel panel)
         {
             string prefix = Loc.T("equip.cost").Split('{')[0];
-            return panel.GetComponentsInChildren<TMP_Text>(false).Select(t => t.text).FirstOrDefault(t => t != null && t.StartsWith(prefix)) ?? string.Empty;
+            string line = panel.GetComponentsInChildren<TMP_Text>(false).Select(t => t.text).FirstOrDefault(t => t != null && t.StartsWith(prefix)) ?? string.Empty;
+            return System.Text.RegularExpressions.Regex.Replace(line, "<[^>]*>", string.Empty);          // what the player reads, without the colour tags
         }
 
         [UnityTest]
