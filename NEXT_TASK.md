@@ -8,6 +8,8 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
 ## Güncel görev seçimi
 
+- **Derleme (bekliyor):** kaynak sürümü 0.16.0 (`0e2c29e`), ama Windows Playtest derlemesi sistem belleği kritik düşük olduğu için **durduruldu**; son çalışan sürüm v0.15.0 yerinde ve bozulmadı (`Builds/Windows/Playtest`). İstendiğinde yeniden derlenecek (bellek rahatlayınca; temiz klonda ~13 dk).
+
 - **Kullanıcı kararı (OmniRoute):** test combo'larını (`deadzone-smart/dev/fast/v2`) oluşturmak için panoda elle girmek, `manage` kapsamlı geçici belirteç vermek ya da DB yazmasına izin vermek gerekir; ayrıntı AI_TOOLCHAIN.md §3.
 - **Kullanıcı adımı (Fab):** paketleri Fab'dan indirip `FabInbox/<id>/` içine koy; makinede indirilmiş paket yok (FAB_ASSET_LIBRARY.md §4).
 - **Tamamlandı (Fab'dan bağımsız):** 3D kahraman önizleme (`HeroPreviewScreen`) ve merkezî ses yöneticisi. **Sıradaki:** Renegade ve ses paketi gelince `HeroDefinition.modelPrefab` / `SoundCatalog` doldurulacak; bina görsel aşamaları ve dünya haritası zombi LOD'u paketlere bağlı.
