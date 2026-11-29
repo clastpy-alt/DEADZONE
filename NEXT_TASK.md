@@ -8,6 +8,10 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
 ## Güncel görev seçimi
 
+- **Kullanıcı kararı (OmniRoute):** test combo'larını (`deadzone-smart/dev/fast/v2`) oluşturmak için panoda elle girmek, `manage` kapsamlı geçici belirteç vermek ya da DB yazmasına izin vermek gerekir; ayrıntı AI_TOOLCHAIN.md §3.
+- **Kullanıcı adımı (Fab):** paketleri Fab'dan indirip `FabInbox/<id>/` içine koy; makinede indirilmiş paket yok (FAB_ASSET_LIBRARY.md §4).
+- **Planlı (Fab'dan bağımsız):** kahraman 3D önizleme ekranı (kendi Marcus modeliyle), merkezî ses yöneticisi ve ses kategorileri.
+
 - **09.5** · Mevcut `QualitySample` varlıklarını, öncesi/sonrası görüntülerini ve oynanış akışını doğrula. Görsel yön proje sahibi onayı bekliyor.
 - **06.6** · Yerel ölçüm kodu ve plan hazır (`c84bf4a`). Kalan: D1/D7/D30 hedeflerinin ürün sahibi onayı ve beta ölçümü.
 - **10.6** · Android/iOS ölçümü ENGELLİ: Android Build Support, SDK/NDK/JDK ve cihaz yok (`BUG_TRACKER.md` `TOOL-006`). Yazılım kurulumu için kullanıcı izni gerekir.
