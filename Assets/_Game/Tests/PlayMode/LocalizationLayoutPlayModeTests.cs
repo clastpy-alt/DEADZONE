@@ -16,8 +16,9 @@ using UnityEngine.TestTools;
 namespace Deadzone.Tests.PlayMode
 {
     /// <summary>
-    /// 06.7 localization layout: every military-panel tab and the main panels are opened in Turkish and English at the 1080x1920 portrait layout, and
-    /// every visible text must fit its box (no clipped or overflowing text). A report with each problem is written to Logs/loc_layout_report.txt.
+    /// 06.7 localization layout: military tabs, inventory, construction queue, Headquarters upgrade + level table,
+    /// and hero detail (Marcus + Raven) in Turkish and English at 1080x1920 — no clipped or overflowing text.
+    /// Report: Logs/loc_layout_report.txt.
     /// </summary>
     public sealed class LocalizationLayoutPlayModeTests
     {
@@ -43,6 +44,8 @@ namespace Deadzone.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            HeroPreviewScreen.Close();
+            BuildingUpgradePanel.CloseCurrent(false);
             Loc.SetLanguage(startLanguage);
             var panel = UnityEngine.Object.FindAnyObjectByType<MilitaryPanel>();
             if (panel != null) UnityEngine.Object.Destroy(panel.gameObject);
@@ -123,11 +126,20 @@ namespace Deadzone.Tests.PlayMode
             for (int i = 0; i < count; i++) yield return null;
         }
 
+        private static BuildingSelectable FindBuilding(string buildingId)
+        {
+            foreach (BuildingSelectable building in UnityEngine.Object.FindObjectsByType<BuildingSelectable>())
+                if (building.BuildingId == buildingId) return building;
+            return null;
+        }
+
         private IEnumerator OpenGame()
         {
             AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
             while (!load.isDone) yield return null;
             yield return null;
+            Game.Guide.Skip();
+            Game.Guide.SetTipsEnabled(false);
             Game.Wallet.Add(ResourceType.Energy, 500);
         }
 
@@ -175,8 +187,59 @@ namespace Deadzone.Tests.PlayMode
                 MilitaryPanel.Close();
 
                 HeroesPanel.Open(); Retarget(); yield return Frames(5); Scan(language + "/Heroes", issues);
+                UnityEngine.Object.FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include)?.Hide();
                 InventoryPanel.Open(); Retarget(); yield return Frames(5); Scan(language + "/Inventory", issues);
+                UnityEngine.Object.FindAnyObjectByType<InventoryPanel>(FindObjectsInactive.Include)?.Hide();
                 ConstructionQueuePanel.Open(); Retarget(); yield return Frames(5); Scan(language + "/ConstructionQueue", issues);
+                UnityEngine.Object.FindAnyObjectByType<ConstructionQueuePanel>(FindObjectsInactive.Include)?.Hide();
+
+                BuildingSelectable hq = FindBuilding(HeadquartersScreen.HqId);
+                if (hq != null)
+                {
+                    GameEvents.RaiseBuildingSelected(hq);
+                    Retarget();
+                    yield return Frames(8);
+                    Scan(language + "/HQ.Upgrade", issues);
+                    BuildingUpgradePanel hqPanel = HeadquartersScreen.Current;
+                    if (hqPanel != null)
+                    {
+                        hqPanel.ShowTable();
+                        Retarget();
+                        yield return Frames(6);
+                        Scan(language + "/HQ.Table", issues);
+                        hqPanel.CloseOverlay();
+                    }
+                    BuildingUpgradePanel.CloseCurrent(false);
+                }
+
+                HeroPreviewScreen marcus = HeroPreviewScreen.Open("marcus");
+                if (marcus != null)
+                {
+                    Retarget();
+                    yield return Frames(6);
+                    Scan(language + "/HeroDetail.marcus.Stats", issues);
+                    foreach (HeroPreviewScreen.DetailTab tab in new[] { HeroPreviewScreen.DetailTab.Abilities, HeroPreviewScreen.DetailTab.Parts })
+                    {
+                        marcus.SelectTab(tab);
+                        Retarget();
+                        yield return Frames(6);
+                        Scan(language + "/HeroDetail.marcus." + tab, issues);
+                    }
+                    HeroPreviewScreen.Close();
+                }
+
+                HeroPreviewScreen raven = HeroPreviewScreen.Open("raven");
+                if (raven != null)
+                {
+                    foreach (HeroPreviewScreen.DetailTab tab in new[] { HeroPreviewScreen.DetailTab.Stats, HeroPreviewScreen.DetailTab.Abilities, HeroPreviewScreen.DetailTab.Parts })
+                    {
+                        raven.SelectTab(tab);
+                        Retarget();
+                        yield return Frames(6);
+                        Scan(language + "/HeroDetail.raven." + tab, issues);
+                    }
+                    HeroPreviewScreen.Close();
+                }
             }
 
             Assert.Greater(scannedTexts, 300, "the scan must really look at the screens (it saw " + scannedTexts + " texts)");

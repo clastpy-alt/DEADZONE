@@ -1,12 +1,20 @@
 # FAB_ASSET_LIBRARY — Fab ve Epic varlık kütüphanesi
 
-> Güncelleme: 2026-11-29 · Kayıt dosyası: `Docs/FabManifests/library.json` (kurallar: `AssetManifestRules`, testler: `AssetManifestTests`). **Dürüst durum: bu makinede hiçbir Fab/Epic paketi indirilmiş değil.** Aşağıdaki her paket ENGELLİ ya da DOĞRULAMA BEKLİYOR olarak kayıtlıdır; hiçbiri içe aktarılmadı.
+> Güncelleme: 2026-11-29 · Kayıt dosyası: `Docs/FabManifests/library.json` (kurallar: `AssetManifestRules`, testler: `AssetManifestTests`). **Güncel durum:** iki yeni Unity Asset Store paketi önbellekte, UE 5.8 kurulum dosyası mevcut; henüz import/lisans doğrulaması yapılmadı. Fab paketlerinin önceki denetimi aşağıda tarihsel kayıt olarak korunur. V4.0 yeniden doğrulaması önceliklidir.
+
+## V4.0 yeniden doğrulama (bu çalışma)
+- **FREE Zombie Male AAB** artık Asset Store önbelleğinde doğrulandı: `Studio New Punch/3D ModelsCharactersHumanoids/FREE Zombie Male AAB.unitypackage`.
+- **First Person / Third Person Character Controllers** artık önbellekte doğrulandı: `Unity Technologies/3D ModelsCharacters/First Person Third Person Character Controllers.unitypackage`.
+- **Unreal Engine 5.8:** `C:/Program Files/Epic Games/UE_5.8/Engine/Build/Build.version` mevcut. Çalıştırılmadı; Fab/Bridge eklentileri henüz doğrulanmadı.
+- Paketlerin içeriği, lisans metni, sürümü ve rig/animasyonları henüz incelenmedi; **indirilmiş olmak entegrasyon veya lisans onayı değildir**. Aşağıdaki eski “yok” satırları önceki denetimin tarihsel sonucudur.
+- **60 Free Game UI Icons: KULLANICI TARAFINDAN REDDEDİLDİ.** İndirilmeyecek, import edilmeyecek ve kullanılmayacak. Eski aday kaydı bu kararla geçersizdir.
+- Ağır işlem öncesi RAM/commit ölçümü ve paket açma komutları araç izin denetiminin zaman aşımı nedeniyle çalıştırılamadı. Import/build başlatılmadı.
 
 ## 1. Makinede neye erişilebildi
 
 | Kontrol | Sonuç |
 | --- | --- |
-| Epic Games Launcher | Kurulu (`C:\Program Files\Epic Games\Launcher`). Oturum/kütüphane içeriği bu çalışmaya açılmadı; hesaba müdahale edilmedi. |
+| Epic Games Launcher | Kurulu (`C:\Program Files\Epic Games\Launcher`). **V10.1:** Industrial Area Hangar otomatik indirilemedi (TOOL-009 + boş VaultCache); bkz. `Tools/V10_HANGAR_DOWNLOAD.md`. |
 | Fab yerel önbelleği `ProgramData\Epic\EpicGamesLauncher\VaultCache\FabLibrary\listings_v1.db` | Var, ama **0 kayıt** (`local_listing`, `download_meta`, `listing_acquisition` boş). İndirilmiş Fab paketi yok. |
 | `*.uasset`, `*.umap`, `*.unitypackage`, `*.uplugin` (Belgeler, Masaüstü, İndirilenler, Unity AppData) | Yok. Tek önbellekli Asset Store paketi `Mountain Terrain, Rocks and Tree` (zaten projede, kullanılmıyor). |
 | `FREE Zombie Male AAB` | Projede ve önbellekte **yok** (`ASSET_REGISTER.md` de "henüz import yok" diyor). |

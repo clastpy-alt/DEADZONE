@@ -28,6 +28,8 @@ namespace Deadzone.Equipment
         /// <summary>The piece is locked by the player and is skipped by every dismantle.</summary>
         Locked,
         /// <summary>The refund would not fit in storage; nothing is dismantled so nothing is lost.</summary>
-        StorageFull
+        StorageFull,
+        /// <summary>No crafting recipe with this id (or none for the requested output).</summary>
+        UnknownRecipe
     }
 }

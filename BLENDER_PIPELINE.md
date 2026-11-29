@@ -12,6 +12,21 @@ Kurulum (kullanıcı yapar veya izin verir): https://www.blender.org/download/ �
 2. Yolu belirt (örn. `C:\Program Files\Blender Foundation\Blender 4.x\blender.exe`) ve klasör erişimi ver.
 3. Komut satırı doğrulama: `blender --background --version`.
 
+## 3.1 Tripo3D → Blender → Unity (isteğe bağlı, 2026-11-29)
+
+Geliştirme aracı; oyun build’ine zorunlu değil. Akış: Tripo Bridge import → prototip klasörü → lisans kontrolü → Blender temizlik/LOD → `ART_PRODUCTION_PIPELINE.md` / `ASSET_REGISTER.md` → URP materyal → prefab. Tripo çıktısı doğrudan `Assets/_Game` prod yoluna **yazılmaz**.
+
+| Adım | Açıklama |
+| --- | --- |
+| 1 | FBX/GLB import (Bridge veya manuel) |
+| 2 | Lisans + kayıt (`ASSET_REGISTER.md`) |
+| 3 | Geometri/pivot/ölçek kontrolü |
+| 4 | Poligon hedefi (§3 tablo) |
+| 5 | PBR/URP |
+| 6 | LOD0–2 |
+| 7 | Collider + prefab |
+| 8 | Cihaz bütçesi (`PERFORMANCE_BUDGET.md`) |
+
 ## 3. Hedef boru hattı (kurulumdan sonra)
 ```
 Blender (.blend, kaynak)  ->  FBX/GLB dışa aktarım  ->  Assets/_Game/Art/Models/<Bina>/  ->  Unity import ayarları

@@ -12,7 +12,7 @@ Kaynak toplama → Üs geliştirme → Asker eğitimi → Kahraman geliştirme �
 Bina yükseltme, asker, kahraman, savaş: sonraki fazlar (bkz. ROADMAP.md).
 
 ## Görsel ve performans yönü (PHASE 02.5 — KALICI)
-Yarı gerçekçi PBR, modern askerî zombi kıyameti; düz kutu bina yok. Ayrıntı: ART_DIRECTION.md. Bütçe ve kurallar: PERFORMANCE_BUDGET.md (3 GB toplam, ilk indirme 300–500 MB, Android 4 GB RAM min, 30/60 FPS hedefi — ölçülene kadar "hedef").
+Yarı gerçekçi PBR, modern askerî zombi kıyameti; düz kutu bina yok. Ayrıntı: ART_DIRECTION.md. Bütçe ve kurallar: PERFORMANCE_BUDGET.md (5 GB toplam, ilk indirme 300–500 MB, Android 4 GB RAM min, 30/60 FPS hedefi — ölçülene kadar "hedef").
 
 
 ## Stratejik genişleme V2 (kalıcı karar, 2026-11-27)

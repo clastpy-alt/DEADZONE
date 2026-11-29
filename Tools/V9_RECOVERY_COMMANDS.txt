@@ -1,0 +1,25 @@
+# V9 — kullanıcı komutları (TOOL-009: Claude Auto shell sınıflandırıcı timeout)
+
+## 1) Satır ön eki onarımı (P0, önce)
+cd /d "C:\Users\Clast\OneDrive\Desktop\DEADZONE-LAST-EMPIRE\DEADZONE-LAST-EMPIRE"
+python -I Tools\fix_repo_line_prefix.py
+python -I Tools\fix_repo_line_prefix.py
+:: İkinci koşu: "Repaired 0 file(s)" beklenir.
+
+## 2) Unity testleri (Editor KAPALI)
+pwsh -NoProfile -File Tools\_run_em_local.ps1 -Platform EditMode -Filter "Deadzone.Tests.LocalizationScreenKeyTests;Deadzone.Tests.EditMode.EquipmentCraftingTests;Deadzone.Tests.HeroQuestAbilityBookTests;Deadzone.Tests.ItemSourceTests;Deadzone.Tests.HeroProgressionTests"
+pwsh -NoProfile -File Tools\_run_em_local.ps1 -Platform PlayMode -Filter "Deadzone.Tests.PlayMode.LocalizationLayoutPlayModeTests;Deadzone.Tests.PlayMode.EquipmentCraftingPlayModeTests;Deadzone.Tests.PlayMode.HeroPreviewPlayModeTests"
+
+## 3) Yerel commit (push yok)
+git add BUG_TRACKER.md GRAPHICS_OVERHAUL_V1.md Tools/V9_RECOVERY_COMMANDS.txt Tools/fix_repo_line_prefix.py
+git status
+git commit -m "V9: repo prefix recovery docs, BUG_TRACKER clean, GFX-001 prep"
+
+## 4) TOOL-009 alternatif
+- Cursor: klasör için dar allowlist (.claude/settings.local.json) — fix_repo + _run_em_local + qa_quick ONLY
+- Unity açıkken batch çalıştırma
+- İsteğe bağlı: Codex CLI ayrı terminalde test (OmniRoute/deadzone routing'e dokunma)
+
+## 5) Fab (GFX-001, DZ-003 sonrası)
+Epic Launcher → Fab Library → Unity formatı indir → FabInbox\<id>\
+Lisans metnini 07_License_Records/ ve library.json'a işle (indirilmeden licenseVerified=true YAPMA).

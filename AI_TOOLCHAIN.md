@@ -1,5 +1,7 @@
 # AI_TOOLCHAIN — yapay zekâ geliştirme altyapısı (2026-11-27)
 
+> 2026-11-29 checkpoint engeli: terminal/Git/GitHub sorguları izin sınıflandırıcısının `temporarily unavailable (timed out)` hatasıyla reddedildi. Yapılandırma/anahtar/yönlendirme/izinler değiştirilmedi, koruma aşılmadı. `.gitattributes` içinde LFS filtre kuralı yok; `.git/config` LFS repositoryformatversion girdisi kurulumu veya dosya kapsamını doğrulamaz. `git lfs version/ls-files`, repository görünürlüğü ve uzak hash doğrulaması bekliyor; ücretli depolama etkinleştirilmedi.
+
 Kural: yalnız resmî kurulum yöntemleri kullanıldı; ücretli hizmet yok; API anahtarı yok; güvenlik izinleri genişletilmedi; OmniRoute/deadzone model yönlendirmesi, Obsidian, DEADZONE AI START ve Windows Playtest sistemi DEĞİŞTİRİLMEDİ.
 
 | Araç | Sürüm | Durum | Kullanım amacı |
@@ -35,6 +37,15 @@ Kural: yalnız resmî kurulum yöntemleri kullanıldı; ücretli hizmet yok; API
 - Serena C# dil sunucusu Unity'ye özgü API bilgisi taşımaz (Unity DLL'leri çözümlenmemiş uyarısı normal); sembol arama proje kodu için çalışır.
 - Context7 anahtarsız hız sınırlıdır.
 - Serena GPL-3.0 (uygulama) / MIT (SolidLSP): yalnız geliştirme aracıdır, oyuna girmez.
+
+## Tripo3D Unity Bridge (2026-11-29, inceleme — yayın varlığına eklenmedi)
+
+- Paket: `Tripo3d_Unity_Bridge-latest.zip` → `com.tripo3d.unitybridge` **v1.0.14**, min Unity 2021.3 (6000.6 uyumlu görünür).
+- Menü: **Tools → Tripo Bridge** (`TripoWebSocketWindow`, Editor-only asmdef + `websocket-sharp.dll`).
+- **Kurulum (tek sefer, bu makine):** Unity → Package Manager → **Add package from disk…** → `C:\Users\Clast\Downloads\Tripo3d_Unity_Bridge-latest\Tripo3d_Unity_Bridge\package.json`. Alternatif: `Packages/manifest.json` içine `"com.tripo3d.unitybridge": "file:<tam-yol>/Tripo3d_Unity_Bridge"` (yol makineye özel; repoya mutlak yol yazılmaz).
+- **Doğrulama:** Editor açık → Tools menüsünde Tripo Bridge; pencerede WebSocket dinleyici başlat; Tripo web export ile tek model alımı (kredi/abonelik harcanmadan yalnız bağlantı testi ürün sahibi onayıyla).
+- **Lisans:** Tripo ücretsiz çıktılar ticari oyuna **kalıcı varlık olarak eklenmez**; lisans onayı + `ASSET_REGISTER.md` kaydı olmadan `Assets/_Game` altına kopyalanmaz. HQ deneme exportu: İndirilenler’de FBX/GLB bulunamadı (2026-11-29 taraması); varsa yalnız prototip klasörü.
+- **Unity MCP:** Tripo paketi MCP’ye dokunmaz; aynı Editor oturumunda ikisi birlikte çalışabilir (batch test/build için Editor kapalı kuralı değişmez).
 
 ## Blender MCP (2026-11-27)
 `blender` MCP (mcp-for-blender, yerel kullanici yapilandirmasi, DISABLE_TELEMETRY=true, BLENDER_MCP_SAFE_MODE=1) + Blender 5.3 eklentisi kuruldu; soket testi (ping/get_scene_info) basarili. Claude Code yeniden baslatilinca gorunur. Ayrinti ve uretim hatti: ART_PRODUCTION_PIPELINE.md.
@@ -165,3 +176,39 @@ Yöntem: oturumun mevcut anahtarıyla `/v1/chat/completions`, model başına 1 k
 | `gemini/gemini-3.8-flash` | **429 model_cooldown** | — | sıfırlanma ~11.949 sn (~3,3 saat) |
 
 Sonuç: iki combo da çalışıyor; 7 üyeden 5'i hazır, Codex ve Gemini 3.8 Flash kota beklemesinde (fallback zinciri onları atlıyor, combo bozulmuyor).
+
+## S+ Free AI Power Pack V12 (2026-11-29) — CheaperInference / OmniRoute
+
+| Model | API | Streaming | Tools | JSON | MCP | Claude Code | Maliyet | Durum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cheaperinference/flint-v1.0` | **TEST YOK** | **TEST YOK** | **TEST YOK** | **TEST YOK** | — | — | — | **BLOCKED (TOOL-009)** |
+| `cheaperinference/glyph-cluster` | **TEST YOK** | **TEST YOK** | **TEST YOK** | **TEST YOK** | — | — | — | **BLOCKED (TOOL-009)** |
+| `cheaperinference/nemotron-3.5-lightning-free` | **TEST YOK** | — | **ONAYSIZ** | — | — | — | — | **BEKLEMEDE** (combo’ya eklenmedi) |
+
+- **Sağlayıcı:** CheaperInference yerleşik OmniRoute sağlayıcısı (`cheaperinference/<id>`); Base URL `https://api.cheaperinference.com/v1`. Özel provider oluşturulmadı.
+- **Ücretsiz doğrulama:** Canlı `GET /v1/models?free=true` bu oturumda çalıştırılamadı. Halka açık [markets](https://www.cheaperinference.com/markets) sayfasında Flint / Glyph / Nemotron “Free” listeleniyor; **nihai karar API yanıtı + `billed_cost_usd`** (`Tools/V12_omniroute_free_models.ps1`).
+- **Combo:** `deadzone-free-code` şablonu `Docs/OmniRoute/deadzone_test_combos.json` — OmniRoute UI’da manuel oluşturma; `verified: false`, ücretli fallback yok. `deadzone` / `deadzone-dev` değiştirilmedi.
+- **Runbook:** `Docs/OmniRoute/V12_CHEAPERINFERENCE.md`
+- **Anahtarlar:** Repoya/dokümana yazılmadı; OmniRoute arayüzünden girilir.
+
+## S+ Free AI Routing V15 (2026-11-29)
+
+Kapsam: mevcut Gemini/Codex/Cursor/Claude bağlantıları; **CheaperInference ve Cerebras kapsam dışı**. Groq / NVIDIA NIM / OpenRouter yalnızca kullanıcı OmniRoute UI’da anahtar ekledikten sonra.
+
+| Provider | Model | API | Tools | JSON | Claude Code | Context | Kota | Maliyet | Durum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Google AI Studio | `gemini/gemini-3.1-flash-lite` | **CANLI YOK** (TOOL-009) | — | — | — | ~1M (OmniRoute keşfi) | AI Studio free; 429 cooldown | $0 hedef | **BEKLEMEDE** → `Tools/V15_omniroute_provider_audit.ps1` |
+| DeepSeek | `ds/*` | **CANLI YOK** | — | — | — | — | — | Geçmiş: **402** bakiye | **Ücretsiz değil** (doğrulanınca rapor) |
+| Codex / Cursor / Claude | abonelik modelleri | Geçmiş **OK** | **OK** (29 Kas) | kısmi | Claude Code uyumlu | bkz. V2 bölümü | abonelik | abonelik | **deadzone-subscription** şablonu |
+| Groq | `groq/*` | **ANAHTAR YOK** | — | — | — | — | — | — | UI’da bağlan |
+| NVIDIA NIM | `nim/*` / `nvidia/*` | **ANAHTAR YOK** | — | — | — | — | — | — | UI’da bağlan |
+| OpenRouter | `:free` ID’ler | **ANAHTAR YOK** | — | — | — | — | günlük free limit | $0 | yedek rota |
+| CheaperInference | Flint/Glyph | V12 şablon | — | — | — | — | — | — | **ASKIYA** (legacy JSON) |
+
+- **Aktif sağlayıcı (bağlı):** 5 (Gemini, DeepSeek, Codex, Cursor, Claude) — canlı liste benchmark ile yenilenecek.
+- **Çalışan ücretsiz model (doğrulanmış):** 0 (bu oturumda benchmark koşulmadı).
+- **Aktif ücretsiz combo (UI):** 0; şablonlar `verified: false`.
+- **Bekleyen API anahtarları:** Groq, NVIDIA NIM, OpenRouter (kullanıcı panosu).
+- **429 / TOOL-009:** Sonnet 5.5 geçmiş 429; shell sınıflandırıcı timeout devam.
+- **Runbook:** `Docs/OmniRoute/V15_FREE_ROUTING.md` · çıktı: `Logs/v15_omniroute_benchmark.json`
+- **Sonraki geliştirme görevi:** P0 `fix_repo_line_prefix.py` → DZ-001/002/003 Unity testleri (`Tools/V15_RECOVERY_COMMANDS.txt`).

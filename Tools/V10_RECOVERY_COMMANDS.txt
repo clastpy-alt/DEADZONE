@@ -1,0 +1,19 @@
+# V10.1 — zorunlu yerel komutlar (TOOL-009 bypass yok)
+
+1) Satir on eki (P0):
+   python -I Tools\fix_repo_line_prefix.py
+   python -I Tools\fix_repo_line_prefix.py
+
+2) Hangar indirme (kullanici — bkz. Tools/V10_HANGAR_DOWNLOAD.md)
+
+3) JSON dogrulama (python sonrasi):
+   python -c "import json; json.load(open('Docs/FabManifests/library.json',encoding='utf-8')); print('library.json OK')"
+
+4) DZ-001/002/003 test (Unity kapali):
+   pwsh -NoProfile -File Tools\_run_em_local.ps1 -Platform EditMode -Filter "Deadzone.Tests.LocalizationScreenKeyTests;Deadzone.Tests.EditMode.EquipmentCraftingTests;Deadzone.Tests.HeroQuestAbilityBookTests;Deadzone.Tests.ItemSourceTests"
+   pwsh -NoProfile -File Tools\_run_em_local.ps1 -Platform PlayMode -Filter "Deadzone.Tests.PlayMode.LocalizationLayoutPlayModeTests;Deadzone.Tests.PlayMode.EquipmentCraftingPlayModeTests;Deadzone.Tests.PlayMode.HeroPreviewPlayModeTests"
+
+5) Yerel commit (push yok):
+   git add BUG_TRACKER.md GRAPHICS_OVERHAUL_V1.md Docs/FabManifests/library.json Tools/V10_*.md Tools/V10_*.txt
+   git status
+   git commit -m "V10: Hangar runbook, library fix prep, GFX docs"

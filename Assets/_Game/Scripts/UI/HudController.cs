@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Deadzone.UI
 {
-    /// <summary>Binds the commander header (name, level, power, VIP), the settings button and the profile popup. Saving is automatic (timer, pause, quit, every construction); a manual save lives in the settings panel.</summary>
+    /// <summary>Binds the commander header, settings and full-screen commander profile.</summary>
     public sealed class HudController : MonoBehaviour
     {
         [SerializeField] private TMP_Text playerNameText;
@@ -91,20 +91,7 @@ namespace Deadzone.UI
             ToastView.Background(ConstructionDoneText(buildingId, level));
         }
 
-        private void OnAvatarClicked()
-        {
-            var player = Game.Player;
-            if (player == null) return;
-
-            string shortId = player.playerId.Length > 8 ? player.playerId.Substring(0, 8) : player.playerId;
-            string body =
-                $"{player.playerName}\n" +
-                $"{Loc.T("hud.level")} {player.commanderLevel}\n" +
-                $"{Loc.T("hud.power")}: {NumberFormatter.Compact(player.combatPower)}\n" +
-                $"VIP {player.vipLevel}\n" +
-                $"{Loc.T("profile.id")}: {shortId}";
-            UIOverlay.ShowPopup(Loc.T("profile.title"), body);
-        }
+        private void OnAvatarClicked() => CommanderProfilePanel.Open();
 
         private void Refresh()
         {

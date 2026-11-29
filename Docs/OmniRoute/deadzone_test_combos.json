@@ -1,5 +1,5 @@
 {
-  "note": "Dashboard icin hazir tanimlar (Combos > yeni combo). Model kimlikleri 29 Kasim 2026'da /v1/models ile dogrulandi. deadzone combosuna dokunulmaz. Grok 4.6 su an Cursor'da 404 verdigi icin Grok 4.7 medium 256k kullanildi.",
+  "note": "V15: Gemini-first free routes; CheaperInference legacy entries suspended. Enable in UI only after Logs/v15_omniroute_benchmark.json passes. deadzone/deadzone-dev untouched.",
   "combos": [
     {
       "name": "deadzone-smart",
@@ -17,13 +17,13 @@
         { "model": "cc/claude-sonnet-5-5", "providerId": "claude", "weight": 0, "context": 1000000 },
         { "model": "cx/gpt-6.1-sol-medium", "providerId": "codex", "weight": 0, "context": 872000 }
       ],
-      "warning": "Composer 2.5 penceresi 200K; 200K uzerindeki oturumlar ilk adimda reddedilir ve ikinci adima duser."
+      "warning": "Composer 2.5 penceresi 200K; uzun oturumlar ilk adımda reddedilir."
     },
     {
       "name": "deadzone-fast",
       "strategy": "priority",
       "steps": [
-        { "model": "cu/cursor-grok-4.7-medium-256k", "providerId": "cursor", "weight": 0, "context": 256000, "replaces": "Grok 4.6 Medium (Cursor 404: Model name is not valid: cursor-grok-4.6)" },
+        { "model": "cu/cursor-grok-4.7-medium-256k", "providerId": "cursor", "weight": 0, "context": 256000 },
         { "model": "cu/composer-2.5", "providerId": "cursor", "weight": 0, "context": 200000 }
       ]
     },
@@ -36,7 +36,71 @@
         { "model": "cx/gpt-6.1-sol-medium", "providerId": "codex", "weight": 15, "context": 872000 },
         { "model": "cu/cursor-grok-4.7-medium-256k", "providerId": "cursor", "weight": 10, "context": 256000 }
       ],
-      "warning": "Agirlikli secim her istekte saglayici degistirir: onbellek kaybolur ve istekler %45 olasilikla 200-256K pencerelere duser. Yalniz kisa gorevlerde (alt ajan) kullanin."
+      "warning": "Agirlikli secim onbellegi bozar; kisa gorevlerde kullan."
+    },
+    {
+      "name": "deadzone-subscription",
+      "strategy": "priority",
+      "verified": true,
+      "enabledInOmniRoute": false,
+      "purpose": "Codex, Cursor, Claude abonelik kotasi — ucretsiz rotalarla karistirma.",
+      "steps": [
+        { "model": "cu/composer-2.5", "providerId": "cursor", "weight": 0, "context": 200000 },
+        { "model": "cc/claude-sonnet-5-5", "providerId": "claude", "weight": 0, "context": 1000000 },
+        { "model": "cx/gpt-6.1-sol-medium", "providerId": "codex", "weight": 0, "context": 872000 },
+        { "model": "cu/cursor-grok-4.7-medium-256k", "providerId": "cursor", "weight": 0, "context": 256000 }
+      ],
+      "warning": "Ek API maliyeti olusturabilir; kullanici onayi olmadan uretimde kullanma."
+    },
+    {
+      "name": "deadzone-free-fast",
+      "strategy": "priority",
+      "verified": false,
+      "enabledInOmniRoute": false,
+      "maxRetries": 1,
+      "noPaidFallback": true,
+      "steps": [
+        { "model": "gemini/gemini-3.1-flash-lite", "providerId": "gemini", "weight": 0, "context": 1048576 }
+      ],
+      "warning": "Benchmark + tools/json OK ve 429 yokken ac."
+    },
+    {
+      "name": "deadzone-free-code",
+      "strategy": "priority",
+      "verified": false,
+      "enabledInOmniRoute": false,
+      "maxRetries": 1,
+      "noPaidFallback": true,
+      "steps": [
+        { "model": "gemini/gemini-3.1-flash-lite", "providerId": "gemini", "weight": 0, "context": 1048576 }
+      ],
+      "requirements": { "toolCallingVerified": false, "devBenchmark": "Tools/V15_omniroute_provider_audit.ps1 -DevBenchmark" },
+      "warning": "Ucretli fallback yok."
+    },
+    {
+      "name": "deadzone-free-analysis",
+      "strategy": "priority",
+      "verified": false,
+      "enabledInOmniRoute": false,
+      "maxRetries": 1,
+      "noPaidFallback": true,
+      "steps": [
+        { "model": "gemini/gemini-3.1-flash-lite", "providerId": "gemini", "weight": 0, "context": 1048576 }
+      ],
+      "purpose": "Uzun dosya, dokumantasyon, hafiza — otonom dosya dongusu icin tool testi sart.",
+      "warning": "gemini-3.8-flash ucret/kota riski; combo ya sadece dogrulanmis ucretsiz model."
+    },
+    {
+      "name": "deadzone-free-code-cheaperinference-legacy",
+      "strategy": "priority",
+      "verified": false,
+      "enabledInOmniRoute": false,
+      "suspended": true,
+      "suspendedReason": "V15: CheaperInference out of scope; use Gemini-first deadzone-free-code after v15 benchmark",
+      "steps": [
+        { "model": "cheaperinference/flint-v1.0", "providerId": "cheaperinference", "weight": 0, "context": 128000 },
+        { "model": "cheaperinference/glyph-cluster", "providerId": "cheaperinference", "weight": 0, "context": 128000 }
+      ]
     }
   ]
 }

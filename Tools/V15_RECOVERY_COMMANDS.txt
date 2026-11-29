@@ -1,0 +1,20 @@
+# V15 — OmniRoute benchmark + (sonra) DEADZONE P0 (TOOL-009: onayli terminal)
+
+## 0) Bash hatasi duzeltmesi
+# Yanlis (bash):  $env:V12_INCLUDE_NEMOTRON='1'; pwsh ... Tools\V12_...  → yol birlesir, env bash icin degil
+# Dogru (bash):
+cd "/c/Users/Clast/OneDrive/Desktop/DEADZONE-LAST-EMPIRE/DEADZONE-LAST-EMPIRE"
+pwsh -NoProfile -File "./Tools/V15_omniroute_provider_audit.ps1" -DevBenchmark
+
+## 1) V15 Gemini benchmark (PowerShell)
+cd "C:\Users\Clast\OneDrive\Desktop\DEADZONE-LAST-EMPIRE\DEADZONE-LAST-EMPIRE"
+pwsh -NoProfile -File ".\Tools\V15_omniroute_provider_audit.ps1" -DevBenchmark
+pwsh -NoProfile -File ".\Tools\V15_omniroute_provider_audit.ps1" -IncludeDeepSeek
+
+## 2) P0 satir on eki
+python -I Tools\fix_repo_line_prefix.py
+python -I Tools\fix_repo_line_prefix.py
+
+## 3) DZ-001/002/003 (Unity kapali)
+pwsh -NoProfile -File "Tools\_run_em_local.ps1" -Platform EditMode -Filter "Deadzone.Tests.LocalizationScreenKeyTests;Deadzone.Tests.EditMode.EquipmentCraftingTests;Deadzone.Tests.HeroQuestAbilityBookTests;Deadzone.Tests.ItemSourceTests"
+pwsh -NoProfile -File "Tools\_run_em_local.ps1" -Platform PlayMode -Filter "Deadzone.Tests.PlayMode.LocalizationLayoutPlayModeTests;Deadzone.Tests.PlayMode.EquipmentCraftingPlayModeTests;Deadzone.Tests.PlayMode.HeroPreviewPlayModeTests"

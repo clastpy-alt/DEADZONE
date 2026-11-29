@@ -1,4 +1,6 @@
 # ASSET_REGISTER
+
+> Checkpoint denetimi 2026-11-29: aşağıdaki eski “harici varlık yok” ifadeleri tarihsel aşama notlarıdır; güncel projede lisanslı Marcus Renegade ve Zombie Male AAB vardır. Premium prefabları ve `.meta` dosyaları diskte bulundu; bağımlılıkların tamamlığı/Unity yüklemesi bu denemede doğrulanmadı. `Assets/_Game/Art/Fab/` Git dışında kalır; ham model/doku/animasyon/premium prefab GitHub'a yüklenmez. Takip edilmeyen `Assets/Mountain Terrain rocks and tree/` ve `ArtSource/` lisans/kaynak incelemesi tamamlanmadan stage edilmemeli. Gizli/public repository fark etmeksizin kaynak varlık paylaşım hakkı varsayılmaz.
 Tüm 3D modeller ve ikonlar PLACEHOLDER'dır: Unity primitiflerinden (Cube, Cylinder, Sphere, Capsule) Editor kodu ile üretilir; harici model, doku, ses, font veya ücretli varlık YOKTUR. Hepsi proje sahibine aittir (üretim kodu bu repodadır). Ticari yayın öncesi PHASE 09'da değiştirilecek.
 
 | Varlık | Durum | Kaynak / Lisans |
@@ -15,7 +17,9 @@ Tüm 3D modeller ve ikonlar PLACEHOLDER'dır: Unity primitiflerinden (Cube, Cyli
 
 Mobil uyumluluk notları: URP, çoğu prop `BatchingStatic`, gölge ve ışık sayısı düşük; gerçek cihaz performansı ölçülmedi.
 
-PHASE 02.5–09: Blender 5.3.0 kurulu; bazı FBX prototipler `Art/` altında (kendi üretimimiz). Nihai zombi hedefi: **FREE Zombie Male AAB** stil referansı (Asset Store; henüz import yok, lisans PHASE 09’da). Harici ticari model satın alınmadı. Tüm harici varlıklar lisansıyla buraya işlenir.
+20- **Tripo3D Unity Bridge** (`com.tripo3d.unitybridge` v1.0.14, İndirilenler ZIP): geliştirme aracı, oyunda yok; menü **Tools → Tripo Bridge**. Üretilen Tripo modelleri (HQ denemesi vb.) lisans onayı olmadan `Assets/_Game` altına alınmaz — prototip / FabInbox dışı.
+
+	PHASE 02.5–09: Blender 5.3.0 kurulu; bazı FBX prototipler `Art/` altında (kendi üretimimiz). Nihai zombi hedefi: **FREE Zombie Male AAB** stil referansı (Asset Store; henüz import yok, lisans PHASE 09’da). Harici ticari model satın alınmadı. Tüm harici varlıklar lisansıyla buraya işlenir.
 
 
 PHASE 02.5 eklenenler (hepsi kendi üretimimiz, dış varlık yok): 34 prosedürel SDF ikon PNG'si (`Resources/Icons`, `UiIconGenerator`); 25 `Mil_*` materyal; 7 bina için `Mil_Visual` prosedürel modeller (Unity içinde); URP_Low/Medium/High varlıkları; `GraphicsProfiles`; LOD1 kutu vekilleri (`Mil_LOD1`). Dış lisanslı varlık: yok.

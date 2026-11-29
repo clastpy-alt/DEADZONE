@@ -26,3 +26,13 @@ MonoBehaviour:
   - resource: 4
     baseAmount: 10
     perLevel: 5
+  craftRecipes:
+  - recipeId: craft_gloves_field
+    outputEquipmentId: gloves_field
+    cost:
+    - resource: 2
+      baseAmount: 120
+      perLevel: 0
+    - resource: 4
+      baseAmount: 20
+      perLevel: 0

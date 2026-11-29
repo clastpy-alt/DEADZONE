@@ -8,7 +8,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
 ## Güncel görev seçimi
 
-- **devamm (kalıcı):** sıradaki iş [[00_DASHBOARD]] "devamm görev kuyruğu"ndan seçilir; şu an **DZ-001** (kahraman detay kalanları) → DZ-002 (06.7). Karar bekleyenler `[?]` satırlarında.
+- **devamm (kalıcı):** önce `Tools/fix_repo_line_prefix.ps1` (satır ön eki onarımı). Sırada **DZ-001** + **DZ-002** + **DZ-003** `[/]` — kod hazır (kahraman QA, 06.7 layout/anahtar, `craft_gloves_field` + Üret UI, `EquipmentCraftingTests`×6); Unity batch testleri + yerel commit TOOL-009 nedeniyle bekliyor. Karar bekleyenler `[?]` satırlarında. Tripo Bridge: Package Manager'dan disk kurulumu + menü doğrulama (oyun varlığına ekleme yok).
 - **Kullanıcı kararı bekleyen (V5):** DZ-012 (öneri A + C, ECONOMY_BALANCE §0.1) ve yeni **DZ-022** (Sv.125–150 nadirlik dengesi).
 - **Karargâh V4 (Editor'de doğrulandı):** kalan tek iş **DZ-021** — Editor kapalı ve boş RAM ≥ 6 GB olduğunda `powershell -ExecutionPolicy Bypass -File build_windows.ps1`, ardından `Builds\Windows\Playtest\DEADZONE.exe -hqtour <proje>\Docs\Screenshots\hq_v4\build -screen-width 540 -screen-height 960 -screen-fullscreen 0` (geçici kayıt kullanır; `tour.txt` RESULT: PASS beklenir).
 

@@ -27,7 +27,10 @@ namespace Deadzone.EditorTools
 
         public static void BuildPlaytestBatch() => EditorApplication.Exit(Build() ? 0 : 1);
 
-        public static bool Build()
+        /// <summary>Builds without installing: the external recovery runner must smoke-test staging before replacing the working player.</summary>
+        public static void BuildStagedBatch() => EditorApplication.Exit(Build(false) ? 0 : 1);
+
+        public static bool Build(bool promote = true)
         {
             try
             {
@@ -56,8 +59,9 @@ namespace Deadzone.EditorTools
                     return false;
                 }
 
-                if (!Promote()) return false;
-                Debug.Log("[DEADZONE] Windows playtest build OK: " + PlaytestFolder + "/" + ExeName + " v" + Application.version + ", "
+                if (promote && !Promote()) return false;
+                string outputFolder = promote ? PlaytestFolder : StagingFolder;
+                Debug.Log("[DEADZONE] Windows playtest build OK: " + outputFolder + "/" + ExeName + " v" + Application.version + ", "
                     + report.summary.totalSize / (1024 * 1024) + " MB, " + (int)report.summary.totalTime.TotalSeconds + " s.");
                 return true;
             }

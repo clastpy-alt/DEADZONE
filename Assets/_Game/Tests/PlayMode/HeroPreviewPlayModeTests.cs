@@ -7,6 +7,7 @@ using Deadzone.Core;
 using Deadzone.Data;
 using Deadzone.Equipment;
 using Deadzone.Heroes;
+using Deadzone.Inventory;
 using Deadzone.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -87,7 +88,6 @@ namespace Deadzone.Tests.PlayMode
             Assert.IsNotNull(screen, "the hero has a model prefab and the preview opens");
             for (int i = 0; i < 6; i++) yield return null;
 
-            // The model stands on the plinth at the standard height.
             Renderer[] renderers = screen.Model.GetComponentsInChildren<Renderer>();
             Assert.IsNotEmpty(renderers, "the model has meshes");
             Assert.IsEmpty(renderers.Where(r => r.name.ToLowerInvariant().StartsWith("icosphere")), "the stray default Icosphere of the commander FBX is not part of the preview");
@@ -97,7 +97,6 @@ namespace Deadzone.Tests.PlayMode
             Assert.That(bounds.min.y, Is.InRange(-0.15f, 0.15f), "the feet are on the plinth");
             Assert.That(Mathf.Abs(bounds.center.x - HeroPreviewScreen.StageOrigin.x), Is.LessThan(0.6f), "centred on the stage");
 
-            // The camera really draws into the texture: a hangar background and a lit model, not a flat black or white picture.
             Assert.AreEqual(HeroPreviewScreen.TextureWidth, screen.Texture.width);
             Texture2D picture = Read(screen.Texture);
             Color[] pixels = picture.GetPixels();
@@ -113,7 +112,6 @@ namespace Deadzone.Tests.PlayMode
             Assert.Greater(bright / (float)pixels.Length, 0.03f, "the model and the stage are lit");
             UnityEngine.Object.Destroy(picture);
 
-            // Turning and zooming.
             float yaw = screen.Yaw;
             screen.Rotate(90f);
             Assert.AreEqual(Mathf.Repeat(yaw + 90f, 360f), screen.Yaw, 0.01f);
@@ -125,12 +123,10 @@ namespace Deadzone.Tests.PlayMode
             screen.ZoomBy(-5f);
             Assert.AreEqual(0f, screen.Zoom);
 
-            // Equipment and entry.
             string worn = Loc.T(Game.EquipDb.Get(weapon.definitionId).nameKey);
             StringAssert.Contains(worn, screen.EquipmentSummary, "the worn weapon is listed");
             StringAssert.Contains(Loc.T("heropreview.empty"), screen.EquipmentSummary, "the empty slots say so");
 
-            // Closing removes the stage, the texture and the overlay.
             HeroPreviewScreen.Close();
             yield return null;
             Assert.IsNull(HeroPreviewScreen.Current);
@@ -183,7 +179,6 @@ namespace Deadzone.Tests.PlayMode
             Assert.IsNotNull(HeroPreviewScreen.Current.HeroId);
             Assert.AreEqual(HeroPreviewScreen.DetailTab.Stats, HeroPreviewScreen.Current.CurrentTab, "the statistics tab is the first one");
 
-            // Each tab builds something; the hero level cap comes from the headquarters (5 levels per headquarters level).
             foreach (HeroPreviewScreen.DetailTab tab in new[] { HeroPreviewScreen.DetailTab.Abilities, HeroPreviewScreen.DetailTab.Parts, HeroPreviewScreen.DetailTab.Stats })
             {
                 HeroPreviewScreen.Current.SelectTab(tab);
@@ -192,7 +187,6 @@ namespace Deadzone.Tests.PlayMode
             }
             Assert.AreEqual(HeroRules.LevelCapFor(1), Game.Heroes.LevelCap, "a fresh base (headquarters level 1) allows hero level 5");
 
-            // A picture of the whole overlay at 1080x1920 for a visual check.
             shotCamera = new GameObject("HeroPreviewShotCamera").AddComponent<Camera>();
             shotCamera.orthographic = true;
             shotCamera.clearFlags = CameraClearFlags.SolidColor;
@@ -210,6 +204,86 @@ namespace Deadzone.Tests.PlayMode
             Texture2D whole = Read(shotTexture);
             Save(whole, "hero_preview_screen");
             UnityEngine.Object.Destroy(whole);
+        }
+
+        [UnityTest]
+        public IEnumerator AbilityBook_RaisesMarcusSkill_WhenLevelAndStarsAllow()
+        {
+            var load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            while (!load.isDone) yield return null;
+            yield return null;
+            Game.Guide.Skip();
+            Game.Guide.SetTipsEnabled(false);
+
+            HeroInstanceData hero = Game.Heroes.Get("marcus");
+            hero.stars = 1;
+            hero.level = 4;
+            int cost = Game.HeroProgression.Config.SkillBookCost(2);
+            Game.Inventory.Add(HeroProgressionService.AbilityBookId, cost);
+            int booksBefore = Game.Inventory.Count(HeroProgressionService.AbilityBookId);
+            Assert.AreEqual(1, hero.SkillLevel("rally_cry"));
+
+            var screen = HeroPreviewScreen.Open("marcus");
+            screen.SelectTab(HeroPreviewScreen.DetailTab.Abilities);
+            yield return null;
+            var raise = screen.Content.GetComponentsInChildren<Button>()
+                .First(b => b.interactable && b.GetComponentInChildren<TMPro.TMP_Text>()?.text == Loc.T("hero.skill.raise"));
+            raise.onClick.Invoke();
+            yield return null;
+
+            Assert.AreEqual(2, hero.SkillLevel("rally_cry"));
+            Assert.AreEqual(booksBefore - cost, Game.Inventory.Count(HeroProgressionService.AbilityBookId));
+            HeroPreviewScreen.Close();
+        }
+
+        [UnityTest]
+        public IEnumerator NonMarcus_AbilitiesTab_ShowsComingSoon_InTurkishAndEnglish()
+        {
+            var load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            while (!load.isDone) yield return null;
+            yield return null;
+            Game.Guide.Skip();
+            Game.Guide.SetTipsEnabled(false);
+
+            foreach (Language language in new[] { Language.Turkish, Language.English })
+            {
+                Game.SetLanguage(language);
+                var screen = HeroPreviewScreen.Open("raven");
+                screen.SelectTab(HeroPreviewScreen.DetailTab.Abilities);
+                yield return null;
+                Assert.IsTrue(screen.Content.GetComponentsInChildren<TMPro.TMP_Text>()
+                    .Any(t => t.text == Loc.T("herodetail.coming")), language.ToString());
+
+                shotCamera = new GameObject("HeroDetailShot").AddComponent<Camera>();
+                shotCamera.orthographic = true;
+                shotCamera.clearFlags = CameraClearFlags.SolidColor;
+                shotCamera.backgroundColor = Color.black;
+                shotTexture = new RenderTexture(1080, 1920, 24, RenderTextureFormat.ARGB32);
+                shotCamera.targetTexture = shotTexture;
+                foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
+                {
+                    if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                    canvas.worldCamera = shotCamera;
+                    canvas.planeDistance = 1f;
+                }
+                for (int i = 0; i < 4; i++) yield return null;
+                Texture2D shot = Read(shotTexture);
+                try
+                {
+                    string folder = Path.Combine(Application.dataPath, "..", "Docs", "Screenshots", "hero_detail");
+                    Directory.CreateDirectory(folder);
+                    File.WriteAllBytes(Path.Combine(folder, "raven_abilities_" + (language == Language.Turkish ? "tr" : "en") + ".png"), shot.EncodeToPNG());
+                }
+                catch (Exception) { /* optional */ }
+                UnityEngine.Object.Destroy(shot);
+                HeroPreviewScreen.Close();
+                if (shotCamera != null) UnityEngine.Object.Destroy(shotCamera.gameObject);
+                shotCamera = null;
+                if (shotTexture != null) shotTexture.Release();
+                shotTexture = null;
+                yield return null;
+            }
         }
     }
 }

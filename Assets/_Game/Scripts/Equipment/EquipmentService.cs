@@ -92,6 +92,49 @@ namespace Deadzone.Equipment
             return piece;
         }
 
+        // ------------------------------------------------------------------ crafting (03.3.2)
+
+        public List<ResourceAmount> CraftCost(string recipeId) => Config.CraftCost(recipeId);
+
+        /// <summary>First recipe whose output sits in 'slot' (design order).</summary>
+        public EquipmentConfig.CraftRecipe FindRecipeForSlot(EquipmentSlot slot)
+        {
+            if (Config.craftRecipes == null) return null;
+            foreach (EquipmentConfig.CraftRecipe recipe in Config.craftRecipes)
+            {
+                if (recipe == null || string.IsNullOrEmpty(recipe.outputEquipmentId)) continue;
+                EquipmentDefinition definition = database.Get(recipe.outputEquipmentId);
+                if (definition != null && definition.slot == slot) return recipe;
+            }
+            return null;
+        }
+
+        public EquipmentResult CanCraft(string recipeId)
+        {
+            EquipmentConfig.CraftRecipe recipe = Config.GetRecipe(recipeId);
+            if (recipe == null) return EquipmentResult.UnknownRecipe;
+            if (database.Get(recipe.outputEquipmentId) == null) return EquipmentResult.UnknownDefinition;
+            return wallet.CanAffordAll(CraftCost(recipeId)) ? EquipmentResult.Success : EquipmentResult.NotEnoughResources;
+        }
+
+        /// <summary>Pays the recipe cost once (all or nothing) and grants a new level-1 piece.</summary>
+        public EquipmentResult TryCraft(string recipeId, out EquipmentInstanceData crafted)
+        {
+            crafted = null;
+            if (busy) return EquipmentResult.Busy;
+            busy = true;
+            try
+            {
+                EquipmentResult check = CanCraft(recipeId);
+                if (check != EquipmentResult.Success) return check;
+                List<ResourceAmount> cost = CraftCost(recipeId);
+                if (!wallet.TrySpendAll(cost)) return EquipmentResult.NotEnoughResources;
+                crafted = Grant(Config.GetRecipe(recipeId).outputEquipmentId);
+                return crafted != null ? EquipmentResult.Success : EquipmentResult.UnknownDefinition;
+            }
+            finally { busy = false; }
+        }
+
         // ------------------------------------------------------------------ queries
 
         public EquipmentInstanceData GetEquipped(string heroId, EquipmentSlot slot)

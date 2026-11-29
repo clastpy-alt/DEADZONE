@@ -63,6 +63,22 @@ function Write-AcSleepStatus {
     }
 }
 
+. (Join-Path $PSScriptRoot 'heavy_operation_guard.ps1')
+
+function Write-MemoryStatus {
+    try {
+        $snapshot = Get-HeavyOperationSnapshot
+        $gate = Test-HeavyOperationCapacity -Snapshot $snapshot
+        $level = if ($gate.Allowed) { 'OK' } else { 'WARN' }
+        Write-Log $level ("RAM free {0}/{1} MB; commit free {2}/{3} MB; disk free {4} MB; engines {5}" -f
+            $snapshot.FreePhysicalMB, $snapshot.TotalPhysicalMB, $snapshot.FreeCommitMB,
+            $snapshot.CommitLimitMB, $snapshot.FreeDiskMB, @($snapshot.Engines).Count)
+        if (-not $gate.Allowed) { Write-Log 'DEFER' ($gate.Reasons -join '; ') }
+    } catch {
+        Write-Log 'DEFER' "Memory snapshot unavailable; do not start heavy work: $($_.Exception.Message)"
+    }
+}
+
 $mode = if ($Continuous) { 'sürekli' } else { "$Cycles tarama" }
 Write-Log 'START' "Watchdog PID $PID · $mode · aralık $IntervalSec sn"
 
@@ -84,6 +100,7 @@ for ($cycle = 1; $Continuous -or $cycle -le $Cycles; $cycle++) {
         Write-Log 'INFO' 'Etkileşimli Unity Editor penceresi yok'
     }
 
+    Write-MemoryStatus
     Write-AcSleepStatus
     Write-Log 'HEARTBEAT' "Tarama $cycle tamamlandı (PID $PID)"
     if ($Continuous -or $cycle -lt $Cycles) { Start-Sleep -Seconds $IntervalSec }

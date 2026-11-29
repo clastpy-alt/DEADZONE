@@ -1,5 +1,21 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-29 — DZ-003 (V8) ekipman üretimi kod + UI (doğrulanmadı)
+- `EquipmentService.TryCraft` / `FindRecipeForSlot`; örnek reçete `craft_gloves_field` (120 çelik, 20 altın) → `gloves_field`.
+- Kahraman ekipman ekranı: **Üret** (`HeroesPanel.Equipment`), maliyet önizlemesi, yeşil/kırmızı kaynak metni, toast TR/EN.
+- Testler: `EquipmentCraftingTests` (6, ikinci craft harcama yok), `EquipmentCraftingPlayModeTests`.
+- Tripo3D Unity Bridge incelendi, repoya kurulmadı; `Tools/fix_repo_line_prefix.ps1` (yanlış satır ön eki onarımı).
+- Unity EditMode/PlayMode koşusu ve commit bekliyor (TOOL-009).
+
+### 2026-11-29 — DZ-002 (V6) yerelleştirme kapsamı genişletildi
+- `LocalizationLayoutPlayModeTests`: Karargâh yükseltme + 30 seviye tablosu, Marcus/Raven kahraman detay sekmeleri TR/EN taraması; rehber atlandı, panel kapatma düzeltildi.
+- Yeni `LocalizationScreenKeyTests`: hq.* ve herodetail.* anahtarlarının TR/EN'de dolu ve ham anahtar olmaması.
+- Unity testi/commit yapılmadı (terminal sınıflandırıcı zaman aşımı TOOL-009).
+
+### 2026-11-29 — DZ-001 (V6) kahraman detay QA kodu
+- Runtime değişmedi; yeni testler: HeroQuestAbilityBookTests, ItemSource ability_book→Quest, HeroPreviewPlayMode (kitap + Raven TR/EN `Docs/Screenshots/hero_detail/`).
+- Doğrulama/commit yapılmadı: terminal sınıflandırıcı zaman aşımı (TOOL-009). DZ-022/DZ-012 runtime savaş değişmedi.
+
 ### 2026-11-29 — Karargâh V5: DZ-021 engel, DZ-012 simülasyonu
 - DZ-021: iki ölçümde boş RAM 0,71–0,74 GB (guard 6 GB), kullanıcının Editor'ü açık ve sahnede kaydedilmemiş değişiklik (*). Editor kapatılmadı; build, `-hqtour` ve temiz klon yapılmadı. v0.17.0 build'i yerinde.
 - DZ-012: `HeadquartersCombatOptionsSimulationTests` (Explicit) A/B2/B5/C × HQ 1,5,10,15,20,25,30 × 6 kahraman. Sonuçlar ve öneri ECONOMY_BALANCE §0.1. Çalışma zamanı değişmedi, SP kullanılmadı.

@@ -41,6 +41,15 @@ namespace Deadzone.Equipment
             public List<SetTier> tiers = new List<SetTier>();
         }
 
+        [Serializable]
+        public sealed class CraftRecipe
+        {
+            public string recipeId;
+            public string outputEquipmentId;
+            [Tooltip("Crafting cost (perLevel is ignored).")]
+            public List<CostLine> cost = new List<CostLine>();
+        }
+
         [Range(1, AbsoluteMaxLevel)] public int maxLevel = AbsoluteMaxLevel;
         [Tooltip("Fraction of the base stats added per level above 1 (0.06 = +6% per level).")]
         public float statGrowthPerLevel = 0.06f;
@@ -77,12 +86,51 @@ namespace Deadzone.Equipment
             new CostLine { resource = ResourceType.Gold, baseAmount = 5 }
         };
 
+        [Tooltip("03.3.2 example recipes: pay resources once, receive a new equipment instance.")]
+        public List<CraftRecipe> craftRecipes = new List<CraftRecipe>
+        {
+            new CraftRecipe
+            {
+                recipeId = "craft_gloves_field",
+                outputEquipmentId = "gloves_field",
+                cost = new List<CostLine>
+                {
+                    new CostLine { resource = ResourceType.Steel, baseAmount = 120 },
+                    new CostLine { resource = ResourceType.Gold, baseAmount = 20 }
+                }
+            }
+        };
+
         public int MaxLevel => Mathf.Clamp(maxLevel, 1, AbsoluteMaxLevel);
 
         public float CostMultiplier(Rarity rarity)
         {
             int index = Mathf.Clamp((int)rarity - (int)Rarity.Rare, 0, 3);
             return rarityCostMultiplier != null && index < rarityCostMultiplier.Length ? Mathf.Max(0f, rarityCostMultiplier[index]) : 1f;
+        }
+
+        public CraftRecipe GetRecipe(string recipeId)
+        {
+            if (string.IsNullOrEmpty(recipeId) || craftRecipes == null) return null;
+            foreach (CraftRecipe recipe in craftRecipes)
+                if (recipe != null && recipe.recipeId == recipeId) return recipe;
+            return null;
+        }
+
+        /// <summary>Resources paid to craft with 'recipeId' (empty when unknown).</summary>
+        public List<ResourceAmount> CraftCost(string recipeId)
+        {
+            CraftRecipe recipe = GetRecipe(recipeId);
+            if (recipe == null || recipe.cost == null) return new List<ResourceAmount>();
+            var result = new List<ResourceAmount>();
+            foreach (CostLine line in recipe.cost)
+            {
+                if (line == null) continue;
+                long amount = Math.Max(0L, line.baseAmount);
+                if (amount > 0) result.Add(new ResourceAmount { type = line.resource, amount = amount });
+            }
+            result.Sort((a, b) => ((int)a.type).CompareTo((int)b.type));
+            return result;
         }
 
         /// <summary>Resources paid for the upgrade 'level' -> 'level + 1'.</summary>
@@ -165,6 +213,15 @@ namespace Deadzone.Equipment
             if (rarityCostMultiplier == null || rarityCostMultiplier.Length != 4) problems.Add("rarityCostMultiplier needs 4 entries (R, SR, SSR, UR)");
             if (upgradeCost == null || upgradeCost.Count == 0) problems.Add("no upgradeCost lines");
             if (dismantleRefundPercent < 0 || dismantleRefundPercent > 100) problems.Add("dismantleRefundPercent must be 0..100");
+            var recipeIds = new HashSet<string>();
+            if (craftRecipes != null)
+                foreach (CraftRecipe recipe in craftRecipes)
+                {
+                    if (recipe == null || string.IsNullOrEmpty(recipe.recipeId)) { problems.Add("a craft recipe without an id"); continue; }
+                    if (!recipeIds.Add(recipe.recipeId)) problems.Add("duplicate craft recipe id " + recipe.recipeId);
+                    if (string.IsNullOrEmpty(recipe.outputEquipmentId)) problems.Add("recipe " + recipe.recipeId + " has no output");
+                    if (recipe.cost == null || recipe.cost.Count == 0) problems.Add("recipe " + recipe.recipeId + " has no cost");
+                }
             var ids = new HashSet<string>();
             if (sets != null)
                 foreach (EquipmentSet set in sets)

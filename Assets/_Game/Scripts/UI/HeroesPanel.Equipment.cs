@@ -13,7 +13,7 @@ namespace Deadzone.UI
 {
     /// <summary>
     /// PHASE 03.3: the six equipment slots on the hero detail screen and the equipment view (candidate list, stat comparison, equip /
-    /// unequip / upgrade). All rules live in EquipmentService; this part only shows state and forwards button presses.
+    /// unequip / upgrade / craft). All rules live in EquipmentService; this part only shows state and forwards button presses.
     /// </summary>
     public sealed partial class HeroesPanel
     {
@@ -28,10 +28,10 @@ namespace Deadzone.UI
         }
 
         // Lock and dismantle row (03.3.3). The buttons are cloned from the generated unequip button at run time, so the prefab is untouched.
-        private Button lockButton, dismantleButton, bulkButton;
-        private TMP_Text lockLabel, dismantleLabel, bulkLabel;
+        private Button lockButton, dismantleButton, bulkButton, craftButton;
+        private TMP_Text lockLabel, dismantleLabel, bulkLabel, craftLabel;
         private string dismantleArmedId, bulkArmedSignature;
-        private UnityEngine.Events.UnityAction lockAction, dismantleAction, bulkAction;
+        private UnityEngine.Events.UnityAction lockAction, dismantleAction, bulkAction, craftAction;
         /// <summary>The bulk action never touches pieces rarer than this (SR); worn and locked pieces are always kept.</summary>
         private const Rarity BulkUpTo = Rarity.Epic;
 
@@ -59,6 +59,7 @@ namespace Deadzone.UI
             if (w.equip.unequipButton != null) w.equip.unequipButton.onClick.AddListener(OnUnequip);
             if (w.equip.upgradeButton != null) w.equip.upgradeButton.onClick.AddListener(OnUpgrade);
             EnsureSafetyButtons();
+            EnsureCraftButton();
             slotActions.Clear();
             for (int i = 0; i < w.slotViews.Length; i++)
             {
@@ -79,6 +80,7 @@ namespace Deadzone.UI
             if (lockButton != null) lockButton.onClick.RemoveListener(lockAction);
             if (dismantleButton != null) dismantleButton.onClick.RemoveListener(dismantleAction);
             if (bulkButton != null) bulkButton.onClick.RemoveListener(bulkAction);
+            if (craftButton != null) craftButton.onClick.RemoveListener(craftAction);
             for (int i = 0; i < slotActions.Count && i < w.slotViews.Length; i++) w.slotViews[i].Button.onClick.RemoveListener(slotActions[i]);
             slotActions.Clear();
         }
@@ -136,7 +138,6 @@ namespace Deadzone.UI
 
             w.equip.titleText.text = Loc.T(EquipmentDefinition.SlotKeyOf(slot)) + " - " + Loc.T(hero.nameKey);
 
-            // Candidate list (rebuilt on every refresh; the selection is kept by id).
             foreach (GameObject row in equipRows) Destroy(row);
             equipRows.Clear();
             List<EquipmentInstanceData> pieces = service.GetPieces(slot);
@@ -174,13 +175,35 @@ namespace Deadzone.UI
             if (dismantleArmedId != null && (piece == null || piece.instanceId != dismantleArmedId)) dismantleArmedId = null;
             if (piece == null)
             {
-                w.equip.compareText.text = Loc.T("equip.pick");
-                w.equip.costText.text = string.Empty;
-                w.equip.reasonText.text = string.Empty;
+                EquipmentConfig.CraftRecipe recipe = service.FindRecipeForSlot(slot);
+                if (recipe != null)
+                {
+                    EquipmentDefinition def = service.Database.Get(recipe.outputEquipmentId);
+                    if (def != null)
+                    {
+                        w.equip.compareText.text = BuildCraftPreview(service, def);
+                        EquipmentResult canCraft = service.CanCraft(recipe.recipeId);
+                        w.equip.costText.text = string.Format(Loc.T("equip.craft.cost"), FormatCost(service.CraftCost(recipe.recipeId)));
+                        w.equip.reasonText.text = canCraft == EquipmentResult.NotEnoughResources ? Loc.T("equip.reason.craft.resources") : string.Empty;
+                    }
+                    else
+                    {
+                        w.equip.compareText.text = Loc.T("equip.pick");
+                        w.equip.costText.text = string.Empty;
+                        w.equip.reasonText.text = string.Empty;
+                    }
+                }
+                else
+                {
+                    w.equip.compareText.text = Loc.T("equip.pick");
+                    w.equip.costText.text = string.Empty;
+                    w.equip.reasonText.text = string.Empty;
+                }
                 w.equip.equipButton.interactable = false;
                 w.equip.unequipButton.interactable = false;
                 w.equip.upgradeButton.interactable = false;
                 RefreshSafetyButtons(service, null);
+                RefreshCraft(service, slot);
                 return;
             }
 
@@ -200,12 +223,90 @@ namespace Deadzone.UI
             else if (canUpgrade == EquipmentResult.NotEnoughResources) reasonKey = "equip.reason.resources";
             w.equip.reasonText.text = string.IsNullOrEmpty(reasonKey) ? string.Empty : Loc.T(reasonKey);
             RefreshSafetyButtons(service, piece);
+            RefreshCraft(service, slot);
+        }
+
+        // ------------------------------------------------------------------ crafting (03.3.2)
+
+        private const float CraftTop = 1004f, CraftHeight = 84f;
+
+        private void EnsureCraftButton()
+        {
+            if (w.equip.upgradeButton == null) return;
+            if (craftButton != null)
+            {
+                craftButton.onClick.RemoveListener(craftAction);
+                craftButton.onClick.AddListener(craftAction);
+                return;
+            }
+            craftButton = Instantiate(w.equip.upgradeButton, w.equip.upgradeButton.transform.parent);
+            craftButton.name = "CraftButton";
+            craftButton.onClick.RemoveAllListeners();
+            var rect = (RectTransform)craftButton.transform;
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.offsetMin = new Vector2(28f, -(CraftTop + CraftHeight));
+            rect.offsetMax = new Vector2(-28f, -CraftTop);
+            craftLabel = craftButton.GetComponentInChildren<TMP_Text>(true);
+            if (craftLabel != null)
+            {
+                craftLabel.enableAutoSizing = true;
+                craftLabel.fontSizeMin = 18f;
+                craftLabel.fontSizeMax = 32f;
+            }
+            craftAction = OnCraft;
+            craftButton.onClick.AddListener(craftAction);
+        }
+
+        private void RefreshCraft(EquipmentService service, EquipmentSlot slot)
+        {
+            if (craftButton == null) return;
+            EquipmentConfig.CraftRecipe recipe = service.FindRecipeForSlot(slot);
+            if (recipe == null)
+            {
+                craftButton.gameObject.SetActive(false);
+                return;
+            }
+            craftButton.gameObject.SetActive(true);
+            craftLabel.text = Loc.T("equip.craft");
+            EquipmentResult can = service.CanCraft(recipe.recipeId);
+            craftButton.interactable = can == EquipmentResult.Success;
+            if (can == EquipmentResult.NotEnoughResources && string.IsNullOrEmpty(w.equip.reasonText.text))
+                w.equip.reasonText.text = Loc.T("equip.reason.craft.resources");
+        }
+
+        private static string BuildCraftPreview(EquipmentService service, EquipmentDefinition definition)
+        {
+            var sb = new StringBuilder();
+            Color rarity = RarityStyle.ColorOf(definition.rarity);
+            sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(rarity)).Append("><b>").Append(Loc.T(definition.nameKey)).Append("</b></color>  ")
+              .Append(string.Format(Loc.T("equip.level"), 1, service.MaxLevel)).Append('\n');
+            sb.Append(Loc.T("equip.bonus")).Append(": ").Append(EquipmentText.StatsLine(definition.GetStats(1, service.Config)));
+            return sb.ToString();
+        }
+
+        private void OnCraft()
+        {
+            if (!Game.IsInitialized || !equipSlot.HasValue) return;
+            EquipmentConfig.CraftRecipe recipe = Game.Equipment.FindRecipeForSlot(equipSlot.Value);
+            if (recipe == null) return;
+            EquipmentResult result = Game.Equipment.TryCraft(recipe.recipeId, out EquipmentInstanceData crafted);
+            if (result == EquipmentResult.Success && crafted != null)
+            {
+                dismantleArmedId = null;
+                bulkArmedSignature = null;
+                equipPieceId = crafted.instanceId;
+                ToastView.Show(string.Format(Loc.T("equip.toast.crafted"), Loc.T(Game.Equipment.GetDefinition(crafted).nameKey)));
+                RefreshEquip();
+                return;
+            }
+            ShowEquipFailure(result, true);
+            RefreshEquip();
         }
 
         // ------------------------------------------------------------------ lock and dismantle
 
-        // Offsets from the top of the equipment view. The generated layout has the action row at 1210 and the window's Close button from
-        // about 1374 down, which leaves no room for a second row, so the reason line and the action row move up a little (the prefab is untouched).
         private const float ReasonTop = 1098f, ReasonHeight = 52f, ActionTop = 1156f, ActionHeight = 84f, SafetyTop = 1248f;
 
         private static void SetBand(RectTransform rect, float top, float height)
@@ -228,7 +329,6 @@ namespace Deadzone.UI
                 dismantleAction = OnDismantle;
                 bulkAction = OnBulkDismantle;
             }
-            // The panel can be disabled and enabled again (OnDisable removes the listeners), so wiring happens on every enable, once each.
             lockButton.onClick.RemoveListener(lockAction);
             dismantleButton.onClick.RemoveListener(dismantleAction);
             bulkButton.onClick.RemoveListener(bulkAction);
@@ -252,7 +352,6 @@ namespace Deadzone.UI
             label = clone.GetComponentInChildren<TMP_Text>(true);
             if (label != null)
             {
-                // Three buttons share the row, so the labels shrink to fit instead of overflowing in the longer language.
                 label.enableAutoSizing = true;
                 label.fontSizeMin = 16f;
                 label.fontSizeMax = 30f;
@@ -296,7 +395,6 @@ namespace Deadzone.UI
             }
         }
 
-        /// <summary>First tap shows the count and the refund; the second tap, if nothing changed in between, dismantles every spare piece.</summary>
         private void OnBulkDismantle()
         {
             if (!Game.IsInitialized) return;
@@ -351,7 +449,6 @@ namespace Deadzone.UI
             RefreshEquip();
         }
 
-        /// <summary>First tap shows the refund and arms the button; the second tap on the same piece dismantles it.</summary>
         private void OnDismantle()
         {
             if (!Game.IsInitialized || string.IsNullOrEmpty(equipPieceId)) return;
@@ -404,7 +501,6 @@ namespace Deadzone.UI
             return sb.ToString();
         }
 
-        /// <summary>The set the piece belongs to, how many pieces the hero would wear with it, and which bonus steps that reaches.</summary>
         private void AppendSetInfo(StringBuilder sb, EquipmentService service, EquipmentSlot slot, EquipmentInstanceData piece, EquipmentDefinition definition)
         {
             EquipmentConfig.EquipmentSet set = service.Config.GetSet(definition.setId);
@@ -446,7 +542,7 @@ namespace Deadzone.UI
         {
             if (!Game.IsInitialized || string.IsNullOrEmpty(equipPieceId)) return;
             EquipmentInstanceData piece = Game.Equipment.Get(equipPieceId);
-            if (piece == null || piece.equippedHeroId != selectedId) return; // only the wearer's screen unequips
+            if (piece == null || piece.equippedHeroId != selectedId) return;
             EquipmentResult result = Game.Equipment.Unequip(equipPieceId);
             if (result == EquipmentResult.Success) ToastView.Show(string.Format(Loc.T("equip.toast.unequipped"), Loc.T(Game.Equipment.GetDefinition(piece).nameKey)));
             else ShowEquipFailure(result);
@@ -462,14 +558,16 @@ namespace Deadzone.UI
             else ShowEquipFailure(result);
         }
 
-        private static void ShowEquipFailure(EquipmentResult result)
+        private static void ShowEquipFailure(EquipmentResult result, bool crafting = false)
         {
             string key;
             switch (result)
             {
                 case EquipmentResult.EquippedElsewhere: key = "equip.reason.elsewhere"; break;
                 case EquipmentResult.AlreadyEquipped: key = "equip.reason.worn"; break;
-                case EquipmentResult.NotEnoughResources: key = "equip.reason.resources"; break;
+                case EquipmentResult.NotEnoughResources: key = crafting ? "equip.reason.craft.resources" : "equip.reason.resources"; break;
+                case EquipmentResult.UnknownRecipe: key = "equip.reason.failed"; break;
+                case EquipmentResult.Busy: key = "equip.reason.failed"; break;
                 case EquipmentResult.MaxLevel: key = "equip.reason.max"; break;
                 case EquipmentResult.Locked: key = "equip.reason.locked"; break;
                 case EquipmentResult.InUse: key = "equip.reason.inuse"; break;

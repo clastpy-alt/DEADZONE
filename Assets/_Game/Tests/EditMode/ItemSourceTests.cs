@@ -39,6 +39,7 @@ namespace Deadzone.Tests
                 CollectionAssert.Contains(ItemSources.For(shard), ItemSource.HeroDuplicate, shard.itemId);
             CollectionAssert.Contains(ItemSources.For(Item("scrap_metal")), ItemSource.FuelRun);
             CollectionAssert.Contains(ItemSources.For(Item("vehicle_part")), ItemSource.FuelRun);
+            CollectionAssert.Contains(ItemSources.For(Item(Deadzone.Heroes.HeroProgressionService.AbilityBookId)), ItemSource.Quest);
             Assert.IsEmpty(ItemSources.For(null));
         }
 

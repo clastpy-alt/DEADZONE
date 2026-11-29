@@ -1,4 +1,7 @@
 # ROADMAP
+
+## 2026-11-29 checkpoint önceliği
+Yeni geliştirme durduruldu. Önce güvenli checkpoint incelemesi/commit/push (kullanıcı bu görev için açıkça izin verdi); terminal izin sınıflandırıcısı engeli nedeniyle tamamlanmadı. Sonra açık kahraman detay işi, ardından 06.7 yerelleştirme. Kaynak 0.16.0, çalışan build 0.15.0. Lisanslı ham varlıklar GitHub kapsamı dışıdır; 5 GB kurulu oyun tavanı değişmedi.
 01 Temel (bu paket) · 02 Üs & Ekonomi · 03 Kahramanlar/Envanter · 04 Asker/Zombi/Savaş · 05 Dünya haritası · 06 Görev/Etkinlik · 07 VIP/Mağaza (mock IAP) · 08 Multiplayer/İttifak (onayla) · 09 Profesyonel grafik/ses · 10 Optimizasyon/Admin/Yayın
 
 Öncelik: önce çalışan dikey dilim (vertical slice), sonra genişlik.
