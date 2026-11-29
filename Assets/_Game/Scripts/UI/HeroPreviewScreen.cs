@@ -92,6 +92,16 @@ namespace Deadzone.UI
             return created;
         }
 
+        /// <summary>A copy of a pack material with its colour scaled down: the hangar is dark, and an instance leaves the shared map material untouched.</summary>
+        private static Material Dark(string key, Color fallback, float scale)
+        {
+            var copy = new Material(Pack(key, fallback));
+            Color c = copy.HasProperty("_BaseColor") ? copy.GetColor("_BaseColor") : copy.color;
+            Color dark = new Color(c.r * scale, c.g * scale, c.b * scale, c.a);
+            if (copy.HasProperty("_BaseColor")) copy.SetColor("_BaseColor", dark); else copy.color = dark;
+            return copy;
+        }
+
         private static GameObject Prop(string name, PrimitiveType type, Transform parent, Vector3 position, Vector3 scale, Material material)
         {
             GameObject go = GameObject.CreatePrimitive(type);
@@ -126,8 +136,8 @@ namespace Deadzone.UI
             stageRoot.transform.position = StageOrigin;
             Transform root = stageRoot.transform;
 
-            Material floor = Pack("concreteDark", new Color(0.12f, 0.13f, 0.14f));
-            Material steel = Pack("steel", new Color(0.25f, 0.27f, 0.3f));
+            Material floor = Dark("concreteDark", new Color(0.12f, 0.13f, 0.14f), 0.35f);
+            Material steel = Dark("steel", new Color(0.25f, 0.27f, 0.3f), 0.55f);
             Material lamp = Pack("white", Color.white);
 
             // Dark military hangar: a round plinth, a back wall, two pillars and ceiling light bars (placeholders until a hangar pack is licensed).
