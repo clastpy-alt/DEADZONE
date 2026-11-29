@@ -15,7 +15,8 @@ namespace Deadzone.UI
         private const int TextureSize = 384;
         private const float RenderInterval = 1f / 15f;
         private const float TurnSpeed = 22f;
-        private static readonly Vector3 Origin = new Vector3(4000f, 0f, 4000f);
+        /// <summary>Where the off-screen stage is built. A second preview (e.g. the HQ screen) uses another spot so the two never see each other.</summary>
+        public Vector3 Origin { get; set; } = new Vector3(4000f, 0f, 4000f);
 
         [SerializeField] private RawImage target;
 

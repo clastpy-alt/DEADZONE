@@ -1,17 +1,23 @@
 # ⚔️ DEADZONE: LAST EMPIRE
 
+## Karargâh V2 — 2026-11-29 (doğrulandı)
+Kaynak ve Windows Playtest **v0.17.0 / 259 MB** (yerel derleme, 0 istisna, masaüstünde 60 FPS; mobil ölçüm değil). EditMode **922/922**, PlayMode **85 geçti / 0 başarısız / 1 bilinçli atlanan**. HQ 1–30 V1 tablosu, subay sınırı 5→150, premium Karargâh ekranı, Hemen Tamamla (kaynak + elmas tek ödeme), eski HQ 31–35 kayıtları korunur. Görseller: `Docs/Screenshots/hq_v1/`. Yerel commit; push yok. Ayrıntı [[Docs/HeadquartersAudit]].
+
+## Checkpoint denemesi — 2026-11-29
+Kaynak sürümü **0.16.0**, son çalışan Windows Playtest **0.15.0 / 233 MB**. Yerel main ref: `cc0773b81a27d7ee6c725444999b1d7ff8833730`; origin yapılandırması `https://github.com/clastpy-alt/DEADZONE.git`. Yeni commit/push **yapılmadı**: terminal izin sınıflandırıcısı zaman aşımı. Repository görünürlüğü, uzak hash, LFS kurulumu ve kapsamlı gizli bilgi taraması doğrulanamadı. Lisanslı `Art/Fab` modelleri Git dışında; bu işlem tam varlık yedeği değildir. Kahraman tamamlaması test edilmedi. 5 GB kurulu oyun sınırı korunur; yeni boyut ölçümü yok.
+
 ## 📊 Project Control Center
 
 | Başlık | Güncel karar |
 | --- | --- |
 | Motor | Unity `6000.6.10f1` · URP · Unity sürümü için `ProjectSettings/ProjectVersion.txt` |
 | Hedef platform | Android ve iOS, portre ekran |
-| Oynanabilir sürüm | Windows Playtest **v0.15.0** (kaynak `66a7695`, 29 Kasım 2026, 233 MB, temiz klonda derlendi, 20 sn başsız açılış denemesi hatasız; cihaz ölçümü değil) · daha yeni kaynak değişiklikleri ayrı |
+| Oynanabilir sürüm | Windows Playtest **v0.17.0** (29 Kasım 2026, 259 MB, yerel çalışma ağacından derlendi; build içinde Karargâh ekranı açıldı, 0 istisna; cihaz ölçümü değil) |
 | Maksimum oyun boyutu | **5 GB (5.000.000.000 bayt)**, cihazda kurulu oyun ve indirilebilir oyun içeriği dahil |
 | Kalite ve akıcılık hedefi | **Rise of Kingdoms** düzeyinde görsel tutarlılık, okunabilir arayüz, akıcı harita ve anlaşılır büyük savaşlar. DEADZONE kendi kıyamet sonrası dünyasını, karakterlerini ve görsel kimliğini kullanır. |
 | Aktif iş | **09.5** görsel örnek incelemesi (onay bekliyor) · **10.6** mobil hazırlık (Android derleme ortamı kurulu değil, `TOOL-006`) · **08.01** sunucu karar belgesi hazır, ürün sahibi kararı bekliyor ([[SERVER_DECISION]]) · **06.6** yerel ölçüm hazır (`c84bf4a`), hedef onayı bekliyor |
 | Referans | **28 Kasım 2026** · yerel kaynak `238130c` · güncel kayıt biçimi **Save V15** (`SaveService.CurrentVersion`) |
-| AI altyapısı (29 Kasım) | **OmniRoute denetimi tamam, combo oluşturma kullanıcı kararı bekliyor.** 854 M "token" ölçüm hatası değil: %99,3'ü cache okuması (862,7 M), taze girdi 0,2 M, cache yazma 9,7 M, çıktı 2,0 M; neden çağrı başına ortalama 382 K token bağlam (p90 770 K). Doğrudan test: Sonnet 5.5, GPT 6.1 Sol Medium, Composer 2.5 ve Grok 4.7 medium araç çağrısı + kodlama GEÇTİ; **Grok 4.6 Cursor'da 404**. Test combo'ları yönetim yetkisi olmadığı için oluşturulamadı (DB yazma izni reddedildi, aşılmadı); tanımlar `Docs/OmniRoute/deadzone_test_combos.json`. Sıkıştırma kapalı kalmalı (önbelleği bozar). Ayrıntı: [[AI_TOOLCHAIN]] |
+| AI altyapısı (29 Kasım) | **`deadzone-dev` hazır ve yeni Claude Code açılışına bağlı.** Öncelik Composer 2.5 → Sonnet 5.5 → Codex Sol Medium → Grok 4.7 256K. Cursor birincil çağrısı ve Codex geri dönüşü canlı doğrulandı. Composer, Codex ve Grok Claude uyumlu uç noktada araç çağrısı ve salt okunur Unity sürüm testini geçti. Sonnet 5.5 geçmişte doğrulandı ve 5 saatlik kota sıfırlanana kadar bekliyor. Çalışan `deadzone` oturumu ve önbellek korundu. Ayrıntı [[AI_TOOLCHAIN]]. |
 
 **Görev durumları.** `+` satırda yazan kapsam tamamlandı. `-` uygulama, doğrulama veya onay bekliyor. `-` ile işaretli bir görevin kodu hazır olabilir. Altındaki notu ve commit’i kontrol et. `+` eklediğinde kısa bir kanıt yaz. Görev kimliklerinde bu pano esas alınır. Tarihî kayıtlarda numaralar farklı olabilir, bu yüzden kimliği başlığıyla birlikte kullan.
 

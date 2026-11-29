@@ -109,6 +109,12 @@ namespace Deadzone.Core
                     Deadzone.UI.LoadingOverlay.Instance.Show("loading.status.scene", 0.62f);
                     yield return new WaitForSecondsRealtime(1f);
                 }
+                else if (tab == "Headquarters") // HQ V1 premium screen, read-only: it only opens the screen, the save is not changed
+                {
+                    Game.EnsureInitialized();
+                    Deadzone.UI.HeadquartersScreen.Open();
+                    yield return new WaitForSecondsRealtime(2f);
+                }
                 else if (!string.IsNullOrEmpty(tab) && Enum.TryParse(tab, out Deadzone.UI.MilitaryPanel.Tab panelTab))
                 {
                     Game.EnsureInitialized();

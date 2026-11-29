@@ -40,8 +40,8 @@ namespace Deadzone.Heroes
         /// <summary>Current headquarters level (null = no limit, used by unit tests and tools). Set by Game.</summary>
         public Func<int> HeadquartersLevel { get; set; }
 
-        /// <summary>Highest level a hero can reach right now: 5 levels per headquarters level, at most HeroRules.MaxLevel.</summary>
-        public int LevelCap => HeadquartersLevel == null ? HeroRules.MaxLevel : HeroRules.LevelCapFor(HeadquartersLevel());
+        /// <summary>Highest level a hero can reach right now: the HQ V1 officer cap (5 per level, 150 at HQ 30), at most HeroRules.MaxLevel.</summary>
+        public int LevelCap => HeadquartersLevel == null ? HeroRules.MaxLevel : HeadquartersProgression.OfficerLevelCap(HeadquartersLevel());
 
         public HeroInstanceData Get(string heroId) => string.IsNullOrEmpty(heroId) ? null : data.heroes.Find(h => h.heroId == heroId);
         public HeroDefinition GetDefinition(string heroId) => database.Get(heroId);

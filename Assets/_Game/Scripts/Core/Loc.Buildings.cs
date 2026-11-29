@@ -97,7 +97,33 @@ namespace Deadzone.Core
             { "cq.cancel.confirm", new[] { "İnşaat iptal edilsin mi? Maliyetin %{0} kadarı iade edilir.", "Cancel construction? {0}% of the cost is refunded." } },
             { "cq.speedup.confirm", new[] { "{0} elmas karşılığında hemen tamamlansın mı?", "Finish now for {0} diamonds?" } },
             { "cq.nodiamonds", new[] { "Yeterli elmas yok", "Not enough diamonds" } },
-            { "cq.cancelled", new[] { "İnşaat iptal edildi", "Construction cancelled" } }
+            { "cq.cancelled", new[] { "İnşaat iptal edildi", "Construction cancelled" } },
+            // HQ V1 premium screen
+            { "up.err.diamonds", new[] { "Yeterli elmas yok", "Not enough diamonds" } },
+            { "hq.title", new[] { "Karargâh", "Headquarters" } },
+            { "hq.level", new[] { "Seviye {0}", "Level {0}" } },
+            { "hq.officer", new[] { "Subay Gelişimi", "Officer Growth" } },
+            { "hq.stat.cap", new[] { "Subay seviye sınırı", "Officer level cap" } },
+            { "hq.stat.attack", new[] { "Saldırı", "Attack" } },
+            { "hq.stat.sp", new[] { "SP", "SP" } },
+            { "hq.stat.defense", new[] { "Savunma", "Defense" } },
+            { "hq.stat.power", new[] { "Güç", "Power" } },
+            { "hq.stat.facility", new[] { "Tesis seviye sınırı", "Facility level cap" } },
+            { "hq.stat.time", new[] { "Süre", "Time" } },
+            { "hq.go", new[] { "Git", "Go" } },
+            { "hq.instant", new[] { "Hemen Tamamla", "Instant" } },
+            { "hq.upgrade", new[] { "Yükselt", "Upgrade" } },
+            { "hq.building", new[] { "İnşa ediliyor", "Under construction" } },
+            { "hq.info", new[] { "Bilgi", "Info" } },
+            { "hq.table", new[] { "Karargâh Seviyeleri 1–30", "Headquarters Levels 1–30" } },
+            { "hq.max", new[] { "Maksimum seviyeye ulaşıldı", "Maximum level reached" } },
+            { "hq.max.desc", new[] { "Karargâhın en yüksek seviyede. Subaylar seviye {0} sınırına kadar gelişebilir.", "Your Headquarters is at the highest level. Officers can grow up to level {0}." } },
+            { "hq.legacy", new[] { "Eski kayıt seviyesi {0} korunuyor.", "Legacy save level {0} is kept." } },
+            { "hq.instant.confirm", new[] { "Kaynaklar ve {0} elmas harcanarak Karargâh hemen yükseltilsin mi?", "Upgrade the Headquarters now for the resources and {0} diamonds?" } },
+            { "hq.done", new[] { "Karargâh seviye {0} oldu!", "Headquarters reached level {0}!" } },
+            { "hq.close", new[] { "Kapat", "Close" } },
+            { "hq.col.level", new[] { "Sv", "Lv" } },
+            { "hq.col.cap", new[] { "Subay", "Officer" } }
         };
     }
 }

@@ -10,7 +10,9 @@ namespace Deadzone.Buildings
     {
         None = 0, UnknownBuilding, NotAvailable, NotBuilt, MaxLevel, AlreadyUpgrading, QueueFull, RequirementNotMet, InsufficientResources,
         /// <summary>A cost line is larger than the wallet can ever hold: it could never be paid. Fix: upgrade the Warehouse.</summary>
-        StorageTooSmall
+        StorageTooSmall,
+        /// <summary>Instant upgrade only: the diamond price of skipping the timer is not affordable.</summary>
+        NotEnoughDiamonds
     }
     /// <summary>Result of CheckUpgrade: why it is blocked, and exactly what is missing.</summary>
     public sealed class UpgradeCheck
@@ -160,15 +162,64 @@ namespace Deadzone.Buildings
             saveRequested?.Invoke();
             return true;
         }
-        public long GetInstantFinishCost(string buildingId)
+        public long GetInstantFinishCost(string buildingId) => DiamondsFor(buildingId, RemainingSeconds(GetJob(buildingId)));
+
+        /// <summary>Diamond price of skipping 'seconds' of construction: HQ V1 = 1 per started 5 minutes, other buildings per started minute.</summary>
+        public long DiamondsFor(string buildingId, long seconds)
         {
-            long remaining = RemainingSeconds(GetJob(buildingId));
-            if (remaining <= 0) return 0;
+            if (seconds <= 0) return 0;
             BuildingDefinition definition = buildings.GetDefinition(buildingId);
-            if (definition != null && definition.IsHeadquarters)
-                return HeadquartersProgressionConfig.InstantDiamonds(remaining);
-            long minutes = (remaining + 59) / 60;
+            if (definition != null && definition.IsHeadquarters) return HeadquartersProgressionConfig.InstantDiamonds(seconds);
+            long minutes = (seconds + 59) / 60;
             return minutes * Math.Max(1, config.instantFinishDiamondsPerMinute);
+        }
+
+        /// <summary>Upgrade time of the next level after the duration factor (what TryStartUpgrade would schedule). 0 when not upgradable.</summary>
+        public long UpgradeSeconds(BuildingLevelData target) =>
+            target == null ? 0 : Math.Max(1, (long)(target.upgradeDurationSeconds * (DurationMultiplier?.Invoke() ?? 1.0)));
+
+        /// <summary>Diamonds for upgrading right now without waiting (the full duration of the next level).</summary>
+        public long GetInstantUpgradeCost(string buildingId)
+        {
+            UpgradeCheck check = CheckUpgrade(buildingId);
+            return check.target == null ? 0 : DiamondsFor(buildingId, UpgradeSeconds(check.target));
+        }
+
+        /// <summary>
+        /// Pays the level cost AND the diamond price in ONE all-or-nothing wallet payment and raises the level at once. A busy queue does not block it
+        /// (the level never enters the queue); every other block reason does. Nothing is charged on failure.
+        /// </summary>
+        public UpgradeBlockReason TryInstantUpgrade(string buildingId)
+        {
+            UpgradeCheck check = CheckUpgrade(buildingId);
+            if (!check.CanUpgrade && check.reason != UpgradeBlockReason.QueueFull) return check.reason;
+
+            long diamonds = DiamondsFor(buildingId, UpgradeSeconds(check.target));
+            var payment = new List<ResourceAmount>();
+            foreach (ResourceAmount cost in check.target.upgradeCost) payment.Add(new ResourceAmount { type = cost.type, amount = cost.amount });
+            if (diamonds > 0) payment.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = diamonds });
+
+            long diamondsNeeded = diamonds;
+            foreach (ResourceAmount cost in check.target.upgradeCost) if (cost.type == ResourceType.Diamonds) diamondsNeeded += cost.amount;
+            if (wallet.Get(ResourceType.Diamonds) < diamondsNeeded) return UpgradeBlockReason.NotEnoughDiamonds;
+            if (payment.Count > 0 && !wallet.TrySpendAll(payment)) return UpgradeBlockReason.InsufficientResources;
+
+            BuildingInstanceData instance = buildings.GetInstance(buildingId);
+            long now = buildings.Now();
+            var job = new ConstructionJobData
+            {
+                jobId = Guid.NewGuid().ToString("N"),
+                buildingId = buildingId,
+                fromLevel = instance.level,
+                targetLevel = instance.level + 1,
+                startUtc = now,
+                endUtc = now,
+                paid = check.target.upgradeCost.ConvertAll(c => new ResourceAmount { type = c.type, amount = c.amount })
+            };
+            data.constructionQueue.Add(job);
+            Complete(job);
+            saveRequested?.Invoke();
+            return UpgradeBlockReason.None;
         }
         /// <summary>Pays diamonds and completes the job now. Nothing is charged if the job does not exist or diamonds are missing.</summary>
         public bool TryInstantFinish(string buildingId)

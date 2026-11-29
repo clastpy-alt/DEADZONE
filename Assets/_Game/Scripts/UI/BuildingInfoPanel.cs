@@ -146,6 +146,11 @@ namespace Deadzone.UI
         private void OnUpgradeClicked()
         {
             if (current == null || !Game.IsInitialized) return;
+            if (current.Definition != null && current.Definition.IsHeadquarters)
+            {
+                HeadquartersScreen.Open(current); // HQ V1: upgrade, instant finish and speed-up live on the premium screen
+                return;
+            }
             if (Game.Upgrades.GetJob(current.BuildingId) != null)
             {
                 ShowSpeedUp(current.BuildingId);
@@ -194,6 +199,11 @@ namespace Deadzone.UI
             if (current == null || !Game.IsInitialized) return;
             BuildingDefinition definition = Game.Buildings.GetDefinition(current.BuildingId);
             if (definition == null) return;
+            if (definition.IsHeadquarters)
+            {
+                HeadquartersScreen.Open(current)?.ShowTable();
+                return;
+            }
             UIOverlay.ShowPopup(Loc.T(definition.nameKey), BuildInfoBody(definition));
         }
         // ------------------------------------------------------------------ refresh
@@ -229,7 +239,7 @@ namespace Deadzone.UI
             Set(requirementsText, BuildRequirementsText(target, definition));
             // Upgrade button + reason
             bool upgrading = job != null;
-            if (upgradeButton != null) upgradeButton.interactable = check.CanUpgrade || upgrading;
+            if (upgradeButton != null) upgradeButton.interactable = check.CanUpgrade || upgrading || definition.IsHeadquarters;
             Set(upgradeLabel, Loc.T(upgrading ? "bi.speedup" : "building.upgrade"));
             if (reasonText != null)
             {
@@ -326,6 +336,7 @@ namespace Deadzone.UI
                 case UpgradeBlockReason.RequirementNotMet: return "up.err.req";
                 case UpgradeBlockReason.InsufficientResources: return "up.err.res";
                 case UpgradeBlockReason.StorageTooSmall: return "up.err.storage";
+                case UpgradeBlockReason.NotEnoughDiamonds: return "up.err.diamonds";
                 default: return "up.err.unknown";
             }
         }

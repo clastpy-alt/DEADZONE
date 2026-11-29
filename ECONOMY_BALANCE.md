@@ -2,6 +2,16 @@
 
 Tüm değerler `Assets/_Game/Resources/BuildingDatabase` + `ScriptableObjects/Buildings/Building_*.asset` içindedir; çalışma anında kod sabiti yoktur. Tohum değerleri yalnızca `Editor/BuildingDatabaseGenerator.cs` içindedir. Satır bazında düzeltme için asset'te `levels` listesi elle düzenlenebilir; formülden yeniden üretmek için Tools > DEADZONE > Generate Building Level Data.
 
+## 0. Karargâh V1 (2026-11-29, çalışma zamanında etkin)
+- Kaynak: `HeadquartersProgressionConfig.BuildDraft()` (30 satır), köprü `HeadquartersProgression`. HQ için maliyet/süre/güç bu tablodan gelir; asset satırları 1–30'da yalnız gereksinim listesi için okunur.
+- Uç değerler (testli): HQ 1 → subay sınırı 5, saldırı 450, SP 2000, savunma 90, güç 1000 · HQ 30 → 150, 14250, 120000, 2920, 842300.
+- Maliyet hedef seviyeye göre: Gıda 1200·1,3^(L−2), Odun 1000·1,3^(L−2), Çelik 650·1,3^(L−2), Yakıt L≥5 400·1,3^(L−5), Altın L≥10 200·1,3^(L−10); 50'ye yuvarlı. Süre 300 sn·1,3^(L−2) (HQ 30: ~5 gün 9 sa).
+- Elmasla bitirme (HQ): başlamış 5 dakika başına 1 elmas (`InstantDiamonds`). Diğer binalar dakika başına eski kural.
+- Hemen Tamamla: kaynak + elmas TEK `TrySpendAll` ödemesi; dolu kuyruk engellemez, aynı binada süren iş engeller. Başarısızlıkta hiçbir şey harcanmaz.
+- Subay (kahraman) seviye sınırı HQ tablosundan (`HeroManager.LevelCap`). Subay saldırı/SP/savunma şu an yalnız gösterim verisidir; SP'nin oyun anlamı tanımlı olmadığından savaşa uygulanmaz.
+- Ulaşılabilirlik: `ShippedData_HeadquartersPath1To30_IsNeverLocked` her seviyenin maliyetinin o anda sahip olunabilecek depo kapasitesine sığdığını ve gereksinim binalarının seviyesine ulaşılabildiğini doğrular.
+- Eski kayıt: HQ 31–35 seviyesi korunur, yeni yükseltme yok, güç en az HQ 30 değeri (göç kimseyi zayıflatmaz).
+
 ## 1. Başlangıç ekonomisi (yalnızca YENİ kayıtlar)
 | Kaynak | Miktar |
 |---|---|

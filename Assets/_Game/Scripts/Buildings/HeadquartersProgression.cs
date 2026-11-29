@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Deadzone.Data;
 using Deadzone.SaveSystem;
@@ -36,26 +37,43 @@ namespace Deadzone.Buildings
         public static BuildingLevelData ResolveLevelData(BuildingDefinition definition, int level)
         {
             BuildingLevelData assetRow = definition?.GetLevel(level);
-            if (assetRow == null || definition == null || !definition.IsHeadquarters) return assetRow;
+            if (definition == null || !definition.IsHeadquarters || level < 1) return assetRow;
 
-            HeadquartersProgressionConfig.Level row = Config.GetLevel(level);
-            if (row == null || level > HeadquartersProgressionConfig.MaxLevel) return assetRow;
+            // The V1 table is the source of truth for HQ 1-30 (asset rows are optional there). Legacy saves above the cap (HQ 31-35) keep their level
+            // and get at least the HQ 30 power, so a migration never lowers a player's power.
+            bool legacy = level > HeadquartersProgressionConfig.MaxLevel;
+            HeadquartersProgressionConfig.Level row = Config.GetLevel(legacy ? HeadquartersProgressionConfig.MaxLevel : level);
+            if (row == null) return assetRow;
 
             var merged = new BuildingLevelData
             {
                 level = level,
-                upgradeDurationSeconds = row.durationSeconds,
-                powerContribution = row.headquartersPower,
-                productionPerHour = assetRow.productionPerHour,
-                storageCapacity = assetRow.storageCapacity
+                upgradeDurationSeconds = legacy ? assetRow?.upgradeDurationSeconds ?? 0 : row.durationSeconds,
+                powerContribution = legacy ? Math.Max(assetRow?.powerContribution ?? 0, row.headquartersPower) : row.headquartersPower,
+                productionPerHour = assetRow?.productionPerHour ?? 0,
+                storageCapacity = assetRow?.storageCapacity ?? 0
             };
-            merged.upgradeCost.AddRange(row.cost);
-            merged.requirements.AddRange(assetRow.requirements);
+            if (legacy) { if (assetRow != null) merged.upgradeCost.AddRange(assetRow.upgradeCost); }
+            else merged.upgradeCost.AddRange(row.cost);
+            if (assetRow != null) merged.requirements.AddRange(assetRow.requirements);
             return merged;
         }
 
         public static int HeadquartersLevel(BuildingManager buildings) =>
             buildings?.GetLevel("headquarters") ?? 0;
+
+        /// <summary>Officer (hero) level cap for an HQ level, from the V1 table. Legacy HQ 31-35 keep the 150 maximum; never below 1.</summary>
+        public static int OfficerLevelCap(int hqLevel)
+        {
+            if (hqLevel < 1) return 1;
+            HeadquartersProgressionConfig.Level row = Config.GetLevel(Mathf.Min(hqLevel, HeadquartersProgressionConfig.MaxLevel));
+            int cap = row != null ? row.officerLevelCap : hqLevel * 5;
+            return Mathf.Clamp(cap, 1, HeadquartersProgressionConfig.OfficerMaxLevel);
+        }
+
+        /// <summary>The V1 row for an HQ level (legacy 31-35 show the HQ 30 row). Null for level &lt; 1.</summary>
+        public static HeadquartersProgressionConfig.Level Row(int hqLevel) =>
+            hqLevel < 1 ? null : Config.GetLevel(Mathf.Min(hqLevel, HeadquartersProgressionConfig.MaxLevel));
 
         public static int FacilityCapForHeadquarters(int hqLevel)
         {

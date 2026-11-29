@@ -1,4 +1,11 @@
 # BUG_TRACKER
+
+> 2026-11-29 Karargâh V2 — çözülenler: (1) `HeroCombatBalanceTests.CombatContribution_FollowsRarity` kırmızıydı. Kök neden `HeroRules.MaxLevel=150` DEĞİL (kontrol noktası Sv.100, kırpma değişmiyor); Nadir Marcus'a eklenen iki orduya yayılan pasif (+%12 savunma, +%15 can) son seviyede katkıyı 268 → 600'e çıkarıyordu (Epik ort. 279). Tarama: +%2 pasif bile 287 veriyor. Çözüm: iki yetenek aktif/süreli (savunma %10 15 sn, iyileştirme %10, 60 sn bekleme) → orta 184 / son 270; test değiştirilmedi. (2) Eski HQ 31–35 kayıtları eski eğriden ~14 bin güç alıyordu (HQ 30 V1 = 842.300) → güç en az HQ 30 satırı. (3) `DEVELOPMENT_LOG.md` satır numarası önekleri (RepoHygieneTests yakaladı) temizlendi. (4) HQ ekranında alttaki HUD sızıyordu ve başlık kırpılıyordu (ekran görüntüsünde görüldü) → opak arka plan, otomatik başlık boyutu.
+> Açık: subay saldırı/SP/savunma savaşa uygulanmıyor (SP tanımsız, ürün kararı). Android/cihaz ölçümü yok.
+
+> 2026-11-29 GitHub checkpoint BLOCKED: PowerShell/Bash git/gh/LFS denetimleri izin sınıflandırıcısı zaman aşımıyla çalışmadı. Güvenlik izinleri değiştirilmedi. Stage/commit/push yok; repository görünürlüğü ve uzak hash doğrulanamadı. `.gitattributes` LFS filtreleri içermiyor. Kaynak 0.16.0 değişiklikleri Unity'de doğrulanmamış; tam çalışan checkpoint olarak sunulamaz.
+
+> 2026-11-29 · Kahraman detay görevi doğrulama engeli: izin sınıflandırıcısı `claude-sonnet-5 ... temporarily unavailable (timed out)` hatası nedeniyle terminal ve Unity MCP eylemlerini çalıştıramıyor. Kaynakta kitap tüketimi/HQ yönlendirmesi kısmen uygulandı; derleme, EditMode/PlayMode, asset üretimi ve commit yapılmadı. Tamamlandı sayılmaz. Satır numarası önekleriyle bozulan HeroProgressionService temiz içerikle onarıldı; derleme doğrulaması hâlâ gerekli.
 | ID | Durum | Açıklama |
 |---|---|---|
 | B-001 | ÇÖZÜLDÜ | Faz 02: `BuildingWorldLabel`/`HudFeature` eski API (CS0618/CS0619) → düzeltildi, derleme temiz. |

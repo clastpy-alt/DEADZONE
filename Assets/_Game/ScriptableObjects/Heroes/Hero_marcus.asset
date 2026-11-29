@@ -48,3 +48,21 @@ MonoBehaviour:
     durationSeconds: 0
     cooldownSeconds: 0
     requiredStars: 2
+  - abilityId: infantry_guard
+    nameKey: ability.infantry_guard
+    descKey: ability.infantry_guard.desc
+    kind: 0
+    effect: 2
+    value: 10
+    durationSeconds: 15
+    cooldownSeconds: 60
+    requiredStars: 3
+  - abilityId: infantry_resolve
+    nameKey: ability.infantry_resolve
+    descKey: ability.infantry_resolve.desc
+    kind: 0
+    effect: 3
+    value: 10
+    durationSeconds: 0
+    cooldownSeconds: 60
+    requiredStars: 4

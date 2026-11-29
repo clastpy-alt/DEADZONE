@@ -1,4 +1,10 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
+
+- COMPLETED · 2026-11-29 Karargâh V2 (v0.17.0): HQ 1–30 V1 runtime, subay sınırı 5→150, Hemen Tamamla (atomik kaynak+elmas), premium HQ ekranı + 1–30 tablo + maksimum seviye, eski HQ 31–35 göçü (seviye ve güç korunur), kahraman nadirlik dengesi onarıldı. EditMode 922/922, PlayMode 85 geçti/0 başarısız/1 bilinçli atlanan, 8 HQ görüntüsü + gerçek build görüntüsü, Windows Playtest 259 MB (0 istisna). TEST_REQUIRED: Android/cihaz ölçümü; subay saldırı/SP/savunmanın savaş etkisi ürün kararı.
+
+- BLOCKED · 2026-11-29 GitHub checkpoint: kullanıcı commit/push izni verdi. main/origin yerel dosyalardan doğrulandı; uzak görünürlük/hash, değişiklik ve sır taraması, LFS komutları çalıştırılamadı (izin sınıflandırıcısı zaman aşımı). Stage/commit/push yapılmadı; yeni yüklenen dosya 0. Ham lisanslı varlıklar Git kapsamına alınmadı. Kaynak 0.16.0, çalışan Windows 0.15.0. Yeni test sonucu yok.
+
+- TEST_REQUIRED / BLOCKED · Kahraman detay tamamlama: kitap verisi/harcaması, görev ödülü gösterimi, sınıfa göre silah etiketi, Marcus dışı Yakında ve HQ yönlendirme için kaynak değişiklikleri mevcut. Yeni EditMode/PlayMode testleri yazıldı ama koşulmadı. Unity eylemleri/test ve Git dal oluşturma izin sınıflandırıcısı zaman aşımında engelli. 06.7 bekler; tamamlandı/commit iddiası yok.
 Aktif faz: PHASE 09/10 kullanıcı onayı gerektirmeyen kısımlar bitti (v0.11.0); kalan işler harici araç/cihaz/sunucu/izin ister
 Son güncelleme: 2026-11-29 (Fab göçü altyapısı, ses yöneticisi, 3D kahraman önizleme, OmniRoute denetimi; Playtest v0.15.0; EditMode 885/885, PlayMode 80 + 1 atlanan, 4580aaa)
 

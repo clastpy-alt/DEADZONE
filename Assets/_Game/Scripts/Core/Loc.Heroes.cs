@@ -27,6 +27,18 @@ namespace Deadzone.Core
             { "hero.class.engineer", new[] { "Askerî Mühendis", "Military Engineer" } },
             { "hero.class.drone", new[] { "Drone Uzmanı", "Drone Specialist" } },
 
+            { "ability.infantry_guard", new[] { "Piyade Siperi", "Infantry Guard" } },
+            { "ability.infantry_guard.desc", new[] { "Kısa süre birliklerin savunmasını %{0} artırır.", "Briefly raises troop defense by {0}%." } },
+            { "ability.infantry_resolve", new[] { "Cephe Direnci", "Frontline Resolve" } },
+            { "ability.infantry_resolve.desc", new[] { "Birlikleri iyileştirir (güç %{0}).", "Heals troops (strength {0}%)." } },
+            { "equip.weapon.class.0", new[] { "Piyade Silahı", "Infantry Weapon" } },
+            { "equip.weapon.class.1", new[] { "Keskin Nişancı Silahı", "Sniper Weapon" } },
+            { "equip.weapon.class.2", new[] { "Ağır Silah", "Heavy Weapon" } },
+            { "equip.weapon.class.3", new[] { "Sıhhiye Silahı", "Medic Weapon" } },
+            { "equip.weapon.class.4", new[] { "Mühendis Silahı", "Engineer Weapon" } },
+            { "equip.weapon.class.5", new[] { "Drone Kumandası", "Drone Controller" } },
+            { "herodetail.coming", new[] { "Yakında", "Coming soon" } },
+            { "product.ability_books", new[] { "5 Yetenek Kitabı", "5 Ability Books" } },
             // ---- abilities ({0} = percentage)
             { "ability.rally_cry", new[] { "Savaş Narası", "Rally Cry" } },
             { "ability.rally_cry.desc", new[] { "Birliklerin saldırısını %{0} artırır.", "Raises troop attack by {0}%." } },
