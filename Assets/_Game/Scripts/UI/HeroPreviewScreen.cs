@@ -140,15 +140,16 @@ namespace Deadzone.UI
             Prop("CeilingBarR_PH", PrimitiveType.Cube, root, new Vector3(1.6f, 5.2f, 1.4f), new Vector3(0.18f, 0.08f, 4.6f), lamp);
 
             // Studio lighting: warm key from the front left, cool rim from behind, soft fill; spot and point lights only, so the rest of the scene stays dark.
-            MakeLight("Key", LightType.Spot, root, new Vector3(-2.4f, 3.4f, -3.2f), new Vector3(0f, 1.1f, 0f), new Color(1f, 0.93f, 0.82f), 55f, 14f, 55f);
-            MakeLight("Rim", LightType.Spot, root, new Vector3(2.6f, 3.0f, 3.0f), new Vector3(0f, 1.2f, 0f), new Color(0.55f, 0.75f, 1f), 40f, 14f, 60f);
-            MakeLight("Fill", LightType.Point, root, new Vector3(2.8f, 1.2f, -2.6f), new Vector3(0f, 1f, 0f), new Color(0.8f, 0.85f, 0.95f), 6f, 10f);
-            MakeLight("Hangar", LightType.Point, root, new Vector3(0f, 4.6f, 1.2f), new Vector3(0f, 0f, 0f), new Color(0.75f, 0.8f, 0.9f), 14f, 12f);
+            MakeLight("Key", LightType.Spot, root, new Vector3(-2.4f, 3.4f, -3.2f), new Vector3(0f, 1.1f, 0f), new Color(1f, 0.93f, 0.82f), 26f, 14f, 55f);
+            MakeLight("Rim", LightType.Spot, root, new Vector3(2.6f, 3.0f, 3.0f), new Vector3(0f, 1.2f, 0f), new Color(0.55f, 0.75f, 1f), 24f, 14f, 60f);
+            MakeLight("Fill", LightType.Point, root, new Vector3(2.8f, 1.2f, -2.6f), new Vector3(0f, 1f, 0f), new Color(0.8f, 0.85f, 0.95f), 3f, 10f);
+            MakeLight("Hangar", LightType.Point, root, new Vector3(0f, 4.6f, 1.2f), new Vector3(0f, 0f, 0f), new Color(0.75f, 0.8f, 0.9f), 6f, 12f);
 
             // The model, scaled to a standard height with its feet on the plinth, turning around its own vertical axis.
             modelInstance = Instantiate(definition.modelPrefab, root);
             modelInstance.name = "Model";
             foreach (Collider c in modelInstance.GetComponentsInChildren<Collider>()) Destroy(c);
+            RemoveStrayPrimitives(modelInstance);
             Normalize(modelInstance.transform);
             Animator animator = modelInstance.GetComponentInChildren<Animator>();
             if (animator != null)
@@ -171,6 +172,27 @@ namespace Deadzone.UI
             texture = new RenderTexture(TextureWidth, TextureHeight, 24, RenderTextureFormat.ARGB32) { antiAliasing = 2, name = "HeroPreviewRT" };
             stageCamera.targetTexture = texture;
             ApplyView();
+        }
+
+        private static readonly string[] PrimitiveNames = { "icosphere", "sphere", "cube", "cylinder", "plane", "circle", "cone", "torus", "suzanne" };
+
+        /// <summary>
+        /// The six commander FBX files carry a leftover default Blender "Icosphere" (a 1.5 m ball with the default material) next to the real skinned mesh.
+        /// A mesh that has the name of a default primitive is hidden whenever a skinned mesh is present, so the ball is never drawn or measured (BUG_TRACKER B-016).
+        /// </summary>
+        public static int RemoveStrayPrimitives(GameObject model)
+        {
+            if (model.GetComponentInChildren<SkinnedMeshRenderer>() == null) return 0;
+            int removed = 0;
+            foreach (MeshRenderer renderer in model.GetComponentsInChildren<MeshRenderer>())
+            {
+                string name = renderer.name.ToLowerInvariant();
+                if (!System.Array.Exists(PrimitiveNames, p => name.StartsWith(p))) continue;
+                renderer.gameObject.SetActive(false);       // inactive objects are not measured or drawn; Destroy would only act at the end of the frame
+                Destroy(renderer.gameObject);
+                removed++;
+            }
+            return removed;
         }
 
         /// <summary>Puts the model upright at the stage centre with its height set to ModelHeight, whatever the source scale and pivot were.</summary>
