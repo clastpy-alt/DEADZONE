@@ -75,6 +75,8 @@ namespace Deadzone.Tests.PlayMode
             for (int i = 0; i < count; i++) yield return null;
         }
 
+        private bool doubleTap;
+
         private IEnumerator PressAll(string screen, Action open, Func<Component> root, int cap)
         {
             var visited = new HashSet<string>();
@@ -88,16 +90,58 @@ namespace Deadzone.Tests.PlayMode
                 Button next = rootComponent.GetComponentsInChildren<Button>(false)
                     .FirstOrDefault(b => b != null && b.interactable && b.gameObject.activeInHierarchy && !IsClose(b) && visited.Add(Signature(b)));
                 if (next == null) break;
+                string pressedName = Signature(next);                       // read before the press: the button may be destroyed by the rebuild it causes
                 next.onClick.Invoke();
+                if (doubleTap && next != null) next.onClick.Invoke();       // a second tap in the same frame: the action must not run twice
                 pressed++;
+                if (doubleTap) AssertInvariants(screen + " -> " + pressedName);
                 clicks++;
                 yield return Frames(2);
             }
             log.AppendLine($"{screen}: {pressed} button(s) pressed");
         }
 
+        /// <summary>Things that must hold whatever the player presses: no negative or over-full stock, no impossible squad, no queue longer than its slots.</summary>
+        private void AssertInvariants(string after)
+        {
+            foreach (ResourceType type in Enum.GetValues(typeof(ResourceType)))
+            {
+                long amount = Game.Wallet.Get(type);
+                Assert.GreaterOrEqual(amount, 0, $"{type} went negative after {after}");
+                Assert.LessOrEqual(amount, Game.Wallet.GetCapacity(type), $"{type} above its capacity after {after}");
+            }
+            foreach (var stack in Game.Troops.Stock) Assert.GreaterOrEqual(stack.count, 0, $"troop stock {stack.troopId} negative after {after}");
+            foreach (var stack in Game.Hospital.Injured) Assert.GreaterOrEqual(stack.count, 0, $"injured {stack.troopId} negative after {after}");
+            foreach (var item in Game.Inventory.Items) Assert.GreaterOrEqual(item.amount, 0, $"item {item.itemId} negative after {after}");
+            Assert.LessOrEqual(Game.Squad.TroopCount, Game.Squad.Capacity, $"squad over capacity after {after}");
+            Assert.LessOrEqual(Game.Squad.Squad.heroIds.Count, Deadzone.Combat.SquadService.MaxHeroes, $"too many squad heroes after {after}");
+            Assert.AreEqual(Game.Squad.Squad.heroIds.Count, Game.Squad.Squad.heroIds.Distinct().Count(), $"a hero twice in the squad after {after}");
+            Assert.LessOrEqual(Game.Upgrades.Queue.Count, Game.Config.constructionQueueSlots, $"construction queue longer than its slots after {after}");
+            var worn = new HashSet<string>();
+            foreach (var piece in Game.Equipment.Owned)
+            {
+                if (!piece.IsEquipped) continue;
+                var definition = Game.Equipment.GetDefinition(piece);
+                Assert.IsTrue(worn.Add(piece.equippedHeroId + "|" + definition.slot), $"two pieces in one slot of {piece.equippedHeroId} after {after}");
+            }
+            Assert.AreEqual(Game.Equipment.Owned.Count, Game.Equipment.Owned.Select(p => p.instanceId).Distinct().Count(), $"duplicate equipment ids after {after}");
+        }
+
         [UnityTest]
         public IEnumerator EveryEnabledButton_CanBePressed_WithoutBreakingTheGame()
+        {
+            doubleTap = false;
+            yield return Tour();
+        }
+
+        [UnityTest]
+        public IEnumerator EveryButtonPressedTwiceInOneFrame_LeavesTheGameConsistent()
+        {
+            doubleTap = true;
+            yield return Tour();
+        }
+
+        private IEnumerator Tour()
         {
             AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
             while (!load.isDone) yield return null;
