@@ -50,7 +50,7 @@ namespace Deadzone.UI
         {
             if (!Game.IsInitialized || string.IsNullOrEmpty(heroId)) return null;
             HeroDefinition definition = Game.Heroes.GetDefinition(heroId);
-            if (definition == null || definition.modelPrefab == null) return null;
+            if (definition == null || definition.PreviewModel == null) return null;
             Close();
 
             var go = new GameObject("HeroPreview", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(HeroPreviewScreen));
@@ -156,7 +156,7 @@ namespace Deadzone.UI
             MakeLight("Hangar", LightType.Point, root, new Vector3(0f, 4.6f, 1.2f), new Vector3(0f, 0f, 0f), new Color(0.75f, 0.8f, 0.9f), 6f, 12f);
 
             // The model, scaled to a standard height with its feet on the plinth, turning around its own vertical axis.
-            modelInstance = Instantiate(definition.modelPrefab, root);
+            modelInstance = Instantiate(definition.PreviewModel, root);
             modelInstance.name = "Model";
             foreach (Collider c in modelInstance.GetComponentsInChildren<Collider>()) Destroy(c);
             RemoveStrayPrimitives(modelInstance);

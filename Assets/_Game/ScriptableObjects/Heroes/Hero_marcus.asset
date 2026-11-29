@@ -20,6 +20,7 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: fecfa2076785566459511f5f978afe4c, type: 3}
   avatar: {fileID: 21300000, guid: f25b512a7165d154fbb923df5ae95597, type: 3}
   modelPrefab: {fileID: 1202406942956374331, guid: 5df5e2e349b7a394398aa39a129bc1cb, type: 3}
+  premiumModelPrefab: {fileID: 702590638520902759, guid: 9cd3cbc0ffc0f9340a4e3ffedd82a211, type: 3}
   portraitColor: {r: 0.27450982, g: 0.3764706, b: 0.2901961, a: 1}
   startsOwned: 1
   baseAttack: 62

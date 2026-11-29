@@ -99,12 +99,25 @@ namespace Deadzone.Tests
         }
 
         [Test]
-        public void TheLibraryRecord_TellsTheTruth_NothingIsReadyOrDownloadedYet()
+        public void TheLibraryRecord_TellsTheTruth_OnlyTheTwoImportedPackagesAreReady()
         {
+            // 2026-11-29: the Renegade (Fab Standard License) and the zombie (Asset Store EULA) were downloaded, licence-checked and imported.
+            // Any other package turning Ready must be added here on purpose, with its evidence in the record.
+            var imported = new[] { "fab-scifi-character-08-renegade", "asset-store-free-zombie-male-aab" };
             AssetManifestFile library = Library();
             TestContext.WriteLine(string.Join("\n", library.assets.Select(a => $"{AssetManifestRules.Classify(a),-18} {a.id}")));
             foreach (AssetManifest a in library.assets)
             {
+                if (imported.Contains(a.id))
+                {
+                    Assert.AreEqual(AssetStatus.Ready, AssetManifestRules.Classify(a), a.id);
+                    Assert.IsNotEmpty(a.licenseQuote, a.id + ": the licence wording is quoted");
+                    Assert.IsNotEmpty(a.listingUrl, a.id + ": the listing is linked");
+                    string folder = a.id.StartsWith("fab-") ? "Assets/_Game/Art/Fab/Sci_Fi_Character_08" : "Assets/_Game/Art/Fab/ZombieMale_AAB";
+                    if (System.IO.Directory.Exists(folder))     // git-ignored: present on the machine that holds the files, absent in a clean checkout
+                        Assert.IsTrue(System.IO.File.Exists(folder + "/LICENSE.txt"), folder + " keeps its licence note");
+                    continue;
+                }
                 Assert.AreNotEqual(AssetStatus.Ready, AssetManifestRules.Classify(a), a.id + " cannot be Ready: no licence wording was verified and no file is on this machine");
                 Assert.IsFalse(a.downloaded, a.id);
                 Assert.IsFalse(a.licenseVerified, a.id);

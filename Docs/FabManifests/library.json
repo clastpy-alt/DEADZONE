@@ -7,19 +7,19 @@
       "source": "fab",
       "listingUrl": "https://www.fab.com/listings/a9ff3ca3-31ab-40be-aa8f-c7f2d7e0819d",
       "price": "free",
-      "licenseKind": "unknown",
-      "licenseQuote": "",
-      "licenseVerified": false,
+      "licenseKind": "standard",
+      "licenseQuote": "Fab Standard License (fab.com/eula): 'Use the assets commercially or privately'; 'Commercially distribute your Projects with the Fab assets incorporated into it'; 'Use the assets with any compatible tools (usage is not limited to Unreal Engine)'; not allowed: 'Resell or redistribute the asset for free on a standalone basis'.",
+      "licenseVerified": true,
       "aiUsageAllowed": true,
       "generatedWithAi": false,
       "extractedFromGame": false,
-      "downloaded": false,
+      "downloaded": true,
       "engines": ["unity", "unreal"],
-      "formats": [],
-      "sizeMb": 0,
-      "maxTextureSize": 0,
+      "formats": ["unitypackage", "fbx", "tga"],
+      "sizeMb": 451,
+      "maxTextureSize": 4096,
       "purpose": "Premium Marcus commander model (humanoid rig, removable armour parts, hand-bone weapon).",
-      "notes": "Listing page 2026-11-29: price 0 TRY, formats Unreal Engine and Unity, 'License terms' field empty on the public page, 'Allows usage with AI' yes, 'Generated with AI' no. The seller says the sniper rifle is a separate external download. Needs: the user adds it to the library, downloads the Unity format into FabInbox/fab-scifi-character-08-renegade/, then the licence wording is quoted here."
+      "notes": "Downloaded by the user 2026-11-29 (Unity format, 451 MB package, 36 TGA textures at 4096 px = 1.95 GB raw). The listing's 'License terms' field is blank; free Fab content is under the Fab Standard License (quoted). Imported to Assets/_Game/Art/Fab/Sci_Fi_Character_08 (git-ignored) with every texture downsampled to 1024 px PNG (Tools/Blender/downscale_textures.py), materials converted to URP/Lit. Game prefab: Art/Fab/Premium/Marcus_Renegade.prefab (variant 04 face, about 132 K triangles with three heavy optional parts hidden; a mobile LOD is still to be made). Sniper rifle mesh is included in the Unity package."
     },
     {
       "id": "fab-free-game-sound-effects-starter-pack",
@@ -104,6 +104,6 @@
     { "id": "fab-open-world-demo-collection", "title": "Open World Demo Collection", "seller": "", "source": "fab", "listingUrl": "", "price": "unknown", "licenseKind": "unknown", "licenseVerified": false, "aiUsageAllowed": true, "downloaded": false, "engines": [], "formats": [], "purpose": "Terrain and landscape references.", "notes": "Named in the migration list. No listing URL and no local copy. Likely Unreal-centred: check the licence before use." },
     { "id": "fab-tree-bark-collection", "title": "Tree Bark Collection", "seller": "", "source": "fab", "listingUrl": "", "price": "unknown", "licenseKind": "unknown", "licenseVerified": false, "aiUsageAllowed": true, "downloaded": false, "engines": [], "formats": [], "purpose": "Tree and forest materials.", "notes": "Named in the migration list. No listing URL and no local copy." },
     { "id": "fab-water-planes", "title": "Water Planes", "seller": "", "source": "fab", "listingUrl": "", "price": "unknown", "licenseKind": "unknown", "licenseVerified": false, "aiUsageAllowed": true, "downloaded": false, "engines": [], "formats": [], "purpose": "Rivers and lakes on the world map.", "notes": "Named in the migration list. No listing URL and no local copy. Unreal water shaders cannot be copied; a URP water material is rebuilt." },
-    { "id": "asset-store-free-zombie-male-aab", "title": "FREE Zombie Male AAB", "seller": "", "source": "unity-asset-store", "listingUrl": "", "price": "unknown", "licenseKind": "unknown", "licenseVerified": false, "aiUsageAllowed": true, "downloaded": false, "engines": ["unity"], "formats": [], "purpose": "World map zombie at close zoom and the zombie group in the quality prototype.", "notes": "Named in the task as already added; not present in the project or in the Unity Asset Store cache on this machine (only Mountain Terrain, Rocks and Tree is cached)." }
+    {"id": "asset-store-free-zombie-male-aab", "title": "FREE Zombie Male AAB", "seller": "Studio New Punch", "source": "unity-asset-store", "listingUrl": "https://assetstore.unity.com/packages/3d/characters/humanoids/free-zombie-male-aab-336744", "price": "free", "licenseKind": "standard", "licenseVerified": true, "aiUsageAllowed": true, "downloaded": true, "engines": ["unity"], "formats": ["unitypackage", "fbx", "png"], "purpose": "World map zombie at close zoom and the zombie group in the quality prototype.", "notes": "Asset Store cache: Studio New Punch/3D ModelsCharactersHumanoids/FREE Zombie Male AAB.unitypackage. Humanoid rig, no animation clips; URP materials included. Imported without HDRP files and test scenes to Assets/_Game/Art/Fab/ZombieMale_AAB (git-ignored), textures downsample 2048 -> 1024 px PNG. Game prefab: Art/Fab/Premium/Zombie_Walker.prefab (about 21 K triangles) on the shared humanoid animator.", "sizeMb": 104, "maxTextureSize": 2048, "licenseQuote": "Asset Store listing, checked 2026-11-29: 'Standard Unity Asset Store EULA'; license type 'Extension Asset'."}
   ]
 }

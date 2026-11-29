@@ -19,6 +19,11 @@ namespace Deadzone.Heroes
         /// <summary>Square avatar for the hero list. Falls back to the portrait.</summary>
         public Sprite avatar;
         public GameObject modelPrefab;
+        /// <summary>
+        /// Optional licensed model (Fab/Asset Store, files kept out of the repository). Empty or missing in a clean checkout,
+        /// in which case <see cref="PreviewModel"/> falls back to <see cref="modelPrefab"/>.
+        /// </summary>
+        public GameObject premiumModelPrefab;
         public Color portraitColor = new Color(0.27f, 0.34f, 0.27f, 1f);
         public bool startsOwned = true;
 
@@ -54,5 +59,8 @@ namespace Deadzone.Heroes
 
         public HeroStats GetStats(int level, int stars) => HeroRules.StatsFor(this, level, stars);
         public long GetPower(int level, int stars) => HeroRules.PowerFor(this, level, stars);
+
+        /// <summary>The model shown in 3D views: the licensed premium model when its files are present, otherwise the project's own model.</summary>
+        public GameObject PreviewModel => premiumModelPrefab != null ? premiumModelPrefab : modelPrefab;
     }
 }
