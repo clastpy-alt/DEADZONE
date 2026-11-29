@@ -66,7 +66,7 @@ namespace Deadzone.Tests.PlayMode
                 target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
                 camera.targetTexture = target;
             }
-            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
             {
                 if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
@@ -93,11 +93,11 @@ namespace Deadzone.Tests.PlayMode
         private static void Scan(string screen, List<string> issues)
         {
             Canvas.ForceUpdateCanvases();
-            foreach (Canvas root in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+            foreach (Canvas root in UnityEngine.Object.FindObjectsByType<Canvas>())
                 if (root.isRootCanvas && root.isActiveAndEnabled) LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)root.transform);
             Canvas.ForceUpdateCanvases();
 
-            foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
+            foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>())
             {
                 if (!text.gameObject.activeInHierarchy || string.IsNullOrWhiteSpace(text.text)) continue;
                 if (text.canvas == null || !text.canvas.isActiveAndEnabled) continue;
@@ -112,7 +112,7 @@ namespace Deadzone.Tests.PlayMode
                 if (why != null) issues.Add($"[{screen}] {why} :: {PathOf(text.transform)}");
             }
 
-            foreach (Button button in UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None))
+            foreach (Button button in UnityEngine.Object.FindObjectsByType<Button>())
             {
                 if (!button.gameObject.activeInHierarchy || !button.interactable || button.targetGraphic == null) continue;
                 Canvas canvas = button.GetComponentInParent<Canvas>();

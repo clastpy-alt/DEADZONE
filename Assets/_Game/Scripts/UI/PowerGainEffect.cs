@@ -29,7 +29,6 @@ namespace Deadzone.UI
 
         private long baseline = -1, researchBaseline = -1;
         private bool pending;
-        private bool researchPending;
         private long shownGain;
         private float time = Duration;
 
@@ -56,7 +55,6 @@ namespace Deadzone.UI
         private void OnPowerChanged()
         {
             pending = true; // evaluated next frame, after every listener has updated the player's power
-            researchPending = true;
         }
 
         /// <summary>Test/debug hook: plays the effect without a real power change.</summary>
@@ -133,13 +131,12 @@ namespace Deadzone.UI
             {
                 long total = Game.Player.combatPower;
                 long research = Game.Research != null ? Game.Research.GetPower() : 0;
-                if (baseline < 0) { baseline = total; researchBaseline = research; pending = researchPending = false; }
+                if (baseline < 0) { baseline = total; researchBaseline = research; pending = false; }
                 else if (pending)
                 {
                     pending = false;
                     long gain = total - baseline;
                     bool fromResearch = research > researchBaseline;
-                    researchPending = false;
                     baseline = total; researchBaseline = research;
                     if (gain > 0) Show(gain, Loc.T(fromResearch ? "power.gain.research" : "power.gain.generic"));
                 }

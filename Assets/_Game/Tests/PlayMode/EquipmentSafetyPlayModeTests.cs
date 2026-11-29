@@ -75,7 +75,7 @@ namespace Deadzone.Tests.PlayMode
                 target = new RenderTexture(1080, 1920, 24, RenderTextureFormat.ARGB32);
                 camera.targetTexture = target;
             }
-            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
             {
                 if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;

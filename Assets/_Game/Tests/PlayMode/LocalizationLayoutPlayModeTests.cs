@@ -68,7 +68,7 @@ namespace Deadzone.Tests.PlayMode
         private void Retarget()
         {
             EnsureCamera();
-            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
             {
                 if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
@@ -95,10 +95,10 @@ namespace Deadzone.Tests.PlayMode
         {
             // Panels rebuild their content on a timer; make sure every layout is settled before the boxes are measured.
             Canvas.ForceUpdateCanvases();
-            foreach (Canvas root in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+            foreach (Canvas root in UnityEngine.Object.FindObjectsByType<Canvas>())
                 if (root.isRootCanvas && root.isActiveAndEnabled) UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)root.transform);
             Canvas.ForceUpdateCanvases();
-            foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
+            foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>())
             {
                 if (!text.gameObject.activeInHierarchy || string.IsNullOrWhiteSpace(text.text)) continue;
                 Canvas canvas = text.canvas;
