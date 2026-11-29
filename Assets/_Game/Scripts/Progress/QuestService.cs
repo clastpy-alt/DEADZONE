@@ -4,12 +4,10 @@ using System.Collections.Generic;
 using Deadzone.Buildings;
 using Deadzone.Data;
 using Deadzone.SaveSystem;
-
 namespace Deadzone.Progress
 {
     /// <summary>Explicit values: never renumber.</summary>
     public enum QuestCategory { MainStory = 0, ChapterMission = 1, Daily = 2, Weekly = 3, Side = 4, Achievement = 5, Tutorial = 6 }
-
     public sealed class QuestDefinition
     {
         public string id;
@@ -22,26 +20,21 @@ namespace Deadzone.Progress
         public string grantsTitle;
         public string nameKey => "quest." + id;
     }
-
     public static class QuestCatalog
     {
         private static List<QuestDefinition> all;
-
         public static IReadOnlyList<QuestDefinition> All { get { Ensure(); return all; } }
-
         public static QuestDefinition Get(string id)
         {
             Ensure();
             return all.Find(q => q.id == id);
         }
-
         private static QuestDefinition Q(QuestCategory category, string id, string counter, long target, ResourceType type, long amount, string requires = null, string title = null)
         {
             var q = new QuestDefinition { id = id, category = category, counter = counter, target = target, requires = requires, grantsTitle = title };
             q.rewards.Add(new ResourceAmount { type = type, amount = amount });
             return q;
         }
-
         private static void Ensure()
         {
             if (all != null) return;
@@ -85,9 +78,7 @@ namespace Deadzone.Progress
             };
         }
     }
-
     public enum QuestClaimResult { Success, UnknownQuest, Locked, NotComplete, AlreadyClaimed, NoRoom }
-
     public struct QuestView
     {
         public QuestDefinition definition;
@@ -97,7 +88,6 @@ namespace Deadzone.Progress
         public bool Complete => progress >= definition.target;
         public bool Claimable => !locked && !claimed && Complete;
     }
-
     /// <summary>Quest progress from real counters; daily and weekly quests restart every UTC day/week. Rewards are claimed once.</summary>
     public sealed class QuestService
     {
@@ -105,7 +95,8 @@ namespace Deadzone.Progress
         private readonly ProgressTracker tracker;
         private readonly Func<long> now;
         private readonly Action onChanged;
-
+        public Deadzone.Inventory.InventoryService Inventory { get; set; }
+        public static int AbilityBooksFor(QuestDefinition quest) => quest.id == "daily_battles" ? 3 : quest.id == "side_marches" ? 5 : 0;
         public QuestService(PlayerData data, ProgressTracker tracker, Func<long> utcNow, Action onChanged)
         {
             this.data = data;
@@ -113,16 +104,13 @@ namespace Deadzone.Progress
             this.now = utcNow;
             this.onChanged = onChanged;
         }
-
         private long PeriodOf(QuestDefinition q)
         {
             if (q.category == QuestCategory.Daily) return ProgressTracker.DayIndex(now());
             if (q.category == QuestCategory.Weekly) return ProgressTracker.WeekIndex(now());
             return 0;
         }
-
         private bool IsPeriodic(QuestDefinition q) => q.category == QuestCategory.Daily || q.category == QuestCategory.Weekly;
-
         /// <summary>The saved state of a quest, rolled over to the current period (new baseline, reward available again).</summary>
         private QuestStateData State(QuestDefinition q)
         {
@@ -141,13 +129,11 @@ namespace Deadzone.Progress
             }
             return s;
         }
-
         /// <summary>Rolls every periodic quest to the current day/week. Called at start-up and from Tick.</summary>
         public void Refresh()
         {
             foreach (QuestDefinition q in QuestCatalog.All) if (IsPeriodic(q)) State(q);
         }
-
         public QuestView View(QuestDefinition q)
         {
             QuestStateData s = State(q);
@@ -155,14 +141,12 @@ namespace Deadzone.Progress
             long progress = q.counter == StatKeys.PowerPeak ? tracker.Get(q.counter) : Math.Max(0, tracker.Get(q.counter) - s.baseline);
             return new QuestView { definition = q, progress = Math.Min(progress, q.target), locked = locked, claimed = s.claimed };
         }
-
         public List<QuestView> List(QuestCategory category)
         {
             var list = new List<QuestView>();
             foreach (QuestDefinition q in QuestCatalog.All) if (q.category == category) list.Add(View(q));
             return list;
         }
-
         /// <summary>The quest a new player should do next: the first unclaimed tutorial quest, then the first unclaimed main-story quest. Null when both are done.</summary>
         public QuestView? NextGoal()
         {
@@ -177,14 +161,12 @@ namespace Deadzone.Progress
             }
             return null;
         }
-
         public int ClaimableCount()
         {
             int n = 0;
             foreach (QuestDefinition q in QuestCatalog.All) if (View(q).Claimable) n++;
             return n;
         }
-
         public QuestClaimResult Claim(string questId)
         {
             QuestDefinition q = QuestCatalog.Get(questId);
@@ -194,9 +176,20 @@ namespace Deadzone.Progress
             if (view.locked) return QuestClaimResult.Locked;
             if (!view.Complete) return QuestClaimResult.NotComplete;
             if (!tracker.CanReceive(q.rewards)) return QuestClaimResult.NoRoom;
-
-            State(q).claimed = true; // marked before paying: a second call is rejected
+            int books = AbilityBooksFor(q);
+            if (books > 0)
+            {
+                if (Inventory == null) return QuestClaimResult.NoRoom;
+                var item = Inventory.GetDefinition(Deadzone.Heroes.HeroProgressionService.AbilityBookId);
+                if (item == null || Inventory.Count(item.itemId) > item.maxStack - books) return QuestClaimResult.NoRoom;
+            }
             tracker.Grant(q.rewards);
+            if (books > 0)
+            {
+                int added = Inventory.Add(Deadzone.Heroes.HeroProgressionService.AbilityBookId, books);
+                if (added < books) return QuestClaimResult.NoRoom;
+            }
+            State(q).claimed = true; // marked after paying: a second call is rejected
             GameStats.Add(VipService.ExperienceStat, 10);
             if (!string.IsNullOrEmpty(q.grantsTitle) && !data.progress.profile.unlockedTitles.Contains(q.grantsTitle))
                 data.progress.profile.unlockedTitles.Add(q.grantsTitle);

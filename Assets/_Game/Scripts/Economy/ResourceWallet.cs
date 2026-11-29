@@ -13,6 +13,8 @@ namespace Deadzone.Economy
     {
         private readonly PlayerData data;
         private readonly Func<ResourceType, long> capacityProvider;
+        private readonly object transactionGate = new object();
+        private bool publishing;
 
         public event Action<ResourceType, long> Changed;
 
@@ -35,8 +37,15 @@ namespace Deadzone.Economy
         /// <summary>Returns the amount actually added (0 for invalid input or when full).</summary>
         public long Add(ResourceType type, long amount)
         {
-            if (amount <= 0) return 0;
+            lock (transactionGate)
+            {
+                if (publishing || amount <= 0) return 0;
+                return AddUnlocked(type, amount);
+            }
+        }
 
+        private long AddUnlocked(ResourceType type, long amount)
+        {
             ResourceAmount entry = GetOrCreate(type);
             long room = Math.Max(0, capacityProvider(type) - entry.amount);
             long added = Math.Min(amount, room);
@@ -50,40 +59,91 @@ namespace Deadzone.Economy
         /// <summary>Spends the full amount or nothing. False for invalid amounts or insufficient balance.</summary>
         public bool TrySpend(ResourceType type, long amount)
         {
-            if (amount <= 0) return false;
+            lock (transactionGate)
+            {
+                if (publishing || amount <= 0) return false;
 
-            ResourceAmount entry = Find(type);
-            if (entry == null || entry.amount < amount) return false;
+                ResourceAmount entry = Find(type);
+                if (entry == null || entry.amount < amount) return false;
 
-            entry.amount -= amount;
-            Changed?.Invoke(type, entry.amount);
+                entry.amount -= amount;
+                Changed?.Invoke(type, entry.amount);
+                return true;
+            }
+        }
+
+        private bool TryTotals(IReadOnlyList<ResourceAmount> costs, out Dictionary<ResourceType, long> totals)
+        {
+            totals = new Dictionary<ResourceType, long>();
+            if (costs == null || costs.Count == 0) return false;
+            try
+            {
+                foreach (ResourceAmount cost in costs)
+                {
+                    if (cost == null || cost.amount <= 0 || !Enum.IsDefined(typeof(ResourceType), cost.type)) return false;
+                    totals.TryGetValue(cost.type, out long sum);
+                    totals[cost.type] = checked(sum + cost.amount);
+                }
+            }
+            catch (OverflowException)
+            {
+                return false;
+            }
+
+            foreach (KeyValuePair<ResourceType, long> pair in totals)
+            {
+                if (Get(pair.Key) < pair.Value) return false;
+            }
+
             return true;
         }
 
         /// <summary>True when every line can be paid at the same time. Invalid lines (amount <= 0) make it false.</summary>
         public bool CanAffordAll(IReadOnlyList<ResourceAmount> costs)
         {
-            if (costs == null || costs.Count == 0) return false;
-            var totals = new Dictionary<ResourceType, long>();
-            foreach (ResourceAmount cost in costs)
+            lock (transactionGate)
             {
-                if (cost == null || cost.amount <= 0) return false;
-                totals.TryGetValue(cost.type, out long sum);
-                totals[cost.type] = sum + cost.amount;
+                if (publishing) return false;
+                return TryTotals(costs, out _);
             }
-            foreach (KeyValuePair<ResourceType, long> pair in totals)
-            {
-                if (Get(pair.Key) < pair.Value) return false;
-            }
-            return true;
         }
 
         /// <summary>All-or-nothing payment: either every line is charged, or nothing is changed.</summary>
         public bool TrySpendAll(IReadOnlyList<ResourceAmount> costs)
         {
-            if (!CanAffordAll(costs)) return false;
-            foreach (ResourceAmount cost in costs) TrySpend(cost.type, cost.amount);
-            return true;
+            lock (transactionGate)
+            {
+                if (publishing || !TryTotals(costs, out var totals)) return false;
+                var snapshots = new Dictionary<ResourceType, long>();
+                foreach (var pair in totals) snapshots[pair.Key] = Get(pair.Key);
+
+                foreach (var pair in totals)
+                {
+                    ResourceAmount entry = GetOrCreate(pair.Key);
+                    entry.amount -= pair.Value;
+                }
+
+                publishing = true;
+                try
+                {
+                    foreach (var pair in totals) Changed?.Invoke(pair.Key, Get(pair.Key));
+                }
+                catch
+                {
+                    foreach (var pair in snapshots)
+                    {
+                        ResourceAmount entry = GetOrCreate(pair.Key);
+                        entry.amount = pair.Value;
+                    }
+                    throw;
+                }
+                finally
+                {
+                    publishing = false;
+                }
+
+                return true;
+            }
         }
 
         private ResourceAmount Find(ResourceType type)

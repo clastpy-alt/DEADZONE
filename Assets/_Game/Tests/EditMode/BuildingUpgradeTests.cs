@@ -48,7 +48,7 @@ namespace Deadzone.Tests
         [Test]
         public void MaxLevel_CannotBeUpgraded()
         {
-            world.SetLevel(TestWorld.Hq, 10);
+            world.SetLevel(TestWorld.Hq, HeadquartersProgressionConfig.MaxLevel);
             Assert.AreEqual(UpgradeBlockReason.MaxLevel, world.Upgrades.TryStartUpgrade(TestWorld.Hq));
         }
 
@@ -107,7 +107,7 @@ namespace Deadzone.Tests
             world.Upgrades.CompleteFinished();
 
             world.Upgrades.TryStartUpgrade(TestWorld.Hq);
-            world.Clock.Advance(30);
+            world.Clock.Advance(HeadquartersProgression.ResolveLevelData(world.Database.Get(TestWorld.Hq), 2).upgradeDurationSeconds);
             world.Upgrades.CompleteFinished();
 
             Assert.AreEqual(UpgradeBlockReason.None, world.Upgrades.CheckUpgrade(TestWorld.Farm).reason);
@@ -141,7 +141,7 @@ namespace Deadzone.Tests
         public void QueueSlot_IsFreeAgainAfterCompletion()
         {
             world.Upgrades.TryStartUpgrade(TestWorld.Hq);
-            world.Clock.Advance(30);
+            world.Clock.Advance(HeadquartersProgression.ResolveLevelData(world.Database.Get(TestWorld.Hq), 2).upgradeDurationSeconds);
             world.Upgrades.CompleteFinished();
             Assert.AreEqual(UpgradeBlockReason.None, world.Upgrades.TryStartUpgrade(TestWorld.Barracks));
         }
@@ -232,14 +232,15 @@ namespace Deadzone.Tests
         [Test]
         public void OfflineConstruction_NotFinishedJobKeepsRunningAfterReload()
         {
-            world.Upgrades.TryStartUpgrade(TestWorld.Hq); // 30s
+            world.Upgrades.TryStartUpgrade(TestWorld.Hq);
+            long hqDuration = HeadquartersProgression.ResolveLevelData(world.Database.Get(TestWorld.Hq), 2).upgradeDurationSeconds;
             TestWorld reopened = world.Reload(advanceSeconds: 10);
             try
             {
                 Assert.AreEqual(0, reopened.Upgrades.CompleteFinished());
                 ConstructionJobData job = reopened.Upgrades.GetJob(TestWorld.Hq);
                 Assert.IsNotNull(job);
-                Assert.AreEqual(20, reopened.Upgrades.RemainingSeconds(job));
+                Assert.AreEqual(hqDuration - 10, reopened.Upgrades.RemainingSeconds(job));
             }
             finally { reopened.Cleanup(); }
         }
@@ -310,7 +311,7 @@ namespace Deadzone.Tests
         [Test]
         public void InstantFinish_ChargesDiamondsPerStartedMinute_AndCompletes()
         {
-            world.Upgrades.TryStartUpgrade(TestWorld.Hq); // 30s => 1 started minute => 1 diamond
+            world.Upgrades.TryStartUpgrade(TestWorld.Hq); // V1 HQ L1->2 uses 5-minute diamond buckets
             Assert.AreEqual(1, world.Upgrades.GetInstantFinishCost(TestWorld.Hq));
 
             Assert.IsTrue(world.Upgrades.TryInstantFinish(TestWorld.Hq));
@@ -337,9 +338,10 @@ namespace Deadzone.Tests
         {
             world.SetLevel(TestWorld.Hq, 3);
             world.SetLevel(TestWorld.Barracks, 3); // HQ 4 needs a second building at level 3 (PHASE 05.5)
-            world.Upgrades.TryStartUpgrade(TestWorld.Hq); // 3 -> 4 = 300s
+            long hqDuration = HeadquartersProgression.ResolveLevelData(world.Database.Get(TestWorld.Hq), 4).upgradeDurationSeconds;
+            world.Upgrades.TryStartUpgrade(TestWorld.Hq);
             Assert.IsTrue(world.Upgrades.ApplySpeedup(TestWorld.Hq, 100));
-            Assert.AreEqual(200, world.Upgrades.RemainingSeconds(world.Upgrades.GetJob(TestWorld.Hq)));
+            Assert.AreEqual(hqDuration - 100, world.Upgrades.RemainingSeconds(world.Upgrades.GetJob(TestWorld.Hq)));
 
             Assert.IsTrue(world.Upgrades.ApplySpeedup(TestWorld.Hq, 100000));
             Assert.AreEqual(4, world.Buildings.GetLevel(TestWorld.Hq));

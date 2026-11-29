@@ -16,7 +16,7 @@ namespace Deadzone.Heroes
     /// <summary>Pure hero formulas (no Unity state) so balance and tests share one source. All numbers are design seeds.</summary>
     public static class HeroRules
     {
-        public const int MaxLevel = 100;
+        public const int MaxLevel = 150;
         public const int MaxStars = 5;
         /// <summary>Each headquarters level raises the hero level cap by this many levels.</summary>
         public const int LevelsPerHeadquartersLevel = 5;

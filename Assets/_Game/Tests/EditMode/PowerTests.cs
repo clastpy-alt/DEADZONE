@@ -22,7 +22,7 @@ namespace Deadzone.Tests
         [TearDown]
         public void TearDown() => world.Cleanup();
 
-        private long LevelPower(string id, int level) => world.Database.Get(id).GetLevel(level).powerContribution;
+        private long LevelPower(string id, int level) => HeadquartersProgression.ResolveLevelData(world.Database.Get(id), level).powerContribution;
 
         [Test]
         public void Total_IsSumOfEveryBuildingsLevelPower_SplitIntoHqAndOthers()

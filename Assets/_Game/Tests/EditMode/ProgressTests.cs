@@ -46,6 +46,14 @@ namespace Deadzone.Tests
             ProgressTracker.Ensure(world.Data);
             tracker = new ProgressTracker(world.Data, world.Wallet, () => { });
             quests = new QuestService(world.Data, tracker, () => world.Clock.Now, () => { });
+            var itemDb = ScriptableObject.CreateInstance<Deadzone.Inventory.ItemDatabase>();
+            itemDb.definitions.Add(new Deadzone.Inventory.ItemDefinition
+            {
+                itemId = Deadzone.Heroes.HeroProgressionService.AbilityBookId,
+                maxStack = 9999
+            });
+            quests.Inventory = new Deadzone.Inventory.InventoryService(world.Data, itemDb, world.Wallet, null, world.Upgrades, () => { });
+
             daily = new DailyRewardService(world.Data, tracker, () => world.Clock.Now, () => { });
             events = new EventService(world.Data, tracker, EventCatalog.Parse(eventsJson), () => world.Clock.Now, () => { });
             profile = new ProfileService(world.Data, tracker, () => new PowerBreakdown { buildings = 100, heroes = 500, troops = 300, research = 50, headquarters = 25 }, () => 120, () => { });

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Deadzone.Data;
 using Deadzone.Economy;
 using Deadzone.SaveSystem;
@@ -18,6 +19,12 @@ namespace Deadzone.Tests
             config = ScriptableObject.CreateInstance<GameConfig>();
             data = PlayerData.CreateNew(config);
             wallet = new ResourceWallet(data, config.GetCapacity);
+        }
+
+
+        private void ZeroAllBalances()
+        {
+            foreach (ResourceAmount entry in data.resources) entry.amount = 0;
         }
 
         [TearDown]
@@ -78,6 +85,55 @@ namespace Deadzone.Tests
             Assert.AreEqual(0, wallet.Get(ResourceType.Fuel));
             Assert.IsFalse(wallet.TrySpend(ResourceType.Fuel, 1));
             Assert.AreEqual(0, wallet.Get(ResourceType.Fuel));
+        }
+
+        [Test]
+        public void TrySpendAll_IsAtomic_OnInsufficientSecondLine()
+        {
+            ZeroAllBalances();
+            wallet.Add(ResourceType.Gold, 100);
+            wallet.Add(ResourceType.Food, 100);
+            var costs = new List<ResourceAmount>
+            {
+                new ResourceAmount { type = ResourceType.Gold, amount = 50 },
+                new ResourceAmount { type = ResourceType.Food, amount = 200 }
+            };
+            Assert.IsFalse(wallet.TrySpendAll(costs));
+            Assert.AreEqual(100, wallet.Get(ResourceType.Gold));
+            Assert.AreEqual(100, wallet.Get(ResourceType.Food));
+        }
+
+        [Test]
+        public void TrySpendAll_AppliesAllLinesAndRaisesOneChangedPerType()
+        {
+            ZeroAllBalances();
+            wallet.Add(ResourceType.Gold, 100);
+            wallet.Add(ResourceType.Food, 100);
+            int events = 0;
+            wallet.Changed += (_, __) => events++;
+            var costs = new List<ResourceAmount>
+            {
+                new ResourceAmount { type = ResourceType.Gold, amount = 40 },
+                new ResourceAmount { type = ResourceType.Food, amount = 30 }
+            };
+            Assert.IsTrue(wallet.TrySpendAll(costs));
+            Assert.AreEqual(60, wallet.Get(ResourceType.Gold));
+            Assert.AreEqual(70, wallet.Get(ResourceType.Food));
+            Assert.AreEqual(2, events);
+        }
+
+        [Test]
+        public void TrySpendAll_RejectsOverflowTotals()
+        {
+            ZeroAllBalances();
+            wallet.Add(ResourceType.Gold, 100);
+            var costs = new List<ResourceAmount>
+            {
+                new ResourceAmount { type = ResourceType.Gold, amount = long.MaxValue },
+                new ResourceAmount { type = ResourceType.Gold, amount = 1 }
+            };
+            Assert.IsFalse(wallet.TrySpendAll(costs));
+            Assert.AreEqual(100, wallet.Get(ResourceType.Gold));
         }
 
         [Test]

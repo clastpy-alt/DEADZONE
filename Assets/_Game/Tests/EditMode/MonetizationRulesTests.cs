@@ -2,7 +2,6 @@ using System.Linq;
 using Deadzone.Data;
 using Deadzone.Shop;
 using NUnit.Framework;
-
 namespace Deadzone.Tests
 {
     /// <summary>
@@ -11,8 +10,7 @@ namespace Deadzone.Tests
     /// </summary>
     public sealed class MonetizationRulesTests
     {
-        private static readonly string[] AllowedItems = { "recruitment_ticket" };
-
+        private static readonly string[] AllowedItems = { "recruitment_ticket", "ability_book" };
         [Test]
         public void DiamondPacks_FormAnOrderedLadder_WithNoWorseValueForBiggerPacks()
         {
@@ -33,7 +31,6 @@ namespace Deadzone.Tests
                 previousAmount = diamonds;
             }
         }
-
         [Test]
         public void RealMoneyPrices_UseStorePricePoints()
         {
@@ -43,7 +40,6 @@ namespace Deadzone.Tests
                 Assert.LessOrEqual(product.priceUsdCents, 9999, product.id + ": stays under the usual store maximum of 99.99");
             }
         }
-
         [Test]
         public void OneTimeAndLimitedOffers_AlwaysHaveALimit()
         {
@@ -56,7 +52,6 @@ namespace Deadzone.Tests
             }
             Assert.AreEqual(1, ShopCatalog.Get("starter_pack").purchaseLimit, "the starter pack is a one-time offer");
         }
-
         [Test]
         public void Cosmetics_SellNoPower()
         {
@@ -68,7 +63,6 @@ namespace Deadzone.Tests
                 Assert.IsFalse(product.unlocksBattlePass, product.id);
             }
         }
-
         [Test]
         public void SoldItems_AreOnTheAllowList_AndNoProductSellsHeroPowerDirectly()
         {
@@ -80,7 +74,6 @@ namespace Deadzone.Tests
                 }
             Assert.IsFalse(ShopCatalog.All.Any(p => p.items.Any(i => i.itemId.StartsWith("shard_"))), "hero shards are earned, not sold");
         }
-
         [Test]
         public void EveryPaidPathHasAFreeCounterpart()
         {
@@ -92,14 +85,12 @@ namespace Deadzone.Tests
             Assert.IsTrue(ShopCatalog.All.Any(p => p.category == ProductCategory.ResourcePacks && !p.IsRealMoney), "resources can be bought with earnable diamonds");
             Assert.IsTrue(ShopCatalog.All.Any(p => p.category == ProductCategory.HeroPacks && !p.IsRealMoney), "recruitment tickets can be bought with earnable diamonds");
         }
-
         [Test]
         public void VipGates_StayInsideTheVipRange()
         {
             foreach (ProductDefinition product in ShopCatalog.All.Where(p => p.requiredVip > 0))
                 Assert.LessOrEqual(product.requiredVip, 20, product.id);
         }
-
         [Test]
         public void MembershipAndPass_AreSingleProductsWithClearDurations()
         {
