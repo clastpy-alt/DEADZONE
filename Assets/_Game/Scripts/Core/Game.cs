@@ -320,7 +320,7 @@ namespace Deadzone.Core
 
             if (Heroes != null) PlayerPower.Unregister(Heroes);
             void SaveHeroChange() { Buildings.RecalculatePower(); Save(false); }
-            Heroes = new HeroManager(Player, HeroDb, Wallet, SaveHeroChange) { ProgressionConfig = heroProgressionConfig };
+            Heroes = new HeroManager(Player, HeroDb, Wallet, SaveHeroChange) { ProgressionConfig = heroProgressionConfig, HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters) };
             HeroManager.AddStartingHeroes(Player, HeroDb);
             PlayerPower.Register(Heroes);
             Inventory = new InventoryService(Player, ItemDb, Wallet, Heroes, Upgrades, () => Save(false));

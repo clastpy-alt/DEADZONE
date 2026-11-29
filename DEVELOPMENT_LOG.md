@@ -464,3 +464,13 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - Yerelleştirme: `heroes.grid.*` TR/EN anahtarları (`Loc.Heroes.cs`). `Phase033PlayModeTests` artık `HeroCardTile` tıklıyor.
 - Test: EditMode 891/891, PlayMode 74 geçti / 0 kırık / 1 atlanan (`Phase025ScreenshotTests`, açık Editor'da çalıştırılmaz). Play'de TR+EN elle doğrulandı.
 - Sınırlar: yalnız masaüstü Editor'da doğrulandı (gerçek cihaz yok); "Kahraman Alımı" düğmesi derleme düzeyinde, tıklanarak denenmedi; kartın seviye rozeti ve "birlik ikonu" anlamları uyarlandı; yeni ızgara için ayrı PlayMode testi henüz yok.
+
+
+## Kahraman detay ekranı: 3D model sahnesi + 3 sekme (2026-11-29)
+
+- Sahip olunan kahramana basınca tam ekran `HeroPreviewScreen` açılır: premium model oyuncuya bakar (yaw 180), savaş alanı fonu (gökyüzü, harabeler, duman, ateş parıltısı), altta İstatistikler / Yetenekler / Parçalar sekmeleri.
+- İstatistikler: güç, yıldız, seviye + seviye sınırı, XP çubuğu, saldırı/can/savunma/kuvvet büyüklüğü, karargah gereksinim kartı.
+- Karargah sınırı: her karargah seviyesi kahraman seviyesini 5 yükseltir (`HeroRules.LevelCapFor`, `HeroActionResult.HeadquartersTooLow`).
+- Parçalar: ekipman yuvaları; dokununca ekipman ekranına gider.
+- Testler: EditMode 892/892; PlayMode 82 test, 81 geçti, 0 hata, 1 atlandı.
+- Bilinen eksikler: yetenek kitabı para birimi yok (altınla yükseltme), Marcus'a özel 4 yetenek yok, sınıfa özel ekipman yuvaları yok, "Git" düğmesi karargaha yönlendirmiyor (kapatır + bildirim).

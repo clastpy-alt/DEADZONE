@@ -137,6 +137,7 @@ namespace Deadzone.UI
             squadLabel = squad.GetComponentInChildren<TMP_Text>();
             squadLabel.color = UIColors.Background;
             Button recruit = MilitaryPanel.NewButton(footer, string.Empty, OpenRecruitment, 0, UIColors.Hex("#9BCB3C"));
+            recruit.name = "RecruitButton";
             recruitLabel = recruit.GetComponentInChildren<TMP_Text>();
             recruitLabel.color = UIColors.Background;
             foreach (TMP_Text label in new[] { squadLabel, recruitLabel })
@@ -266,9 +267,25 @@ namespace Deadzone.UI
             }
         }
 
+        /// <summary>Opens the hero window on the equipment view of one slot (the Parts tab of the full-screen detail sends the player here).</summary>
+        public static void OpenEquipmentFor(string heroId, Deadzone.Equipment.EquipmentSlot slot)
+        {
+            var panel = FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
+            if (panel == null || !Game.IsInitialized) return;
+            FeatureRouter.Open(HudFeature.Heroes);
+            panel.selectedId = heroId;
+            panel.ShowDetail(heroId);
+            panel.OpenEquipView(slot);
+        }
+
         private void OpenHero(string heroId)
         {
-            if (Game.Heroes.Get(heroId) != null) ShowDetail(heroId);
+            if (Game.Heroes.Get(heroId) != null)
+            {
+                // Owned heroes open the full-screen 3D detail; the old window is only the fallback when no model is available.
+                selectedId = heroId;
+                if (HeroPreviewScreen.Open(heroId) == null) ShowDetail(heroId);
+            }
             else
             {
                 selectedId = heroId;

@@ -16,7 +16,7 @@ namespace Deadzone.UI
     /// world origin so nothing else in the scene is lit or seen. The model comes from HeroDefinition.modelPrefab, so a better model replaces the placeholder
     /// by changing that one field; nothing here depends on which model it is.
     /// </summary>
-    public sealed class HeroPreviewScreen : MonoBehaviour, IDragHandler, IScrollHandler
+    public sealed partial class HeroPreviewScreen : MonoBehaviour, IDragHandler, IScrollHandler
     {
         public static readonly Vector3 StageOrigin = new Vector3(12000f, 0f, 12000f);
         public const float ModelHeight = 1.8f;
@@ -31,10 +31,9 @@ namespace Deadzone.UI
         private GameObject modelInstance;
         private Camera stageCamera;
         private RenderTexture texture;
-        private float yaw = 160f;
+        private float yaw = 180f;                // facing the camera
         private float zoom = 0.2f;                 // 0 = far, 1 = close
         private float lastPinch;
-        private TMP_Text equipmentText;
 
         public string HeroId => heroId;
         public GameObject Model => modelInstance;
@@ -42,7 +41,7 @@ namespace Deadzone.UI
         public RenderTexture Texture => texture;
         public float Yaw => yaw;
         public float Zoom => zoom;
-        public string EquipmentSummary => equipmentText != null ? equipmentText.text : string.Empty;
+        public string EquipmentSummary => BuildEquipmentText();
 
         // ------------------------------------------------------------------ open and close
 
@@ -136,18 +135,13 @@ namespace Deadzone.UI
             stageRoot.transform.position = StageOrigin;
             Transform root = stageRoot.transform;
 
-            Material floor = Dark("concreteDark", new Color(0.12f, 0.13f, 0.14f), 0.35f);
-            Material steel = Dark("steel", new Color(0.25f, 0.27f, 0.3f), 0.55f);
-            Material lamp = Pack("white", Color.white);
+            Material floor = Dark("concreteDark", new Color(0.12f, 0.13f, 0.14f), 0.55f);
 
-            // Dark military hangar: a round plinth, a back wall, two pillars and ceiling light bars (placeholders until a hangar pack is licensed).
-            Prop("Floor_PH", PrimitiveType.Cylinder, root, new Vector3(0f, -0.05f, 0f), new Vector3(5.2f, 0.05f, 5.2f), floor);
-            Prop("Plinth_PH", PrimitiveType.Cylinder, root, new Vector3(0f, 0.01f, 0f), new Vector3(2.1f, 0.03f, 2.1f), steel);
-            Prop("BackWall_PH", PrimitiveType.Cube, root, new Vector3(0f, 2.6f, 4.2f), new Vector3(16f, 7f, 0.4f), floor);
-            Prop("PillarL_PH", PrimitiveType.Cube, root, new Vector3(-3.2f, 2.6f, 3.6f), new Vector3(0.6f, 7f, 0.6f), steel);
-            Prop("PillarR_PH", PrimitiveType.Cube, root, new Vector3(3.2f, 2.6f, 3.6f), new Vector3(0.6f, 7f, 0.6f), steel);
-            Prop("CeilingBarL_PH", PrimitiveType.Cube, root, new Vector3(-1.6f, 5.2f, 1.4f), new Vector3(0.18f, 0.08f, 4.6f), lamp);
-            Prop("CeilingBarR_PH", PrimitiveType.Cube, root, new Vector3(1.6f, 5.2f, 1.4f), new Vector3(0.18f, 0.08f, 4.6f), lamp);
+            // A war-zone backdrop (placeholder until a licensed environment is chosen): a generated dusk sky with ruins and smoke on a big quad behind the
+            // hero, and a wide dark ground under the feet. The backdrop is unlit so it never needs lights of its own.
+            Prop("Floor_PH", PrimitiveType.Cylinder, root, new Vector3(0f, -0.05f, 0f), new Vector3(16f, 0.05f, 16f), floor);
+            GameObject back = Prop("Backdrop_PH", PrimitiveType.Quad, root, new Vector3(0f, 2.4f, 7.5f), new Vector3(9f, 16f, 1f), MakeBackdropMaterial());
+            back.name = "Backdrop_PH";
 
             // Studio lighting: warm key from the front left, cool rim from behind, soft fill; spot and point lights only, so the rest of the scene stays dark.
             MakeLight("Key", LightType.Spot, root, new Vector3(-2.4f, 3.4f, -3.2f), new Vector3(0f, 1.1f, 0f), new Color(1f, 0.93f, 0.82f), 26f, 14f, 55f);
@@ -231,9 +225,9 @@ namespace Deadzone.UI
         {
             if (stageCamera == null || modelInstance == null) return;
             float distance = Mathf.Lerp(MaxDistance, MinDistance, zoom);
-            float focus = Mathf.Lerp(0.95f, 1.35f, zoom);                 // closer means the upper body
+            float focus = Mathf.Lerp(0.55f, 1.15f, zoom);                 // looks below the chest so the hero sits in the upper part of the tall screen; closer means the upper body
             Vector3 target = StageOrigin + new Vector3(0f, focus, 0f);
-            stageCamera.transform.position = StageOrigin + new Vector3(0f, focus + 0.15f, -distance);
+            stageCamera.transform.position = StageOrigin + new Vector3(0f, focus + 0.1f, -distance);
             stageCamera.transform.LookAt(target);
             modelInstance.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
         }
@@ -286,46 +280,7 @@ namespace Deadzone.UI
         {
             heroId = id;
             BuildStage(definition);
-
-            Image dim = MilitaryPanel.NewImage("Dim", transform, new Color(0.02f, 0.025f, 0.03f, 1f));
-            MilitaryPanel.Stretch(dim.rectTransform, 0, 0, 0, 0);
-
-            // The picture keeps the render texture's aspect ratio whatever the screen is (it never stretches the model): a stretched area holds the picture.
-            var area = new GameObject("ViewArea", typeof(RectTransform));
-            area.transform.SetParent(transform, false);
-            var areaRect = (RectTransform)area.transform;
-            areaRect.anchorMin = Vector2.zero; areaRect.anchorMax = Vector2.one;
-            areaRect.offsetMin = new Vector2(40, 600); areaRect.offsetMax = new Vector2(-40, -150);
-            var view = new GameObject("View", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
-            view.transform.SetParent(area.transform, false);
-            var raw = view.GetComponent<RawImage>();
-            raw.texture = texture;
-            raw.raycastTarget = true;
-            var fitter = view.GetComponent<AspectRatioFitter>();
-            fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-            fitter.aspectRatio = (float)TextureWidth / TextureHeight;
-
-            TMP_Text title = MilitaryPanel.NewText(transform, Loc.T(definition.nameKey), 54, UIColors.Gold, TextAlignmentOptions.Center);
-            var titleRect = (RectTransform)title.transform;
-            titleRect.anchorMin = new Vector2(0f, 1f); titleRect.anchorMax = new Vector2(1f, 1f); titleRect.pivot = new Vector2(0.5f, 1f);
-            titleRect.offsetMin = new Vector2(40, -140); titleRect.offsetMax = new Vector2(-40, -40);
-
-            TMP_Text hint = MilitaryPanel.NewText(transform, Loc.T("heropreview.hint"), 26, UIColors.TextSecondary, TextAlignmentOptions.Center);
-            var hintRect = (RectTransform)hint.transform;
-            hintRect.anchorMin = new Vector2(0f, 0f); hintRect.anchorMax = new Vector2(1f, 0f); hintRect.pivot = new Vector2(0.5f, 0f);
-            hintRect.offsetMin = new Vector2(40, 540); hintRect.offsetMax = new Vector2(-40, 580);
-
-            Image panel = MilitaryPanel.NewImage("EquipmentPanel", transform, new Color(0.08f, 0.1f, 0.12f, 0.95f));
-            var panelRect = panel.rectTransform;
-            panelRect.anchorMin = new Vector2(0f, 0f); panelRect.anchorMax = new Vector2(1f, 0f); panelRect.pivot = new Vector2(0.5f, 0f);
-            panelRect.offsetMin = new Vector2(40, 140); panelRect.offsetMax = new Vector2(-40, 530);
-            equipmentText = MilitaryPanel.NewText(panel.transform, BuildEquipmentText(), 28, UIColors.TextPrimary, TextAlignmentOptions.TopLeft);
-            MilitaryPanel.Stretch((RectTransform)equipmentText.transform, 24, 16, 24, 16);
-
-            Button close = MilitaryPanel.NewButton(transform, Loc.T("popup.close"), Close, 0, UIColors.Panel);
-            var closeRect = (RectTransform)close.transform;
-            closeRect.anchorMin = new Vector2(0.2f, 0f); closeRect.anchorMax = new Vector2(0.8f, 0f); closeRect.pivot = new Vector2(0.5f, 0f);
-            closeRect.offsetMin = new Vector2(0, 30); closeRect.offsetMax = new Vector2(0, 118);
+            BuildDetailUi(definition);       // HeroPreviewScreen.Tabs.cs
         }
 
         /// <summary>Power, stats and the piece worn in each slot (or an empty marker), from the same services the hero screen uses.</summary>

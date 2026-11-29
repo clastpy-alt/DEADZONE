@@ -133,9 +133,7 @@ namespace Deadzone.Tests.PlayMode
             var panel = UnityEngine.Object.FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
             FeatureRouter.Open(HudFeature.Heroes);
             yield return null;
-            panel.GetComponentsInChildren<HeroRowView>(false).First(r => r.gameObject.activeInHierarchy).Button.onClick.Invoke();
-            yield return null;
-            panel.GetComponentsInChildren<EquipmentSlotView>(true).First(s => s.name == "Slot0").Button.onClick.Invoke();
+            HeroesPanel.OpenEquipmentFor("marcus", Deadzone.Equipment.EquipmentSlot.Weapon);      // the hero list is a card grid; the Parts tab leads to the same equipment view
             yield return null;
 
             RetargetToPortraitTexture();
@@ -232,9 +230,7 @@ namespace Deadzone.Tests.PlayMode
             panel.enabled = true;                                   // ... OnEnable must wire them again
             yield return null;
 
-            panel.GetComponentsInChildren<HeroRowView>(false).First(r => r.gameObject.activeInHierarchy).Button.onClick.Invoke();
-            yield return null;
-            panel.GetComponentsInChildren<EquipmentSlotView>(true).First(s => s.name == "Slot0").Button.onClick.Invoke();
+            HeroesPanel.OpenEquipmentFor("marcus", Deadzone.Equipment.EquipmentSlot.Weapon);      // the hero list is a card grid; the Parts tab leads to the same equipment view
             yield return null;
 
             Assert.AreEqual(1, panel.GetComponentsInChildren<Button>(true).Count(b => b.name == "LockButton"), "re-enabling does not build a second row");

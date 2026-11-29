@@ -201,6 +201,32 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void HeadquartersLevel_LimitsHeroLevel_FiveLevelsPerHeadquartersLevel()
+        {
+            int hq = 1;
+            heroes.HeadquartersLevel = () => hq;
+            Assert.AreEqual(5, heroes.LevelCap);
+            Assert.AreEqual(1, HeroRules.LevelCapFor(0), "never below 1");
+            Assert.AreEqual(HeroRules.MaxLevel, HeroRules.LevelCapFor(99), "never above the maximum");
+
+            HeroInstanceData hero = heroes.Get("marcus");
+            hero.level = 5;
+            hero.experience = HeroRules.XpToNext(5);
+            long food = world.Get(ResourceType.Food);
+            Assert.AreEqual(HeroActionResult.HeadquartersTooLow, heroes.CanLevelUp("marcus"));
+            Assert.AreEqual(HeroActionResult.HeadquartersTooLow, heroes.TryLevelUp("marcus"));
+            Assert.AreEqual(5, hero.level);
+            Assert.AreEqual(food, world.Get(ResourceType.Food), "a refused level-up charges nothing");
+
+            hq = 2;
+            Assert.AreEqual(10, heroes.LevelCap);
+            Assert.AreEqual(HeroActionResult.Success, heroes.TryLevelUp("marcus"));
+            Assert.AreEqual(6, hero.level);
+            Assert.AreEqual(2, HeroRules.HeadquartersLevelNeededFor(5), "level 5 needs headquarters 2 to go on");
+            Assert.AreEqual(1, HeroRules.HeadquartersLevelNeededFor(1));
+        }
+
+        [Test]
         public void MaxLevel_CannotBeExceeded()
         {
             HeroInstanceData hero = heroes.Get("marcus");

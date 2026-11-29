@@ -117,9 +117,14 @@ namespace Deadzone.Tests.PlayMode
             row.Button.onClick.Invoke();
             yield return null;
 
-            EquipmentSlotView weaponSlot = panel.GetComponentsInChildren<EquipmentSlotView>(true).First(s => s.name == "Slot0");
-            weaponSlot.Button.onClick.Invoke();
+            // An owned hero opens the full-screen detail; its Parts tab sends the player to the equipment view of the slot.
+            Assert.IsNotNull(HeroPreviewScreen.Current, "tapping an owned hero card opens the full-screen detail");
+            HeroPreviewScreen.Current.SelectTab(HeroPreviewScreen.DetailTab.Parts);
             yield return null;
+            Button partsSlot = HeroPreviewScreen.Current.Content.GetComponentsInChildren<Button>(true).First(b => b.name == "Slot0");
+            partsSlot.onClick.Invoke();
+            yield return null;
+            Assert.IsNull(HeroPreviewScreen.Current, "the detail closes while the equipment view is open");
 
             Button equip = FindButton(panel, "EquipButton");
             Button unequip = FindButton(panel, "UnequipButton");

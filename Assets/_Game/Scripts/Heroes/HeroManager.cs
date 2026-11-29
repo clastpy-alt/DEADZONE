@@ -37,6 +37,11 @@ namespace Deadzone.Heroes
         /// <summary>Worn-equipment bonuses (null = none). Set by Game once the equipment service exists.</summary>
         public IHeroEquipmentBonus Equipment { get; set; }
         public HeroProgressionConfig ProgressionConfig { get; set; }
+        /// <summary>Current headquarters level (null = no limit, used by unit tests and tools). Set by Game.</summary>
+        public Func<int> HeadquartersLevel { get; set; }
+
+        /// <summary>Highest level a hero can reach right now: 5 levels per headquarters level, at most HeroRules.MaxLevel.</summary>
+        public int LevelCap => HeadquartersLevel == null ? HeroRules.MaxLevel : HeroRules.LevelCapFor(HeadquartersLevel());
 
         public HeroInstanceData Get(string heroId) => string.IsNullOrEmpty(heroId) ? null : data.heroes.Find(h => h.heroId == heroId);
         public HeroDefinition GetDefinition(string heroId) => database.Get(heroId);
@@ -109,6 +114,7 @@ namespace Deadzone.Heroes
             HeroActionResult state = CheckOwned(heroId, out HeroInstanceData hero);
             if (state != HeroActionResult.Success) return state;
             if (hero.level >= HeroRules.MaxLevel) return HeroActionResult.MaxLevel;
+            if (hero.level >= LevelCap) return HeroActionResult.HeadquartersTooLow;
             if (hero.experience < HeroRules.XpToNext(hero.level)) return HeroActionResult.NotEnoughExperience;
             return wallet.CanAffordAll(HeroRules.LevelUpCost(hero.level)) ? HeroActionResult.Success : HeroActionResult.NotEnoughResources;
         }

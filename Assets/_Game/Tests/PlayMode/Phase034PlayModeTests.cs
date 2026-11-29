@@ -46,11 +46,11 @@ namespace Deadzone.Tests.PlayMode
             HeroesPanel.Open();
             yield return null;
 
-            HeroRowView[] rows = panel.GetComponentsInChildren<HeroRowView>();
+            HeroCardTile[] rows = panel.GetComponentsInChildren<HeroCardTile>();
             Assert.AreEqual(6, rows.Length);
             Assert.AreEqual(3, Game.Heroes.Owned.Count);
-            Assert.IsTrue(rows.Single(row => ContainsText(row, "Mira")).GetComponentsInChildren<TMP_Text>()
-                .Any(label => label.text.Contains(Loc.T("common.locked"))));
+            Assert.IsTrue(ContainsText(rows.Single(row => ContainsText(row, "Mira")),
+                string.Format(Loc.T("recruit.shards"), 0, Game.HeroProgression.UnlockCost(Game.HeroDb.Get("mira")))), "a locked card shows its shard progress");
 
             ButtonNamed(panel, "RecruitButton").onClick.Invoke();
             Assert.IsTrue(ContainsText(panel, Loc.T("recruit.odds")));
@@ -70,7 +70,7 @@ namespace Deadzone.Tests.PlayMode
             var panel = UnityEngine.Object.FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
             HeroesPanel.Open();
             yield return null;
-            panel.GetComponentsInChildren<HeroRowView>().Single(row => ContainsText(row, "Mira")).Button.onClick.Invoke();
+            panel.GetComponentsInChildren<HeroCardTile>().Single(row => ContainsText(row, "Mira")).Button.onClick.Invoke();
             ButtonWithLabel(panel, "recruit.unlock").onClick.Invoke();
             Assert.IsNotNull(Game.Heroes.Get("mira"));
             Assert.Zero(Game.HeroProgression.Shards("mira"));
@@ -87,7 +87,10 @@ namespace Deadzone.Tests.PlayMode
             var panel = UnityEngine.Object.FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
             HeroesPanel.Open();
             yield return null;
-            panel.GetComponentsInChildren<HeroRowView>().Single(row => ContainsText(row, "Marcus")).Button.onClick.Invoke();
+            panel.GetComponentsInChildren<HeroCardTile>().Single(row => ContainsText(row, "Marcus")).Button.onClick.Invoke();
+            Assert.IsNotNull(HeroPreviewScreen.Current, "an owned hero card opens the full-screen detail");
+            HeroPreviewScreen.Close();
+            panel.SendMessage("ShowDetail", "marcus");       // the window's own stars/skills view is still reachable from its detail
             ButtonNamed(panel, "ProgressionButton").onClick.Invoke();
             long power = Game.Heroes.GetPower("marcus");
             ButtonWithLabel(panel, "hero.star.raise").onClick.Invoke();

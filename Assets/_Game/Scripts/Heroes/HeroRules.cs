@@ -18,6 +18,14 @@ namespace Deadzone.Heroes
     {
         public const int MaxLevel = 100;
         public const int MaxStars = 5;
+        /// <summary>Each headquarters level raises the hero level cap by this many levels.</summary>
+        public const int LevelsPerHeadquartersLevel = 5;
+
+        /// <summary>Highest hero level a headquarters of the given level allows (5 per level, never above MaxLevel, never below 1).</summary>
+        public static int LevelCapFor(int headquartersLevel) => Math.Max(1, Math.Min(MaxLevel, headquartersLevel * LevelsPerHeadquartersLevel));
+
+        /// <summary>The headquarters level a hero of the given level needs in order to level up further (the "requirement" shown on the hero screen).</summary>
+        public static int HeadquartersLevelNeededFor(int heroLevel) => Math.Max(1, (Math.Max(1, heroLevel) / LevelsPerHeadquartersLevel) + 1);
 
         /// <summary>Experience needed to go from 'level' to 'level + 1'; 0 at the maximum level.</summary>
         public static long XpToNext(int level)

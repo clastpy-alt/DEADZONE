@@ -226,6 +226,7 @@ namespace Deadzone.UI
             {
                 case HeroActionResult.Success: return "heroes.reason.xpfull";
                 case HeroActionResult.MaxLevel: return "heroes.reason.max";
+                case HeroActionResult.HeadquartersTooLow: return "heroes.reason.hq";
                 case HeroActionResult.NotEnoughResources: return "heroes.reason.resources";
                 case HeroActionResult.NotEnoughExperience: return hasBook ? "heroes.reason.xp" : "heroes.reason.nobook";
                 default: return string.Empty;

@@ -35,6 +35,8 @@ namespace Deadzone.Heroes
         ExperienceFull,
         NotEnoughExperience,
         NotEnoughResources,
-        Busy
+        Busy,
+        /// <summary>The headquarters level allows no higher hero level yet (5 hero levels per headquarters level).</summary>
+        HeadquartersTooLow
     }
 }

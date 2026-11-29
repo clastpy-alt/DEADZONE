@@ -6,6 +6,7 @@ using Deadzone.Buildings;
 using Deadzone.Core;
 using Deadzone.Data;
 using Deadzone.Equipment;
+using Deadzone.Heroes;
 using Deadzone.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -138,7 +139,7 @@ namespace Deadzone.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ThePortraitOnTheHeroScreen_OpensThePreview()
+        public IEnumerator TappingAnOwnedHeroCard_OpensTheFullScreenDetail_WithThreeTabs()
         {
             AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
             while (!load.isDone) yield return null;
@@ -149,18 +150,21 @@ namespace Deadzone.Tests.PlayMode
             var panel = UnityEngine.Object.FindAnyObjectByType<HeroesPanel>(FindObjectsInactive.Include);
             FeatureRouter.Open(HudFeature.Heroes);
             yield return null;
-            panel.GetComponentsInChildren<HeroRowView>(false).First(r => r.gameObject.activeInHierarchy).Button.onClick.Invoke();
-            yield return null;
-
-            Transform tag = panel.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PreviewTag");
-            Assert.IsNotNull(tag, "the portrait carries a 3D tag so the preview can be found");
-            Button portrait = tag.GetComponentInParent<Button>();
-            Assert.IsNotNull(portrait);
             Assert.IsNull(HeroPreviewScreen.Current);
-            portrait.onClick.Invoke();
+            panel.GetComponentsInChildren<HeroCardTile>(false).First(r => r.gameObject.activeInHierarchy).Button.onClick.Invoke();
             yield return null;
-            Assert.IsNotNull(HeroPreviewScreen.Current, "tapping the portrait opens the 3D preview");
+            Assert.IsNotNull(HeroPreviewScreen.Current, "tapping an owned hero card opens the full-screen 3D detail");
             Assert.IsNotNull(HeroPreviewScreen.Current.HeroId);
+            Assert.AreEqual(HeroPreviewScreen.DetailTab.Stats, HeroPreviewScreen.Current.CurrentTab, "the statistics tab is the first one");
+
+            // Each tab builds something; the hero level cap comes from the headquarters (5 levels per headquarters level).
+            foreach (HeroPreviewScreen.DetailTab tab in new[] { HeroPreviewScreen.DetailTab.Abilities, HeroPreviewScreen.DetailTab.Parts, HeroPreviewScreen.DetailTab.Stats })
+            {
+                HeroPreviewScreen.Current.SelectTab(tab);
+                yield return null;
+                Assert.Greater(HeroPreviewScreen.Current.Content.childCount, 0, tab + " tab has content");
+            }
+            Assert.AreEqual(HeroRules.LevelCapFor(1), Game.Heroes.LevelCap, "a fresh base (headquarters level 1) allows hero level 5");
 
             // A picture of the whole overlay at 1080x1920 for a visual check.
             shotCamera = new GameObject("HeroPreviewShotCamera").AddComponent<Camera>();
