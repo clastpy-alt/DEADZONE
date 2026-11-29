@@ -48,7 +48,5 @@ AI kullanımına izin verilmeyen paketler (ikonlar, yosun) için ekran görünt�
 - Ham lisanslı dosyalar herkese açık depoya yüklenmez (push yapılmaz; ayrıca `.gitignore`).
 
 ## 6. Bu aşamada Fab'dan bağımsız tamamlanan altyapı
-
-- Kahraman 3D önizleme ekranı (kendi Marcus modeliyle; Renegade gelince model yuvası değişir) — bkz. `DEVELOPMENT_LOG.md`.
-- Merkezî ses yöneticisi ve ses kategorileri (klipler gelene kadar sessiz çalışır).
-- Kayıt/test altyapısı: `AssetManifestTests`.
+- Tamamlandı: kayıt ve kural altyapısı (`AssetManifestRules`, `Docs/FabManifests/library.json`, `AssetManifestTests` 10 test), `.gitignore` kuralları, bu belge.
+- Planlı (yapılmadı; OmniRoute denetimi için duraklatıldı): kahraman 3D önizleme ekranı (kendi Marcus modeliyle, Renegade gelince model yuvası değişir) ve merkezî ses yöneticisi/kategorileri. Ayrıntı: `NEXT_TASK.md`.
