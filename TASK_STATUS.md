@@ -1,6 +1,6 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 Aktif faz: PHASE 09/10 kullanıcı onayı gerektirmeyen kısımlar bitti (v0.11.0); kalan işler harici araç/cihaz/sunucu/izin ister
-Son güncelleme: 2026-11-29 (Fab göçü altyapısı + ses yöneticisi, OmniRoute denetimi; Playtest v0.15.0; EditMode 885/885, PlayMode 78 + 1 atlanan, 8e1fe34)
+Son güncelleme: 2026-11-29 (Fab göçü altyapısı, ses yöneticisi, 3D kahraman önizleme, OmniRoute denetimi; Playtest v0.15.0; EditMode 885/885, PlayMode 80 + 1 atlanan, 4580aaa)
 
 Ortam: Unity 6000.6.10f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0. EditMode 737/737, PlayMode 57/57 (+1 isteğe bağlı atlandı) — 2026-11-28 23:29 temiz klon, commit 4df15be.
 

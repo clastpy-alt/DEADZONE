@@ -10,7 +10,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
 - **Kullanıcı kararı (OmniRoute):** test combo'larını (`deadzone-smart/dev/fast/v2`) oluşturmak için panoda elle girmek, `manage` kapsamlı geçici belirteç vermek ya da DB yazmasına izin vermek gerekir; ayrıntı AI_TOOLCHAIN.md §3.
 - **Kullanıcı adımı (Fab):** paketleri Fab'dan indirip `FabInbox/<id>/` içine koy; makinede indirilmiş paket yok (FAB_ASSET_LIBRARY.md §4).
-- **Planlı (Fab'dan bağımsız):** kahraman 3D önizleme ekranı (kendi Marcus modeliyle), merkezî ses yöneticisi ve ses kategorileri.
+- **Tamamlandı (Fab'dan bağımsız):** 3D kahraman önizleme (`HeroPreviewScreen`) ve merkezî ses yöneticisi. **Sıradaki:** Renegade ve ses paketi gelince `HeroDefinition.modelPrefab` / `SoundCatalog` doldurulacak; bina görsel aşamaları ve dünya haritası zombi LOD'u paketlere bağlı.
 
 - **09.5** · Mevcut `QualitySample` varlıklarını, öncesi/sonrası görüntülerini ve oynanış akışını doğrula. Görsel yön proje sahibi onayı bekliyor.
 - **06.6** · Yerel ölçüm kodu ve plan hazır (`c84bf4a`). Kalan: D1/D7/D30 hedeflerinin ürün sahibi onayı ve beta ölçümü.
