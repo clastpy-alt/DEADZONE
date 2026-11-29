@@ -456,3 +456,11 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - `FabMaterialConverter` (Standard → URP/Lit, 2 test), `FabPremiumModels` (LICENSE.txt, doku tavanı 1024/ASTC, `Marcus_Renegade` = varyant 04 yüz, 3 ağır parça gizli; `Zombie_Walker`; Humanoid_Shared animatörü). `HeroDefinition.premiumModelPrefab` + `PreviewModel`: temiz klonda eski Marcus modeli kullanılır.
 - Bulgular: `ArtPipelineTests` vendor dokularda LICENSE eksikliğini ve 4096 içe aktarma tavanını yakaladı (araç düzeltti, test gevşetilmedi). Marcus ~132 K üçgen: mobil için ağır, LOD bekliyor. Animasyon klipleri prototip (Marcus_Proto) ama humanoid retarget iki modelde de çalışıyor.
 - Test: EditMode 891/891, HeroPreview PlayMode 2/2, ScreenTour 1/1 (açık Editor, Unity MCP). Windows build yapılamadı: Editor açık ve boş RAM ~1 GB.
+
+## Kahraman listesi → kart ızgarası (2026-11-29)
+- İstek: kahraman bölümü, kullanıcının gösterdiği oyun ekranındaki gibi kart ızgarası; içerik oyunumuzun kahramanları. Yerleşim birebir kuruldu (4 sütun, sınıf sekmeleri, sıralama, alt çubuk); o oyunun görselleri, ikonları ve metinleri KOPYALANMADI. Portreler/ikonlar kendi `_PH` yer tutucularımız.
+- Yeni: `HeroCardTile` (rütbe çerçeveli kart, portre, ad, seviye/parça satırı, 5 yıldız, sınıf etiketi, rütbe kodu, seviye atlama oku, bildirim noktası; sahipsiz kahraman soluk), `HeroGridArt` (kodla üretilen Star/Circle/ArrowUp/ChevronDown sprite'ları; font glifi gerekmez), `HeroGridCellFitter` (4 sütun, oran 1:1,4), `HeroesPanel.Grid.cs` (sekmeler: Tümü + 6 sınıf, sıralama Kalite/Seviye/Güç döngüsü, Kadro ve Kahraman Alımı düğmeleri).
+- Davranış: sahip olunan kart → ayrıntı ekranı; sahipsiz kart → Kilitli sayfası; Kadro → Squad sekmesi. Eski satır listesi yedek olarak kodda duruyor (`EnsureGrid()` başarısızsa).
+- Yerelleştirme: `heroes.grid.*` TR/EN anahtarları (`Loc.Heroes.cs`). `Phase033PlayModeTests` artık `HeroCardTile` tıklıyor.
+- Test: EditMode 891/891, PlayMode 74 geçti / 0 kırık / 1 atlanan (`Phase025ScreenshotTests`, açık Editor'da çalıştırılmaz). Play'de TR+EN elle doğrulandı.
+- Sınırlar: yalnız masaüstü Editor'da doğrulandı (gerçek cihaz yok); "Kahraman Alımı" düğmesi derleme düzeyinde, tıklanarak denenmedi; kartın seviye rozeti ve "birlik ikonu" anlamları uyarlandı; yeni ızgara için ayrı PlayMode testi henüz yok.

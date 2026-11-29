@@ -126,6 +126,7 @@ namespace Deadzone.UI
 
         private void BuildList()
         {
+            if (EnsureGrid()) { BuildGrid(); return; } // card grid (HeroesPanel.Grid.cs); the row code below is the fallback for a prefab without a list view
             foreach (GameObject row in rows)
             {
                 row.SetActive(false);

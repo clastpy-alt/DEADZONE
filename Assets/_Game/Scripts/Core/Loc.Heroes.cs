@@ -65,6 +65,22 @@ namespace Deadzone.Core
             { "heroes.toast.levelup", new[] { "{0} seviye {1} oldu!", "{0} reached level {1}!" } },
             { "heroes.toast.trained", new[] { "{0}: +{1} deneyim", "{0}: +{1} experience" } },
             { "heroes.empty", new[] { "Henüz kahramanın yok.", "You have no heroes yet." } },
+
+            // ---- hero card grid
+            { "heroes.grid.all", new[] { "Tümü", "All" } },
+            { "heroes.grid.cls.0", new[] { "Piyade", "Infantry" } },
+            { "heroes.grid.cls.1", new[] { "Nişancı", "Sniper" } },
+            { "heroes.grid.cls.2", new[] { "Ağır", "Heavy" } },
+            { "heroes.grid.cls.3", new[] { "Doktor", "Medic" } },
+            { "heroes.grid.cls.4", new[] { "Mühendis", "Engineer" } },
+            { "heroes.grid.cls.5", new[] { "Drone", "Drone" } },
+            { "heroes.grid.sort.quality", new[] { "Kalite", "Quality" } },
+            { "heroes.grid.sort.level", new[] { "Seviye", "Level" } },
+            { "heroes.grid.sort.power", new[] { "Güç", "Power" } },
+            { "heroes.grid.count", new[] { "Kahraman: {0}/{1}", "Heroes: {0}/{1}" } },
+            { "heroes.grid.empty", new[] { "Bu türde kahraman yok.", "No heroes of this class." } },
+            { "heroes.grid.cardlevel", new[] { "Sv. {0}", "Lv. {0}" } },
+            { "heroes.grid.squad", new[] { "Kadro", "Squad" } },
         };
     }
 }

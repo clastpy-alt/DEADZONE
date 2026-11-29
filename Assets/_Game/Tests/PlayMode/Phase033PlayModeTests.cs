@@ -113,7 +113,7 @@ namespace Deadzone.Tests.PlayMode
             FeatureRouter.Open(HudFeature.Heroes);
             yield return null;
 
-            HeroRowView row = panel.GetComponentsInChildren<HeroRowView>(false).First(r => r.gameObject.activeInHierarchy);
+            HeroCardTile row = panel.GetComponentsInChildren<HeroCardTile>(false).First(r => r.gameObject.activeInHierarchy); // the hero list is a card grid since the redesign
             row.Button.onClick.Invoke();
             yield return null;
 
