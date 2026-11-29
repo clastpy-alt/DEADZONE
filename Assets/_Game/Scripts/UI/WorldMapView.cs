@@ -44,6 +44,9 @@ namespace Deadzone.UI
         public Camera MapCamera => cam;
         public int VisibleMarkers => markers?.VisibleNodes ?? 0;
         public int DrawnRenderers { get; private set; }
+        /// <summary>Nature layer (GFX-005): props placed and merged triangles drawn; 0 when the licensed set is not installed.</summary>
+        public int NatureProps { get; private set; }
+        public int NatureTriangles { get; private set; }
         public string SelectedId => selectedId;
         /// <summary>Current offset of the first zombie crowd (ambient animation probe; stays constant when motion is reduced).</summary>
         public Vector3 CrowdOffset => zombiesA != null ? zombiesA.localPosition : Vector3.zero;
@@ -328,8 +331,26 @@ namespace Deadzone.UI
             gems.Clear();
             zombiesA = zombiesB = zombiesC = bosses = radar = treesA = treesB = pumpHeads = flames = null;
 
-            markers = WorldMapMarkers.Build(radius, cleared, depleted);
+            // GFX-005: real rocks/trees from the licensed nature set replace the primitive scenery on the cells they use.
+            WorldMapNatureSet natureSet = WorldMapNatureSet.Active;
+            List<WorldMapNature.Prop> nature = null;
+            if (natureSet != null && natureSet.IsUsable)
+                nature = WorldMapNature.Place(radius, natureSet.TreeCap, natureSet.maxRocks,
+                                              WorldMapNature.DensityFor(GraphicsSettingsService.Current), natureSet.RockVariants);
+            markers = WorldMapMarkers.Build(radius, cleared, depleted, nature != null ? WorldMapNature.Cells(nature) : null);
             int renderers = 3;
+            NatureProps = nature != null ? nature.Count : 0;
+            NatureTriangles = 0;
+            if (nature != null)
+            {
+                bool mountains = natureSet.mountains && GraphicsSettingsService.Current != GraphicsQuality.Low;
+                foreach (WorldMapNatureLayer.Part part in WorldMapNatureLayer.Build(natureSet, nature, mountains))
+                {
+                    Spawn(part.name, markerRoot, part.mesh, part.material);
+                    NatureTriangles += part.triangles;
+                    renderers++;
+                }
+            }
 
             foreach (string key in markers.Statics.Keys)
             {

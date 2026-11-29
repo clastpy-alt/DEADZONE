@@ -1,5 +1,7 @@
 # PERFORMANCE_REPORT
 
+> **V21 GFX-005 (masaüstü batch, cihaz değil):** doğa katmanı en kötü durum 128.341 üçgen (HIGH, tüm harita), başlangıçta 24.081 üçgen / +4 renderer (toplam 52 < 80). LOW: %50 yoğunluk, dağ yok.
+
 > **V20 (masaüstü, batch, cihaz değil):** bir inşaat sahası = 11 prop; LOD0 üçgen bütçe testi (prop ≤ 30.000, saha ≤ 120.000) geçti. Draw call/SetPass/GPU süresi ölçülmedi (profiler koşusu yok). Mobil FPS doğrulanmadı.
 
 > **V19 varlık ölçümü (2026-11-29, Blender ile gerçek üçgen; Unity/cihaz ölçümü DEĞİL):** Construction Vol.1 alt kümesi 15 prop / 46.233 üçgen / doku 56,5 MB (ham 750,8 MB) · Vol.2 12 prop / 73.163 üçgen / 45,6 MB (ham 565,3 MB) · Stone Golem 21.892 üçgen / 37,3 MB (ham 113,8 MB). Ham Fab toplamı ~981 MB disk; build'e yalnız sahnede/Resources'ta başvurulanlar girer, ASTC 6×6 sıkıştırmayla. Draw call / SetPass / doku belleği / FPS **ölçülmedi** (Unity batch RAM engeli).

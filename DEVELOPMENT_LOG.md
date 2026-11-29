@@ -1,5 +1,12 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-30 — GFX-005 dünya haritası doğa katmanı (Mountain Terrain)
+- Yalnız görsel katman: `WorldMapNature` (yerleşim, deterministik, düğüm/üs çevresine dokunmaz), `WorldMapNatureLayer` (malzeme başına tek birleşik mesh), `WorldMapNatureSet` (git dışı lisanslı set), `WorldMapView` bağlantısı; `WorldMapMarkers` doğa hücrelerinde primitif ağaç/kayayı atlar. Çarpıştırıcı yok; WorldMap, MarchService, düğüm koordinatları ve dokunma hedefleri aynı (test).
+- Kayalar 4 varyant (~480 üçgen) ✓. Dağ arka planı: Blender kopyası 9.613→2.883 üçgen, kuzey/doğu kenarında örtüşen 7 karo, batık taban. **Gerçekçi ağaç kapalı** (`useTrees=false`): harita ölçeğinde çıplak dal gibi okunuyor, stilize koni ormanlar kalıyor (kopya 7.594→1.954 üçgen, yaprak kartları korunarak, saklı).
+- Yakalanan hatalar: yaprak kartlarını bozan çökertme sadeleştirmesi; yatık ağaç; `.meta` içinde kalan `bakeAxisConversion` yüzünden ters dağ → içe aktarma kuralı sabitlendi + yön testleri (gövde/taç, dağ kenarı).
+- Profil: LOW yoğunluk %50 ve dağ yok, MEDIUM %75, HIGH %100. En kötü durum (HIGH) 128.341 üçgen ≤ 150.000; başlangıç yarıçapında 8 prop, 24.081 üçgen, 52 renderer (bütçe < 80).
+- Testler: EM WorldMapNature 11/11 + world map 11/11; PM WorldMapNature 3/3 + WorldMapView/Route 8/8. Görüntüler `06_world_map_before/after.png`, `07_world_map_far_after.png` (Asset Store, NoAI değil).
+
 ### 2026-11-29 — V20 Unity doğrulaması: V19 kodu derlendi, GFX-003 + DZ-001/002/003 kapandı
 - RAM 6,1–6,7 GB → Unity batch açıldı. Import + derleme temiz; `ConstructionDressing.asset` kuruldu (4 çevre + 10 malzeme prop).
 - **Bulunan gerçek hatalar:** (1) `LocalizationScreenKeyTests` `using Deadzone.Data` eksik → tüm test derlemesi kırıktı. (2) 3 `.meta` elle yazılmıştı ve ayrıştırılamıyordu → `EquipmentCraftingTests`, `HeroQuestAbilityBookTests`, `EquipmentCraftingPlayModeTests` Unity tarafından sessizce atlanıyordu (hiç koşmamışlardı). (3) `HeroQuestAbilityBookTests` `using Deadzone.Buildings` eksik. (4) Fab doku klasörlerinde LICENSE yok + Golem `.meta` 4096 → ArtValidator yakaladı; LICENSE notları ve Golem 2048 kuralı eklendi. (5) Ekran görüntüsü testi batch'te `WaitForEndOfFrame` yüzünden takılıyordu → kamera RenderTexture yakalaması; ortografik kamera için `orthographicSize` çerçeveleme.

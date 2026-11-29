@@ -38,7 +38,8 @@ namespace Deadzone.Visuals
         public int HordeZombies;
 
         /// <summary>Builds markers for every node inside the explored radius. cleared: defeated fightable node; depleted: empty resource node.</summary>
-        public static WorldMapMarkers Build(int exploredRadius, Func<WorldNode, bool> cleared, Func<WorldNode, bool> depleted)
+        /// <param name="skipScenery">cells (y * WorldMap.Size + x) whose primitive trees/rocks are replaced by the nature layer (WorldMapNature).</param>
+        public static WorldMapMarkers Build(int exploredRadius, Func<WorldNode, bool> cleared, Func<WorldNode, bool> depleted, ICollection<int> skipScenery = null)
         {
             var result = new WorldMapMarkers();
             foreach (WorldNode node in WorldMap.Nodes)
@@ -53,18 +54,19 @@ namespace Deadzone.Visuals
                 if (node.kind == WorldNodeKind.PlayerBase) result.BasePosition = origin;
                 else result.Picks.Add(new MapPick { nodeId = node.id, position = origin + Vector3.up * 0.3f });
             }
-            result.AddScenery(exploredRadius);
+            result.AddScenery(exploredRadius, skipScenery);
             return result;
         }
 
         /// <summary>Loose trees and rocks on explored open land so the map feels lived-in. Deterministic, merged into the existing static sets (no extra draw calls).</summary>
-        private void AddScenery(int exploredRadius)
+        private void AddScenery(int exploredRadius, ICollection<int> skipScenery)
         {
             for (int y = 0; y < WorldMap.Size; y++)
             {
                 for (int x = 0; x < WorldMap.Size; x++)
                 {
                     if (!WorldMap.IsVisible(x, y, exploredRadius) || NodeNear(x, y) || WorldMap.Distance(x, y) < 2) continue;
+                    if (skipScenery != null && skipScenery.Contains(y * WorldMap.Size + x)) continue;
                     float roll = Hash(x * 7 + 3, y * 11 + 5);
                     if (roll > 0.2f) continue;
                     float fx = x + 0.15f + Hash(x, y + 70) * 0.7f, fy = y + 0.15f + Hash(x + 90, y) * 0.7f;
@@ -84,7 +86,7 @@ namespace Deadzone.Visuals
             }
         }
 
-        private static bool NodeNear(int x, int y)
+        public static bool NodeNear(int x, int y)
         {
             for (int dy = -1; dy <= 1; dy++)
                 for (int dx = -1; dx <= 1; dx++)
@@ -92,7 +94,7 @@ namespace Deadzone.Visuals
             return false;
         }
 
-        private static float Hash(int a, int b)
+        internal static float Hash(int a, int b)
         {
             unchecked
             {

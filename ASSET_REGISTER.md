@@ -1,5 +1,7 @@
 # ASSET_REGISTER
 
+> **V21 GFX-005:** Mountain Terrain (Jermesa Studio) dünya haritasında: 4 kaya + dağ arka planı. Türetilmiş kopyalar (git dışı) `Assets/_Game/Art/Fab/WorldMapNature/`: `mountain_terrain_01_map.fbx` (2.883 üçgen, `Tools/blender_map_mountain_decimate.py`), `tree_01_map.fbx` (1.954 üçgen, `Tools/blender_map_tree_thin.py`, şu an kullanılmıyor). Paket dokuları harita için 1024 px + Android ASTC. Lisans: Asset Store EULA, metin onayı bekliyor.
+
 > Checkpoint denetimi 2026-11-29: aşağıdaki eski “harici varlık yok” ifadeleri tarihsel aşama notlarıdır; güncel projede lisanslı Marcus Renegade ve Zombie Male AAB vardır. Premium prefabları ve `.meta` dosyaları diskte bulundu; bağımlılıkların tamamlığı/Unity yüklemesi bu denemede doğrulanmadı. `Assets/_Game/Art/Fab/` Git dışında kalır; ham model/doku/animasyon/premium prefab GitHub'a yüklenmez. Takip edilmeyen `Assets/Mountain Terrain rocks and tree/` ve `ArtSource/` lisans/kaynak incelemesi tamamlanmadan stage edilmemeli. Gizli/public repository fark etmeksizin kaynak varlık paylaşım hakkı varsayılmaz.
 Tüm 3D modeller ve ikonlar PLACEHOLDER'dır: Unity primitiflerinden (Cube, Cylinder, Sphere, Capsule) Editor kodu ile üretilir; harici model, doku, ses, font veya ücretli varlık YOKTUR. Hepsi proje sahibine aittir (üretim kodu bu repodadır). Ticari yayın öncesi PHASE 09'da değiştirilecek.
 
