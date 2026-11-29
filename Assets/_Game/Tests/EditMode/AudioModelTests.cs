@@ -12,6 +12,9 @@ namespace Deadzone.Tests
         private readonly List<Object> created = new List<Object>();
         private double now;
 
+        [SetUp]
+        public void SetUp() => now = 0;                  // each test starts its own clock at zero
+
         [TearDown]
         public void TearDown()
         {
