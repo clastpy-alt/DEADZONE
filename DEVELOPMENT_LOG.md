@@ -448,4 +448,11 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - `ZombieCatalog.IsSpawnable`, `StageCatalog.BuildZombies` filtreleme; boss stage/dalga yedekleri Alpha/Titan kapalıyken Zırhlı (veya Mutant Brute dalga boss).
 - `StageDifficultyTests.Threat` yalnız `active` düşman sayar; `ZombieSpawnPolicyTests` eklendi.
 - `build_windows.ps1` ve `Tools/qa_all.ps1` `heavy_operation_guard.ps1` ile sarıldı (guard birim testleri henüz koşulmadı, TOOL-009).
-- Test koşusu bu oturumda çalıştırılmadı; bellek kapısı geçince `! pwsh -File Tools/qa_quick.ps1` veya `Tools/build_recovery.ps1`.
+- Doğrulama: açık Editor'de Unity MCP ile EditMode 889/889 (dalga 10 testi yeni politikaya göre güncellendi: aktif olmayan tür listelenmez, boss dalgası bir öncekinden büyük, tür başına tek giriş).
+
+## V4.0 Premium Marcus + FREE Zombie Male AAB (2026-11-29)
+- Kullanıcı paketleri indirmişti (İndirilenler + Asset Store önbelleği). Lisans: Renegade → Fab Standard License (ilan alanı boş, fab.com/eula alıntılandı), zombi → Standard Unity Asset Store EULA. `library.json`/`ASSET_REGISTER.md` güncel; `AssetManifestTests` artık yalnız bu iki paketin Ready olmasına izin veriyor.
+- Unity dışı hazırlık: `Tools/inspect_unitypackage.py`, `Tools/extract_unitypackage.py` (GUID korunur), `Tools/Blender/downscale_textures.py` (Renegade 36 TGA 4096 px = 1,95 GB → 48 MB PNG 1024 px; zombi 2048 → 1024). HDRP/test sahneleri alınmadı. Ham dosyalar git dışı `Assets/_Game/Art/Fab/`.
+- `FabMaterialConverter` (Standard → URP/Lit, 2 test), `FabPremiumModels` (LICENSE.txt, doku tavanı 1024/ASTC, `Marcus_Renegade` = varyant 04 yüz, 3 ağır parça gizli; `Zombie_Walker`; Humanoid_Shared animatörü). `HeroDefinition.premiumModelPrefab` + `PreviewModel`: temiz klonda eski Marcus modeli kullanılır.
+- Bulgular: `ArtPipelineTests` vendor dokularda LICENSE eksikliğini ve 4096 içe aktarma tavanını yakaladı (araç düzeltti, test gevşetilmedi). Marcus ~132 K üçgen: mobil için ağır, LOD bekliyor. Animasyon klipleri prototip (Marcus_Proto) ama humanoid retarget iki modelde de çalışıyor.
+- Test: EditMode 891/891, HeroPreview PlayMode 2/2, ScreenTour 1/1 (açık Editor, Unity MCP). Windows build yapılamadı: Editor açık ve boş RAM ~1 GB.

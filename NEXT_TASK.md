@@ -8,6 +8,9 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
 ## Güncel görev seçimi
 
+- **V4.0 durum (2026-11-29, 494b881):** 04.3.2 bitti (EditMode 891/891). **Premium Marcus** (Fab Renegade) ve **FREE Zombie Male AAB** lisansları kaydedildi, `Art/Fab/` (git dışı) altına 1024 px dokularla alındı, URP'ye çevrildi, ortak humanoid animatöre bağlandı; Marcus 3D önizlemede premium modelle açılıyor (PlayMode 2/2, görsel kontrol `Logs/tour/hero_preview_marcus.png`). Araç: `Tools > DEADZONE > Fab > Build Premium Models`.
+- **Sıradaki:** (1) Marcus mobil LOD: ~132 K üçgen, hedef ≤40 K (Blender decimate, iskelet korunarak). (2) Zombie_Walker'ı dünya haritası yakın zoom / savaş görseline bağla (~21 K üçgen, kalabalık için LOD/impostor). (3) Windows build: Unity Editor açık + boş RAM ~1 GB (koruma 6 GB ister) → Editor kapatılınca `pwsh -File Tools/build_recovery.ps1`. (4) Ses paketi (`freegamesoundsvol1`, AI üretimi) İndirilenler'de: lisans kaydı + `SoundCatalog`. Yosun/ikon paketleri AI-yasak: yalnız dosya işleme; ikon paketi kullanıcı tarafından reddedildi.
+
 - **Derleme (bekliyor):** kaynak sürümü 0.16.0 (`0e2c29e`), ama Windows Playtest derlemesi sistem belleği kritik düşük olduğu için **durduruldu**; son çalışan sürüm v0.15.0 yerinde ve bozulmadı (`Builds/Windows/Playtest`). İstendiğinde yeniden derlenecek (bellek rahatlayınca; temiz klonda ~13 dk).
 
 - **Kullanıcı kararı (OmniRoute):** test combo'larını (`deadzone-smart/dev/fast/v2`) oluşturmak için panoda elle girmek, `manage` kapsamlı geçici belirteç vermek ya da DB yazmasına izin vermek gerekir; ayrıntı AI_TOOLCHAIN.md §3.
