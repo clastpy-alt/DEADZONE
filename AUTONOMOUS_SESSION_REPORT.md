@@ -1,3 +1,19 @@
+# Otonom oturum raporu — V21 (devamm-20261129-V21)
+
+Başlangıç 29 Kas 20:00 · bitiş 30 Kas ~01:35 (yaklaşık 5,5 sa; 10 sa sınırı dolmadı) · durma nedeni: **uygun onaylı görev kalmadı** (güvenli dur).
+
+| Ölçüt | Sonuç |
+| --- | --- |
+| Tamamlanan | GFX-005 (77f430c), DZ-005 (1623e5f), GFX-006 (3666a91), DZ-024 (650f354), DZ-006 (278fd1b) |
+| Tam EditMode | 986/987 (0 hata) · temiz klon f186598: 971 geçti, 0 hata, 16 atlandı (lisanslı varlık kapıları + isteğe bağlı) |
+| Tam PlayMode | 103/105 (0 hata, 2 isteğe bağlı) |
+| Görüntüler | `Docs/Screenshots/graphics_overhaul_v20/` 06–10 |
+| Engel | DZ-021 build: sistem belleği kritik → durduruldu (v0.17.0 korundu) |
+| Karar bekleyen | GFX-004, DZ-004 · GFX-001 lisans (fab.com) · DZ-023 sahne yok · GFX-008 (GFX-004'e bağlı) |
+| Push | Yok · origin'den 227 commit önde |
+
+---
+
 # Otonom oturum raporu — V20 (2026-11-29, devamm-20261129-1418)
 
 | Ölçüt | Durum |
