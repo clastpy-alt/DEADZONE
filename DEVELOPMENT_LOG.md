@@ -5,7 +5,8 @@
 - Runtime: `HeroManager.LevelCap` HQ V1 tablosundan; `BuildingUpgradeService.TryInstantUpgrade/GetInstantUpgradeCost/DiamondsFor` (kaynak+elmas tek ödeme); `HeadquartersProgression.ResolveLevelData` 1–30 için tablo tek kaynak, 31–35 güç ≥ HQ 30.
 - UI: `HeadquartersScreen` (koddan, sıralama 540; kendi onay katmanı), bina sayfasında HQ için Geliştir/Bilgi bu ekranı açar; `BuildingPreview.Origin` ayarlanabilir; `-perftab Headquarters` salt-okur kanca.
 - Test: yeni `HeadquartersRuntimeIntegrationTests` (15), `HeadquartersScreenPlayModeTests` (3). EditMode 922/922, PlayMode 85/0/1 atlanan. Görseller `Docs/Screenshots/hq_v1/01..09`. Görsel kontrol 2 gerçek hata buldu (HUD sızması, başlık kırpılması), düzeltildi.
-- Build: v0.17.0, 259 MB, gerçek build Karargâh ekranıyla açıldı (oyuncu kaydı, HQ 4), 0 istisna, masaüstünde 60 FPS. Push yok.
+- Build: v0.17.0, 259 MB, gerçek build Karargâh ekranıyla açıldı (oyuncu kaydı, HQ 4; yalnız ekran açıldı, yükseltme yapılmadı), 0 istisna, masaüstünde 60 FPS. Build çalışma ağacından alındı (commit dışı Komutan Profili ve build-güvenliği değişiklikleri dahil). Push yok.
+- Temiz klon kapısı bir gerçek sorun buldu: `96a5a8a` izlenmeyen `HeadquartersProgressionConfig.cs`'e ve commit edilmemiş kahraman-detay koduna (`AbilityBookId`, `SelectBuilding`) dayanıyordu, HEAD derlenmiyordu. `43ceaa7` + `6ab60e4` ile giderildi. Temiz klon @6ab60e4: EditMode 922/922, PlayMode 84 geçti / 0 başarısız / 1 atlanan.
 
 ### 2026-11-29 — HQ V1 runtime (Phase 02–05 kısmi)
 - Ekonomi: ResourceWallet atomik TrySpendAll; QuestService kitap ödülü envanter yoksa reddediyor, claimed ödeme sonrası. HeroRules.MaxLevel=150 ve dosya bozulması giderildi.
