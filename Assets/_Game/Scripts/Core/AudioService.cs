@@ -37,8 +37,15 @@ namespace Deadzone.Core
             ApplyVolumes();
         }
 
-        private void OnEnable() => GameEvents.ConstructionCompleted += OnConstructionCompleted;
+        private void OnEnable() => BindEvents();
         private void OnDisable() => GameEvents.ConstructionCompleted -= OnConstructionCompleted;
+
+        /// <summary>Subscribes to the game events that have sounds (once: any earlier subscription is dropped first). Called again after a game reset, which clears all subscribers.</summary>
+        public void BindEvents()
+        {
+            GameEvents.ConstructionCompleted -= OnConstructionCompleted;
+            GameEvents.ConstructionCompleted += OnConstructionCompleted;
+        }
         private void OnDestroy() { if (Settings != null) Settings.Changed -= ApplyVolumes; }
 
         private void OnConstructionCompleted(string buildingId, int level) => Play(SoundIds.BuildingUpgradeDone);

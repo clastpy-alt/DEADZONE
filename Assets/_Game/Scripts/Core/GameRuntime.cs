@@ -13,7 +13,13 @@ namespace Deadzone.Core
 
         public static void EnsureExists()
         {
-            if (instance != null || !Application.isPlaying) return;
+            if (!Application.isPlaying) return;
+            if (instance != null)
+            {
+                // A game reset clears every GameEvents subscriber, including the audio service's; bind it again on each initialisation.
+                if (Audio != null) Audio.BindEvents();
+                return;
+            }
 
             var go = new GameObject("[GameRuntime]");
             DontDestroyOnLoad(go);
