@@ -36,3 +36,11 @@ PHASE 02.5 eklenenler (hepsi kendi üretimimiz, dış varlık yok): 34 prosedür
 - [PLACEHOLDER] Dünya haritası 3D (WorldMapView/Terrain/Markers): tüm geometri ve doku çalışma zamanında koddan üretilir (primitifler, prosedürel doku); harici varlık, lisans veya kurulum boyutu etkisi yok. Gerçek zombi/bina modelleri PHASE 09'da `WorldMapMarkers` içinde değiştirilir.
 
 - [HARICI, KULLANILMIYOR] Assets/Mountain Terrain rocks and tree/ (Jermesa Studio, Unity Asset Store "Mountain Terrain, Rocks and Tree" 3.0, ücretsiz; kullanıcı hesabından 2026-11-28 alındı, yaklaşık 56 MB): 4 kaya seti, dağ arazisi, 1 ağaç, PBR dokular, örnek sahne ve kamera scriptleri. Standard/Built-in malzemeler (URP'de pembe olabilir). Henüz oyunda kullanılmıyor; kullanılacaksa URP malzeme dönüşümü ve doku küçültme gerekir. Lisans: Asset Store EULA, ticari kullanım için lisans metni onaylanmalı.
+
+## Fab / Epic paketleri (2026-11-29) — ayrıntı: FAB_ASSET_LIBRARY.md, kayıt: Docs/FabManifests/library.json
+- [ENGELLİ — yerel kopya yok] 20 öncelikli Fab paketi (Industrial Area Hangar … Water Planes): liste bağlantısı, indirilmiş dosya ve doğrulanmış lisans yok; hiçbiri içe aktarılmadı.
+- [DOĞRULAMA BEKLİYOR] Sci-Fi Character 08 (Renegade) · Bugrimov Maksim · ücretsiz · Unity+Unreal · lisans metni sayfada boş · AI kullanımı serbest, AI üretimi değil.
+- [DOĞRULAMA BEKLİYOR] Free Game Sound Effects Starter Pack (65 WAV) · Tiny Bat Products · ücretsiz · Unity+Unreal · lisans metni boş · **AI üretimi: evet**.
+- [DOĞRULAMA BEKLİYOR — YALNIZ DOSYA İŞLEME] 60 Free Game UI Icons · Rasterloom · ücretsiz · Unity PNG · "AI kullanımına izin: hayır".
+- [DOĞRULAMA BEKLİYOR — YALNIZ DOSYA İŞLEME] Moss Texture & Material Vol. 01 · ehsan vaezi · Unity · 4096 px · "AI kullanımına izin: hayır".
+- [YOK] FREE Zombie Male AAB: projede ve Asset Store önbelleğinde bulunamadı.

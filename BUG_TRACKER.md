@@ -39,3 +39,5 @@
 - **TOOL-006 (açık, 10.6.3–10.6.6 engelleyici)** Android derleme ortamı yok: Unity `PlaybackEngines` yalnızca `windowsstandalonesupport`, `ANDROID_HOME`/`JAVA_HOME` ve `adb` bulunamadı, fiziksel cihaz yok. Android Build Support, SDK/NDK/JDK kurulumu yazılım kurulumudur ve kullanıcı izni ister. İzin ve cihaz gelene kadar mobil boyut ve FPS ölçümü başlatılamaz; Windows/Editor ölçümü mobil kanıt sayılmaz. (2026-11-28)
 
 - **TOOL-007 (açık, 2026-11-29)** Listelenen Cloud Codex ortamlarında DEADZONE bağlı görünmüyor. GitHub `HEAD` yerel geliştirme geçmişinin gerisinde. Cloud doğrulaması güncel depo/dal erişimi, ilk GameCI koşusu Unity lisans sırları ve Nakama sağlık testi Docker Engine gerektiriyor. Hazır dosyalar [[CLOUD_TOOL_SETUP]] içinde.
+
+- **TOOL-008 (açık, 2026-11-29, Fab göçünü engelleyici)** Fab/Epic kütüphanesi bu makineden okunamıyor: `listings_v1.db` boş, indirilmiş paket yok; `FREE Zombie Male AAB` de yok. Hesap işlemleri yasak olduğundan paketleri kullanıcı indirmeli (FAB_ASSET_LIBRARY.md §4). Lisans metni üç liste sayfasında da boş görünüyor (oturum açılınca lisans seçiciyle görünür).

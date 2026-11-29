@@ -1,0 +1,54 @@
+# FAB_ASSET_LIBRARY — Fab ve Epic varlık kütüphanesi
+
+> Güncelleme: 2026-11-29 · Kayıt dosyası: `Docs/FabManifests/library.json` (kurallar: `AssetManifestRules`, testler: `AssetManifestTests`). **Dürüst durum: bu makinede hiçbir Fab/Epic paketi indirilmiş değil.** Aşağıdaki her paket ENGELLİ ya da DOĞRULAMA BEKLİYOR olarak kayıtlıdır; hiçbiri içe aktarılmadı.
+
+## 1. Makinede neye erişilebildi
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Epic Games Launcher | Kurulu (`C:\Program Files\Epic Games\Launcher`). Oturum/kütüphane içeriği bu çalışmaya açılmadı; hesaba müdahale edilmedi. |
+| Fab yerel önbelleği `ProgramData\Epic\EpicGamesLauncher\VaultCache\FabLibrary\listings_v1.db` | Var, ama **0 kayıt** (`local_listing`, `download_meta`, `listing_acquisition` boş). İndirilmiş Fab paketi yok. |
+| `*.uasset`, `*.umap`, `*.unitypackage`, `*.uplugin` (Belgeler, Masaüstü, İndirilenler, Unity AppData) | Yok. Tek önbellekli Asset Store paketi `Mountain Terrain, Rocks and Tree` (zaten projede, kullanılmıyor). |
+| `FREE Zombie Male AAB` | Projede ve önbellekte **yok** (`ASSET_REGISTER.md` de "henüz import yok" diyor). |
+| Fab eklentisi (`AppData\Local\FabPlugins`) | DCC dışa aktarma eklentisi; indirme için kullanıcının Fab oturumu gerekir. |
+
+Sonuç: paketleri edinmek veya indirmek kullanıcı hesabıyla yapılabilir; bu görev hesaplara müdahale etmeyi, satın almayı ve abonelik açmayı yasakladığı için yapılmadı.
+
+## 2. Herkese açık liste sayfasıyla doğrulananlar (29 Kasım)
+
+| Paket | Satıcı | Fiyat | Motor/biçim | Lisans metni | Yapay zekâ bayrakları | Durum |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Sci-Fi Character 08 (Renegade)** (Marcus) | Bugrimov Maksim | Ücretsiz | Unreal Engine ve **Unity** | Sayfada boş ("-") | AI kullanımına izin: evet · AI üretimi: hayır | DOĞRULAMA BEKLİYOR. Satıcıya göre keskin nişancı tüfeği ayrı dış bağlantıdan iniyor. |
+| Free Game Sound Effects Starter Pack (65 ses) | Tiny Bat Products | Ücretsiz | Unity ve Unreal; **WAV 48 kHz 24 bit** | Boş; açıklama "royalty-free" diyor | AI kullanımına izin: evet · **AI üretimi: EVET** | DOĞRULAMA BEKLİYOR. Sesler yapay zekâyla üretilmiş; mağaza beyanında not edilecek. |
+| 60 Free Game UI Icons | Rasterloom | Ücretsiz | Unity (256 px PNG, beyaz/siyah) | Açıklama: ticari serbest, atıf gerekmez, paket olarak yeniden dağıtılamaz | **AI kullanımına izin: HAYIR** · AI üretimi: hayır | DOĞRULAMA BEKLİYOR. **YALNIZ DOSYA İŞLEME:** hiçbir yapay zekâ aracı dosyaları açmaz, görüntülemez, ekran görüntüsüne almaz. |
+| Moss Texture & Material Vol. 01 | ehsan vaezi | Yapılandırılmış veride 0 TRY (fiyat lisans seçicisinin arkasında) | Unity (4096 px PNG, .sbsar, .unitypackage, URP) | Boş | **AI kullanımına izin: HAYIR** · AI üretimi: hayır | DOĞRULAMA BEKLİYOR. YALNIZ DOSYA İŞLEME. 4096 px haritalar mobil için 1024/512 px'e düşürülecek. |
+
+Lisans alanı üç sayfada da boştur; gerçek lisans (Standard/Professional/UE-only) yalnızca oturum açıp lisansı seçince görünür. Bu yüzden hiçbiri "Hazır" sayılmaz. Kullanıcı indirdikten sonra lisans metni kayda alıntılanır ve `licenseVerified` açılır.
+
+## 3. Öncelik listesindeki 20 paket
+
+Industrial Area Hangar · Modular Building Set · Bunker · Truck and Trailers · FPS Weapon Bundle · Bossy Enemy Animation Pack · Construction Site VOL. 1 · Construction Site VOL. 2 · Pro Icon Pack · City Subway Train Modular · Temperate Vegetation · Winter Forest Set · Necro's Utility Material Pack · Procedural Nature Pack Vol. 1 · Modular SciFi Season 1 Starter · Automotive Materials · City Park Environment Collection · Open World Demo Collection · Tree Bark Collection · Water Planes.
+
+Hepsi için: liste bağlantısı verilmedi, yerel kopya yok, hesap hakkı bu makineden okunamıyor → **ENGELLİ (yerel kopya ve lisans doğrulaması yok)**, kayıtta `Blocked`/`NeedsVerification`. Özel notlar: Procedural Nature Pack ve Water Planes Unreal'a özgü (prosedürel/su gölgesi) olabilir, Unity'ye mesh ve doku olarak pişirilir; Open World Demo Collection büyük olasılıkla Unreal ağırlıklıdır, lisansı kullanımdan önce okunur.
+
+## 4. Kullanıcıdan gereken tek adım
+
+1. Fab'da paketi kütüphaneye ekle ve **Unity biçimini** (ya da FBX/PNG/WAV) indir.
+2. Dosyaları `FabInbox/<paket-kimliği>/` klasörüne koy (`library.json`'daki `id`). Bu klasör `.gitignore`'dadır; ham lisanslı dosyalar depoya girmez.
+3. Lisans metnini sayfadan kopyalayıp bu kayda yapıştır (ya da bana yapıştır). Ben `licenseVerified`/`downloaded` alanlarını güncelleyip içe aktarma, mobil optimizasyon ve test adımlarını yürütürüm.
+
+AI kullanımına izin verilmeyen paketler (ikonlar, yosun) için ekran görüntüsü doğrulamasını proje sahibi yapar; ben yalnızca dosya düzeyinde içe aktarırım ve otomatik (görüntü göndermeyen) kontroller çalıştırırım.
+
+## 5. Kurallar (kodda zorlanır)
+
+- Unreal-only lisans, ücretli paket, başka oyundan çıkarılmış varlık: her zaman ENGELLİ.
+- Lisansı doğrulanmamış ya da dosyası makinede olmayan paket: içe aktarılmaz.
+- Unreal Blueprint/Niagara/C++ eklentisi kopyalanmaz; efektler Unity'nin kendi sistemleriyle yeniden kurulur.
+- 2048 px üstü doku için kayıtta küçültme planı şarttır; ham koleksiyonlar derlemeye girmez; toplam 5 GB sınırı geçerlidir.
+- Ham lisanslı dosyalar herkese açık depoya yüklenmez (push yapılmaz; ayrıca `.gitignore`).
+
+## 6. Bu aşamada Fab'dan bağımsız tamamlanan altyapı
+
+- Kahraman 3D önizleme ekranı (kendi Marcus modeliyle; Renegade gelince model yuvası değişir) — bkz. `DEVELOPMENT_LOG.md`.
+- Merkezî ses yöneticisi ve ses kategorileri (klipler gelene kadar sessiz çalışır).
+- Kayıt/test altyapısı: `AssetManifestTests`.
