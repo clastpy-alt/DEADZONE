@@ -77,6 +77,7 @@ namespace Deadzone.UI
             if (w.levelUpButton != null) w.levelUpButton.onClick.AddListener(OnLevelUp);
             EquipOnEnable();
             ProgressionOnEnable();
+            PreviewOnEnable();
         }
 
         private void OnDisable()
@@ -93,6 +94,7 @@ namespace Deadzone.UI
             if (w.levelUpButton != null) w.levelUpButton.onClick.RemoveListener(OnLevelUp);
             EquipOnDisable();
             ProgressionOnDisable();
+            PreviewOnDisable();
         }
 
         private void OnHeroChanged(string heroId) => RefreshAll();

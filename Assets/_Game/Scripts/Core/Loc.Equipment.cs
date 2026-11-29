@@ -55,6 +55,12 @@ namespace Deadzone.Core
             { "equip.toast.equipped", new[] { "{0} takıldı.", "{0} equipped." } },
             { "equip.toast.unequipped", new[] { "{0} çıkarıldı.", "{0} unequipped." } },
             { "equip.toast.upgraded", new[] { "{0} geliştirildi: Sv. {1}", "{0} upgraded: Lv. {1}" } },
+            // ---- 3D hero preview
+            { "heropreview.hint", new[] { "Döndürmek için sürükle · yakınlaştırmak için kıstır", "Drag to turn · pinch to zoom" } },
+            { "heropreview.equipment", new[] { "Ekipman", "Equipment" } },
+            { "heropreview.empty", new[] { "boş", "empty" } },
+            { "heropreview.power", new[] { "Güç {0}", "Power {0}" } },
+            { "heropreview.tag", new[] { "3D", "3D" } },
             // ---- sets (03.3.2)
             { "equip.set.patrol", new[] { "Devriye Takımı", "Patrol Set" } },
             { "equip.set.recon", new[] { "Keşif Takımı", "Recon Set" } },
