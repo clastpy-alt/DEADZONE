@@ -52,7 +52,9 @@ namespace Deadzone.EditorTools
                     target = BuildTarget.StandaloneWindows64,
                     options = BuildOptions.Development
                 };
-                BuildReport report = BuildPipeline.BuildPlayer(options);
+                BuildReport report;
+                using (LicensedBuildGuard.Exclude())   // DZ-024: licence-unverified licensed sets stay out of the build
+                    report = BuildPipeline.BuildPlayer(options);
                 if (report.summary.result != BuildResult.Succeeded)
                 {
                     Debug.LogError("[DEADZONE] Windows build FAILED (" + report.summary.totalErrors + " errors). The previous playtest build was kept.");

@@ -35,7 +35,9 @@ namespace Deadzone.EditorTools
                 options = BuildOptions.Development
             };
 
-            BuildReport report = BuildPipeline.BuildPlayer(options);
+            BuildReport report;
+            using (LicensedBuildGuard.Exclude())   // DZ-024
+                report = BuildPipeline.BuildPlayer(options);
             Debug.Log($"[DEADZONE] APK build result: {report.summary.result} ({report.summary.totalErrors} errors)");
         }
     }

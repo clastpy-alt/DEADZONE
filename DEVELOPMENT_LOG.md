@@ -1,5 +1,9 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-30 — DZ-024 lisans korumalı build
+- `LicensedBuildGuard`: build sırasında library.json kaydı Ready olmayan lisanslı setlerin `Resources` klasörü `Resources_NotInBuild` olur (GUID korunur), sonra geri alınır; bilinmeyen klasör = reddedilir. Build penceresinden koruma atlanırsa build başarısız olur; yarım kalan build sonrası editör açılışında geri yükleme. Windows ve Android build yöntemlerine bağlandı.
+- Bu makinede: İnşaat (NoAI) ve Mountain Terrain hariç, Zombie (EULA doğrulandı) dahil. Testler: EM LicensedBuildGuard 6/6 + AssetManifest 10/10.
+
 ### 2026-11-30 — GFX-006 Stone Golem TITAN HUNT görsel prototipi
 - Satıcı prefab/malzemesi dokunulmadan: lav varyantının kopyası `M_Titan_Infected` (koyu gri zırh, kontrollü kırmızı-turuncu enfeksiyon parıltısı), ayrı prefab `Titan_StoneGolem_Infected` (git dışı, **Resources dışında** → build'e girmez). Orijinal mesh 21.892 üçgen ve 60 kemik korundu.
 - Animasyon klibi YOK (satıcı): `TitanIdleMotion` yalnız prosedürel nefes/sallanma (omurga, boyun, baş, omuz, kol; ≤4°, azaltılmış harekette dinlenme pozu). Ayrı önizleme sahnesi çalışma zamanında: `TitanPreviewStage`.
