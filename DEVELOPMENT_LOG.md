@@ -1,5 +1,20 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-29 — V20 Unity doğrulaması: V19 kodu derlendi, GFX-003 + DZ-001/002/003 kapandı
+- RAM 6,1–6,7 GB → Unity batch açıldı. Import + derleme temiz; `ConstructionDressing.asset` kuruldu (4 çevre + 10 malzeme prop).
+- **Bulunan gerçek hatalar:** (1) `LocalizationScreenKeyTests` `using Deadzone.Data` eksik → tüm test derlemesi kırıktı. (2) 3 `.meta` elle yazılmıştı ve ayrıştırılamıyordu → `EquipmentCraftingTests`, `HeroQuestAbilityBookTests`, `EquipmentCraftingPlayModeTests` Unity tarafından sessizce atlanıyordu (hiç koşmamışlardı). (3) `HeroQuestAbilityBookTests` `using Deadzone.Buildings` eksik. (4) Fab doku klasörlerinde LICENSE yok + Golem `.meta` 4096 → ArtValidator yakaladı; LICENSE notları ve Golem 2048 kuralı eklendi. (5) Ekran görüntüsü testi batch'te `WaitForEndOfFrame` yüzünden takılıyordu → kamera RenderTexture yakalaması; ortografik kamera için `orthographicSize` çerçeveleme.
+- **Testler (Unity 6000.6.10f1 batch):** tam PlayMode 94/96 (0 hata, 2 isteğe bağlı atlandı); tam EditMode 954/956 → tek hata (ArtPipeline) düzeltildi, Art+Fab 14/14; DZ hedefli EM 13/13; Construction dressing PM 5/5 (göster / tamamla / iptal / kayıt-yükle tek grup / tekrar olayda tek grup / varlık yokken hata yok).
+- **Görsel kanıt (NoAI uyumlu, piksel ölçümü):** çelik fabrikası yükseltmesinde 11 prop, ekranın %1,53'ü değişiyor (bina çevresinde), tamamlanınca 0 prop ve fark %0,04. Görüntüler `Docs/Screenshots/graphics_overhaul_v20/` (04 NoAI → git dışı, yerel inceleme).
+- Commit: 394a8d1 (DZ testleri) + GFX-003 commit'i. Push yok.
+
+### 2026-11-29 — V19 gerçek Fab varlık entegrasyonu (kod hazır, Unity doğrulaması bekliyor)
+- VaultCache: Construction Vol.1 (471 MB, 70 FBX, 109 TGA), Vol.2 (395 MB, 45 FBX, 88 TGA), Stone Golem (115 MB, 1 FBX, 9 PNG 4K) — hepsi Unity `.unitypackage`; Dekogon paketleri NoAI.
+- Araçlar: `Tools/fab_unitypackage_extract.py` (GUID korumalı seçici çıkarma, idempotent), `Tools/blender_fab_measure_textures.py` (Blender arka planda gerçek üçgen sayımı + PNG küçültme, alfa korunur — doğrulandı), `Tools/fab_assemble_unity_ready.py`.
+- Ölçüm: Vol.1 15 prop 46.233 üçgen, doku 750,8→56,5 MB; Vol.2 12 prop 73.163 üçgen, 565,3→45,6 MB; Golem 21.892 üçgen, 60 kemik, animasyon yok, 113,8→37,3 MB.
+- Kod: `ConstructionSiteLayout`, `ConstructionDressingSet`, `ConstructionSiteDressing` (+`BuildingSelectable.Start` bağlantısı), `FabConstructionImportRules`, `FabConstructionDressing`; testler `ConstructionSiteLayoutTests` (7), `FabConstructionAssetTests` (7), `ConstructionSiteDressingPlayModeTests` (3); `AssetManifestTests` yeni gerçek duruma göre güncellendi (5 paket NeedsVerification).
+- Mountain Terrain: satıcı URP malzemeleri uygulandı. `.gitignore` satıcı klasörleri. `devamm.ps1` GFX kimlikleri.
+- **Test: koşulmadı** (boş RAM < 6 GB). Commit yok.
+
 ### 2026-11-29 — DZ-003 (V8) ekipman üretimi kod + UI (doğrulanmadı)
 - `EquipmentService.TryCraft` / `FindRecipeForSlot`; örnek reçete `craft_gloves_field` (120 çelik, 20 altın) → `gloves_field`.
 - Kahraman ekipman ekranı: **Üret** (`HeroesPanel.Equipment`), maliyet önizlemesi, yeşil/kırmızı kaynak metni, toast TR/EN.

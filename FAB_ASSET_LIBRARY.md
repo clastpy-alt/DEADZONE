@@ -1,5 +1,7 @@
 # FAB_ASSET_LIBRARY — Fab ve Epic varlık kütüphanesi
 
+> **V19 (2026-11-29):** `C:\packet\VaultCache\FabLibrary` içinde 3 paket: `Construction_Site_VOL__1_-_Supply_and_Material_Props-ba44a508`, `Construction_Site_VOL__2_-_Tools__Parts__and_Machine_Props-079a0cd7`, `Stone_Golem-89b16c3a` (her biri `unity/*.unitypackage` + metadata + küçük resim). Önbellek değiştirilmedi; çalışma kopyaları `C:\packet\DEADZONE_ASSET_FACTORY\{01_Source,04_Blender_Optimized,05_Unity_Ready,08_Reports}`. Ayrıntı: [[ASSET_REGISTER]] V19, `Docs/FabManifests/library.json`.
+
 > Güncelleme: 2026-11-29 · Kayıt dosyası: `Docs/FabManifests/library.json` (kurallar: `AssetManifestRules`, testler: `AssetManifestTests`). **Güncel durum:** iki yeni Unity Asset Store paketi önbellekte, UE 5.8 kurulum dosyası mevcut; henüz import/lisans doğrulaması yapılmadı. Fab paketlerinin önceki denetimi aşağıda tarihsel kayıt olarak korunur. V4.0 yeniden doğrulaması önceliklidir.
 
 ## V4.0 yeniden doğrulama (bu çalışma)

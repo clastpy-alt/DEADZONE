@@ -1,5 +1,9 @@
 # PERFORMANCE_REPORT
 
+> **V20 (masaüstü, batch, cihaz değil):** bir inşaat sahası = 11 prop; LOD0 üçgen bütçe testi (prop ≤ 30.000, saha ≤ 120.000) geçti. Draw call/SetPass/GPU süresi ölçülmedi (profiler koşusu yok). Mobil FPS doğrulanmadı.
+
+> **V19 varlık ölçümü (2026-11-29, Blender ile gerçek üçgen; Unity/cihaz ölçümü DEĞİL):** Construction Vol.1 alt kümesi 15 prop / 46.233 üçgen / doku 56,5 MB (ham 750,8 MB) · Vol.2 12 prop / 73.163 üçgen / 45,6 MB (ham 565,3 MB) · Stone Golem 21.892 üçgen / 37,3 MB (ham 113,8 MB). Ham Fab toplamı ~981 MB disk; build'e yalnız sahnede/Resources'ta başvurulanlar girer, ASTC 6×6 sıkıştırmayla. Draw call / SetPass / doku belleği / FPS **ölçülmedi** (Unity batch RAM engeli).
+
 Üretim: 2026-11-26 20:36 (Unity 6000.6.10f1). **Statik analiz**: proje dosyaları ve editörde açılan Base sahnesi. Cihaz FPS / RAM / ısınma ölçümü DEĞİLDİR; bu satırlar PERFORMANCE_BUDGET.md'de "ÖLÇÜLMEDİ" kalır.
 
 **Rapor notu · 28 Kasım 2026.** Aşağıdaki tablo o tarihteki ölçümleri ve tarihsel 3 GB bütçeyi korur. Güncel mobil yayın tavanı tüm indirilen içerik dahil 5 GB (5.000.000.000 bayt). Plan 4,5 GB, rezerv 0,5 GB, ilk indirme hedefi 300–500 MB. Mobil cihaz ölçümü bekliyor. Bkz. PERFORMANCE_BUDGET.md.

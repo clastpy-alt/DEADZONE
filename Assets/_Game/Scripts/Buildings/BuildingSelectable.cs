@@ -29,7 +29,11 @@ namespace Deadzone.Buildings
             if (selectionRing != null) selectionRing.SetActive(false);
         }
 
-        private void Start() => BuildingWorldLabel.Attach(this);
+        private void Start()
+        {
+            BuildingWorldLabel.Attach(this);
+            ConstructionSiteDressing.Attach(this); // visual only: construction props while an upgrade runs
+        }
 
         public void SetSelected(bool isSelected)
         {

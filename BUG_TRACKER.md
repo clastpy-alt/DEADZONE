@@ -1,5 +1,9 @@
 # BUG_TRACKER
 
+> 2026-11-29 V20 — ÇÖZÜLDÜ: test derlemesi kırıktı (`LocalizationScreenKeyTests` using); 3 bozuk `.meta` testleri sessizce dışarıda bırakıyordu; `HeroQuestAbilityBookTests` using; Fab doku klasörlerinde LICENSE yoktu; Golem 4096 import; batch ekran görüntüsünde `WaitForEndOfFrame` takılması. AÇIK (küçük): Raven yetenek sekmesinde "Yakında" yazısı karakterin üstünde düşük kontrastlı (okunur, arka plan şeridi önerilir). AÇIK (karar): Dekogon gerçekçi propların düşük poligon üs stiline uyumu kullanıcı tarafından görsel olarak değerlendirilmeli (NoAI).
+
+> 2026-11-29 V19 — (1) **Unity batch engeli:** boş RAM 4,4–4,7 GB < 6 GB (devamm kaynak koruması); en büyük tüketiciler OmniRoute ~1,4 GB, Epic Launcher ~1 GB, ChatGPT ~0,95 GB. Yeni C# derlenmedi/test edilmedi. (2) **Çözüldü (kodla):** Dekogon Construction `.meta` dosyalarında `_MS`/`_AO` veri haritaları sRGB → metal/pürüzsüzlük yanlış; `FabConstructionImportRules` doğrusal yapar. (3) **Çözüldü:** `Tools/devamm.ps1` yalnız `DZ-` kimliklerini okuyordu, GFX satırları kuyrukta görünmüyordu → `(DZ|GFX)-\d+`. (4) **Önlendi:** Mountain Terrain/FreeGameSounds/Rasterloom/Fab_plugin klasörleri git dışı değildi (Asset Store lisansı yeniden dağıtımı yasaklar) → `.gitignore`. (5) Kullanıcı "push yapıldı" dedi; `origin/main` hâlâ `d8f1a99`, yerel 214 commit önde — push gerçekleşmemiş.
+
 > 2026-11-29 V15 — Gemini-first free routing şablonları + `V15_omniroute_provider_audit.ps1`; canlı `v15_omniroute_benchmark.json` **yok** (TOOL-009). CheaperInference combo legacy askıda. Bash: `$env:` kullanmayın (`V15_RECOVERY_COMMANDS.txt`).
 
 > 2026-11-29 V13 — Canlı benchmark **yok** (`Logs/v12_omniroute_benchmark.json`); terminal reddi/TOOL-009. `deadzone-free-analysis` şablonu eklendi; combo’lar UI’da hâlâ kapalı.

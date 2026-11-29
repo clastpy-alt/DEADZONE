@@ -104,6 +104,13 @@ namespace Deadzone.Tests
             // 2026-11-29: the Renegade (Fab Standard License) and the zombie (Asset Store EULA) were downloaded, licence-checked and imported.
             // Any other package turning Ready must be added here on purpose, with its evidence in the record.
             var imported = new[] { "fab-scifi-character-08-renegade", "asset-store-free-zombie-male-aab" };
+            // V19 (2026-11-29): files verified on disk (VaultCache entitlement / Asset Store cache) but the licence tier wording
+            // is not confirmed yet, so these must stay NeedsVerification, never Ready.
+            var downloadedUnverified = new[]
+            {
+                "fab-construction-site-vol-1", "fab-construction-site-vol-2", "fab-stone-golem",
+                "asset-store-mountain-terrain-rocks-tree", "asset-store-starter-assets-fp-tp",
+            };
             AssetManifestFile library = Library();
             TestContext.WriteLine(string.Join("\n", library.assets.Select(a => $"{AssetManifestRules.Classify(a),-18} {a.id}")));
             foreach (AssetManifest a in library.assets)
@@ -116,6 +123,13 @@ namespace Deadzone.Tests
                     string folder = a.id.StartsWith("fab-") ? "Assets/_Game/Art/Fab/Sci_Fi_Character_08" : "Assets/_Game/Art/Fab/ZombieMale_AAB";
                     if (System.IO.Directory.Exists(folder))     // git-ignored: present on the machine that holds the files, absent in a clean checkout
                         Assert.IsTrue(System.IO.File.Exists(folder + "/LICENSE.txt"), folder + " keeps its licence note");
+                    continue;
+                }
+                if (downloadedUnverified.Contains(a.id))
+                {
+                    Assert.AreEqual(AssetStatus.NeedsVerification, AssetManifestRules.Classify(a), a.id + ": on disk, licence wording not verified");
+                    Assert.IsTrue(a.downloaded, a.id);
+                    Assert.IsFalse(a.licenseVerified, a.id + " must not claim a verified licence without its quoted wording");
                     continue;
                 }
                 Assert.AreNotEqual(AssetStatus.Ready, AssetManifestRules.Classify(a), a.id + " cannot be Ready: no licence wording was verified and no file is on this machine");

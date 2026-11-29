@@ -58,6 +58,17 @@ service-account*.json
 /Assets/_Game/Art/Fab.meta
 /Assets/_Game/Audio/Fab/
 /Assets/_Game/Audio/Fab.meta
+# Asset Store / vendor packages imported at the Assets root (licence forbids redistribution; records in ASSET_REGISTER.md)
+/Assets/Mountain Terrain rocks and tree/
+/Assets/Mountain Terrain rocks and tree.meta
+/Assets/FreeGameSoundsVol1/
+/Assets/FreeGameSoundsVol1.meta
+/Assets/Rasterloom/
+/Assets/Rasterloom.meta
+/Assets/Fab_plugin/
+/Assets/Fab_plugin.meta
+# Renders that show NoAI-licensed Fab props (Dekogon Construction): kept locally for human review, not published
+/Docs/Screenshots/graphics_overhaul_v20/04_construction_active.png
 
 # devamm runtime state (project lock, session counters)
 /.devamm/

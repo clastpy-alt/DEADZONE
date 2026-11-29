@@ -1,3 +1,30 @@
+# Otonom oturum raporu — V20 (2026-11-29, devamm-20261129-1418)
+
+| Ölçüt | Durum |
+| --- | --- |
+| Unity derleme | Temiz (3 gerçek test-derleme hatası düzeltildi) |
+| EditMode | tam 954/956 → kalan 1 hata düzeltildi (Art+Fab 14/14) |
+| PlayMode | tam 94/96, 0 hata, 2 isteğe bağlı atlandı |
+| Tamamlanan | DZ-001, DZ-002, DZ-003 (394a8d1), GFX-003 |
+| Görsel | 7 gerçek Unity karesi `Docs/Screenshots/graphics_overhaul_v20/` (04 NoAI → kullanıcı incelemesi) |
+| Push | Yok (onay gerekir) |
+
+# Otonom oturum raporu — V19 (2026-11-29)
+
+| Ölçüt | Durum |
+| --- | --- |
+| Gerçek Fab paketleri | 3 (Construction Vol.1, Vol.2, Stone Golem) — Unity `.unitypackage`, entitlement var |
+| Lisans | NeedsVerification (kademe metni meta veride yok); Dekogon **NoAI** |
+| İçe aktarılan | 27 Construction prop + Golem → `Assets/_Game/Art/Fab/` (git dışı); Mountain Terrain URP malzemeleri |
+| Üçgen (LOD0) | Vol.1 46.233 · Vol.2 73.163 · Golem 21.892 |
+| Doku | 1.429,9 MB ham → 139,4 MB PNG |
+| Kod | ConstructionSiteDressing + import kuralları + set aracı + 3 test dosyası |
+| Derleme / test | **Koşulmadı** — boş RAM 4,4–4,7 GB < 6 GB |
+| Ekran görüntüsü | **Yok** (Unity gerekli) |
+| Commit / push | Yok / yok (origin hâlâ 214 commit geride) |
+
+---
+
 # Otonom oturum raporu — V15 (2026-11-29)
 
 ## V15 — Free AI routing

@@ -1,5 +1,9 @@
 # S+ Graphics Overhaul V1.0
 
+> **V20:** GFX-003 Unity'de çalışıyor ve test edildi (yükseltmede 11 prop, bitince/iptalde kalkar, kayıt-yükle tek grup). Construction/Golem dokuları import kurallarıyla (1024/512, Golem 2048, Android ASTC 6×6, Mesh LOD). Lisans kademesi hâlâ doğrulanmadı → yayın build'ine alınmadan önce fab.com kontrolü.
+
+> **V19 durumu (2026-11-29):** Gerçek kaynaklar bulundu ve işlendi — Construction Vol.1 (GFX-003, inşaat sahası kodu yazıldı), Vol.2 (GFX-004, 12 prop hazır), Stone Golem (GFX-006, sahnede değil), Mountain Terrain URP (GFX-005). Industrial Area Hangar hâlâ yok (GFX-002 `[!]`). Unity derleme/test/ekran görüntüsü RAM engeli nedeniyle bekliyor; hiçbir görsel "tamamlandı" sayılmaz. Mobil FPS ölçülmedi.
+
 Amaç: lisanslı Fab paketleriyle askeri üs ve çevre görsellerini yükseltmek; mekanik, ekonomi ve kayıt bozulmaz. **Başlangıç:** DZ-001/002/003 checkpoint (Unity test + yerel commit) tamamlandıktan sonra.
 
 ## Fab paketleri (sahiplik — kullanıcı onayı)
