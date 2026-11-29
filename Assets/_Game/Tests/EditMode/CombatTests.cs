@@ -492,7 +492,12 @@ namespace Deadzone.Tests
             Assert.Greater(z4, z1);
             Assert.IsFalse(BattleService.WaveDefinition(4).isBoss);
             Assert.IsTrue(BattleService.WaveDefinition(5).isBoss);
-            Assert.IsTrue(BattleService.WaveDefinition(10).zombies.Any(z => z.Key == ZombieKind.TitanBoss));
+            // 04.3.2: a boss wave only lists spawnable kinds; the Titan appears once its type is enabled, until then the wave is reinforced.
+            StageDefinition w9 = BattleService.WaveDefinition(9), w10 = BattleService.WaveDefinition(10);
+            Assert.IsTrue(w10.zombies.All(z => ZombieCatalog.IsSpawnable(z.Key)), "boss wave lists an inactive zombie kind");
+            Assert.AreEqual(ZombieCatalog.IsSpawnable(ZombieKind.TitanBoss), w10.zombies.Any(z => z.Key == ZombieKind.TitanBoss));
+            Assert.Greater(w10.zombies.Sum(z => z.Value), w9.zombies.Sum(z => z.Value), "the boss wave is a step up from the wave before it");
+            Assert.AreEqual(w10.zombies.Count, w10.zombies.Select(z => z.Key).Distinct().Count(), "one entry per zombie kind");
             Assert.IsNull(BattleService.WaveDefinition(0));
         }
 

@@ -56,6 +56,7 @@ namespace Deadzone.Tests
             foreach (KeyValuePair<ZombieKind, long> entry in StageCatalog.Get(stage).zombies)
             {
                 ZombieDefinition z = ZombieCatalog.Get(entry.Key);
+                if (!z.active) continue;
                 total += entry.Value * (z.attack * scale * 2 + z.defense * scale + z.health * scale / 10);
             }
             return total;
@@ -94,7 +95,7 @@ namespace Deadzone.Tests
                 double step = Threat(stage) / Threat(stage - 1);
                 bool afterBoss = StageCatalog.Get(stage - 1).isBoss;
                 Assert.GreaterOrEqual(step, afterBoss ? 0.9 : 1.0, $"stage {stage} has less enemy power than stage {stage - 1} without a boss in between");
-                // A step above 1.6x is only acceptable when the stage brings a new enemy kind (Runner at stage 2, Armored Infected at 4, the Alpha at 10).
+                // A step above 1.6x is only acceptable when the stage brings a new enemy kind (Runner at stage 2, Armored at 4; boss stages spike when Alpha/Titan are inactive).
                 double limit = StageCatalog.Get(stage).isBoss ? 2.5 : IntroducesAnEnemyKind(stage) ? 2.1 : 1.6;
                 Assert.LessOrEqual(step, limit, $"stage {stage} has {step:0.00}x the enemy power of stage {stage - 1}: a cliff");
             }

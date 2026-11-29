@@ -140,3 +140,28 @@ Gemini: 429 "kota aşıldı" (AI Studio ücretsiz kota), 503 "yüksek talep", 50
 
 ### 7. Özet
 Token şişkinliği ölçüm hatası değil, **uzun oturum bağlamı**: gerçek yük 0,2 M taze + 9,7 M cache write + 2,0 M çıktı; 845 M "token" büyük ölçüde ucuz önbellek okuması. Yönlendirme/sıkıştırma kazancı küçük, bağlam disiplini büyük. Hiçbir ayar değiştirilmedi; API anahtarlarına ve izinlere dokunulmadı.
+
+## OmniRoute canlı yönlendirme doğrulaması — 29 Kasım 2026
+
+- OmniRoute v3.8.54 panelinde yerel yapılandırma yedeği alındı (`db_2026-11-29T02-53-09-295Z_manual.sqlite`) ve mevcut kombo JSON olarak dışa aktarıldı. Aktif Claude Code 2.1.332 oturumu `--model deadzone` ile çalışmaya devam etti. Son büyük çağrıda Codex, yaklaşık 497,6 K girdi tokenının 497,0 K'sını önbellekten okudu. Composer 2.5'in belgelenmiş 200 K bağlam penceresi, uzun oturumda atlanması için güçlü bir açıklama. Her çağrıya ait atlama nedeni kaydedilmemişti.
+- `deadzone` öncelik sırası Composer 2.5 → Claude Opus 5.5 → Codex GPT-6.1-Sol Medium → Gemini 3.1 Flash Lite → Gemini 3.8 Flash, yeniden deneme 3 ve gecikme 500 ms. Ayrı `deadzone-dev` sırası `cu/composer-2.5` → `claude/claude-sonnet-5-5` → `cx/gpt-6.1-sol-medium` → `cursor/cursor-grok-4.7-medium-256k`. Sıralı öncelik, dinamik hesap, 1 yeniden deneme, 500 ms bekleme, devralınan oturum davranışı. İstemci önbellek ayarları korundu ve istem sıkıştırması kapalı. Grok 4.6, Gemini ve DeepSeek geliştirme kombosuna dahil edilmedi.
+- Canlı kombo kayıtları Türkiye saatiyle 05:59:21'de Cursor Composer HTTP 200 ve 05:59:39'da Codex HTTP 200 gösterdi. İkinci denemede yalnız test kombosunda Sonnet'in mevcut bekleme durumu kullanıldı ve ardından hedef sırası geri yüklendi. Kota yapay olarak tüketilmedi.
+- Yerel `POST /v1/messages` üzerinden Composer (`deadzone-dev`), Codex ve Grok 4.7 geçerli araç çağrısı üretti. `ProjectSettings/ProjectVersion.txt` salt okunur açıldı. Üç model de araç sonucundaki `6000.6.10f1` sürümünü akışlı yanıtta doğru döndürdü. Sonnet 5.5'in başarılı Claude Code dosya okumaları geçmişten doğrulandı. Yeni hedef sağlık çağrısı 429 döndürdü. 06:02'de yenilenen 5 saatlik kota %0, haftalık kota %56 ve tahmini sıfırlanma 06:40 civarıydı. Cursor Auto + Composer %98, Codex haftalık %17, DeepSeek bakiyesi 0 USD görünüyordu.
+- `DEADZONE_AI_START.bat` sonraki yeni Claude Code oturumunu `--model deadzone-dev` ile açar. Mevcut yerel URL ve kimlik doğrulama akışı korunur. Birleşik rota kısa ve yeni oturumlarda Composer ile başlar. Aktif oturuma, oyun koduna ve 5 GB mobil sınıra dokunulmadı.
+
+## OmniRoute model sağlık testi — 29 Kasım 2026 (canlı)
+Yöntem: oturumun mevcut anahtarıyla `/v1/chat/completions`, model başına 1 küçük istek ("OK") + 1 araç çağrısı testi (`read_file`). Ayar/kombo/anahtar değişmedi. `/v1/models` 2066 kimlik listeliyor; **Antigravity sağlayıcısı OmniRoute'ta yok** (`ag/`/`antigravity/` öneki bulunamadı).
+
+| Model | Yanıt | Araç çağrısı | Gecikme |
+|---|---|---|---|
+| `deadzone` (combo) | 200, Composer yanıtladı | — | 2,1 s |
+| `deadzone-dev` (combo) | 200, Composer yanıtladı | — | 1,8 s |
+| `cu/composer-2.5` | 200 | OK | 2,1 s |
+| `cc/claude-opus-5-5` | 200 | OK | 2,2 s |
+| `cc/claude-sonnet-5-5` / `claude/claude-sonnet-5-5` | 200 | OK | 1,6 s |
+| `cu/cursor-grok-4.7-medium-256k` | 200 | OK | 2,2 s |
+| `gemini/gemini-3.1-flash-lite` | 200 | OK | 4,5–36 s; düşünme token'ı harcıyor (16 token sınırında boş yanıt) |
+| `cx/gpt-6.1-sol-medium` | **429 model_cooldown** | — | sıfırlanma ~8.820 sn (~2,5 saat) |
+| `gemini/gemini-3.8-flash` | **429 model_cooldown** | — | sıfırlanma ~11.949 sn (~3,3 saat) |
+
+Sonuç: iki combo da çalışıyor; 7 üyeden 5'i hazır, Codex ve Gemini 3.8 Flash kota beklemesinde (fallback zinciri onları atlıyor, combo bozulmuyor).

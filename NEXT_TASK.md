@@ -2,7 +2,7 @@
 
 > **Gece oturumu özeti (28 Kasım):** kalite kapısı (`Tools/qa_all.ps1 -Clean`) kuruldu ve ilk koşuda HEAD derleme hatasını yakaladı (düzeltildi). Eklendi: 6 doğrulama test seti, SERVER_DECISION, DATA_INVENTORY, THIRD_PARTY_LICENSES, MONETIZATION_DESIGN, ENVIRONMENTS. **Ürün sahibi kararı bekleyenler:** sunucu D1–D10, gelir M1–M6, veri Q1–Q7, 06.6 hedefleri, 09.5 görsel yön. **İzin bekleyen:** Android Build Support/SDK kurulumu (`TOOL-006`). Oturumda 9 saatlik bir boşluk oluştu (neden belirsiz, bkz. DEVELOPMENT_LOG). Ayrıntı: [[DEVELOPMENT_LOG]].
 
-Güncelleme 2026-11-29 · Windows Playtest **v0.15.0** (kaynak `66a7695`, 233 MB) · Save V15. Son kayıtlı EditMode 865/865, PlayMode 75 başarılı + 1 isteğe bağlı atlandı (af1f939; temiz klon kapısı 2097d96'da geçti). Bu oturumda: rota önizlemesi, azaltılmış hareket, bildirim önceliği, takım şablonları + hızlı dizilim, kahraman ve branş dengesi, ekipman sökme/kilit/set, zorluk eğrisi. Sırada: formasyon önayarı/sinerji karşılaştırması (03.1.4), ekipman üretimi (03.3.2), pozisyon geri bildirimi (04.2.2), etkin olmayan düşman türleri (04.3.2). `06.3–06.5` sonrasında PlayMode tekrar koşulmadı.
+Güncelleme 2026-11-29 · Windows Playtest **v0.15.0** (kaynak `66a7695`, 233 MB) · Save V15. Son kayıtlı EditMode 865/865, PlayMode 75 başarılı + 1 isteğe bağlı atlandı (af1f939; temiz klon kapısı 2097d96'da geçti). Bu oturumda: rota önizlemesi, azaltılmış hareket, bildirim önceliği, takım şablonları + hızlı dizilim, kahraman ve branş dengesi, ekipman sökme/kilit/set, zorluk eğrisi. Sırada: formasyon önayarı/sinerji karşılaştırması (03.1.4), ekipman üretimi (03.3.2), pozisyon geri bildirimi (04.2.2). **04.3.2** kodlandı (`IsSpawnable`, boss yedekleri, testler); Unity doğrulaması bekliyor. `06.3–06.5` sonrasında PlayMode tekrar koşulmadı.
 
 Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
@@ -19,7 +19,7 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 - **10.6** · Android/iOS ölçümü ENGELLİ: Android Build Support, SDK/NDK/JDK ve cihaz yok (`BUG_TRACKER.md` `TOOL-006`). Yazılım kurulumu için kullanıcı izni gerekir.
 - **08.01** · Karar belgesi hazır: [[SERVER_DECISION]] (öneri Nakama kendi barındırma, alternatif ASP.NET Core, `08.04` kabul akışı, D1–D10). Kararlar ürün sahibinde. `08.02–08.04` onaydan sonra, yetkili test ortamı ister.
 
-Faz altı promptlar, ön koşullar ve kabul ölçütleri [[00_DASHBOARD]] içinde. Cloud checkout’unda ilgili kaynak commit’lerini doğrula, eksikse eski dalda tamamlanmış işi baştan yazma. `05.08`, `02.11`, `02.12`, `04.3.4` (`bac46fc`) ve `04.4.6` (`348c4cf`) mevcut. `09.17` yükleme altyapısı hazır (`bea10b0`). Komutan Profili’nin commit dışı değişikliklerini koru.
+Faz altı promptlar, ön koşullar ve kabul ölçütleri [[00_DASHBOARD]] içinde. Cloud checkout’unda ilgili kaynak commit’lerini doğrula, eksikse eski dalda tamamlanmış işi baştan yazma. `05.08`, `02.11`, `02.12`, `04.3.4` (`bac46fc`) ve `04.4.6` (`348c4cf`) mevcut. `09.17` yükleme altyapısı hazır (`bea10b0`). Komutan Profili'nin commit dışı değişikliklerini koru.
 
 ## 28 Kasım devralma
 
@@ -30,7 +30,7 @@ Faz altı promptlar, ön koşullar ve kabul ölçütleri [[00_DASHBOARD]] içind
 ## Önceki durum
 
 - Altı kahraman veri tabanında. Marcus, Raven ve Viktor başlangıç kadrosunda, diğer üçü alımla veya parçayla açılır.
-- Olasılıklar R %60, SR %30, SSR %9, UR %1. Ücretsiz alım 00.00 UTC’de yenilenir. Varsayılan ödül bir bilet ve kilitli kahraman başına açılma eşiğine kadar en fazla beş parçadır.
+- Olasılıklar R %60, SR %30, SSR %9, UR %1. Ücretsiz alım 00.00 UTC'de yenilenir. Varsayılan ödül bir bilet ve kilitli kahraman başına açılma eşiğine kadar en fazla beş parçadır.
 - Save V6, V5 ilerlemesini korur. 219 EditMode ve 34 PlayMode testi geçti. Bir isteğe bağlı ekran görüntüsü testi Explicit olarak bekliyor.
 - Windows derlemesi 127,6 MB ve 0 hata.
 - Android kurulu boyutu ve cihaz performansı ölçülmedi.

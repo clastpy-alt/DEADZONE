@@ -42,4 +42,6 @@
 
 - **TOOL-008 (açık, 2026-11-29, Fab göçünü engelleyici)** Fab/Epic kütüphanesi bu makineden okunamıyor: `listings_v1.db` boş, indirilmiş paket yok; `FREE Zombie Male AAB` de yok. Hesap işlemleri yasak olduğundan paketleri kullanıcı indirmeli (FAB_ASSET_LIBRARY.md §4). Lisans metni üç liste sayfasında da boş görünüyor (oturum açılınca lisans seçiciyle görünür).
 
+- **TOOL-009 (açık, 2026-11-29)** Cursor/Claude Auto modu Bash/PowerShell sınıflandırıcı zaman aşımı; `git checkout` ve bazı `python -I` çağrıları bloke olabilir. Geçici: `git show HEAD:dosya` + Write aracı; `git show > dosya` satır numarası bozabilir — kullanma. `Tools/fix_lineprefix_corruption.py` ile `N\\tN\\t` önekli markdown onarılır.
+
 | B-016 | AÇIK (düşük, çözüm ön izlemede) | Altı komutan FBX'inin (`Art/Commanders/Models/{marcus,raven,nyx,mira,engineer,viktor}.fbx`) içinde Blender'ın varsayılan **Icosphere** nesnesi (1,5×1,2×1,6 m, 240 köşe, varsayılan Lit materyal) artık olarak kalmış; 3D kahraman önizlemesinde karakter topun üstünde duruyordu (görsel doğrulamada yakalandı). Önizleme bu parçayı gizliyor (`HeroPreviewScreen.RemoveStrayPrimitives`); kalıcı çözüm: modeller Blender'da yeniden dışa aktarılırken Icosphere silinmeli (avatar/animasyon eşlemesi bozulmamalı) ya da Renegade modeli gelince eskisi kaldırılmalı. |

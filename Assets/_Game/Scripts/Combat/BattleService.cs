@@ -33,8 +33,27 @@ namespace Deadzone.Combat
             def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.Walker, 6 + 4L * stage));
             if (stage >= 2) def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.Runner, 2 + 2L * (stage / 2)));
             if (stage >= 4) def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.ArmoredInfected, 1 + stage / 2));
-            if (def.isBoss) def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.AlphaMutant, stage / 10));
+            if (def.isBoss)
+            {
+                long bossCount = Math.Max(1L, stage / 10);
+                if (ZombieCatalog.IsSpawnable(ZombieKind.AlphaMutant))
+                    def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.AlphaMutant, bossCount));
+                else
+                    AddCount(def.zombies, ZombieKind.ArmoredInfected, bossCount + stage / 5);
+            }
             return def;
+        }
+
+        /// <summary>Adds to an existing entry of the same kind (one combat group per kind) or appends a new one.</summary>
+        internal static void AddCount(List<KeyValuePair<ZombieKind, long>> zombies, ZombieKind kind, long count)
+        {
+            for (int i = 0; i < zombies.Count; i++)
+            {
+                if (zombies[i].Key != kind) continue;
+                zombies[i] = new KeyValuePair<ZombieKind, long>(kind, zombies[i].Value + count);
+                return;
+            }
+            zombies.Add(new KeyValuePair<ZombieKind, long>(kind, count));
         }
 
         public static List<CombatGroup> BuildZombies(StageDefinition def) => BuildZombies(def.zombies, def.stage);
@@ -44,7 +63,8 @@ namespace Deadzone.Combat
             var groups = new List<CombatGroup>();
             foreach (KeyValuePair<ZombieKind, long> entry in composition)
             {
-                if (entry.Value > 0) groups.Add(CombatGroup.FromZombie(entry.Key, entry.Value, level));
+                if (entry.Value > 0 && ZombieCatalog.IsSpawnable(entry.Key))
+                    groups.Add(CombatGroup.FromZombie(entry.Key, entry.Value, level));
             }
             return groups;
         }
@@ -164,7 +184,17 @@ namespace Deadzone.Combat
             def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.Walker, 8 + 5L * wave));
             def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.Runner, 3 + 2L * wave));
             if (wave >= 3) def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.ArmoredInfected, 1 + wave));
-            if (def.isBoss) def.zombies.Add(new KeyValuePair<ZombieKind, long>(wave % 10 == 0 ? ZombieKind.TitanBoss : ZombieKind.AlphaMutant, Math.Max(1, wave / 10)));
+            if (def.isBoss)
+            {
+                long bossCount = Math.Max(1L, wave / 10);
+                ZombieKind preferred = wave % 10 == 0 ? ZombieKind.TitanBoss : ZombieKind.AlphaMutant;
+                if (ZombieCatalog.IsSpawnable(preferred))
+                    def.zombies.Add(new KeyValuePair<ZombieKind, long>(preferred, bossCount));
+                else if (ZombieCatalog.IsSpawnable(ZombieKind.MutantBrute))
+                    def.zombies.Add(new KeyValuePair<ZombieKind, long>(ZombieKind.MutantBrute, bossCount));
+                else
+                    StageCatalog.AddCount(def.zombies, ZombieKind.ArmoredInfected, bossCount + wave / 5);
+            }
             return def;
         }
 

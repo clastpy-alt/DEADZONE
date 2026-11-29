@@ -443,3 +443,9 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **Ses yöneticisi:** `AudioService` yeniden yazıldı (kategoriler, katalog, kurallar). Hata düzeltmesi: oyun sıfırlaması tüm `GameEvents` abonelerini sildiği için servis her başlatmada yeniden bağlanıyor. Test: EditMode 885/885, PlayMode 78 + 1 atlanan (8e1fe34).
 - **Premium kahraman ekranı (3D önizleme):** `HeroPreviewScreen` (kendi Marcus modeliyle). Görsel doğrulama gerçek bir hata buldu: komutan FBX'leri varsayılan Blender Icosphere'i taşıyor, karakter topun üstünde duruyordu (B-016); önizleme parçayı gizliyor, ışıklar kısıldı, zemin koyulaştırıldı. Test: EditMode 885/885, PlayMode 80 + 1 atlanan (4580aaa). Ekran görüntüleri: `Logs/tour/hero_preview_*.png` (repoda tutulmaz).
 - Sürüm 0.16.0 derlemesi (temiz klon `dz-qa-claude`) sistem bellek baskısı nedeniyle sistem tarafından durduruldu; Unity süreci kalmadı, `Builds/Windows/Playtest` (v0.15.0) dokunulmadan duruyor. Kendiliğinden yeniden başlatılmadı.
+
+## 04.3.2 — Etkin olmayan düşman türleri (2026-11-29, oturum)
+- `ZombieCatalog.IsSpawnable`, `StageCatalog.BuildZombies` filtreleme; boss stage/dalga yedekleri Alpha/Titan kapalıyken Zırhlı (veya Mutant Brute dalga boss).
+- `StageDifficultyTests.Threat` yalnız `active` düşman sayar; `ZombieSpawnPolicyTests` eklendi.
+- `build_windows.ps1` ve `Tools/qa_all.ps1` `heavy_operation_guard.ps1` ile sarıldı (guard birim testleri henüz koşulmadı, TOOL-009).
+- Test koşusu bu oturumda çalıştırılmadı; bellek kapısı geçince `! pwsh -File Tools/qa_quick.ps1` veya `Tools/build_recovery.ps1`.

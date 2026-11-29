@@ -68,6 +68,9 @@ namespace Deadzone.Combat
 
         public static ZombieDefinition Get(ZombieKind kind) => All[(int)kind];
 
+        /// <summary>04.3.2: inactive types stay in data for future packs but must not spawn in release content.</summary>
+        public static bool IsSpawnable(ZombieKind kind) => Get(kind).active;
+
         /// <summary>Stat multiplier for a stage or wave level: +12% per level above 1.</summary>
         public static double Scale(int level) => 1.0 + 0.12 * Math.Max(0, level - 1);
 
