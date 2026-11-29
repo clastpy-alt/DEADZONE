@@ -1,0 +1,42 @@
+{
+  "note": "Dashboard icin hazir tanimlar (Combos > yeni combo). Model kimlikleri 29 Kasim 2026'da /v1/models ile dogrulandi. deadzone combosuna dokunulmaz. Grok 4.6 su an Cursor'da 404 verdigi icin Grok 4.7 medium 256k kullanildi.",
+  "combos": [
+    {
+      "name": "deadzone-smart",
+      "strategy": "priority",
+      "steps": [
+        { "model": "cc/claude-sonnet-5-5", "providerId": "claude", "weight": 0, "context": 1000000 },
+        { "model": "cx/gpt-6.1-sol-medium", "providerId": "codex", "weight": 0, "context": 872000 }
+      ]
+    },
+    {
+      "name": "deadzone-dev",
+      "strategy": "priority",
+      "steps": [
+        { "model": "cu/composer-2.5", "providerId": "cursor", "weight": 0, "context": 200000 },
+        { "model": "cc/claude-sonnet-5-5", "providerId": "claude", "weight": 0, "context": 1000000 },
+        { "model": "cx/gpt-6.1-sol-medium", "providerId": "codex", "weight": 0, "context": 872000 }
+      ],
+      "warning": "Composer 2.5 penceresi 200K; 200K uzerindeki oturumlar ilk adimda reddedilir ve ikinci adima duser."
+    },
+    {
+      "name": "deadzone-fast",
+      "strategy": "priority",
+      "steps": [
+        { "model": "cu/cursor-grok-4.7-medium-256k", "providerId": "cursor", "weight": 0, "context": 256000, "replaces": "Grok 4.6 Medium (Cursor 404: Model name is not valid: cursor-grok-4.6)" },
+        { "model": "cu/composer-2.5", "providerId": "cursor", "weight": 0, "context": 200000 }
+      ]
+    },
+    {
+      "name": "deadzone-v2",
+      "strategy": "weighted",
+      "steps": [
+        { "model": "cc/claude-sonnet-5-5", "providerId": "claude", "weight": 40, "context": 1000000 },
+        { "model": "cu/composer-2.5", "providerId": "cursor", "weight": 35, "context": 200000 },
+        { "model": "cx/gpt-6.1-sol-medium", "providerId": "codex", "weight": 15, "context": 872000 },
+        { "model": "cu/cursor-grok-4.7-medium-256k", "providerId": "cursor", "weight": 10, "context": 256000 }
+      ],
+      "warning": "Agirlikli secim her istekte saglayici degistirir: onbellek kaybolur ve istekler %45 olasilikla 200-256K pencerelere duser. Yalniz kisa gorevlerde (alt ajan) kullanin."
+    }
+  ]
+}

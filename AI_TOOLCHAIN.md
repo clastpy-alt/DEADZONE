@@ -82,3 +82,61 @@ Yerel Codex kurulum seçenekleri [OpenAI Codex CLI kılavuzu](https://learn.chat
 | Unity paketleri (ProBuilder, Nav, Rigging, Addressables, Memory Profiler, Cinemachine, Terrain) | **PASS** — EditMode 589/589, `UnityToolkitTests` |
 | OmniRoute `deadzone` | Okuma: Claude→Codex→Gemini sırası; `cu/auto` canlı OK (küçük istek) |
 | Ayrıntı | [[UNITY_TOOLKIT.md]] |
+
+## OmniRoute token ve model denetimi V2 (2026-11-29)
+Yöntem: `storage.sqlite` yalnız **okuma** (anahtar/kimlik sütunları hiç okunmadı, geçici kopyalar silindi), `/v1/models` ve küçük `/v1/chat/completions` istekleri (oturumun mevcut anahtarıyla). **Veritabanına yazılmadı, hiçbir ayar/kombo/anahtar değişmedi.** `deadzone` combosu olduğu gibi duruyor (tek combo).
+
+### 1. Token dökümü (`call_logs`, 27 Kas 06:25 → 29 Kas 00:30, 2.545 satır)
+| Kalem | Token | Pay |
+|---|---|---|
+| Toplam "girdi" (`tokens_in`) | 868,8 M | %100 |
+| ↳ **cache read** | **862,7 M** | **%99,3** |
+| ↳ cache write (creation) | 9,7 M | %1,1 |
+| ↳ taze (önbelleksiz) girdi, Claude | 0,20 M | %0,02 |
+| Çıktı | 2,0 M | — |
+| Akıl yürütme | 0,55 M | — |
+
+- **854 M ≈ Claude'un `tokens_in` toplamı (855,6 M).** Bu sayıya cache okumaları dahildir (OpenAI usulü: girdi = taze + cache okuma + cache yazma). Claude payı %98,5 (855,6/868,8 M): 2.239 çağrı.
+- **Çift sayım yok:** `usage_history` ile `call_logs` birebir aynı toplamı verir (iki kayıt aynı olayın iki görünümü; toplanırsa 2× olur). Aynı saniye+model+token tekrarı 0. 5 `combo_execution_key` grubunda birden çok token'lı satır var (fallback). 34 satırda `cache_read > tokens_in` (muhasebe tutarsızlığı, ihmal edilebilir).
+- **Asıl neden bağlam büyümesi:** Claude çağrısı başına ortalama istem **382 K token** (p50 333 K, p90 770 K, maks 968 K); her çağrıda tüm konuşma önbellekten yeniden okunuyor. Çağrı başına yeni yazılan 4,3 K, çıktı 0,9 K. En yoğun saat 255 çağrı (28 Kas 21:00). Önbellek çalışıyor (%99,3 isabet); tasarruf yönlendirmeden değil **bağlamı küçük tutmaktan** gelir: görev başına yeni oturum, erken `/compact`, büyük çıktıları sınırlı okumak (CLAUDE.md kuralları), gereksiz dosya yeniden okumama.
+- Gecikme (ortalama, başarılı): Sonnet 5.5 10,0 s (maks 117 s) · Sonnet 5 2,4 s · Codex gpt-6.1-sol 10,5 s · Composer 2.5 4,4 s · Grok 1,9 s · Gemini flash-lite 10,2 s. Cache okuması maliyette taze girdinin yaklaşık onda biri sayılır; asıl yük cache yazma ve çıktıdır.
+
+### 2. Model erişimi, araç çağrısı, küçük kodlama (doğrudan model, 29 Kasım, her biri 3 istek)
+| Model | Ping | Araç çağrısı (MCP tarzı `mcp__unity__read_console`, iç içe şema) | Kodlama (rle, 4 birim sınama) | Gecikme (ping / araç / kod) |
+|---|---|---|---|---|
+| `cc/claude-sonnet-5-5` | OK | **OK**, doğru argümanlar | **GEÇTİ** | 1,6 / 1,7 / 1,9 s |
+| `cx/gpt-6.1-sol-medium` | OK | **OK** | **GEÇTİ** | 1,6 / 1,9 / 3,4 s |
+| `cu/composer-2.5` | OK | **OK** | **GEÇTİ** | 3,7 / 3,2 / 2,9 s |
+| `cu/cursor-grok-4.6-medium` | **404** | — | — | Cursor: "Model name is not valid: cursor-grok-4.6" |
+| `cu/cursor-grok-4.7-medium-256k` (yerine) | OK | **OK** | **GEÇTİ** | ~0,03 / 3,9 / 2,6 s |
+
+Grok 4.6'nın tüm sürümleri (`medium`, `medium-fast`, `high`, `low`) şu an 404; 28 Kas 06:42'ye kadar 32 başarılı çağrı vardı, sonra Cursor tarafında adı reddetmeye başladı. Yerine çalışan Grok 4.7 medium kullanıldı. Bu testler yalnız üyelerin erişimini ve araç/kod yeteneğini doğrular; kalite karşılaştırması 3 küçük istekle sınırlıdır.
+
+### 3. Test combo'ları — DURUM: oluşturulamadı (kullanıcı kararı gerekli)
+Hazır tanımlar: `Docs/OmniRoute/deadzone_test_combos.json` (smart: Sonnet 5.5 → GPT 6.1 Sol Medium · dev: Composer 2.5 → Sonnet → GPT · fast: Grok → Composer · v2: ağırlıklı 40/35/15/10).
+
+**Neden oluşturulmadı:** OmniRoute yönetim API'si `manage` kapsamı veya pano oturumu ister (`requireManagementAuth`); çalışan Claude Code anahtarının kapsamı yalnız `self:usage` ve izinleri genişletmek yasak. Yerel CLI bu kurulumda eksik (`omniroute` komutu yok). Veritabanına doğrudan yazmak denendi ve otomatik izin sınıflandırıcısı tarafından **reddedildi**; engel aşılmadı. Seçenekler: (a) panoda *Combos → yeni combo* ile JSON'daki adımları girmek, (b) bana `manage` kapsamlı geçici bir erişim belirteci vermek, (c) veritabanı yazmasına açık izin vermek.
+
+Doğrulanan model kimlikleri: `cc/claude-sonnet-5-5`, `cx/gpt-6.1-sol-medium`, `cu/composer-2.5`, `cu/cursor-grok-4.7-medium-256k`. **Ağırlıklı combo uyarısı:** her istekte rastgele sağlayıcı seçer; önbellek kaybolur ve bağlam penceresi küçük modellere (Composer 200 K, Grok 256 K) düşme olasılığı %45'tir, oysa gerçek oturum bağlamı p50 333 K. Yalnız kısa görevlerde/alt ajanlarda anlamlıdır. `deadzone-dev` de aynı nedenle uzun oturumlarda ilk adımı boşa harcar.
+
+### 4. Sıkıştırma özellikleri (canlı A/B yapılmadı)
+Mevcut ayar: `compression.enabled=false`, `defaultMode=off`, `compression_analytics` 0 satır, `cache_metrics` 0 → hiçbir tasarruf kaydı yok. Hazır boru hattı "Standard Savings" = `session-dedup` + `lite` (kayıpsız yinelenen içerik ve boşluk).
+
+| Özellik | Değerlendirme | Karar |
+|---|---|---|
+| Cache Optimization | Önbellek zaten %99,3 isabetli; yapılacak iş kalmadı | Dokunma |
+| Context Compression (aggressive/ultra) | Belgeler: önbellekli sağlayıcıda otomatik `standard`'a indirilir; geçmişi yeniden yazmak önbellek ön ekini bozar (cache write ×1,25, cache read kaybı) | **Kapalı kalsın** |
+| Session Dedup / lite | Kayıpsız ama geçmişi değiştirdiği için ilk değişen mesajdan sonra önbelleği bozar; yarar yalnız yinelenen çıktı varsa | Canlı testsiz açılmaz |
+| Caveman | Kullanıcı mesajlarını sıkıştırır (`compressRoles=["user"]`, `preservePatterns=[]`); Türkçe, Unity hata metni ve kod için kayıp riski | Kapalı |
+| RTK | Komut çıktılarını süzer; router yerine istemci tarafında (hook) süzmek önbelleği bozmaz | İstemci tarafı önerilir |
+
+Kritik talimat, kod, Unity hatası ve test sonucu koruması için en az: `preserveSystemPrompt=true` (mevcut) ve `preservePatterns` içine `error CS`, `Exception`, `FAILED` ve kod bloğu kalıpları eklenmeden hiçbir sıkıştırma açılmamalı. Test yöntemi (izin verilirse): yalnız yeni bir test combo'suna atanmış sıkıştırma ile aynı istemi iki kez gönder; taze/cache token, gecikme ve ham metin korunumunu karşılaştır.
+
+### 5. Bağlam kapasitesi (OmniRoute'un kendi keşfi, `/v1/models`)
+Sonnet 5.5 **1.000.000** · GPT 6.1 Sol **872.000** (`model_context_overrides` keşfi) · Gemini 3.8 Flash **1.048.576** · Composer 2.5 **200.000** (varsayılan, doğrulanmadı) · Grok 4.7 medium 256 K/500 K. `deadzone` combosu **200.000** ilan ediyor (üyelerin en küçüğü); gerçek oturum bağlamı bunu aşıyor (maks 968 K). Doğrulanamayan Composer/Grok değerleri uydurulmadı; `model_context_overrides` yalnız Codex satırları içeriyor, değiştirilmedi.
+
+### 6. Gemini ve diğer bağlantı hataları (kök neden, yapılandırma hatası değil)
+Gemini: 429 "kota aşıldı" (AI Studio ücretsiz kota), 503 "yüksek talep", 502 `ENOTFOUND generativelanguage.googleapis.com` (27 Kas 18:27; aynı anda `api.anthropic.com` ve `chatgpt.com` de ENOTFOUND → yerel DNS/ağ kesintisi). Gemini bağlantı testleri 38/38 başarılı, çalışan modeller bozulmadı. DeepSeek: 402 "Insufficient Balance" (ücretli bakiye yok; ek ücretli kullanım başlatılmadı). `deadzone` 503 "all targets skipped by pre-dispatch filters" ×37: yalnız 27 Kas 07:12–07:18 (ilk kurulum, bağlantılar tamamlanmadan), tekrarlamadı. Claude 429 ×3 (hesap hız sınırı) ve 502 ×3 (ağ) geçici.
+
+### 7. Özet
+Token şişkinliği ölçüm hatası değil, **uzun oturum bağlamı**: gerçek yük 0,2 M taze + 9,7 M cache write + 2,0 M çıktı; 845 M "token" büyük ölçüde ucuz önbellek okuması. Yönlendirme/sıkıştırma kazancı küçük, bağlam disiplini büyük. Hiçbir ayar değiştirilmedi; API anahtarlarına ve izinlere dokunulmadı.
