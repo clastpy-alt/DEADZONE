@@ -15,6 +15,39 @@ Tüm değerler `Assets/_Game/Resources/BuildingDatabase` + `ScriptableObjects/Bu
 - Hızlandır (inşaat sürerken): envanterdeki inşaat hızlandırıcılarından bir tane, kalan süreyi aşmayan en büyüğü (yoksa en küçüğü). Elmasla bitirme yalnız cüzdanı kullanır; gerçek para satın alımı başlatmaz.
 - Subay saldırı/SP/savunma: tablo ve sayfada gösterilir, savaşa EKLENMEZ (SP tanımsız; HQ1 saldırı 450, bir kahramanın taban saldırısının ~7 katı: doğrudan eklemek tüm denge ölçümlerini bozar). Karar DZ-012. HQ yalnız subay seviye sınırını yükseltir; test bunu sabitler.
 
+## 0.1 DZ-012 — Subay istatistiklerinin savaşa etkisi: seçenekler ve simülasyon (2026-11-29, KARAR BEKLİYOR)
+Çalışma zamanı DEĞİŞMEDİ; aşağıdakiler yalnız ölçümdür. Araç: `HeadquartersCombatOptionsSimulationTests.CompareOfficerStatOptions` (Explicit; çıktı `Logs/hq_combat_sim.txt`). Düzen: HeroCombatBalanceTests ile aynı ordu (4 × 400 T1), aynı sürü (9 × 500 Sv.3 zombi), 5 sabit tohum. Kahraman seviyesi = o HQ'nın subay sınırı, yıldız = 1 + (HQ−1)/7. Katkı = (öldürülen zombi + korunan asker) kahramanlı − kahramansız. SP hiçbir seçenekte kullanılmadı (tanımsız; sağlık/mana/enerji olarak uygulanmadı).
+
+**Seçenekler ve formüller**
+- **A — Yalnız gelişim tavanı (bugünkü oyun):** subay seviye sınırı = tablo (`officerLevelCap`); saldırı/SP/savunma gösterim verisi.
+- **B — Kahraman statına kontrollü pay:** `heroAttack += k × officerAttack`, `heroDefense += k × officerDefense` (k = %2 ve %5 denendi).
+- **C — Ayrı ordu komuta bonusu:** askerlere `+%10 × officerAttack(HQ)/14250` saldırı ve `+%10 × officerDefense(HQ)/2920` savunma (HQ30'da en fazla +%10/+%10, HQ1'de ≈ +%0,3); kahraman statları değişmez.
+
+**Simülasyon — nadirlik ortalamaları R / SR / SSR / UR (sıra doğru mu) · C için ordu kazancı**
+
+| HQ | A | B2 (k=%2) | B5 (k=%5) | C | C ordu kazancı |
+|---|---|---|---|---|---|
+| 1 | 101/66/48/208 ✗ | 101/66/48/208 ✗ | 101/66/51/208 ✗ | 66/38/14/172 ✗ | +39 |
+| 5 | 101/197/74/317 ✗ | 101/203/76/318 ✗ | 101/204/79/319 ✗ | 58/160/29/271 ✗ | +65 |
+| 10 | 173/231/251/487 ✓ | 175/251/251/496 ✗ (eşit) | 175/259/258/502 ✗ | 156/195/192/453 ✗ | +92 |
+| 15 | 188/259/284/514 ✓ | 188/262/288/520 ✓ | 237/273/301/525 ✓ | 188/211/244/481 ✓ | +119 |
+| 20 | 259/267/331/528 ✓ | 258/275/355/542 ✓ | 273/296/372/566 ✓ | 246/251/306/530 ✓ | +139 |
+| 25 | 422/286/410/573 ✗ | 471/305/443/573 ✗ | 512/320/473/605 ✗ | 365/277/411/556 ✗ | +178 |
+| 30 | 526/308/524/621 ✗ | 574/322/537/630 ✗ | 637/344/574/646 ✗ | 552/316/495/584 ✗ | +212 |
+
+**Bulgular**
+1. **Bugünkü oyunda (A) bile** HQ 25–30'da (Sv.125–150) nadirlik sırası bozuluyor: Nadir Marcus SR ortalamasını geçiyor ve SSR'ye yetişiyor. Mevcut `HeroCombatBalanceTests` yalnız Sv.50 ve Sv.100'ü ölçtüğü için bunu görmüyor; `HeroRules.MaxLevel = 150` genişlemesiyle ortaya çıkan bir denge riski. HQ 1–5'teki sapma, yıldıza bağlı kilitli yeteneklerden kaynaklanıyor (erken oyun). Ayrı karar: **DZ-022**.
+2. B düz ekleme yaptığı için ön saftaki dayanıklı kahramanları (Marcus, Viktor) daha çok büyütür; R > SR tersliğini **artırır** (B5, HQ30: Marcus 637).
+3. C kahraman statlarına dokunmadığından nadirlik farklarına yeni bozulma eklemez; orduyu HQ ile tutarlı biçimde güçlendirir (+39 → +212). Kahramanın göreli katkısı biraz düşer (ordu işin daha fazlasını yapar).
+4. Sınır: sürü her HQ seviyesinde aynıdır; yüksek seviyede sonuç tavana yaklaşır (ölçüm kabalaşır). Gerçek ilerleme eğrisinde düşman da güçlenir.
+
+**Artı / eksi**
+- A: + denge bozulmaz, kayıt/sunucu etkisi yok · − saldırı/savunma/SP oyuncu için yalnız sayıdır.
+- B: + "subay güçlenir" hissi doğrudan · − nadirlik dengesini bozar, kahraman başına ek ayar gerektirir, araştırma ve ekipmanla katlanır.
+- C: + nadirlik korunur, tek yerden sınırlanır (%10), HQ yükseltmeye somut savaş anlamı verir · − araştırma birlik bonuslarıyla toplanır (birlikte üst sınır gerekir), PvP'de HQ farkı büyür.
+
+**Öneri (onay bekliyor):** A korunur + C (askerlere en fazla +%10 saldırı/+%10 savunma, araştırma bonuslarıyla birlikte toplam üst sınırla). SP gösterim verisi olarak kalır, anlamı ayrı tasarım kararı. Bu karar verilmeden savaş davranışı değiştirilmez.
+
 ## 1. Başlangıç ekonomisi (yalnızca YENİ kayıtlar)
 | Kaynak | Miktar |
 |---|---|

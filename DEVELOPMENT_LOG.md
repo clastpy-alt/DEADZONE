@@ -1,5 +1,11 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-29 — Karargâh V5: DZ-021 engel, DZ-012 simülasyonu
+- DZ-021: iki ölçümde boş RAM 0,71–0,74 GB (guard 6 GB), kullanıcının Editor'ü açık ve sahnede kaydedilmemiş değişiklik (*). Editor kapatılmadı; build, `-hqtour` ve temiz klon yapılmadı. v0.17.0 build'i yerinde.
+- DZ-012: `HeadquartersCombatOptionsSimulationTests` (Explicit) A/B2/B5/C × HQ 1,5,10,15,20,25,30 × 6 kahraman. Sonuçlar ve öneri ECONOMY_BALANCE §0.1. Çalışma zamanı değişmedi, SP kullanılmadı.
+- Bulgu (DZ-022): HQ'ya bağlı seviyelerde bugünkü oyunda bile HQ 25–30'da Nadir Marcus SR ortalamasını geçiyor; mevcut denge testi Sv.100'de durduğu için yakalamıyordu.
+- Test: açık Editor (Unity MCP) EditMode 930 geçti / 0 başarısız / 1 atlanan (yeni Explicit simülasyon). Kod davranışı değişmediği için PlayMode yeniden koşulmadı (son: 86/0/1).
+
 ### 2026-11-29 — Karargâh V4 son cila ve kalite kapısı
 - Hatalar: (1) HQ'ya dokununca önce eski alt sayfa açılıyordu → doğrudan premium sayfa; sayfa kapanınca seçim temizlenir; diğer binalar eski sayfada (test). (2) Süre farkı: eski sayfa temel süreyi, yeni sayfa bonuslu süreyi gösteriyordu → tek kural `BuildingUpgradeService.ScaleSeconds`, zamanlayıcı da aynısını kullanır (test). (3) Tablo arkasından yazı görünüyordu ve modal arkasına tıklanabiliyordu → opak katman + tıklama yakalayıcı (PlayMode isabet testi). (4) Önizleme 384² doku 540×480 alana gerilerek çiziliyordu → kare alan, 512 doku, stüdyo ışıkları, kırpılmayı önleyen pay.
 - Yeni, yeniden kullanılabilir: `BuildingUpgradePanel`, `BuildingStatComparison`, `BuildingRequirementsPanel`, `ResourceCostPanel`, `ConstructionTimer`, `BuildingActionButton`, `InstantCompletionButton`, `BuildingLevelInformationTable`, `IBuildingUpgradeStats` (+ `HeadquartersUpgradeStats`). Diğer binaların istatistiklerine dokunulmadı. `HeadquartersScreen` artık giriş noktası.

@@ -13,7 +13,8 @@
 | Eski HQ 31–35, tesis HQ'dan yüksek | `LegacyHeadquarters31To35_...`, `FacilityAboveTheHeadquarters_...` |
 | Kahraman nadirlik dengesi | `HeroCombatBalanceTests` |
 | Sayfa (PlayMode): doğrudan açılış, 8 durum + görüntü, modal tıklama engeli, Git, diğer binalar eski sayfada | `HeadquartersScreenPlayModeTests` (4) |
-| Gerçek Windows build | `-hqtour <klasör>` (geçici kayıt, 8 durum, `tour.txt` PASS/FAIL) |
+| Gerçek Windows build | `-hqtour <klasör>` (geçici kayıt, 8 durum, `tour.txt` PASS/FAIL) — henüz koşulmadı (DZ-021, RAM) |
+| DZ-012 tasarım simülasyonu | `HeadquartersCombatOptionsSimulationTests.CompareOfficerStatOptions` (Explicit, elle; kural değil, ölçüm) |
 
 ## EditMode (Tests/EditMode) — son çalıştırma: 108/108 geçti, 0 başarısız, 0 atlanan (Unity 6000.6.10f1, 2026-11-26)
 Hiçbir test silinmedi, devre dışı bırakılmadı veya gevşetilmedi.

@@ -1,5 +1,8 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- BLOCKED · 2026-11-29 DZ-021 (V5 tekrar denendi): boş RAM 0,71–0,74 GB, guard eşiği 6 GB; kullanıcının Editor'ü açık ve kaydedilmemiş sahne var → build, gerçek uygulama turu ve temiz klon yapılmadı. v0.17.0 korunuyor.
+- DECISION · 2026-11-29 DZ-012: A/B/C simülasyonu HQ 1–30 (ECONOMY_BALANCE §0.1). Öneri A + C; çalışma zamanı değişmedi. Yeni bulgu DZ-022: Sv.125–150'de nadirlik sırası bugünkü oyunda da bozuluyor (karar bekliyor).
+
 - COMPLETED (Editor) · 2026-11-29 Karargâh V4: HQ'ya dokununca doğrudan premium sayfa; eski/yeni süre farkı giderildi (tek kural `ScaleSeconds`); opak ve tıklamayı yutan tablo/onay katmanları; eksik gereksinimde iki düğme de kapalı; tam değer detayı; inşaat yüzde çubuğu + Hızlandır (envanter) + Elmasla Bitir + tamamlanma bildirimi; yeniden kullanılabilir `BuildingUpgradePanel` + bölümler. EditMode 930/930, PlayMode 86/0/1 atlanan (açık Editor, Unity MCP), 8 görüntü `Docs/Screenshots/hq_v4/`.
 - BLOCKED · 2026-11-29 Karargâh V4 Windows build: kullanıcının Editor'ü açık (3 süreç ~5,7 GB), boş RAM 0,8–0,9 GB → build ve `-hqtour` yapılmadı; v0.17.0 build korunuyor (DZ-021).
 
