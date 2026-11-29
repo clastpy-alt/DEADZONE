@@ -1,5 +1,11 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-30 — DZ-006 Marcus mobil LOD
+- Gerçek ölçüm: premium Marcus 128.551 görünür üçgen / 69.655 köşe (8 skinned parça; önceki "≈132K" tahminiydi). Premium model ve önizleme kalitesi korunur.
+- `MarcusMobileLodTools`: her parçaya kopya üzerinde Unity Mesh LOD, seviye seçimi açgözlü (en büyük parça önce, LOD0'da baş korunur), seçilen seviye sıkıştırılmış mesh olarak çıkarılır (orijinal bind pose, kemik ağırlıkları, kemik sırası) → `Marcus_Renegade_Mobile` (LODGroup). Satıcı FBX Read/Write geçici açılıp geri kapatılır.
+- Sonuç: LOD0 36.821, LOD1 16.881, LOD2 6.079 üçgen. Humanoid avatar + ortak kontrolcü aynı; yürüyüş iskeleti sürüyor (test). `HeroDefinition.mobileModelPrefab` + `PreviewModelFor`: mobil cihaz ve LOW profil mobil kopyayı, masaüstü MEDIUM/HIGH premium'u kullanır.
+- Testler: EM MarcusMobileLod 5/5, PM MarcusMobileLod 1/1; tam EM 986/987, tam PM 103/105 (0 hata). Görüntüler `10_marcus_premium.png` / `10_marcus_mobile_lod0.png` (görsel fark çok az, göğüs plakası hafif yumuşak).
+
 ### 2026-11-30 — DZ-024 lisans korumalı build
 - `LicensedBuildGuard`: build sırasında library.json kaydı Ready olmayan lisanslı setlerin `Resources` klasörü `Resources_NotInBuild` olur (GUID korunur), sonra geri alınır; bilinmeyen klasör = reddedilir. Build penceresinden koruma atlanırsa build başarısız olur; yarım kalan build sonrası editör açılışında geri yükleme. Windows ve Android build yöntemlerine bağlandı.
 - Bu makinede: İnşaat (NoAI) ve Mountain Terrain hariç, Zombie (EULA doğrulandı) dahil. Testler: EM LicensedBuildGuard 6/6 + AssetManifest 10/10.

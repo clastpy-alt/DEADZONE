@@ -1,5 +1,7 @@
 # BUG_TRACKER
 
+> 2026-11-30 V21 — AÇIK (DZ-021): Windows build sırasında sistem belleği kritik düştü, Claude Code arka plan build'ini durdurdu. Yetim Unity build süreci durduruldu, `Resources_NotInBuild` klasörleri geri alındı, v0.17.0 build sağlam. Lisans koruması log'da doğrulandı. Build'i kullanıcı başlatmalı.
+
 > 2026-11-30 V21 GFX-005 — ÇÖZÜLDÜ: Blender kopyalarında yön (Unity `bakeAxisConversion` ayarı `.meta`'da kalınca ikinci dönüşüm → ters dağ); kural artık `false` sabitler ve iki yön testi (ağaç tacı üstte, dağ kenarı altta) korur. KARAR: gerçekçi ağaç harita ölçeğinde kötü görünüyor → kapalı.
 
 > 2026-11-29 V20 — ÇÖZÜLDÜ: test derlemesi kırıktı (`LocalizationScreenKeyTests` using); 3 bozuk `.meta` testleri sessizce dışarıda bırakıyordu; `HeroQuestAbilityBookTests` using; Fab doku klasörlerinde LICENSE yoktu; Golem 4096 import; batch ekran görüntüsünde `WaitForEndOfFrame` takılması. AÇIK (küçük): Raven yetenek sekmesinde "Yakında" yazısı karakterin üstünde düşük kontrastlı (okunur, arka plan şeridi önerilir). AÇIK (karar): Dekogon gerçekçi propların düşük poligon üs stiline uyumu kullanıcı tarafından görsel olarak değerlendirilmeli (NoAI).

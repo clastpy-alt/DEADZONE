@@ -24,6 +24,8 @@ namespace Deadzone.Heroes
         /// in which case <see cref="PreviewModel"/> falls back to <see cref="modelPrefab"/>.
         /// </summary>
         public GameObject premiumModelPrefab;
+        /// <summary>DZ-006: mobile-budget copy of the premium model (LODGroup, LOD0 ≤ 40 K triangles); optional, git-ignored.</summary>
+        public GameObject mobileModelPrefab;
         public Color portraitColor = new Color(0.27f, 0.34f, 0.27f, 1f);
         public bool startsOwned = true;
 
@@ -61,6 +63,16 @@ namespace Deadzone.Heroes
         public long GetPower(int level, int stars) => HeroRules.PowerFor(this, level, stars);
 
         /// <summary>The model shown in 3D views: the licensed premium model when its files are present, otherwise the project's own model.</summary>
-        public GameObject PreviewModel => premiumModelPrefab != null ? premiumModelPrefab : modelPrefab;
+        public GameObject PreviewModel => PreviewModelFor(UseMobileModels);
+
+        /// <summary>Mobile devices and the LOW profile use the mobile copy when it exists; desktop MEDIUM/HIGH keeps the full premium model.</summary>
+        public GameObject PreviewModelFor(bool mobile)
+        {
+            if (mobile && mobileModelPrefab != null) return mobileModelPrefab;
+            return premiumModelPrefab != null ? premiumModelPrefab : modelPrefab;
+        }
+
+        public static bool UseMobileModels =>
+            Application.isMobilePlatform || Deadzone.Visuals.GraphicsSettingsService.Current == Deadzone.Visuals.GraphicsQuality.Low;
     }
 }

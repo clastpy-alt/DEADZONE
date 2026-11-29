@@ -1,5 +1,7 @@
 # NEXT_TASK — Sıradaki görev
 
+> **V21 DZ-006:** Marcus mobil LOD0 36.821 üçgen, doğrulandı. Kalan onaylı görevler kullanıcı kararı/engel bekliyor: GFX-004 (NoAI stil kararı), DZ-004 (formasyon kuralı kararı), GFX-001 (fab.com lisans), DZ-021 (build: bellek baskısı, kullanıcı başlatmalı), DZ-023 (savaş sunumu sahnesi yok), GFX-008 (GFX-004'e bağlı).
+
 > **V21 GFX-006:** Golem TITAN görsel prototipi hazır (yalnız görsel). Sıradaki: **DZ-024 (P1)** lisansı doğrulanmamış `Resources` setleri build'e girmesin (İnşaat NoAI propları + doğa + zombi seti), sonra DZ-006 Marcus LOD.
 
 > **V21 DZ-005:** dünya haritası yakın görünümünde gerçek yürüyen zombiler doğrulandı. Savaş görseli ayrı görev (DZ-023, 04.4.3'e bağlı). Sıradaki: GFX-006 Golem önizleme, DZ-006 Marcus LOD.
