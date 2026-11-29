@@ -1,5 +1,7 @@
 # NEXT_TASK — Sıradaki görev
 
+> **V21 GFX-006:** Golem TITAN görsel prototipi hazır (yalnız görsel). Sıradaki: **DZ-024 (P1)** lisansı doğrulanmamış `Resources` setleri build'e girmesin (İnşaat NoAI propları + doğa + zombi seti), sonra DZ-006 Marcus LOD.
+
 > **V21 DZ-005:** dünya haritası yakın görünümünde gerçek yürüyen zombiler doğrulandı. Savaş görseli ayrı görev (DZ-023, 04.4.3'e bağlı). Sıradaki: GFX-006 Golem önizleme, DZ-006 Marcus LOD.
 
 > **V21 (2026-11-30):** GFX-005 doğa katmanı Unity'de doğrulandı (kayalar + dağ arka planı; gerçekçi ağaç kapalı). Sıradaki bağımsız görevler: DZ-005 Zombie_Walker dünya haritası, GFX-006 Golem önizleme, DZ-006 Marcus LOD. GFX-004 ve DZ-004 kullanıcı kararı bekliyor; GFX-001 fab.com lisans doğrulaması bekliyor.

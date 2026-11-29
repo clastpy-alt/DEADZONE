@@ -1,5 +1,10 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-30 — GFX-006 Stone Golem TITAN HUNT görsel prototipi
+- Satıcı prefab/malzemesi dokunulmadan: lav varyantının kopyası `M_Titan_Infected` (koyu gri zırh, kontrollü kırmızı-turuncu enfeksiyon parıltısı), ayrı prefab `Titan_StoneGolem_Infected` (git dışı, **Resources dışında** → build'e girmez). Orijinal mesh 21.892 üçgen ve 60 kemik korundu.
+- Animasyon klibi YOK (satıcı): `TitanIdleMotion` yalnız prosedürel nefes/sallanma (omurga, boyun, baş, omuz, kol; ≤4°, azaltılmış harekette dinlenme pozu). Ayrı önizleme sahnesi çalışma zamanında: `TitanPreviewStage`.
+- Boss değeri/ödül/mekanik yok. Testler: EM TitanPrototype 4/4 (+ArtPipeline), PM TitanPreview 1/1. Görüntü `09_stone_golem_titan.png`.
+
 ### 2026-11-30 — DZ-005 Zombie_Walker dünya haritası yakın görünüm
 - Oyuncu bir zombi sürüsünü seçip yakınlaşınca (zoom ≤ 7) o sürünün primitif zombileri yerine havuzdan gerçek, yürüyen `Zombie_Walker` gelir; uzaklaşınca/seçim kalkınca geri döner. `WorldMapZombieCrowd` (havuz, çarpıştırıcı/gölge yok, harita ölçeğine normalize, azaltılmış harekette durur), `WorldMapZombieSet` (git dışı), `WorldMapMarkers.CrowdSize` + tek sürü atlama, `WorldMapView.UpdateCrowd`. Sürü verisi, güç, savaş değeri, dokunma hedefi değişmez.
 - Sınır: LOW 3, MEDIUM 5, HIGH 7 (en büyük sürü 7). Model 21.278 üçgen → HIGH en kötü 148.946 (≤ 200k).
