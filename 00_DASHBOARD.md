@@ -3,6 +3,27 @@
 ## Karargâh V2 — 2026-11-29 (doğrulandı)
 Kaynak ve Windows Playtest **v0.17.0 / 259 MB** (yerel derleme, 0 istisna, masaüstünde 60 FPS; mobil ölçüm değil). EditMode **922/922**, PlayMode **85 geçti / 0 başarısız / 1 bilinçli atlanan**. HQ 1–30 V1 tablosu, subay sınırı 5→150, premium Karargâh ekranı, Hemen Tamamla (kaynak + elmas tek ödeme), eski HQ 31–35 kayıtları korunur. Görseller: `Docs/Screenshots/hq_v1/`. Yerel commit; push yok. Ayrıntı [[Docs/HeadquartersAudit]].
 
+## 🤖 devamm görev kuyruğu
+
+`devamm` / `/devamm` bu listeden çalışır ([[.claude/skills/devamm/SKILL|devamm becerisi]], `Tools/devamm.ps1`). Durum: `[ ]` bekliyor · `[/]` geliştiriliyor · `[x]` tamamlandı ve doğrulandı · `[!]` engellendi · `[?]` kullanıcı kararı gerekiyor. Yalnız `onay: evet` olan işler otomatik geliştirilir. Öncelik P0 kritik → P4 optimizasyon. Satır biçimi korunmalıdır (betik okur).
+
+<!-- devamm:queue:start -->
+- [x] P1 · DZ-000 · Karargâh V2 (HQ 1–30, subay 5→150, premium ekran, göç) · bağımlı: — · onay: evet · bitiş: runtime + UI + göç + 8 görüntü + build · test: temiz klon EM 922/922, PM 84/0/1 atlanan · commit: 43ceaa7, 6ab60e4, fa059ff
+- [ ] P1 · DZ-001 · Kahraman detay ekranı: kalan maddeler ve görsel doğrulama · bağımlı: — · onay: evet · bitiş: kitapla yetenek yükseltme PlayMode testi, Marcus 4 yetenek + Marcus dışı "Yakında" TR/EN ekran görüntüsü, NEXT_TASK kahraman maddeleri kapalı · test: HeroPreview/HeroProgression testleri · commit: —
+- [ ] P1 · DZ-002 · 06.7 Yerelleştirme testi (TR/EN taşma, eksik anahtar taraması, Karargâh ve kahraman ekranları dahil) · bağımlı: DZ-001 · onay: evet · bitiş: LocalizationLayout testi yeni ekranları kapsar, 0 taşma, eksik anahtar 0 · test: EditMode + LocalizationLayoutPlayModeTests · commit: —
+- [ ] P2 · DZ-003 · 03.3.2 Ekipman üretimi: tek örnek reçete · bağımlı: — · onay: evet · bitiş: reçeteyle üretim, atomik ödeme, yetersiz kaynakta değişiklik yok, kayıt gidiş-dönüş · test: EquipmentCrafting EditMode + 1 PlayMode · commit: —
+- [ ] P2 · DZ-004 · 04.2.2 Komuta deneyimi kalanları: yetenek kontrolü ve formasyonu bozma kuralları · bağımlı: — · onay: evet · bitiş: görev notundaki doğrulamalar testli · test: Squad/Formation testleri · commit: —
+- [ ] P2 · DZ-005 · Zombie_Walker modelini dünya haritası yakın zoom ve savaş görseline bağla · bağımlı: — · onay: evet · bitiş: lisanslı model sahnede, kalabalık için LOD/sınır, görüntü · test: WorldMap PlayMode + ArtPipeline · commit: —
+- [ ] P3 · DZ-006 · Marcus mobil LOD ≤40 K üçgen (Blender, iskelet korunur) · bağımlı: — · onay: evet · bitiş: LOD0 ≤40 K, animasyon çalışır, önizleme görüntüsü · test: HeroPreview PlayMode + ArtPipeline · commit: —
+- [?] P1 · DZ-010 · Komutan Profili yarım işi (HudController, Loc.Progress, CommanderProfilePanel; commit dışı) birleştirilsin mi? · bağımlı: — · onay: bekliyor · bitiş: kullanıcı kararı · test: CommanderProfilePlayModeTests yerelde geçiyor · commit: —
+- [?] P1 · DZ-011 · Build güvenliği değişiklikleri (GameBootstrap -deadzone-smoke, WindowsBuildTools staged) commit edilsin mi? · bağımlı: — · onay: bekliyor · bitiş: kullanıcı kararı · test: — · commit: —
+- [?] P2 · DZ-012 · Subay saldırı/SP/savunmanın savaşa etkisi (SP tanımsız) · bağımlı: — · onay: bekliyor · bitiş: tasarım kararı · test: — · commit: —
+- [?] P2 · DZ-013 · 03.2.3 Ölü uç eşyalar (XP kitabı, paketler, hızlandırıcı) hangi sistemden gelecek · bağımlı: — · onay: bekliyor · bitiş: ürün kararı · test: ItemSourceTests · commit: —
+- [?] P3 · DZ-014 · Ses paketi (yapay zekâ üretimi, proje dışında İndirilenler) lisans kaydı ve SoundCatalog · bağımlı: — · onay: bekliyor · bitiş: kullanıcı dosyayı FabInbox'a koyar + lisans onayı · test: — · commit: —
+- [!] P1 · DZ-015 · 10.6.3 Android derleme ve cihaz ölçümü · bağımlı: — · onay: evet · bitiş: TOOL-006 Android Build Support/SDK kurulum izni · test: — · commit: —
+- [?] P2 · DZ-016 · Bekleyen ürün kararları: 09.5 görsel yön, 08.01 sunucu, 06.6 ölçüm hedefleri, gelir M1–M6 · bağımlı: — · onay: bekliyor · bitiş: proje sahibi kararı · test: — · commit: —
+<!-- devamm:queue:end -->
+
 ## Checkpoint denemesi — 2026-11-29
 Kaynak sürümü **0.16.0**, son çalışan Windows Playtest **0.15.0 / 233 MB**. Yerel main ref: `cc0773b81a27d7ee6c725444999b1d7ff8833730`; origin yapılandırması `https://github.com/clastpy-alt/DEADZONE.git`. Yeni commit/push **yapılmadı**: terminal izin sınıflandırıcısı zaman aşımı. Repository görünürlüğü, uzak hash, LFS kurulumu ve kapsamlı gizli bilgi taraması doğrulanamadı. Lisanslı `Art/Fab` modelleri Git dışında; bu işlem tam varlık yedeği değildir. Kahraman tamamlaması test edilmedi. 5 GB kurulu oyun sınırı korunur; yeni boyut ölçümü yok.
 

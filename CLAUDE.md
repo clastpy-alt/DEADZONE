@@ -69,6 +69,12 @@ Namespace: Deadzone.Core, .Data, .SaveSystem, .Economy, .Buildings, .UI, .Editor
 - 5 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
 
 
+## devamm — kalıcı otonom komut (KALICI)
+- Kullanıcı yalnız `devamm` veya `/devamm` yazarsa yeni görev tarifi isteme: `devamm` becerisini (`.claude/skills/devamm/SKILL.md`) çalıştır. `devamm dry-run` yalnız seçim + güvenlik denetimi yapar.
+- Görev kaynağı: `00_DASHBOARD.md` → "devamm görev kuyruğu" (`[ ] [/] [x] [!] [?]`, P0–P4, `onay: evet`). Yalnız onaylı işler geliştirilir; tasarım önerileri `[?]` olarak eklenir.
+- Yardımcı: `Tools/devamm.ps1` (seçim, proje kilidi `.devamm/`, oturum sınırı 16 sa / 40 görev, kaynak kontrolü). Başlatıcı: `devamm.cmd`. Rapor: `AUTONOMOUS_SESSION_REPORT.md`.
+- Görev bitince sormadan sıradakine geç; engelde `[!]` + BUG_TRACKER ve bağımsız işe geç. İzin sistemi, push koruması (Bash+PowerShell kancası) ve onay istemleri asla atlatılmaz.
+
 ## AI altyapısı (KALICI — ayrıntı: AI_TOOLCHAIN.md)
 - C# kod arama/düzenleme için önce Serena (sembol tabanlı), güncel API için Context7, Unity yöntemleri için `/unity:using-unity`, sahne/prefab için Unity MCP (yalnız Editor açıkken; Editor açıkken batch test/build çalışmaz).
 - `.claude/` altındaki beceriler/ajanlar yalnız gerektiğinde; paralel ajan açma. Hook koruması `git push`/force komutlarını reddeder.

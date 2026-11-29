@@ -58,3 +58,6 @@ service-account*.json
 /Assets/_Game/Art/Fab.meta
 /Assets/_Game/Audio/Fab/
 /Assets/_Game/Audio/Fab.meta
+
+# devamm runtime state (project lock, session counters)
+/.devamm/

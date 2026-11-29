@@ -8,6 +8,8 @@ Yeni oturumda CLAUDE.md, AGENTS.md, bu dosya ve TASK_STATUS.md'yi oku.
 
 ## Güncel görev seçimi
 
+- **devamm (kalıcı):** sıradaki iş [[00_DASHBOARD]] "devamm görev kuyruğu"ndan seçilir; şu an **DZ-001** (kahraman detay kalanları) → DZ-002 (06.7). Karar bekleyenler `[?]` satırlarında.
+
 - **Karargâh V2 — TAMAMLANDI ve doğrulandı (2026-11-29, v0.17.0, push YOK):** runtime bağlantısı, subay sınırı 5→150, premium ekran (önizleme, subay karşılaştırması, gereksinim + Git, kaynak var/gereken, Hemen Tamamla, süre + Yükselt, 1–30 tablo, maksimum seviye), göç (31–35 korunur), 8 görüntü `Docs/Screenshots/hq_v1/` + build görüntüsü. EditMode 922/922, PlayMode 85/0/1 atlanan. Açık ürün kararı: subay saldırı/SP/savunmanın savaşa etkisi (SP tanımsız). Sıradaki: kullanıcı sırasına göre kahraman detay kalanları → 06.7 yerelleştirme (yeni HQ metinleri EN/TR taşma testine eklenmeli).
 
 - **ÖNCELİK — güvenli GitHub checkpoint (2026-11-29):** yalnız yedekleme; yeni geliştirme yok. Kullanıcı commit/push izni verdi. Terminal sınıflandırıcısı engeli kalkınca git status/diff + sır/lisans incelemesi + remote görünürlük + LFS kontrolü; yalnız incelenen gerekli dosyaları stage/yerel commit/push, uzak hash eşleştirmesi. Şu an commit/push yok. Fab ham dosyaları, lisansı belirsiz terrain/ArtSource, kişisel workspace/log/cache ve incelenmemiş MCP paket değişiklikleri dışarıda tutulmalı. Sonra kahraman işi → 06.7.

@@ -33,5 +33,10 @@
 - 5 GB sınırı (PERFORMANCE_BUDGET.md) korunur; build boyutu raporlanır.
 
 
+## devamm — kalıcı otonom komut (KALICI)
+- `devamm` / `/devamm`: yeni görev istemeden `.claude/skills/devamm/SKILL.md` döngüsünü uygula. Görevler `00_DASHBOARD.md` "devamm görev kuyruğu"ndan (yalnız `onay: evet`), seçim/kilit/sınır `Tools/devamm.ps1`.
+- Birden fazla ajan: başlamadan `Tools/devamm.ps1 -Mode Begin -Owner <ad>`; kilit başkasındaysa (çıkış 4) dosyaya dokunma ve dur.
+- Rapor `AUTONOMOUS_SESSION_REPORT.md`; push, ücretli işlem, yayın ve onaysız tasarım yok.
+
 ## AI altyapısı (KALICI — ayrıntı: AI_TOOLCHAIN.md)
 - Sembol tabanlı arama için Serena, güncel doküman için Context7, Unity becerileri için Unity Agent Plugin, sahne/prefab için Unity MCP (Editor açıkken). Aynı dosyayı tekrar okuma; kök neden araştır. OmniRoute ve güvenlik ayarlarına dokunma.

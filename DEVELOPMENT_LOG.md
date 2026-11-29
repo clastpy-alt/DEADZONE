@@ -1,5 +1,10 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-29 — devamm otonom geliştirme sistemi
+- Eklenen: `.claude/skills/devamm/SKILL.md` (döngü, kaynak, hata kurtarma, hafıza, güvenli dur), `.claude/hooks/devamm_prompt.py` (yalnız "devamm [arg]" mesajında bağlam ekler; izin vermez), `Tools/devamm.ps1`, `devamm.cmd`, `AUTONOMOUS_SESSION_REPORT.md`, dashboard "devamm görev kuyruğu" (14 satır: 6 uygulanabilir, 6 karar, 1 engel, 1 tamam), `.gitignore` `/.devamm/`.
+- Güvenlik bulgusu: `guard.py` push/force/reset koruması yalnız Bash aracına bağlıydı; PowerShell aracıyla push engellenmiyordu. Matcher `Bash|PowerShell` yapıldı, bu oturumda zararsız bir PowerShell komutuyla reddettiği görüldü.
+- Doğrulama: dry-run PASS (7/7 güvenlik denetimi), kilit (ikinci sahip çıkış 4), sınır (çıkış 5), durum yazımı geri alınınca dashboard bayt-bayt aynı, `devamm.cmd dry-run` çalışıyor. OmniRoute/model yönlendirmesine dokunulmadı. Unity kodu değişmedi, Unity testi gerekmedi.
+
 ### 2026-11-29 — Karargâh V2 tamamlandı (v0.17.0)
 - Regresyon: `HeroCombatBalanceTests.CombatContribution_FollowsRarity` kök nedeni MaxLevel değil, Marcus'a eklenen orduya yayılan iki pasifti (son seviye katkı 268→600, Epik ort. 279). Geçici taramayla (tek Unity koşusu, sonra silindi) ölçüldü; iki yetenek aktif/süreli yapıldı (orta 184, son 270). Test aynen korunuyor.
 - Runtime: `HeroManager.LevelCap` HQ V1 tablosundan; `BuildingUpgradeService.TryInstantUpgrade/GetInstantUpgradeCost/DiamondsFor` (kaynak+elmas tek ödeme); `HeadquartersProgression.ResolveLevelData` 1–30 için tablo tek kaynak, 31–35 güç ≥ HQ 30.
