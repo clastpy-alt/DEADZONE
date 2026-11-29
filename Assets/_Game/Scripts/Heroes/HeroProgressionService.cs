@@ -31,6 +31,7 @@ namespace Deadzone.Heroes
     public sealed class HeroProgressionService
     {
         public const string TicketId = "recruitment_ticket";
+        public const string AbilityBookId = "ability_book";
         private readonly PlayerData player;
         private readonly HeroManager heroes;
         private readonly InventoryService inventory;
@@ -189,8 +190,10 @@ namespace Deadzone.Heroes
             if (!ability.IsUnlocked(hero.stars)) return HeroProgressionResult.SkillLocked;
             int level = hero.SkillLevel(abilityId);
             if (level >= HeroProgressionConfig.MaxSkillLevel) return HeroProgressionResult.MaxSkill;
+            int books = Config.SkillBookCost(level + 1);
+            if (books <= 0) return HeroProgressionResult.Invalid;
             if (hero.level < Config.RequiredHeroLevel(level + 1)) return HeroProgressionResult.HeroLevelRequired;
-            return wallet.CanAffordAll(Config.SkillCost(level + 1)) ? HeroProgressionResult.Success : HeroProgressionResult.NoResources;
+            return inventory.Count(AbilityBookId) >= books ? HeroProgressionResult.Success : HeroProgressionResult.NoResources;
         }
 
         public HeroProgressionResult TryRaiseSkill(string heroId, string abilityId, int expectedLevel)
@@ -203,7 +206,7 @@ namespace Deadzone.Heroes
             busy = true;
             try
             {
-                if (!wallet.TrySpendAll(Config.SkillCost(expectedLevel + 1))) return HeroProgressionResult.NoResources;
+                if (!inventory.TryExchange(AbilityBookId, Config.SkillBookCost(expectedLevel + 1))) return HeroProgressionResult.NoResources;
                 hero.skills ??= new List<HeroSkillProgress>();
                 HeroSkillProgress skill = hero.skills.Find(entry => entry.abilityId == abilityId);
                 if (skill == null)
@@ -212,7 +215,7 @@ namespace Deadzone.Heroes
                     hero.skills.Add(skill);
                 }
                 skill.level = expectedLevel + 1;
-                Publish(new[] { heroId }, false);
+                Publish(new[] { heroId }, true);
                 return HeroProgressionResult.Success;
             }
             finally { busy = false; }

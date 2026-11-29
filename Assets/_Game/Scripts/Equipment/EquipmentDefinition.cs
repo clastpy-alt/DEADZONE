@@ -32,6 +32,10 @@ namespace Deadzone.Equipment
 
         public static string SlotKeyOf(EquipmentSlot slot) => "equip.slot." + slot.ToString().ToLowerInvariant();
 
+        // All classes retain the same saved slots; only the class-specific presentation changes.
+        public static string SlotKeyFor(HeroClass heroClass, EquipmentSlot slot) => slot == EquipmentSlot.Weapon
+            ? "equip.weapon.class." + (int)heroClass : SlotKeyOf(slot);
+
         public HeroStats GetStats(int level, EquipmentConfig config)
         {
             double m = config.LevelMultiplier(level);

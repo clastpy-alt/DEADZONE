@@ -211,7 +211,7 @@ namespace Deadzone.UI
                     text += "\n" + Loc.T("hero.progression.max_skill");
                 else
                 {
-                    text += "\n" + string.Format(Loc.T("hero.skill.cost"), FormatCost(service.Config.SkillCost(level + 1)));
+                    text += "\n" + string.Format(Loc.T("hero.skill.book.cost"), service.Config.SkillBookCost(level + 1));
                     text += "\n" + string.Format(Loc.T("hero.skill.requirement"), service.Config.RequiredHeroLevel(level + 1));
                 }
                 TextRow(text, 170f);

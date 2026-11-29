@@ -139,6 +139,32 @@ namespace Deadzone.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator MarcusDetail_ShowsFourAbilities_ClassWeapon_AndNavigatesToHeadquarters()
+        {
+            var load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            while (!load.isDone) yield return null;
+            yield return null;
+            Game.Guide.Skip();
+            Game.Guide.SetTipsEnabled(false);
+            var screen = HeroPreviewScreen.Open("marcus");
+            screen.SelectTab(HeroPreviewScreen.DetailTab.Abilities);
+            yield return null;
+            for (int i = 0; i < 4; i++) Assert.IsNotNull(screen.Content.Find("Ability" + i));
+            screen.SelectTab(HeroPreviewScreen.DetailTab.Parts);
+            yield return null;
+            Assert.IsTrue(screen.Content.GetComponentsInChildren<TMPro.TMP_Text>().Any(t => t.text == Loc.T("equip.weapon.class.0")));
+            Game.Heroes.Get("marcus").level = Game.Heroes.LevelCap;
+            screen.SelectTab(HeroPreviewScreen.DetailTab.Stats);
+            yield return null;
+            var go = screen.Content.GetComponentsInChildren<Button>().Single(b => b.GetComponentInChildren<TMPro.TMP_Text>().text == Loc.T("herodetail.go"));
+            go.onClick.Invoke();
+            yield return null;
+            Assert.IsNull(HeroPreviewScreen.Current);
+            Assert.IsNotNull(BuildingSelectionController.Current);
+            Assert.AreEqual(BuildingType.Headquarters, BuildingSelectionController.Current.Definition.type);
+        }
+
+        [UnityTest]
         public IEnumerator TappingAnOwnedHeroCard_OpensTheFullScreenDetail_WithThreeTabs()
         {
             AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);

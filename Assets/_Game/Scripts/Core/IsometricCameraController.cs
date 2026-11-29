@@ -253,6 +253,8 @@ namespace Deadzone.Core
             SetSelected(hit);
         }
 
+        public void SelectBuilding(BuildingSelectable building) => SetSelected(building);
+
         private void SetSelected(BuildingSelectable building)
         {
             if (selected != null && selected != building) selected.SetSelected(false);

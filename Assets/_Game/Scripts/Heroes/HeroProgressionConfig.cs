@@ -40,7 +40,7 @@ namespace Deadzone.Heroes
         [Min(0)] public int dailyLockedHeroShards = 5;
         public int[] starCosts = { 20, 40, 65, 100 };
         [Min(0f)] public float starBonus = 0.2f;
-        [Min(1)] public int skillGoldPerLevel = 25;
+        [Min(1)] public int skillBooksPerLevel = 1;
         [Min(1)] public int skillHeroLevelsPerUpgrade = 2;
         [Min(0f)] public float skillBonusPerLevel = 0.10f;
 
@@ -55,10 +55,7 @@ namespace Deadzone.Heroes
             ? starCosts[stars - 1] : 0;
 
         public int RequiredHeroLevel(int nextSkillLevel) => (nextSkillLevel - 1) * skillHeroLevelsPerUpgrade;
-        public List<ResourceAmount> SkillCost(int nextSkillLevel) => new List<ResourceAmount>
-        {
-            new ResourceAmount { type = ResourceType.Gold, amount = (long)(nextSkillLevel - 1) * skillGoldPerLevel }
-        };
+        public int SkillBookCost(int nextSkillLevel) => (nextSkillLevel - 1) * skillBooksPerLevel;
 
         public float SkillValue(HeroAbility ability, int level) => ability.value * (1f + skillBonusPerLevel * (level - 1));
 

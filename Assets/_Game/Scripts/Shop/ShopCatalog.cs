@@ -102,6 +102,10 @@ namespace Deadzone.Shop
             all.Add(Gems("resources_fuel", ProductCategory.ResourcePacks, 50, (ResourceType.Fuel, 3000)));
             all.Add(Gems("resources_gold", ProductCategory.ResourcePacks, 80, (ResourceType.Gold, 5000)));
 
+            ProductDefinition books = Gems("ability_books", ProductCategory.HeroPacks, 30);
+            books.items.Add(new ItemGrant { itemId = "ability_book", amount = 5 });
+            all.Add(books);
+
             ProductDefinition ticket1 = Gems("hero_ticket_1", ProductCategory.HeroPacks, 150);
             ticket1.items.Add(new ItemGrant { itemId = "recruitment_ticket", amount = 1 });
             all.Add(ticket1);

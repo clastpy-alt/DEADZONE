@@ -39,6 +39,7 @@ namespace Deadzone.Core
             { "hero.skill.level", new[] { "{0} · Sv. {1}/{2}", "{0} · Lv. {1}/{2}" } },
             { "hero.skill.requirement", new[] { "Sonraki seviye için kahraman seviyesi {0} gerekir.", "Next upgrade requires hero level {0}." } },
             { "hero.skill.cost", new[] { "Geliştirme maliyeti: {0}", "Upgrade cost: {0}" } },
+            { "hero.skill.book.cost", new[] { "Geliştirme için {0} adet yetenek kitabı gerekir.", "Requires {0} ability book(s) for upgrade." } },
             { "hero.skill.raise", new[] { "Yetenek Yükselt", "Upgrade Skill" } },
             { "hero.progression.no_tickets", new[] { "Yetersiz alım bileti", "Not enough recruitment tickets" } },
             { "hero.progression.no_shards", new[] { "Yetersiz kahraman parçası", "Not enough hero shards" } },

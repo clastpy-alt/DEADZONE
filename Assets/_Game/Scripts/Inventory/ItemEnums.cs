@@ -11,7 +11,8 @@ namespace Deadzone.Inventory
         Equipment = 5,
         HeroShard = 6,
         Special = 7,
-        RecruitmentTicket = 8
+        RecruitmentTicket = 8,
+        AbilityBook = 9
     }
 
     /// <summary>What using the item does. None = the system that would use it does not exist yet, so the item cannot be used.</summary>

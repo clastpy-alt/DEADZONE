@@ -337,7 +337,17 @@ namespace Deadzone.UI
 
         private void OnGoToHeadquarters()
         {
-            Close();
+            foreach (var building in UnityEngine.Object.FindObjectsByType<Deadzone.Buildings.BuildingSelectable>(FindObjectsSortMode.None))
+            {
+                if (building.Definition == null || building.Definition.type != Deadzone.Buildings.BuildingType.Headquarters) continue;
+                Close();
+                var heroes = UnityEngine.Object.FindAnyObjectByType<HeroesPanel>();
+                if (heroes != null) heroes.gameObject.SetActive(false);
+                var camera = UnityEngine.Object.FindAnyObjectByType<IsometricCameraController>();
+                if (camera != null) camera.SelectBuilding(building);
+                else GameEvents.RaiseBuildingSelected(building);
+                return;
+            }
             ToastView.Show(Loc.T("herodetail.go.hint"));
         }
 
@@ -347,7 +357,12 @@ namespace Deadzone.UI
         {
             HeroInstanceData hero = Game.Heroes.Get(heroId);
             HeroProgressionService service = Game.HeroProgression;
-            if (hero == null || service == null || detailDefinition.abilities.Count == 0) return;
+            if (hero == null || service == null) return;
+            if (detailDefinition.heroId != "marcus" || detailDefinition.abilities.Count == 0)
+            {
+                Label(content, Loc.T("herodetail.coming"), 40, UIColors.TextSecondary, TextAlignmentOptions.Center, 40f, 300f, 1000f, 120f);
+                return;
+            }
             if (string.IsNullOrEmpty(selectedAbilityId) || detailDefinition.abilities.Find(a => a.abilityId == selectedAbilityId) == null)
                 selectedAbilityId = detailDefinition.abilities[0].abilityId;
 
@@ -398,10 +413,11 @@ namespace Deadzone.UI
             else if (check == HeroProgressionResult.MaxSkill) status = Loc.T("hero.progression.max_skill");
             else
             {
-                status = string.Format(Loc.T("hero.skill.requirement"), service.Config.RequiredHeroLevel(level + 1)) + "   " + string.Format(Loc.T("hero.skill.cost"), FormatCost(service.Config.SkillCost(level + 1)));
+                status = string.Format(Loc.T("hero.skill.requirement"), service.Config.RequiredHeroLevel(level + 1)) + "\n" +
+                         string.Format(Loc.T("hero.skill.book.cost"), service.Config.SkillBookCost(level + 1));
                 if (check == HeroProgressionResult.HeroLevelRequired) statusColor = UIColors.Danger;
             }
-            Label(content, status, 26, statusColor, TextAlignmentOptions.MidlineLeft, 50f, 240f, 980f, 80f);
+            Label(content, status, 24, statusColor, TextAlignmentOptions.MidlineLeft, 50f, 210f, 980f, 110f);
 
             string abilityToRaise = current.abilityId;
             ActionButton(content, Loc.T("hero.skill.raise"), () => OnRaiseSkill(abilityToRaise, level), new Color(0.38f, 0.52f, 0.14f, 1f), 300f, 80f, 480f, 100f, check == HeroProgressionResult.Success);
@@ -450,7 +466,7 @@ namespace Deadzone.UI
                 Button button = frame.gameObject.AddComponent<Button>();
                 button.targetGraphic = frame;
                 button.onClick.AddListener(() => OpenEquipment(captured));
-                Label(frame.transform, Loc.T(EquipmentDefinition.SlotKeyOf(slot)), 28, UIColors.TextSecondary, TextAlignmentOptions.Center, 8f, 200f, 284f, 48f);
+                Label(frame.transform, Loc.T(EquipmentDefinition.SlotKeyFor(detailDefinition.heroClass, slot)), 28, UIColors.TextSecondary, TextAlignmentOptions.Center, 8f, 200f, 284f, 48f);
                 if (definition != null)
                 {
                     TMP_Text name = Label(frame.transform, Loc.T(definition.nameKey), 30, UIColors.TextPrimary, TextAlignmentOptions.Center, 10f, 80f, 280f, 110f);

@@ -50,6 +50,8 @@ namespace Deadzone.Core
             { "inventory.owned", new[] { "Sahip olunan: {0}", "Owned: {0}" } },
             { "inventory.sources", new[] { "Kaynak: {0}", "Source: {0}" } },
             { "inventory.sources.none", new[] { "Şimdilik yalnız başlangıç hediyesi; başka kaynağı yok.", "For now only the starter gift; there is no other source yet." } },
+            { "item.source.quest", new[] { "görev ödülleri", "quest rewards" } },
+            { "item.cat.ability", new[] { "Yetenek Kitapları", "Ability Books" } },
             { "item.source.starter", new[] { "başlangıç hediyesi", "starter gift" } },
             { "item.source.shop", new[] { "mağaza", "shop" } },
             { "item.source.allianceshop", new[] { "ittifak mağazası", "alliance shop" } },
@@ -77,6 +79,8 @@ namespace Deadzone.Core
             { "inventory.toast.xp", new[] { "{0}: +{1} deneyim", "{0}: +{1} experience" } },
             { "inventory.toast.speedup", new[] { "İnşaat {0} kısaldı", "Construction shortened by {0}" } },
             { "inventory.toast.failed", new[] { "Eşya kullanılamadı", "Item could not be used" } },
+            { "item.name.ability_book", new[] { "Yetenek Kitabı", "Ability Book" } },
+            { "item.desc.ability_book", new[] { "Kahraman yeteneklerini geliştirmek için kullanılır.", "Used to upgrade hero skills." } },
 
             // ---- hero screen additions (XP books replace the temporary training)
             { "heroes.xpbook", new[] { "XP Kitabı", "XP Book" } },

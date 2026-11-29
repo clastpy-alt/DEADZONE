@@ -33,6 +33,6 @@ MonoBehaviour:
   dailyLockedHeroShards: 5
   starCosts: 14000000280000004100000064000000i
   starBonus: 0.2
-  skillGoldPerLevel: 25
+  skillBooksPerLevel: 1
   skillHeroLevelsPerUpgrade: 2
   skillBonusPerLevel: 0.1

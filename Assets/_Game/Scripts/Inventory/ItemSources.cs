@@ -12,7 +12,8 @@ namespace Deadzone.Inventory
         Shop = 1,
         AllianceShop = 2,
         HeroDuplicate = 3,
-        FuelRun = 4
+        FuelRun = 4,
+        Quest = 5
     }
 
     /// <summary>
@@ -37,6 +38,7 @@ namespace Deadzone.Inventory
             foreach (AllianceShopItem entry in AllianceService.ShopItems)
                 if (entry.itemId == item.itemId) { sources.Add(ItemSource.AllianceShop); break; }
 
+            if (item.itemId == Deadzone.Heroes.HeroProgressionService.AbilityBookId) sources.Add(ItemSource.Quest);
             if (item.itemId.StartsWith(ShardPrefix)) sources.Add(ItemSource.HeroDuplicate);
             if (item.itemId == FuelRunCatalog.ScrapItem || item.itemId == FuelRunCatalog.PartItem) sources.Add(ItemSource.FuelRun);
             return sources;

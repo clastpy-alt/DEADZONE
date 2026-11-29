@@ -67,7 +67,9 @@ namespace Deadzone.UI
             {
                 RectTransform card = NewCard(content, 130);
                 string state = view.claimed ? Loc.T("quest.claimed") : view.locked ? Loc.T("quest.locked") : L("quest.progress", NumberFormatter.Compact(view.progress), NumberFormatter.Compact(view.definition.target));
-                NewText(card, $"{Loc.T(view.definition.nameKey)}\n<size=24><color=#8C97A3>{state} · {RewardText(view.definition.rewards)}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
+                int books = QuestService.AbilityBooksFor(view.definition);
+                string bookReward = books > 0 ? " · " + books + " " + Loc.T("item.name.ability_book") : string.Empty;
+                NewText(card, $"{Loc.T(view.definition.nameKey)}\n<size=24><color=#8C97A3>{state} · {RewardText(view.definition.rewards)}{bookReward}</color></size>", 28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = view.definition.id;
                 if (view.Claimable)

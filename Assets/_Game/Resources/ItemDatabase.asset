@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ItemDatabase
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Inventory.ItemDatabase
   definitions:
+  - {fileID: 11400000, guid: b63481e74b7d49c2bdf892c87dfb6a31, type: 2}
   - {fileID: 11400000, guid: cd9aa76c2d1053e45a383d81386c2d1c, type: 2}
   - {fileID: 11400000, guid: acfe70976f768ec45b83e623be6cb75f, type: 2}
   - {fileID: 11400000, guid: 4fa6e2622837f934395442628801e92b, type: 2}

@@ -48,6 +48,7 @@ namespace Deadzone.Tests
             DefineHero("engineer", Rarity.Legendary);
             DefineHero("mira", Rarity.Mythic);
             DefineItem(HeroProgressionService.TicketId);
+            DefineItem(HeroProgressionService.AbilityBookId);
             player = PlayerData.CreateNew(gameConfig, clock.UtcNowSeconds);
             HeroManager.AddStartingHeroes(player, database);
             Bind(player);
@@ -161,15 +162,45 @@ namespace Deadzone.Tests
             hero.level = 100;
             wallet.TrySpend(ResourceType.Gold, gold);
             Assert.AreEqual(HeroProgressionResult.NoResources, service.TryRaiseSkill("marcus", "command", 1));
-            wallet.Add(ResourceType.Gold, gold);
+            inventory.Add(HeroProgressionService.AbilityBookId, config.SkillBookCost(2) + 5);
             Assert.AreEqual(HeroProgressionResult.Success, service.TryRaiseSkill("marcus", "command", 1));
             Assert.AreEqual(2, hero.SkillLevel("command"));
-            Assert.AreEqual(gold - config.SkillCost(2)[0].amount, wallet.Get(ResourceType.Gold));
+            Assert.Zero(wallet.Get(ResourceType.Gold), "skills spend books, never gold");
+            Assert.AreEqual(5, inventory.Count(HeroProgressionService.AbilityBookId));
             Assert.AreEqual(HeroProgressionResult.Stale, service.TryRaiseSkill("marcus", "command", 1));
             hero.skills[0].level = HeroProgressionConfig.MaxSkillLevel;
             long remaining = wallet.Get(ResourceType.Gold);
             Assert.AreEqual(HeroProgressionResult.MaxSkill, service.TryRaiseSkill("marcus", "command", HeroProgressionConfig.MaxSkillLevel));
             Assert.AreEqual(remaining, wallet.Get(ResourceType.Gold));
+        }
+
+        [Test]
+        public void SkillPublishesOnlyAfterBooksAndSavedLevelAgree()
+        {
+            HeroInstanceData hero = heroes.Get("marcus");
+            hero.stars = 2;
+            hero.level = 10;
+            inventory.Add(HeroProgressionService.AbilityBookId, config.SkillBookCost(2));
+            int notifications = 0;
+            notify = () =>
+            {
+                notifications++;
+                Assert.AreEqual(2, hero.SkillLevel("command"));
+                Assert.Zero(inventory.Count(HeroProgressionService.AbilityBookId));
+                Assert.AreEqual(HeroProgressionResult.Busy, service.TryRaiseSkill("marcus", "command", 2));
+            };
+            Assert.AreEqual(HeroProgressionResult.Success, service.TryRaiseSkill("marcus", "command", 1));
+            Assert.AreEqual(1, notifications);
+        }
+
+        [Test]
+        public void InvalidBookCostCannotCreateAFreeUpgrade()
+        {
+            heroes.Get("marcus").stars = 2;
+            heroes.Get("marcus").level = 10;
+            config.skillBooksPerLevel = 0;
+            Assert.AreEqual(HeroProgressionResult.Invalid, service.TryRaiseSkill("marcus", "command", 1));
+            Assert.AreEqual(1, heroes.Get("marcus").SkillLevel("command"));
         }
 
         [Test]
@@ -210,6 +241,7 @@ namespace Deadzone.Tests
                 original.stars = 3;
                 original.experience = 21;
                 inventory.Add("shard_marcus", 90);
+                inventory.Add(HeroProgressionService.AbilityBookId, config.SkillBookCost(2));
                 saves.Save(player);
                 string json = File.ReadAllText(saves.MainPath);
                 StringAssert.Contains("\"version\":15", json);

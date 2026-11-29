@@ -355,7 +355,7 @@ namespace Deadzone.Core
             Vip?.Dispose();
             Vip = new VipService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Upgrades.DurationMultiplier = () => Vip.ConstructionTimeMultiplier / Math.Max(0.1, Boost(ResearchEffect.ConstructionSpeed));
-            Quests = new QuestService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
+            Quests = new QuestService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false)) { Inventory = Inventory };
             Daily = new DailyRewardService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };
             Profile = new ProfileService(Player, Progress, () => PlayerPower.Calculate(Player, BuildingDb), EquipmentPower, () => Save(false));
