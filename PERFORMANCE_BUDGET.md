@@ -75,3 +75,6 @@ Assets/_Game kaynak boyutu 15,2 MB (bütçe 5000 MB). Base sahnesi: 593 aktif Me
 
 ## PC ölçümü: 3D dünya haritası (2026-11-28, v0.13.1, YALNIZ PC)
 Windows geliştirme derlemesi, Radeon RX 580, 540×960, Yüksek kalite, Dünya sekmesi açık (3D harita), 15 sn: ortalama **60,0 FPS**, p95 16,67 ms, p99 16,67 ms, en kötü kare 16,98 ms, ayrılan bellek 188 MB. Değerler 60 Hz dikey eşitlemeye (vsync) takılı, yani üst sınırı belli değil. Başlangıç yarıçapında 32 renderer (`WorldMapViewPlayModeTests` ölçer). **Bu mobil ölçüm değildir**; Android/iOS FPS, bellek ve ısınma `10.6.5–10.6.6` ile cihazda ölçülecek.
+
+## Kaynak ve derleme boyutu (2026-11-29, YALNIZ kaynak/PC derlemesi; cihazda kurulu boyut ölçülmedi)
+`Assets/_Game` kaynak boyutu 40,1 MB (Art 30,6 · Prefabs 2,2 · Scenes 2,5 · Scripts 1,9 · Resources 1,5), `Assets` toplamı üçüncü taraf `Mountain Terrain` (56 MB, kullanılmıyor) dahil yaklaşık 107 MB. Windows geliştirme derlemesi v0.15.0: **233 MB** (kaynak `66a7695`, 768 sn). Bütçe 5000 MB; `AssetBudgetTests` kaynak varlıkların `_Game` için 400 MB, `Assets` için 1 GB ve tek dosya için 40 MB sınırını aşmasını engeller (cihazdaki kurulu boyut yerine geçmez; ölçüm 10.6.5).
