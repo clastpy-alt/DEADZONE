@@ -1,3 +1,4 @@
+using Deadzone.Buildings;
 using Deadzone.Heroes;
 using Deadzone.Inventory;
 using Deadzone.Progress;

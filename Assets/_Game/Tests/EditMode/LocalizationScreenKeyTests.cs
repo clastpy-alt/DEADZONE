@@ -1,4 +1,5 @@
 using Deadzone.Core;
+using Deadzone.Data;
 using NUnit.Framework;
 
 namespace Deadzone.Tests
