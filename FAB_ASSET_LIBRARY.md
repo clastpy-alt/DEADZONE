@@ -49,4 +49,5 @@ AI kullanımına izin verilmeyen paketler (ikonlar, yosun) için ekran görünt�
 
 ## 6. Bu aşamada Fab'dan bağımsız tamamlanan altyapı
 - Tamamlandı: kayıt ve kural altyapısı (`AssetManifestRules`, `Docs/FabManifests/library.json`, `AssetManifestTests` 10 test), `.gitignore` kuralları, bu belge.
-- Planlı (yapılmadı; OmniRoute denetimi için duraklatıldı): kahraman 3D önizleme ekranı (kendi Marcus modeliyle, Renegade gelince model yuvası değişir) ve merkezî ses yöneticisi/kategorileri. Ayrıntı: `NEXT_TASK.md`.
+- Tamamlandı: **merkezî ses yöneticisi** (`AudioService`, `AudioCategory` 9 grup, `SoundIds` 17 kimlik, `SoundCatalog`, `SoundPlayback` bekleme/üst üste binme/varyasyon kuralları, cihaz başına ana/grup ses ve sessize alma). Klip olmayan kimlik sessizdir; düğme tıklaması (`ui.click`) ve inşaat bitişi (`building.upgrade.done`) bağlı. Ses paketi gelince yalnız `SoundCatalog.asset` doldurulur (klipler `Assets/_Game/Audio/Fab/`, git dışı). Testler: `AudioModelTests` 10, `AudioServicePlayModeTests` 2.
+- Planlı (yapılmadı): kahraman 3D önizleme ekranı (kendi Marcus modeliyle, Renegade gelince model yuvası değişir), bina görsel aşamaları, dünya haritası zombi LOD'u. Ayrıntı: `NEXT_TASK.md`.
