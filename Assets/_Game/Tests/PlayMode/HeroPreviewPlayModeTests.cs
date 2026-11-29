@@ -89,6 +89,16 @@ namespace Deadzone.Tests.PlayMode
             // The model stands on the plinth at the standard height.
             Renderer[] renderers = screen.Model.GetComponentsInChildren<Renderer>();
             Assert.IsNotEmpty(renderers, "the model has meshes");
+            {
+                var lines = new System.Text.StringBuilder();
+                foreach (Renderer r in renderers)
+                {
+                    Mesh mesh = r is SkinnedMeshRenderer sk ? sk.sharedMesh : r.GetComponent<MeshFilter>() != null ? r.GetComponent<MeshFilter>().sharedMesh : null;
+                    lines.AppendLine($"{r.name} | {r.GetType().Name} | size {r.bounds.size.x:0.00},{r.bounds.size.y:0.00},{r.bounds.size.z:0.00} | min.y {r.bounds.min.y - HeroPreviewScreen.StageOrigin.y:0.00} | verts {(mesh != null ? mesh.vertexCount : 0)} | mat {(r.sharedMaterial != null ? r.sharedMaterial.name : "-")}");
+                }
+                Directory.CreateDirectory(Path.Combine(Application.dataPath, "..", "Logs"));
+                File.WriteAllText(Path.Combine(Application.dataPath, "..", "Logs", "hero_preview_renderers.txt"), lines.ToString());
+            }
             Bounds bounds = renderers[0].bounds;
             foreach (Renderer r in renderers.Skip(1)) bounds.Encapsulate(r.bounds);
             Assert.That(bounds.size.y, Is.InRange(HeroPreviewScreen.ModelHeight * 0.9f, HeroPreviewScreen.ModelHeight * 1.1f), "standard height");
