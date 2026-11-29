@@ -110,6 +110,79 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void InstantUpgrade_NeverSkipsAMissingBuildingRequirement()
+        {
+            world.SetLevel(TestWorld.Hq, 3); // HQ 4 needs the barracks at level 3 (HeadquartersRules)
+            long food = world.Get(ResourceType.Food), diamonds = world.Get(ResourceType.Diamonds);
+            Assert.AreEqual(UpgradeBlockReason.RequirementNotMet, world.Upgrades.TryInstantUpgrade(TestWorld.Hq));
+            Assert.AreEqual(UpgradeBlockReason.RequirementNotMet, world.Upgrades.TryStartUpgrade(TestWorld.Hq));
+            Assert.AreEqual(3, world.Buildings.GetLevel(TestWorld.Hq));
+            Assert.AreEqual(food, world.Get(ResourceType.Food));
+            Assert.AreEqual(diamonds, world.Get(ResourceType.Diamonds));
+        }
+
+        [Test]
+        public void DoubleTap_OnUpgrade_ChargesOnce()
+        {
+            long food = world.Get(ResourceType.Food);
+            Assert.AreEqual(UpgradeBlockReason.None, world.Upgrades.TryStartUpgrade(TestWorld.Hq));
+            Assert.AreEqual(UpgradeBlockReason.AlreadyUpgrading, world.Upgrades.TryStartUpgrade(TestWorld.Hq));
+            Assert.AreEqual(UpgradeBlockReason.AlreadyUpgrading, world.Upgrades.TryInstantUpgrade(TestWorld.Hq));
+            Assert.AreEqual(food - 1200, world.Get(ResourceType.Food));
+            Assert.AreEqual(1, world.Upgrades.Queue.Count);
+        }
+
+        [Test]
+        public void OneDurationRule_ScreenAndScheduleAgree_WithABonus()
+        {
+            world.Upgrades.DurationMultiplier = () => 0.8; // e.g. a VIP/research bonus
+            BuildingLevelData target = world.Upgrades.CheckUpgrade(TestWorld.Hq).target;
+            Assert.AreEqual(300, target.upgradeDurationSeconds, "base time from the V1 table");
+            Assert.AreEqual(240, world.Upgrades.UpgradeSeconds(target), "bonus applied");
+            Assert.AreEqual(world.Upgrades.ScaleSeconds(300), world.Upgrades.UpgradeSeconds(target));
+            Assert.AreEqual(UpgradeBlockReason.None, world.Upgrades.TryStartUpgrade(TestWorld.Hq));
+            ConstructionJobData job = world.Upgrades.GetJob(TestWorld.Hq);
+            Assert.AreEqual(240, job.endUtc - job.startUtc, "the real timer equals what the page shows");
+            Assert.AreEqual(HeadquartersProgressionConfig.InstantDiamonds(240), world.Upgrades.GetInstantFinishCost(TestWorld.Hq));
+        }
+
+        [Test]
+        public void SaveAndReload_DuringHeadquartersConstruction_ContinuesExactly_AndChargesOnce()
+        {
+            long food = world.Get(ResourceType.Food);
+            world.Upgrades.TryStartUpgrade(TestWorld.Hq);
+            TestWorld reopened = world.Reload(advanceSeconds: 100);
+            try
+            {
+                Assert.AreEqual(food - 1200, reopened.Get(ResourceType.Food), "nothing charged again on load");
+                Assert.AreEqual(0, reopened.Upgrades.CompleteFinished());
+                Assert.AreEqual(1, reopened.Buildings.GetLevel(TestWorld.Hq), "no level before completion");
+                Assert.AreEqual(200, reopened.Upgrades.RemainingSeconds(reopened.Upgrades.GetJob(TestWorld.Hq)));
+                reopened.Clock.Advance(200);
+                Assert.AreEqual(1, reopened.Upgrades.CompleteFinished());
+                Assert.AreEqual(2, reopened.Buildings.GetLevel(TestWorld.Hq));
+                Assert.AreEqual(0, reopened.Upgrades.CompleteFinished(), "completes once");
+                Assert.AreEqual(food - 1200, reopened.Get(ResourceType.Food));
+            }
+            finally { reopened.Cleanup(); }
+        }
+
+        [TestCase(1)]
+        [TestCase(12)]
+        [TestCase(30)]
+        public void HeadquartersPower_IsCountedExactlyOnce(int level)
+        {
+            world.SetLevel(TestWorld.Hq, level);
+            PowerBreakdown power = PlayerPower.Calculate(world.Data, world.Database);
+            Assert.AreEqual(HeadquartersProgression.Row(level).headquartersPower, power.headquarters);
+            long others = 0;
+            foreach (BuildingInstanceData b in world.Data.buildings)
+                if (b.buildingId != TestWorld.Hq) others += HeadquartersProgression.ResolveLevelData(world.Database.Get(b.buildingId), b.level)?.powerContribution ?? 0;
+            Assert.AreEqual(others, power.buildings, "the HQ is not in the building share");
+            Assert.AreEqual(power.headquarters + power.buildings + power.research + power.heroes + power.troops, power.Total);
+        }
+
+        [Test]
         public void LegacyHeadquarters31To35_KeepTheirLevelAndPower_AndStopUpgrading()
         {
             world.SetLevel(TestWorld.Hq, 33);

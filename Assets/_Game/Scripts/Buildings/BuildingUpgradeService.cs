@@ -126,7 +126,7 @@ namespace Deadzone.Buildings
                 fromLevel = instance.level,
                 targetLevel = instance.level + 1,
                 startUtc = now,
-                endUtc = now + Math.Max(1, (long)(check.target.upgradeDurationSeconds * (DurationMultiplier?.Invoke() ?? 1.0))),
+                endUtc = now + Math.Max(1, UpgradeSeconds(check.target)), // same rule the screens show
                 paid = paid
             });
             GameEvents.RaiseConstructionChanged();
@@ -175,8 +175,11 @@ namespace Deadzone.Buildings
         }
 
         /// <summary>Upgrade time of the next level after the duration factor (what TryStartUpgrade would schedule). 0 when not upgradable.</summary>
-        public long UpgradeSeconds(BuildingLevelData target) =>
-            target == null ? 0 : Math.Max(1, (long)(target.upgradeDurationSeconds * (DurationMultiplier?.Invoke() ?? 1.0)));
+        public long UpgradeSeconds(BuildingLevelData target) => target == null ? 0 : ScaleSeconds(target.upgradeDurationSeconds);
+
+        /// <summary>The ONE duration rule for every screen: base seconds × bonus factor (VIP/research), at least 1 s. TryStartUpgrade uses the same.</summary>
+        public long ScaleSeconds(long baseSeconds) =>
+            baseSeconds <= 0 ? 0 : Math.Max(1, (long)(baseSeconds * (DurationMultiplier?.Invoke() ?? 1.0)));
 
         /// <summary>Diamonds for upgrading right now without waiting (the full duration of the next level).</summary>
         public long GetInstantUpgradeCost(string buildingId)

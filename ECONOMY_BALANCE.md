@@ -11,6 +11,9 @@ Tüm değerler `Assets/_Game/Resources/BuildingDatabase` + `ScriptableObjects/Bu
 - Subay (kahraman) seviye sınırı HQ tablosundan (`HeroManager.LevelCap`). Subay saldırı/SP/savunma şu an yalnız gösterim verisidir; SP'nin oyun anlamı tanımlı olmadığından savaşa uygulanmaz.
 - Ulaşılabilirlik: `ShippedData_HeadquartersPath1To30_IsNeverLocked` her seviyenin maliyetinin o anda sahip olunabilecek depo kapasitesine sığdığını ve gereksinim binalarının seviyesine ulaşılabildiğini doğrular.
 - Eski kayıt: HQ 31–35 seviyesi korunur, yeni yükseltme yok, güç en az HQ 30 değeri (göç kimseyi zayıflatmaz).
+- Süre (V4): tüm ekranlar ve zamanlayıcı aynı kuralı kullanır: gerçek süre = temel süre × bonus çarpanı (`BuildingUpgradeService.ScaleSeconds`, en az 1 sn). Önceki fark: eski bina sayfası temel, yeni sayfa bonuslu süre gösteriyordu; giderildi.
+- Hızlandır (inşaat sürerken): envanterdeki inşaat hızlandırıcılarından bir tane, kalan süreyi aşmayan en büyüğü (yoksa en küçüğü). Elmasla bitirme yalnız cüzdanı kullanır; gerçek para satın alımı başlatmaz.
+- Subay saldırı/SP/savunma: tablo ve sayfada gösterilir, savaşa EKLENMEZ (SP tanımsız; HQ1 saldırı 450, bir kahramanın taban saldırısının ~7 katı: doğrudan eklemek tüm denge ölçümlerini bozar). Karar DZ-012. HQ yalnız subay seviye sınırını yükseltir; test bunu sabitler.
 
 ## 1. Başlangıç ekonomisi (yalnızca YENİ kayıtlar)
 | Kaynak | Miktar |

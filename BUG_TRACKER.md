@@ -1,5 +1,7 @@
 # BUG_TRACKER
 
+> 2026-11-29 Karargâh V4 — çözülenler: HQ dokunuşunda eski alt sayfa; eski/yeni ekranda farklı süre (temel/bonuslu); bilgi tablosu arkasından yazı görünmesi ve modal arkasına tıklama; önizleme dokusunun gerilmesi; tamamlanma bildirim zemininin yazıyı örtmesi; U+2212 glifi; `Guid.ToString("N")`. AÇIK (engel): Windows build + gerçek uygulama turu, boş RAM < 1 GB ve Editor açık (DZ-021).
+
 > 2026-11-29 Karargâh V2 — çözülenler: (1) `HeroCombatBalanceTests.CombatContribution_FollowsRarity` kırmızıydı. Kök neden `HeroRules.MaxLevel=150` DEĞİL (kontrol noktası Sv.100, kırpma değişmiyor); Nadir Marcus'a eklenen iki orduya yayılan pasif (+%12 savunma, +%15 can) son seviyede katkıyı 268 → 600'e çıkarıyordu (Epik ort. 279). Tarama: +%2 pasif bile 287 veriyor. Çözüm: iki yetenek aktif/süreli (savunma %10 15 sn, iyileştirme %10, 60 sn bekleme) → orta 184 / son 270; test değiştirilmedi. (2) Eski HQ 31–35 kayıtları eski eğriden ~14 bin güç alıyordu (HQ 30 V1 = 842.300) → güç en az HQ 30 satırı. (3) `DEVELOPMENT_LOG.md` satır numarası önekleri (RepoHygieneTests yakaladı) temizlendi. (4) HQ ekranında alttaki HUD sızıyordu ve başlık kırpılıyordu (ekran görüntüsünde görüldü) → opak arka plan, otomatik başlık boyutu.
 > Açık: subay saldırı/SP/savunma savaşa uygulanmıyor (SP tanımsız, ürün kararı). Android/cihaz ölçümü yok.
 

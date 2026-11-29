@@ -12,8 +12,16 @@ namespace Deadzone.UI
     /// </summary>
     public sealed class BuildingPreview : MonoBehaviour
     {
-        private const int TextureSize = 384;
         private const float RenderInterval = 1f / 15f;
+
+        /// <summary>Render texture size (square). Set before the first Show.</summary>
+        public int TextureSize { get; set; } = 384;
+        /// <summary>Extra framing so tall or wide models are never cut (1 = tight bounding sphere).</summary>
+        public float FrameMargin { get; set; } = 1.02f;
+        /// <summary>Adds a soft key light and a rim light around the stage (point/spot lights with a short range: the base is not lit).</summary>
+        public bool StudioLights { get; set; }
+        /// <summary>Background colour of the stage camera.</summary>
+        public Color Background { get; set; } = new Color32(0x16, 0x1C, 0x23, 255);
         private const float TurnSpeed = 22f;
         /// <summary>Where the off-screen stage is built. A second preview (e.g. the HQ screen) uses another spot so the two never see each other.</summary>
         public Vector3 Origin { get; set; } = new Vector3(4000f, 0f, 4000f);
@@ -62,7 +70,8 @@ namespace Deadzone.UI
 
             center = bounds.center;
             float radius = Mathf.Max(0.5f, bounds.extents.magnitude);
-            distance = radius / Mathf.Sin(previewCamera.fieldOfView * 0.5f * Mathf.Deg2Rad) * 1.02f;
+            distance = radius / Mathf.Sin(previewCamera.fieldOfView * 0.5f * Mathf.Deg2Rad) * FrameMargin;
+            if (StudioLights) PlaceStudioLights(radius);
             previewCamera.nearClipPlane = Mathf.Max(0.1f, distance - radius * 1.5f);
             previewCamera.farClipPlane = distance + radius * 2f;
 
@@ -111,11 +120,36 @@ namespace Deadzone.UI
             previewCamera.enabled = false; // switched on only while a building is shown (URP renders enabled cameras itself)
             previewCamera.targetTexture = texture;
             previewCamera.clearFlags = CameraClearFlags.SolidColor;
-            previewCamera.backgroundColor = new Color32(0x16, 0x1C, 0x23, 255);
+            previewCamera.backgroundColor = Background;
             previewCamera.fieldOfView = 24f;
             previewCamera.allowHDR = false;
             previewCamera.allowMSAA = false;
             previewCamera.depth = -20f;
+        }
+
+        private Light keyLight, rimLight;
+
+        private void PlaceStudioLights(float radius)
+        {
+            Transform rig = pivot.parent;
+            if (keyLight == null)
+            {
+                keyLight = new GameObject("KeyLight").AddComponent<Light>();
+                keyLight.transform.SetParent(rig, false);
+                keyLight.type = LightType.Point;
+                keyLight.color = new Color(1f, 0.95f, 0.86f);
+                rimLight = new GameObject("RimLight").AddComponent<Light>();
+                rimLight.transform.SetParent(rig, false);
+                rimLight.type = LightType.Point;
+                rimLight.color = new Color(0.62f, 0.78f, 1f);
+            }
+            // Key: front-left above, soft. Rim: behind and above, cool, outlines the silhouette against the dark hangar.
+            keyLight.transform.position = center + new Vector3(-radius * 1.6f, radius * 1.8f, -radius * 1.6f);
+            keyLight.range = radius * 6f;
+            keyLight.intensity = 2.2f;
+            rimLight.transform.position = center + new Vector3(radius * 1.4f, radius * 1.2f, radius * 1.9f);
+            rimLight.range = radius * 6f;
+            rimLight.intensity = 1.6f;
         }
 
         private void LateUpdate()

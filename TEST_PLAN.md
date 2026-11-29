@@ -1,5 +1,20 @@
 # TEST_PLAN
 
+## Karargâh V4 kalite kapısı (2026-11-29)
+| Alan | Test |
+|---|---|
+| HQ ilerleme, uç değerler, 1–30 yol kilitsiz | `HeadquartersProgressionConfigTests`, `HeadquartersRuntimeIntegrationTests` (RuntimeConfig_KeepsTheExactEndpoints, ShippedData_HeadquartersPath1To30_IsNeverLocked) |
+| Ekonomi: yetersiz kaynak/elmas, eksik gereksinim, normal + anında yükseltme, elmasla bitirme, çift dokunuş, taşma, negatif bakiye | `HeadquartersRuntimeIntegrationTests`, `ResourceWalletTests`, `BuildingUpgradeTests` |
+| Ödülün tekrar alınması | `ProgressTests` (AlreadyClaimed), `QuestService` kitap ödülü |
+| Tek süre kuralı (temel → bonus → gerçek zamanlayıcı) | `OneDurationRule_ScreenAndScheduleAgree_WithABonus` |
+| Kayıt-yükleme sırasında inşaat, tek ödeme | `SaveAndReload_DuringHeadquartersConstruction_ContinuesExactly_AndChargesOnce` |
+| HQ gücü bir kez | `HeadquartersPower_IsCountedExactlyOnce` |
+| Subay sınırı 145/150, gerçek seviye atlama | `HeroTests.HeadquartersV1_TopLevels_UnlockOfficerLevel150_AndRaiseOnlyTheCap` |
+| Eski HQ 31–35, tesis HQ'dan yüksek | `LegacyHeadquarters31To35_...`, `FacilityAboveTheHeadquarters_...` |
+| Kahraman nadirlik dengesi | `HeroCombatBalanceTests` |
+| Sayfa (PlayMode): doğrudan açılış, 8 durum + görüntü, modal tıklama engeli, Git, diğer binalar eski sayfada | `HeadquartersScreenPlayModeTests` (4) |
+| Gerçek Windows build | `-hqtour <klasör>` (geçici kayıt, 8 durum, `tour.txt` PASS/FAIL) |
+
 ## EditMode (Tests/EditMode) — son çalıştırma: 108/108 geçti, 0 başarısız, 0 atlanan (Unity 6000.6.10f1, 2026-11-26)
 Hiçbir test silinmedi, devre dışı bırakılmadı veya gevşetilmedi.
 

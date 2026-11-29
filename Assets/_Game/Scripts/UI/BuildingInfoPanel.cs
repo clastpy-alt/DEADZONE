@@ -128,6 +128,14 @@ namespace Deadzone.UI
         {
             current = building;
             timer = 0f;
+            // HQ V2: tapping the Headquarters opens its full upgrade screen directly; every other building keeps this sheet.
+            if (building != null && building.Definition != null && building.Definition.IsHeadquarters && Game.IsInitialized)
+            {
+                if (preview != null) preview.Clear();
+                if (content != null) content.SetActive(false);
+                if (HeadquartersScreen.Current == null) HeadquartersScreen.Open(building);
+                return;
+            }
             if (preview != null) preview.Show(building);
             Refresh();
         }
@@ -209,7 +217,7 @@ namespace Deadzone.UI
         // ------------------------------------------------------------------ refresh
         private void Refresh()
         {
-            bool visible = current != null && Game.IsInitialized;
+            bool visible = current != null && Game.IsInitialized && !(current.Definition != null && current.Definition.IsHeadquarters); // HQ uses its own screen
             if (content != null) content.SetActive(visible);
             if (!visible) return;
             string id = current.BuildingId;
@@ -385,9 +393,19 @@ namespace Deadzone.UI
                 if (i > 0) sb.Append("   ");
                 sb.Append($"<color=#{hex}>{ResourceName(cost.type)} {amount}</color>");
             }
-            sb.Append($"\n{Loc.T("bi.duration")}: {NumberFormatter.Duration(TimeSpan.FromSeconds(target.upgradeDurationSeconds))}");
+            sb.Append($"\n{Loc.T("bi.duration")}: {DurationText(target.upgradeDurationSeconds)}");
             return sb.ToString();
         }
+        /// <summary>Real construction time (BuildingUpgradeService.ScaleSeconds: base × bonus), with the base shown when a bonus changes it. Shared by every building screen.</summary>
+        internal static string DurationText(long baseSeconds)
+        {
+            long real = Game.Upgrades != null ? Game.Upgrades.ScaleSeconds(baseSeconds) : baseSeconds;
+            string text = NumberFormatter.Duration(TimeSpan.FromSeconds(real));
+            if (real != baseSeconds && baseSeconds > 0)
+                text += $" <color=#{DimHex}>({Loc.T("bi.duration.base")} {NumberFormatter.Duration(TimeSpan.FromSeconds(baseSeconds))})</color>";
+            return text;
+        }
+
         internal static string BuildRequirementsText(BuildingLevelData target, BuildingDefinition definition = null)
         {
             var sb = new StringBuilder();
@@ -426,7 +444,7 @@ namespace Deadzone.UI
                 if (data == null) break;
                 sb.Append(Loc.T("building.level")).Append(' ').Append(next).Append(" - ")
                   .Append(Loc.T("bi.power")).Append(' ').Append(NumberFormatter.Compact(data.powerContribution)).Append(" - ")
-                  .Append(NumberFormatter.Duration(TimeSpan.FromSeconds(data.upgradeDurationSeconds))).Append('\n');
+                  .Append(NumberFormatter.Duration(TimeSpan.FromSeconds(Game.Upgrades.ScaleSeconds(data.upgradeDurationSeconds)))).Append('\n');
             }
             if (shown == 0) sb.Append(Loc.T("bi.maxlevel"));
             return sb.ToString();

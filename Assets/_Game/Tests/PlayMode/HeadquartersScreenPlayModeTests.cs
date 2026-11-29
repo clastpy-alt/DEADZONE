@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using Deadzone.Buildings;
 using Deadzone.Core;
@@ -7,14 +8,16 @@ using Deadzone.Data;
 using Deadzone.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Deadzone.Tests.PlayMode
 {
     /// <summary>
-    /// HQ V1 premium screen in the real Base scene: every state is driven through the live services and checked, and a 1080x1920 picture of each of the
-    /// eight required states is written to Docs/Screenshots/hq_v1 (real Unity render, Turkish).
+    /// HQ V4 page in the real Base scene: tapping the HQ opens it directly, every state is driven through the live services and checked,
+    /// modal layers block the page behind, and a 1080x1920 picture of each required state is written to Docs/Screenshots/hq_v4.
     /// </summary>
     public sealed class HeadquartersScreenPlayModeTests
     {
@@ -42,7 +45,7 @@ namespace Deadzone.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
-            HeadquartersScreen.Close();
+            BuildingUpgradePanel.CloseCurrent(false);
             Loc.SetLanguage(startLanguage);
             if (camera != null) UnityEngine.Object.Destroy(camera.gameObject);
             if (target != null) target.Release();
@@ -77,11 +80,27 @@ namespace Deadzone.Tests.PlayMode
             texture.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
             texture.Apply();
             RenderTexture.active = previous;
-            string folder = Path.Combine(Application.dataPath, "..", "Docs", "Screenshots", "hq_v1");
+            string folder = Path.Combine(Application.dataPath, "..", "Docs", "Screenshots", "hq_v4");
             Directory.CreateDirectory(folder);
             File.WriteAllBytes(Path.Combine(folder, name + ".png"), texture.EncodeToPNG());
             UnityEngine.Object.Destroy(texture);
             pictures++;
+        }
+
+        private static IEnumerator LoadBase()
+        {
+            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            while (!load.isDone) yield return null;
+            yield return null;
+            Game.Guide.Skip();
+            Game.Guide.SetTipsEnabled(false);
+        }
+
+        private static BuildingSelectable Find(string id)
+        {
+            foreach (BuildingSelectable b in UnityEngine.Object.FindObjectsByType<BuildingSelectable>())
+                if (b.BuildingId == id) return b;
+            return null;
         }
 
         private static void SetLevel(string id, int level)
@@ -99,100 +118,120 @@ namespace Deadzone.Tests.PlayMode
                 Game.Wallet.Add(type, amount);
         }
 
-        private static HeadquartersScreen Screen() => HeadquartersScreen.Current;
+        private static BuildingUpgradePanel Page() => HeadquartersScreen.Current;
+
+        /// <summary>The topmost UI object at the screen centre (what a tap there would hit).</summary>
+        private static GameObject TopHitAtCentre()
+        {
+            var data = new PointerEventData(EventSystem.current) { position = new Vector2(Screen.width / 2f, Screen.height / 2f) };
+            var hits = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(data, hits);
+            return hits.Count > 0 ? hits[0].gameObject : null;
+        }
 
         [UnityTest]
-        public IEnumerator HeadquartersScreen_DrivesTheRealServices_InEveryState()
+        public IEnumerator HeadquartersPage_DrivesTheRealServices_InEveryState()
         {
-            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
-            while (!load.isDone) yield return null;
-            yield return null;
-            Game.Guide.Skip();
-            Game.Guide.SetTipsEnabled(false);
+            yield return LoadBase();
             Loc.SetLanguage(Language.Turkish);
             Fill(60_000);
 
-            // 1. Upgrade screen at HQ 1, then a real instant upgrade (resources + diamonds in one payment).
-            Assert.AreEqual(1, Game.Buildings.GetLevel(Hq));
-            Assert.IsNotNull(HeadquartersScreen.Open());
+            // Tapping the HQ opens the page directly (no bottom sheet in between).
+            GameEvents.RaiseBuildingSelected(Find(Hq));
             yield return null;
-            StringAssert.Contains("1 → 2", Screen().LevelText.text);
-            Assert.IsTrue(Screen().UpgradeButton.interactable);
+            Assert.IsNotNull(Page(), "tapping the Headquarters opens its page");
+            StringAssert.Contains("1  →  2", Page().LevelText.text);
+            Assert.IsTrue(Page().UpgradeButton.interactable);
             yield return Shot("01_hq_upgrade");
+
+            // Instant upgrade from HQ 1: resources + diamonds in one payment, officer cap follows.
             long diamonds = Game.Wallet.Get(ResourceType.Diamonds);
             long price = Game.Upgrades.GetInstantUpgradeCost(Hq);
-            Screen().DoInstant();
+            Page().DoInstant();
             yield return null;
             Assert.AreEqual(2, Game.Buildings.GetLevel(Hq));
             Assert.AreEqual(diamonds - price, Game.Wallet.Get(ResourceType.Diamonds));
-            Assert.AreEqual(10, Game.Heroes.LevelCap, "officer cap follows the HQ at runtime");
+            Assert.AreEqual(10, Game.Heroes.LevelCap);
 
-            // 2. Level comparison at a mid level (officer stats current -> next).
+            // Missing requirements: both actions disabled, the reason is shown, Go is offered; pressing anyway changes nothing.
             SetLevel(Hq, 12);
-            Screen().Refresh();
-            yield return null;
-            StringAssert.Contains("12 → 13", Screen().LevelText.text);
-            Assert.AreEqual(60, Game.Heroes.LevelCap);
-            yield return Shot("02_level_comparison");
-
-            // 3. Missing building requirement with a working Go button.
             SetLevel("research_lab", 1);
             SetLevel("steel_factory", 1);
-            Screen().Refresh();
+            Page().Refresh();
             yield return null;
-            Assert.Greater(Screen().GoButtons.Count, 0, "unmet requirements offer Go");
-            Assert.IsFalse(Screen().UpgradeButton.interactable);
-            yield return Shot("03_requirement_missing");
-
-            // 4. Requirements completed (and enough resources): the upgrade becomes possible.
-            foreach (BuildingRequirement requirement in Game.Upgrades.CheckUpgrade(Hq).unmetRequirements) SetLevel(requirement.buildingId, requirement.level);
-            Screen().Refresh();
-            yield return null;
-            Assert.AreEqual(0, Screen().GoButtons.Count);
-            Assert.IsTrue(Screen().UpgradeButton.interactable, Game.Upgrades.CheckUpgrade(Hq).reason.ToString());
-            yield return Shot("04_requirements_met");
-
-            // 5. Not enough resources: red amount, upgrade disabled, nothing is charged when pressed.
+            Assert.Greater(Page().GoButtons.Count, 0);
+            Assert.IsFalse(Page().UpgradeButton.interactable);
+            Assert.IsFalse(Page().InstantButton.interactable, "instant finish never skips requirements");
             long food = Game.Wallet.Get(ResourceType.Food);
-            Assert.IsTrue(Game.Wallet.TrySpend(ResourceType.Food, food));
-            Screen().Refresh();
-            yield return null;
-            Assert.AreEqual(UpgradeBlockReason.InsufficientResources, Game.Upgrades.CheckUpgrade(Hq).reason);
-            Assert.IsFalse(Screen().UpgradeButton.interactable);
-            Screen().OnUpgrade();
+            Page().OnUpgrade();
+            Assert.AreEqual(UpgradeBlockReason.RequirementNotMet, Game.Upgrades.TryInstantUpgrade(Hq));
             Assert.AreEqual(12, Game.Buildings.GetLevel(Hq));
-            Assert.IsNull(Game.Upgrades.GetJob(Hq));
-            yield return Shot("05_resources_short");
+            Assert.AreEqual(food, Game.Wallet.Get(ResourceType.Food));
+            yield return Shot("02_requirements_missing");
 
-            // 6. Info table: the 30 live rows.
-            Screen().ShowTable();
+            // Requirements completed.
+            foreach (BuildingRequirement requirement in Game.Upgrades.CheckUpgrade(Hq).unmetRequirements) SetLevel(requirement.buildingId, requirement.level);
+            Page().Refresh();
             yield return null;
-            Assert.IsTrue(Screen().TableOpen);
-            Assert.AreEqual(30, Screen().TableRows.Count);
-            Assert.AreEqual("30", Screen().TableRows[29].text);
-            yield return Shot("06_info_table");
-            Screen().CloseOverlay();
+            Assert.AreEqual(0, Page().GoButtons.Count);
+            Assert.IsTrue(Page().UpgradeButton.interactable, Game.Upgrades.CheckUpgrade(Hq).reason.ToString());
+            yield return Shot("03_requirements_met");
 
-            // 7. Active construction with the 5-minute diamond speed-up, then finishing it.
+            // Not enough resources: red amount, disabled, nothing charged.
+            Assert.IsTrue(Game.Wallet.TrySpend(ResourceType.Food, Game.Wallet.Get(ResourceType.Food)));
+            yield return null; // the page refreshes itself on wallet changes
+            Assert.AreEqual(UpgradeBlockReason.InsufficientResources, Game.Upgrades.CheckUpgrade(Hq).reason);
+            Assert.IsFalse(Page().UpgradeButton.interactable);
+            Page().OnUpgrade();
+            Assert.IsNull(Game.Upgrades.GetJob(Hq));
+            yield return Shot("04_resources_short");
+
+            // Active construction: real timer, percentage, level unchanged, charged once even on a double tap.
             Fill(60_000);
-            Screen().OnUpgrade();
+            food = Game.Wallet.Get(ResourceType.Food);
+            Page().OnUpgrade();
+            Page().OnUpgrade();
             yield return null;
             ConstructionJobData job = Game.Upgrades.GetJob(Hq);
-            Assert.IsNotNull(job, Screen().LastMessage);
-            Assert.AreEqual(HeadquartersProgression.Row(13).durationSeconds, job.endUtc - job.startUtc);
-            Assert.IsFalse(Screen().UpgradeButton.interactable);
-            yield return Shot("07_active_construction");
+            Assert.IsNotNull(job, Page().LastMessage);
+            Assert.AreEqual(Game.Upgrades.UpgradeSeconds(HeadquartersProgression.ResolveLevelData(Game.Buildings.GetDefinition(Hq), 13)), job.endUtc - job.startUtc, "the page shows and schedules the same duration");
+            Assert.AreEqual(food - HeadquartersProgression.Row(13).cost.Find(c => c.type == ResourceType.Food).amount, Game.Wallet.Get(ResourceType.Food), "charged once");
+            Assert.AreEqual(12, Game.Buildings.GetLevel(Hq), "the level rises only on completion");
+            Assert.IsNotNull(Page().ProgressText);
+            Assert.IsNotNull(Page().SpeedButton);
+            Assert.IsNull(Page().UpgradeButton);
+            yield return Shot("05_active_construction");
+
+            // Finish with diamonds: the 5-minute price, the level rises, the completion banner shows.
             long speedUp = Game.Upgrades.GetInstantFinishCost(Hq);
             Assert.AreEqual(HeadquartersProgressionConfig.InstantDiamonds(Game.Upgrades.RemainingSeconds(job)), speedUp);
-            Screen().OnSpeedUp();
+            Page().OnSpeedUp();
             yield return null;
             Assert.AreEqual(13, Game.Buildings.GetLevel(Hq));
+            Assert.IsTrue(Page().BannerVisible, "visual completion notice");
+            yield return Shot("06_instant_finish");
 
-            // 8. Maximum level.
-            SetLevel(Hq, 30);
-            Screen().Refresh();
+            // Info table: opaque, its own scroll, 30 rows, full values on tap, blocks the page behind.
+            Page().ShowTable();
             yield return null;
-            Assert.IsNull(Screen().UpgradeButton);
+            Assert.IsTrue(Page().TableOpen);
+            Assert.AreEqual(30, Page().Table.Rows.Count);
+            Assert.AreEqual("30", Page().Table.LevelCells[29].text);
+            Assert.IsNotNull(Page().Table.Scroll);
+            Page().Table.Select(30);
+            StringAssert.Contains(BuildingUpgradeKit.Full(842300), Page().Table.DetailText, "full value next to the K/M cell");
+            StringAssert.Contains(BuildingUpgradeKit.Full(120000), Page().Table.DetailText);
+            Page().Table.Select(13);
+            Assert.AreEqual(1f, Page().transform.Find("LevelTable").GetComponent<Image>().color.a, "the table page is opaque");
+            yield return Shot("07_info_table");
+            Page().CloseOverlay();
+
+            // Maximum level.
+            SetLevel(Hq, 30);
+            Page().Refresh();
+            yield return null;
+            Assert.IsNull(Page().UpgradeButton);
+            Assert.IsNull(Page().InstantButton);
             Assert.AreEqual(UpgradeBlockReason.MaxLevel, Game.Upgrades.CheckUpgrade(Hq).reason);
             Assert.AreEqual(150, Game.Heroes.LevelCap);
             yield return Shot("08_max_level");
@@ -201,46 +240,69 @@ namespace Deadzone.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator GoButton_SelectsTheRequiredBuilding()
+        public IEnumerator ConfirmDialog_IsModal_AndInstantNeedsConfirmation()
         {
-            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
-            while (!load.isDone) yield return null;
+            yield return LoadBase();
+            Fill(60_000);
+            HeadquartersScreen.Open();
             yield return null;
-            Game.Guide.Skip();
+            Page().ConfirmInstant();
+            yield return null;
+            Assert.IsTrue(Page().ConfirmOpen);
+            Assert.AreEqual(1, Game.Buildings.GetLevel(Hq), "nothing happens before confirming");
+            GameObject hit = TopHitAtCentre();
+            Assert.IsTrue(hit != null && hit.transform.IsChildOf(Page().transform.Find("Confirm")), "the confirm layer takes every tap");
+            Page().CloseOverlay();
+            Assert.AreEqual(1, Game.Buildings.GetLevel(Hq));
+
+            Page().ShowTable();
+            yield return null;
+            hit = TopHitAtCentre();
+            Assert.IsTrue(hit != null && hit.transform.IsChildOf(Page().transform.Find("LevelTable")), "a tap lands on the table, never on the page behind: " + (hit != null ? hit.name : "nothing"));
+            Page().CloseOverlay();
+            yield return null;
+            hit = TopHitAtCentre();
+            Assert.IsTrue(hit != null && hit.transform.IsChildOf(Page().transform), "the page itself blocks the base behind it");
+        }
+
+        [UnityTest]
+        public IEnumerator GoButton_FocusesAndOpensTheRequiredBuilding()
+        {
+            yield return LoadBase();
             SetLevel(Hq, 12);
             SetLevel("research_lab", 1);
             HeadquartersScreen.Open();
             yield return null;
-            Assert.Greater(Screen().GoButtons.Count, 0);
+            Assert.Greater(Page().GoButtons.Count, 0);
             string wanted = Game.Upgrades.CheckUpgrade(Hq).unmetRequirements[0].buildingId;
-            Screen().GoButtons[0].onClick.Invoke();
+            Page().GoButtons[0].onClick.Invoke();
             for (int i = 0; i < 3; i++) yield return null;
-            Assert.IsNull(HeadquartersScreen.Current, "the screen closes");
+            Assert.IsNull(HeadquartersScreen.Current, "the page closes");
             Assert.IsNotNull(BuildingSelectionController.Current);
             Assert.AreEqual(wanted, BuildingSelectionController.Current.BuildingId);
+            var sheet = UnityEngine.Object.FindAnyObjectByType<BuildingInfoPanel>();
+            var content = (GameObject)typeof(BuildingInfoPanel).GetField("content", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(sheet);
+            Assert.IsTrue(content.activeSelf, "the required building's own panel is open");
         }
 
         [UnityTest]
-        public IEnumerator BuildingSheet_OpensTheHeadquartersScreen()
+        public IEnumerator OtherBuildings_KeepTheirBottomSheet()
         {
-            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
-            while (!load.isDone) yield return null;
+            yield return LoadBase();
+            GameEvents.RaiseBuildingSelected(Find("food_farm"));
             yield return null;
-            Game.Guide.Skip();
-            BuildingSelectable hq = null;
-            foreach (BuildingSelectable b in UnityEngine.Object.FindObjectsByType<BuildingSelectable>())
-                if (b.BuildingId == Hq) hq = b;
-            Assert.IsNotNull(hq);
-            GameEvents.RaiseBuildingSelected(hq);
-            yield return null;
+            Assert.IsNull(BuildingUpgradePanel.Current, "only the HQ uses the new page");
             var sheet = UnityEngine.Object.FindAnyObjectByType<BuildingInfoPanel>();
-            Assert.IsNotNull(sheet);
-            var field = typeof(BuildingInfoPanel).GetField("upgradeButton", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            var upgrade = (UnityEngine.UI.Button)field.GetValue(sheet);
-            Assert.IsNotNull(upgrade);
-            Assert.IsTrue(upgrade.interactable);
-            upgrade.onClick.Invoke();
-            Assert.IsNotNull(HeadquartersScreen.Current, "the HQ upgrade button opens the premium screen");
+            var content = (GameObject)typeof(BuildingInfoPanel).GetField("content", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(sheet);
+            Assert.IsTrue(content.activeSelf);
+
+            GameEvents.RaiseBuildingSelected(Find(Hq));
+            yield return null;
+            Assert.IsNotNull(HeadquartersScreen.Current);
+            yield return new WaitForSecondsRealtime(0.4f); // the sheet's periodic refresh must not reappear under the page
+            Assert.IsFalse(content.activeSelf, "the HQ never shows the old sheet");
+            BuildingUpgradePanel.CloseCurrent();
+            Assert.IsNull(BuildingSelectionController.Current, "closing the page clears the selection");
         }
     }
 }

@@ -123,7 +123,24 @@ namespace Deadzone.Core
             { "hq.done", new[] { "Karargâh seviye {0} oldu!", "Headquarters reached level {0}!" } },
             { "hq.close", new[] { "Kapat", "Close" } },
             { "hq.col.level", new[] { "Sv", "Lv" } },
-            { "hq.col.cap", new[] { "Subay", "Officer" } }
+            { "hq.col.cap", new[] { "Subay", "Officer" } },
+            // V4 premium upgrade framework (shared by every building screen)
+            { "bi.duration.base", new[] { "temel", "base" } },
+            { "up.instant.title", new[] { "HEMEN TAMAMLA", "FINISH NOW" } },
+            { "up.instant.cost", new[] { "{0}   ·   bakiye {1}", "{0}   ·   balance {1}" } },
+            { "up.upgrade.title", new[] { "YÜKSELT", "UPGRADE" } },
+            { "up.finish.title", new[] { "ELMASLA BİTİR", "FINISH WITH DIAMONDS" } },
+            { "up.speed.title", new[] { "HIZLANDIR", "SPEED UP" } },
+            { "up.speed.count", new[] { "{0} hızlandırıcı", "{0} speed-ups" } },
+            { "up.speed.none", new[] { "Hızlandırıcı yok", "No speed-ups" } },
+            { "up.speed.used", new[] { "Hızlandırıcı kullanıldı: -{0}", "Speed-up used: -{0}" } },
+            { "up.status.building", new[] { "İnşa ediliyor", "Under construction" } },
+            { "up.status.progress", new[] { "%{0} tamamlandı", "{0}% complete" } },
+            { "up.req.done", new[] { "Tamam", "Done" } },
+            { "up.table.hint", new[] { "Tam değerler için bir satıra dokun", "Tap a row for the full values" } },
+            { "up.table.current", new[] { "Mevcut", "Current" } },
+            { "up.table.next", new[] { "Sonraki", "Next" } },
+            { "up.table.detail", new[] { "Seviye {0}", "Level {0}" } }
         };
     }
 }

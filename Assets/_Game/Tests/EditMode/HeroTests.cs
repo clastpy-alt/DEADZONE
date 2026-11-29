@@ -201,6 +201,32 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void HeadquartersV1_TopLevels_UnlockOfficerLevel150_AndRaiseOnlyTheCap()
+        {
+            int hq = 29;
+            heroes.HeadquartersLevel = () => hq;
+            world.Set(ResourceType.Food, 500_000);
+            world.Set(ResourceType.Steel, 500_000);
+            world.Set(ResourceType.Gold, 500_000);
+            HeroInstanceData hero = heroes.Get("marcus");
+            hero.level = 145;
+            hero.experience = HeroRules.XpToNext(145);
+            long powerAtHq29 = heroes.GetPower();
+            Assert.AreEqual(145, heroes.LevelCap);
+            Assert.AreEqual(HeroActionResult.HeadquartersTooLow, heroes.TryLevelUp("marcus"));
+
+            hq = 30;
+            Assert.AreEqual(150, heroes.LevelCap);
+            Assert.AreEqual(powerAtHq29, heroes.GetPower(), "a higher HQ raises the cap only; officer stats are not added to combat (DZ-012, design decision pending)");
+            Assert.AreEqual(HeroActionResult.Success, heroes.TryLevelUp("marcus"));
+            Assert.AreEqual(146, hero.level);
+
+            hero.level = 150;
+            hero.experience = 0;
+            Assert.AreEqual(HeroActionResult.MaxLevel, heroes.TryLevelUp("marcus"));
+        }
+
+        [Test]
         public void HeadquartersLevel_LimitsHeroLevel_FiveLevelsPerHeadquartersLevel()
         {
             int hq = 1;

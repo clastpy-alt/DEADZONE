@@ -1,5 +1,8 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- COMPLETED (Editor) · 2026-11-29 Karargâh V4: HQ'ya dokununca doğrudan premium sayfa; eski/yeni süre farkı giderildi (tek kural `ScaleSeconds`); opak ve tıklamayı yutan tablo/onay katmanları; eksik gereksinimde iki düğme de kapalı; tam değer detayı; inşaat yüzde çubuğu + Hızlandır (envanter) + Elmasla Bitir + tamamlanma bildirimi; yeniden kullanılabilir `BuildingUpgradePanel` + bölümler. EditMode 930/930, PlayMode 86/0/1 atlanan (açık Editor, Unity MCP), 8 görüntü `Docs/Screenshots/hq_v4/`.
+- BLOCKED · 2026-11-29 Karargâh V4 Windows build: kullanıcının Editor'ü açık (3 süreç ~5,7 GB), boş RAM 0,8–0,9 GB → build ve `-hqtour` yapılmadı; v0.17.0 build korunuyor (DZ-021).
+
 - COMPLETED · 2026-11-29 devamm otonom sistemi: `/devamm` becerisi (oturumda tanındı), düz `devamm` için UserPromptSubmit kancası, `Tools/devamm.ps1` (seçim, kilit, 16 sa/40 görev sınırı, kaynak), `devamm.cmd`, dashboard görev kuyruğu, `AUTONOMOUS_SESSION_REPORT.md`. Push koruması artık PowerShell aracını da kapsıyor (önceden yalnız Bash). Dry-run 7/7 güvenlik denetimi OK, seçilen görev DZ-001.
 
 - COMPLETED · 2026-11-29 Karargâh V2 (v0.17.0): HQ 1–30 V1 runtime, subay sınırı 5→150, Hemen Tamamla (atomik kaynak+elmas), premium HQ ekranı + 1–30 tablo + maksimum seviye, eski HQ 31–35 göçü (seviye ve güç korunur), kahraman nadirlik dengesi onarıldı. EditMode 922/922, PlayMode 85 geçti/0 başarısız/1 bilinçli atlanan, 8 HQ görüntüsü + gerçek build görüntüsü, Windows Playtest 259 MB (0 istisna). TEST_REQUIRED: Android/cihaz ölçümü; subay saldırı/SP/savunmanın savaş etkisi ürün kararı.

@@ -3,6 +3,15 @@ Referans çözünürlük 1080x1920 (Canvas Scaler, match 0.5) + SafeAreaFitter.
 Renkler (UIColors): Arka plan #101419 · Panel #1C232B · Askerî yeşil #465744 · Altın #D4AF63 · Gümüş #ADB8C4 · Tehlike #D94B4B · Başarı #4CAF72 · Bilgi #4C9FE8 · Metin #F2F4F6 / #8C97A3.
 Nadirlik renkleri ve kodları: RarityStyle (Common gri, Uncommon yeşil, Rare mavi=R, Epic mor=SR, Legendary altın=SSR, Mythic kırmızı=UR).
 
+## Premium bina geliştirme sayfası (2026-11-29, Karargâh V4)
+Ortak, yeniden kullanılabilir: `BuildingUpgradePanel` (tam sayfa, sıralama 540, opak, kendi kaydırması) + bölümler `BuildingStatComparison`, `BuildingRequirementsPanel`, `ResourceCostPanel`, `ConstructionTimer`, `BuildingActionButton`, `InstantCompletionButton`, `BuildingLevelInformationTable`; önizleme `BuildingPreview` (stüdyo ışığı, kare doku, kırpılmayı önleyen pay). Binaya özel veri `IBuildingUpgradeStats` (şimdilik yalnız `HeadquartersUpgradeStats`; diğer binaların istatistikleri kullanıcı kararı). Ekonomi/süre/gereksinim her zaman `BuildingUpgradeService`.
+- Palet (`BuildingUpgradeKit`): antrasit #131517 / #1D2023 · askerî yeşil #4A5C2B (koyu #334020) · metalik gri #5C6369 (koyu #383D42) · altın #DBB35C · artış yeşili #73D966 · eksik kırmızı #EB544D · premium mavi #246BBD · devre dışı #333536.
+- Düzen: başlık 150 (Kapat · ad altın + "Seviye N → N+1" · Bilgi) → hangar önizleme 490 → kaydırılan gövde → sabit alt çubuk 240 (sol Hemen Tamamla/Elmasla Bitir, sağ Yükselt/Hızlandır; ikisi 490×150).
+- Karşılaştırma: mevcut beyaz, sonraki ve artış yeşil, sütunlar hizalı. Gereksinim: bina ikonu, ad, sahip/gereken (eksik kırmızı), tamamsa yeşil onay, eksikse Git (kamera odaklanır, o binanın sayfası açılır). Kaynak: mevcut ikon + ad + var/gereken, canlı.
+- Modal katmanlar (bilgi tablosu, onay) opak ve tıklamayı yutar; ortak `UIOverlay` (100) bu sayfanın altında kaldığı için sayfa kendi onay katmanını kullanır.
+- Bilgi tablosu: sabit sütun başlığı, dikey kaydırma, mevcut seviye yeşil, sonraki altın, K/M hücre + dokununca tam değerler (`LocaleFormat.Number`), satır 68, yazı ≥ 28 (otomatik küçülme alt sınırı 20).
+- Süre gösterimi tek kural: `BuildingUpgradeService.ScaleSeconds` (bonus varsa temel süre parantezde).
+
 ## Kurallar
 - Tüm metin `Loc.T(key)` / `LocalizedText`; sabit metin yok (marka adı ve [DEV]/[PLACEHOLDER] etiketleri hariç).
 - Kilitli özellik = soluk + "Kilitli" kaplaması + dokununca toast (`FeatureRouter.IsAvailable`).
