@@ -49,7 +49,7 @@ namespace Deadzone.Core
             { "combat.preset.balanced", new[] { "Dengeli", "Balanced" } },
             { "combat.preset.assault", new[] { "Saldırı", "Assault" } },
             { "combat.preset.fortress", new[] { "Kale", "Fortress" } },
-            { "combat.preset.effect", new[] { "{0}: {1}", "{0}: {1}" } },
+            { "combat.preset.effect", new[] { "Etkisi: {1}", "Effect: {1}" } },
             { "combat.preset.neutral", new[] { "Standart değerler.", "Standard values." } },
             { "combat.synergy", new[] { "Sinerji: +%{0}", "Synergy: +{0}%" } },
             { "combat.stage", new[] { "Bölüm {0}", "Stage {0}" } },

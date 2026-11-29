@@ -1,5 +1,6 @@
 using Deadzone.Combat;
 using Deadzone.Core;
+using Deadzone.Data;
 using Deadzone.Heroes;
 using TMPro;
 using UnityEngine;
@@ -40,7 +41,11 @@ namespace Deadzone.UI
             void Add(string key, double scale)
             {
                 int percent = (int)System.Math.Round((scale - 1.0) * 100.0);
-                if (percent != 0) parts.Add(Loc.T(key) + " " + (percent > 0 ? "+" : "-") + System.Math.Abs(percent) + "%");
+                if (percent == 0) return;
+                string sign = percent > 0 ? "+" : "-";
+                // Turkish writes the percent sign first ("+%20", like the synergy line), English after ("+20%").
+                string value = Loc.Current == Language.Turkish ? sign + "%" + System.Math.Abs(percent) : sign + System.Math.Abs(percent) + "%";
+                parts.Add(Loc.T(key) + " " + value);
             }
             Add("heroes.stat.attack", attack);
             Add("heroes.stat.defense", defense);
