@@ -149,11 +149,37 @@ namespace Deadzone.EditorTools
             }
         }
 
-        /// <summary>Batch entry: reimport with the rules, then build the set.</summary>
+        public const string ZombieSetPath = FabPremiumModels.PremiumFolder + "/Resources/" + WorldMapZombieSet.ResourcePath + ".asset";
+
+        /// <summary>DZ-005: points the world-map close-up crowd at the existing Zombie_Walker prefab (no second import of the pack).</summary>
+        [MenuItem("Tools/DEADZONE/Fab/Build World Map Zombie Set")]
+        public static void BuildZombieSet()
+        {
+            var walker = AssetDatabase.LoadAssetAtPath<GameObject>(FabPremiumModels.ZombiePrefab);
+            if (walker == null)
+            {
+                Debug.LogWarning("[DEADZONE] Zombie_Walker prefab not installed (" + FabPremiumModels.ZombiePrefab + ") — run Build Premium Models first.");
+                return;
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(ZombieSetPath));
+            var set = AssetDatabase.LoadAssetAtPath<WorldMapZombieSet>(ZombieSetPath);
+            if (set == null)
+            {
+                set = ScriptableObject.CreateInstance<WorldMapZombieSet>();
+                AssetDatabase.CreateAsset(set, ZombieSetPath);
+            }
+            set.walker = walker;
+            EditorUtility.SetDirty(set);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[DEADZONE] World map zombie set -> " + FabPremiumModels.ZombiePrefab);
+        }
+
+        /// <summary>Batch entry: reimport with the rules, then build the sets.</summary>
         public static void ReimportAndBuild()
         {
             Reimport();
             Build();
+            BuildZombieSet();
         }
     }
 }

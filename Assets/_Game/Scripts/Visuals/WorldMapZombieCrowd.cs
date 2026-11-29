@@ -1,0 +1,137 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Deadzone.Visuals
+{
+    /// <summary>
+    /// Pooled real zombies shown at one horde when the player zooms in on it. Visual only: no colliders, no shadows, never touches
+    /// the horde's data, strength or battle values. Instances are created once and reused (Show/Hide only toggles them).
+    /// </summary>
+    public sealed class WorldMapZombieCrowd
+    {
+        private sealed class Walker
+        {
+            public GameObject go;
+            public Animator animator;
+            public Vector3 home;
+            public float phase, radius, speed;
+        }
+
+        public const string SpeedParameter = "Speed";
+        private readonly Transform root;
+        private readonly WorldMapZombieSet set;
+        private readonly List<Walker> pool = new List<Walker>();
+
+        public int ActiveCount { get; private set; }
+        public int PooledCount => pool.Count;
+        public string NodeId { get; private set; }
+
+        public WorldMapZombieCrowd(Transform parent, WorldMapZombieSet set)
+        {
+            this.set = set;
+            root = new GameObject("ZombieCrowd").transform;
+            root.SetParent(parent, false);
+        }
+
+        public bool IsUsable => set != null && set.walker != null;
+
+        /// <summary>How many real zombies a profile may animate at once (the primitive horde has 3..7).</summary>
+        public static int CapFor(GraphicsQuality quality) => quality == GraphicsQuality.Low ? 3 : quality == GraphicsQuality.Medium ? 5 : 7;
+
+        /// <summary>Spots around a horde centre (same ring as the primitive crowd), deterministic per seed.</summary>
+        public static List<Vector3> Slots(Vector3 center, int count, int seed)
+        {
+            var slots = new List<Vector3>();
+            for (int i = 0; i < count; i++)
+            {
+                float a = WorldMapMarkers.Hash(seed, i + 20) * Mathf.PI * 2f;
+                float r = 0.12f + WorldMapMarkers.Hash(seed, i + 40) * 0.3f;
+                slots.Add(center + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r));
+            }
+            return slots;
+        }
+
+        public void Show(string nodeId, Vector3 center, int count, int seed)
+        {
+            if (!IsUsable) return;
+            NodeId = nodeId;
+            List<Vector3> slots = Slots(center, count, seed);
+            while (pool.Count < count) pool.Add(Create());
+            for (int i = 0; i < pool.Count; i++)
+            {
+                Walker w = pool[i];
+                bool on = i < count;
+                w.go.SetActive(on);
+                if (!on) continue;
+                w.home = slots[i];
+                w.phase = WorldMapMarkers.Hash(seed, i + 60) * Mathf.PI * 2f;
+                w.radius = 0.05f + WorldMapMarkers.Hash(seed, i + 80) * 0.05f;
+                w.speed = 0.35f + WorldMapMarkers.Hash(seed, i + 90) * 0.25f;
+                w.go.transform.localPosition = w.home;
+            }
+            ActiveCount = count;
+        }
+
+        public void Hide()
+        {
+            foreach (Walker w in pool) w.go.SetActive(false);
+            ActiveCount = 0;
+            NodeId = null;
+        }
+
+        /// <summary>Shamble on small loops around each spot; with reduced motion they stand still (idle).</summary>
+        public void Tick(float time, bool reducedMotion, System.Func<float, float, float> heightAt)
+        {
+            for (int i = 0; i < ActiveCount && i < pool.Count; i++)
+            {
+                Walker w = pool[i];
+                float a = reducedMotion ? w.phase : w.phase + time * w.speed;
+                var offset = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * w.radius;
+                Vector3 p = w.home + offset;
+                if (heightAt != null) p.y = heightAt(p.x, p.z);
+                w.go.transform.localPosition = p;
+                if (!reducedMotion)
+                {
+                    Vector3 tangent = new Vector3(-Mathf.Sin(a), 0f, Mathf.Cos(a));
+                    w.go.transform.localRotation = Quaternion.LookRotation(tangent, Vector3.up);
+                }
+                if (w.animator != null && w.animator.runtimeAnimatorController != null) w.animator.SetFloat(SpeedParameter, reducedMotion ? 0f : 1f);
+            }
+        }
+
+        private Walker Create()
+        {
+            GameObject go = Object.Instantiate(set.walker, root, false);
+            go.name = "Walker" + pool.Count;
+            foreach (Collider c in go.GetComponentsInChildren<Collider>(true)) Object.Destroy(c);
+            foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
+            {
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.receiveShadows = false;
+            }
+            go.transform.localScale = Vector3.one * NormalisedScale(go, set.height);
+            var animator = go.GetComponentInChildren<Animator>(true);
+            if (animator != null) animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+            go.SetActive(false);
+            return new Walker { go = go, animator = animator };
+        }
+
+        /// <summary>Scale that makes the model 'height' map cells tall, from its own mesh bounds (import units do not matter).</summary>
+        public static float NormalisedScale(GameObject model, float height)
+        {
+            float tallest = 0f;
+            foreach (SkinnedMeshRenderer s in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                if (s.sharedMesh != null) tallest = Mathf.Max(tallest, s.sharedMesh.bounds.size.y * Mathf.Abs(s.transform.lossyScale.y / Mathf.Max(1e-5f, model.transform.lossyScale.y)));
+            foreach (MeshFilter f in model.GetComponentsInChildren<MeshFilter>(true))
+                if (f.sharedMesh != null) tallest = Mathf.Max(tallest, f.sharedMesh.bounds.size.y * Mathf.Abs(f.transform.lossyScale.y / Mathf.Max(1e-5f, model.transform.lossyScale.y)));
+            return tallest > 1e-4f ? height / tallest : 1f;
+        }
+
+        public void Dispose()
+        {
+            foreach (Walker w in pool) if (w.go != null) Object.Destroy(w.go);
+            pool.Clear();
+            if (root != null) Object.Destroy(root.gameObject);
+        }
+    }
+}

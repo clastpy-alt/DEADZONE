@@ -1,5 +1,7 @@
 # NEXT_TASK — Sıradaki görev
 
+> **V21 DZ-005:** dünya haritası yakın görünümünde gerçek yürüyen zombiler doğrulandı. Savaş görseli ayrı görev (DZ-023, 04.4.3'e bağlı). Sıradaki: GFX-006 Golem önizleme, DZ-006 Marcus LOD.
+
 > **V21 (2026-11-30):** GFX-005 doğa katmanı Unity'de doğrulandı (kayalar + dağ arka planı; gerçekçi ağaç kapalı). Sıradaki bağımsız görevler: DZ-005 Zombie_Walker dünya haritası, GFX-006 Golem önizleme, DZ-006 Marcus LOD. GFX-004 ve DZ-004 kullanıcı kararı bekliyor; GFX-001 fab.com lisans doğrulaması bekliyor.
 
 > **V20 (2026-11-29):** DZ-001/002/003 **[x]** (394a8d1), GFX-003 inşaat sahası **[x]** (Unity'de doğrulandı). **Kullanıcı görsel kontrolü gerekiyor:** `Docs/Screenshots/graphics_overhaul_v20/04_construction_active.png` — Dekogon propları NoAI lisanslı olduğu için AI incelemedi; gerçekçi PBR proplar ile düşük poligonlu düz renk binalar arasında stil uyumsuzluğu riski var. Bu karar GFX-004 (fabrika yerleşimi) ve GFX-008'in yönünü belirler. Bağımsız sıradaki: **GFX-005** Mountain Terrain dünya haritası test bölgesi (NoAI değil), sonra DZ-005 Zombie_Walker, GFX-006 Golem, DZ-006 Marcus LOD, DZ-021 build (RAM ≥ 6 GB ise). Push: yerel 216 commit önde, ayrı onay gerekir.

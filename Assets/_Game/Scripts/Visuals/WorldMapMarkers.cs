@@ -36,12 +36,14 @@ namespace Deadzone.Visuals
         public static readonly Vector3 RadarOffset = new Vector3(-0.1f, 0f, -0.05f);
         public int VisibleNodes;
         public int HordeZombies;
+        /// <summary>Horde whose primitive zombies are replaced by real animated walkers (DZ-005 close-up); null = none.</summary>
+        private string realCrowdNodeId;
 
         /// <summary>Builds markers for every node inside the explored radius. cleared: defeated fightable node; depleted: empty resource node.</summary>
         /// <param name="skipScenery">cells (y * WorldMap.Size + x) whose primitive trees/rocks are replaced by the nature layer (WorldMapNature).</param>
-        public static WorldMapMarkers Build(int exploredRadius, Func<WorldNode, bool> cleared, Func<WorldNode, bool> depleted, ICollection<int> skipScenery = null)
+        public static WorldMapMarkers Build(int exploredRadius, Func<WorldNode, bool> cleared, Func<WorldNode, bool> depleted, ICollection<int> skipScenery = null, string realCrowdNodeId = null)
         {
-            var result = new WorldMapMarkers();
+            var result = new WorldMapMarkers { realCrowdNodeId = realCrowdNodeId };
             foreach (WorldNode node in WorldMap.Nodes)
             {
                 if (!WorldMap.IsVisible(node.x, node.y, exploredRadius)) continue;
@@ -85,6 +87,9 @@ namespace Deadzone.Visuals
                 }
             }
         }
+
+        /// <summary>Zombies drawn at an uncleared horde (3..7 by level); the real close-up crowd uses the same number.</summary>
+        public static int CrowdSize(WorldNode node) => Mathf.Clamp(3 + node.level / 2, 3, 7);
 
         public static bool NodeNear(int x, int y)
         {
@@ -238,7 +243,8 @@ namespace Deadzone.Visuals
                     }
                     else
                     {
-                        int count = Mathf.Clamp(3 + node.level / 2, 3, 7);
+                        int count = CrowdSize(node);
+                        if (node.id == realCrowdNodeId) count = 0;   // the real walkers stand here instead
                         for (int i = 0; i < count; i++)
                         {
                             float a = Hash(seed, i + 20) * Mathf.PI * 2f, r = 0.08f + Hash(seed, i + 40) * 0.36f;

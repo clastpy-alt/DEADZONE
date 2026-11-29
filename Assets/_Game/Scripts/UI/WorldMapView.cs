@@ -46,6 +46,16 @@ namespace Deadzone.UI
         public int DrawnRenderers { get; private set; }
         /// <summary>Nature layer (GFX-005): props placed and merged triangles drawn; 0 when the licensed set is not installed.</summary>
         public int NatureProps { get; private set; }
+        /// <summary>DZ-005: real walking zombies shown at the selected horde when zoomed in (0 when off or not installed).</summary>
+        public int CrowdWalkers => crowd != null ? crowd.ActiveCount : 0;
+        public int CrowdPool => crowd != null ? crowd.PooledCount : 0;
+        public string CrowdNodeId => crowdNodeId;
+        public const float CrowdZoom = 7f;
+        private WorldMapZombieCrowd crowd;
+        private string crowdNodeId;
+        private Func<WorldNode, bool> lastCleared, lastDepleted;
+        private int HordeZombies => markers != null ? markers.HordeZombies : 0;
+        public int PrimitiveHordeZombies => HordeZombies;
         public int NatureTriangles { get; private set; }
         public string SelectedId => selectedId;
         /// <summary>Current offset of the first zombie crowd (ambient animation probe; stays constant when motion is reduced).</summary>
@@ -290,6 +300,8 @@ namespace Deadzone.UI
         /// <summary>Redraws what changed: the fog texture (explored radius), the location markers (cleared / depleted) and the selection ring.</summary>
         public void Sync(int exploredRadius, string selectedNodeId, Func<WorldNode, bool> cleared, Func<WorldNode, bool> depleted)
         {
+            lastCleared = cleared;
+            lastDepleted = depleted;
             if (paintedRadius != exploredRadius)
             {
                 bool first = paintedRadius < 0;
@@ -337,7 +349,7 @@ namespace Deadzone.UI
             if (natureSet != null && natureSet.IsUsable)
                 nature = WorldMapNature.Place(radius, natureSet.TreeCap, natureSet.maxRocks,
                                               WorldMapNature.DensityFor(GraphicsSettingsService.Current), natureSet.RockVariants);
-            markers = WorldMapMarkers.Build(radius, cleared, depleted, nature != null ? WorldMapNature.Cells(nature) : null);
+            markers = WorldMapMarkers.Build(radius, cleared, depleted, nature != null ? WorldMapNature.Cells(nature) : null, crowdNodeId);
             int renderers = 3;
             NatureProps = nature != null ? nature.Count : 0;
             NatureTriangles = 0;
@@ -631,6 +643,7 @@ namespace Deadzone.UI
             PinchUpdate();
             ApplyCamera(false);
             float t = AccessibilitySettings.AmbientTime;      // frozen when the player reduced motion (02.5.6)
+            UpdateCrowd(t);
 
             // Zombie crowds shamble: three thirds of every horde drift on small loops and hop at different rhythms.
             if (zombiesA != null) zombiesA.localPosition = new Vector3(Mathf.Sin(t * 1.7f) * 0.05f, Mathf.Abs(Mathf.Sin(t * 3.1f)) * 0.06f, Mathf.Cos(t * 1.3f) * 0.05f);
@@ -740,8 +753,42 @@ namespace Deadzone.UI
             return marchVisuals[index];
         }
 
+        /// <summary>
+        /// DZ-005: when the selected location is an uncleared horde and the map is zoomed in, its primitive zombies are swapped for pooled,
+        /// animated real walkers (cap by graphics profile). Zooming out or deselecting swaps back. Visual only.
+        /// </summary>
+        private void UpdateCrowd(float time)
+        {
+            string wanted = null;
+            WorldMapZombieSet set = WorldMapZombieSet.Active;
+            if (set != null && set.walker != null && selectedId != null && zoom <= CrowdZoom && paintedRadius >= 0)
+            {
+                WorldNode node = WorldMap.Get(selectedId);
+                if (node != null && node.kind == WorldNodeKind.ZombieHorde && !(lastCleared != null && lastCleared(node))
+                    && WorldMap.IsVisible(node.x, node.y, paintedRadius))
+                    wanted = node.id;
+            }
+            if (wanted != crowdNodeId)
+            {
+                crowdNodeId = wanted;
+                if (wanted != null && crowd == null) crowd = new WorldMapZombieCrowd(rig.transform, set);
+                RebuildMarkers(paintedRadius, lastCleared, lastDepleted);
+                SetSelected(selectedId);
+                if (wanted == null) crowd?.Hide();
+                else
+                {
+                    WorldNode node = WorldMap.Get(wanted);
+                    int count = Mathf.Min(WorldMapMarkers.CrowdSize(node), WorldMapZombieCrowd.CapFor(GraphicsSettingsService.Current));
+                    var center = new Vector3(node.x + 0.5f, WorldMapTerrain.CellHeight(node.x, node.y), node.y + 0.5f);
+                    crowd.Show(node.id, center, count, node.x * 31 + node.y);
+                }
+            }
+            if (crowd != null && crowd.ActiveCount > 0) crowd.Tick(time, AccessibilitySettings.ReduceMotion, WorldMapTerrain.HeightAt);
+        }
+
         private void OnDestroy()
         {
+            crowd?.Dispose();
             if (rig != null) Destroy(rig);
             if (texture != null) texture.Release();
             if (terrainTexture != null) Destroy(terrainTexture);

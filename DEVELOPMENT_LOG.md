@@ -1,5 +1,11 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-30 — DZ-005 Zombie_Walker dünya haritası yakın görünüm
+- Oyuncu bir zombi sürüsünü seçip yakınlaşınca (zoom ≤ 7) o sürünün primitif zombileri yerine havuzdan gerçek, yürüyen `Zombie_Walker` gelir; uzaklaşınca/seçim kalkınca geri döner. `WorldMapZombieCrowd` (havuz, çarpıştırıcı/gölge yok, harita ölçeğine normalize, azaltılmış harekette durur), `WorldMapZombieSet` (git dışı), `WorldMapMarkers.CrowdSize` + tek sürü atlama, `WorldMapView.UpdateCrowd`. Sürü verisi, güç, savaş değeri, dokunma hedefi değişmez.
+- Sınır: LOW 3, MEDIUM 5, HIGH 7 (en büyük sürü 7). Model 21.278 üçgen → HIGH en kötü 148.946 (≤ 200k).
+- Testler: EM WorldMapZombieCrowd 5/5; PM WorldMapZombieCrowd 4/4 + dünya haritası/doğa/rota 11/11. Görüntü `08_zombie_walker_closeup.png` (5 yürüyen zombi, Asset Store, NoAI değil).
+- Kapsam dışı: savaş görseli (04.4.3 savaş sunumu henüz yok) → ayrı görev DZ-023. 10/25/50 zombi masaüstü kare süresi ölçülmedi.
+
 ### 2026-11-30 — GFX-005 dünya haritası doğa katmanı (Mountain Terrain)
 - Yalnız görsel katman: `WorldMapNature` (yerleşim, deterministik, düğüm/üs çevresine dokunmaz), `WorldMapNatureLayer` (malzeme başına tek birleşik mesh), `WorldMapNatureSet` (git dışı lisanslı set), `WorldMapView` bağlantısı; `WorldMapMarkers` doğa hücrelerinde primitif ağaç/kayayı atlar. Çarpıştırıcı yok; WorldMap, MarchService, düğüm koordinatları ve dokunma hedefleri aynı (test).
 - Kayalar 4 varyant (~480 üçgen) ✓. Dağ arka planı: Blender kopyası 9.613→2.883 üçgen, kuzey/doğu kenarında örtüşen 7 karo, batık taban. **Gerçekçi ağaç kapalı** (`useTrees=false`): harita ölçeğinde çıplak dal gibi okunuyor, stilize koni ormanlar kalıyor (kopya 7.594→1.954 üçgen, yaprak kartları korunarak, saklı).
