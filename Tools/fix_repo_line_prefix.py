@@ -24,11 +24,20 @@ def targets() -> list[Path]:
     return paths
 
 
+def clean(text: str) -> str:
+    lines: list[str] = []
+    for line in text.splitlines():
+        if re.match(r"^\d+\s*$", line):
+            continue
+        lines.append(PATTERN.sub("", line))
+    return "\n".join(lines) + ("\n" if text.endswith("\n") else "")
+
+
 def main() -> int:
     repaired = 0
     for path in targets():
         text = path.read_text(encoding="utf-8")
-        fixed = PATTERN.sub("", text)
+        fixed = clean(text)
         if fixed == text:
             continue
         path.write_text(fixed, encoding="utf-8", newline="\n")

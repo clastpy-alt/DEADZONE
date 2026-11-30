@@ -7,11 +7,10 @@ using Deadzone.Economy;
 using Deadzone.Heroes;
 using Deadzone.SaveSystem;
 using Deadzone.Troops;
-
+using Deadzone.Visuals;
 namespace Deadzone.Combat
 {
     public enum BattleBlockReason { None, UnknownStage, StageLocked, EmptySquad, NotEnoughEnergy, BaseOverrun, UnknownWave }
-
     public sealed class StageDefinition
     {
         public int stage;
@@ -19,13 +18,11 @@ namespace Deadzone.Combat
         public List<KeyValuePair<ZombieKind, long>> zombies = new List<KeyValuePair<ZombieKind, long>>();
         public bool isBoss;
     }
-
     /// <summary>Fixed PvE stage list. Stage n is zombie level n; every 10th stage is a boss stage.</summary>
     public static class StageCatalog
     {
         public const int StageCount = 30;
         public const int EnergyPerBattle = 5;
-
         public static StageDefinition Get(int stage)
         {
             if (stage < 1 || stage > StageCount) return null;
@@ -43,7 +40,6 @@ namespace Deadzone.Combat
             }
             return def;
         }
-
         /// <summary>Adds to an existing entry of the same kind (one combat group per kind) or appends a new one.</summary>
         internal static void AddCount(List<KeyValuePair<ZombieKind, long>> zombies, ZombieKind kind, long count)
         {
@@ -55,9 +51,7 @@ namespace Deadzone.Combat
             }
             zombies.Add(new KeyValuePair<ZombieKind, long>(kind, count));
         }
-
         public static List<CombatGroup> BuildZombies(StageDefinition def) => BuildZombies(def.zombies, def.stage);
-
         public static List<CombatGroup> BuildZombies(IEnumerable<KeyValuePair<ZombieKind, long>> composition, int level)
         {
             var groups = new List<CombatGroup>();
@@ -69,7 +63,6 @@ namespace Deadzone.Combat
             return groups;
         }
     }
-
     /// <summary>
     /// Runs PvE stages and base-defense waves: pays energy, simulates the fight, applies casualties (injured go to the hospital),
     /// grants rewards on victory (resources, hero experience) and stores a battle report. One fight at a time, validated first.
@@ -80,7 +73,6 @@ namespace Deadzone.Combat
         public const int BaseHealthPerHeadquartersLevel = 500;
         public const int BaseHealthBase = 1000;
         public const int RepairSteelPerHealth = 1;
-
         private readonly PlayerData data;
         private readonly SquadService squad;
         private readonly TroopService troops;
@@ -91,7 +83,6 @@ namespace Deadzone.Combat
         private readonly Func<BuildingType, int> buildingLevel;
         private readonly Action onChanged;
         private bool busy;
-
         public BattleService(PlayerData data, SquadService squad, TroopService troops, HospitalService hospital, HeroManager heroes,
             ResourceWallet wallet, IGameClock clock, Func<BuildingType, int> buildingLevel, Action onChanged)
         {
@@ -107,20 +98,15 @@ namespace Deadzone.Combat
             if (data.combat == null) data.combat = new CombatProgressData();
             if (data.battleReports == null) data.battleReports = new List<BattleReportData>();
         }
-
         /// <summary>Reward factor from research (RewardBonus). Set by Game; null = 1.</summary>
         public Func<double> RewardMultiplier { get; set; }
-
         public CombatProgressData Progress => data.combat;
         public IReadOnlyList<BattleReportData> Reports => data.battleReports;
         public int NextStage => Math.Min(StageCatalog.StageCount, data.combat.clearedStage + 1);
         public bool AllStagesCleared => data.combat.clearedStage >= StageCatalog.StageCount;
-
         public long MaxBaseHealth => BaseHealthBase + (long)BaseHealthPerHeadquartersLevel * Math.Max(0, buildingLevel(BuildingType.Headquarters));
         public long BaseHealth => data.combat.baseHealth < 0 ? MaxBaseHealth : Math.Min(data.combat.baseHealth, MaxBaseHealth);
-
         // ------------------------------------------------------------------ PvE stages
-
         public BattleBlockReason CanFightStage(int stage)
         {
             StageDefinition def = StageCatalog.Get(stage);
@@ -129,7 +115,6 @@ namespace Deadzone.Combat
             if (squad.IsEmpty) return BattleBlockReason.EmptySquad;
             return wallet.Get(ResourceType.Energy) >= def.energyCost ? BattleBlockReason.None : BattleBlockReason.NotEnoughEnergy;
         }
-
         public BattleBlockReason FightStage(int stage, out BattleReportData report)
         {
             report = null;
@@ -141,9 +126,9 @@ namespace Deadzone.Combat
                 if (reason != BattleBlockReason.None) return reason;
                 StageDefinition def = StageCatalog.Get(stage);
                 if (!wallet.TrySpend(ResourceType.Energy, def.energyCost)) return BattleBlockReason.NotEnoughEnergy;
-
                 var player = squad.BuildCombatGroups();
                 var zombies = StageCatalog.BuildZombies(def);
+                BattlePresentationSession.NoteCombatZombies(zombies);
                 CombatResult result = CombatEngine.Run(player, zombies, SeedFor(stage));
                 report = Finish("stage:" + stage, result, player, zombies, StageRewards(result, stage, def.isBoss));
                 if (result.victory && stage > data.combat.clearedStage) data.combat.clearedStage = stage;
@@ -152,7 +137,6 @@ namespace Deadzone.Combat
             }
             finally { busy = false; }
         }
-
         /// <summary>A fight with a custom enemy and reward list (radar missions). Same squad, casualties, hospital and report rules as stages.</summary>
         public BattleBlockReason FightCustom(string title, int energyCost, int seedSalt, List<CombatGroup> zombies, List<ResourceAmount> rewards, out BattleReportData report, bool defense = false, List<CombatGroup> extraDefenders = null)
         {
@@ -164,9 +148,9 @@ namespace Deadzone.Combat
                 if (defense ? CanDefend() != BattleBlockReason.None : squad.IsEmpty) return defense && BaseHealth <= 0 ? BattleBlockReason.BaseOverrun : BattleBlockReason.EmptySquad;
                 if (wallet.Get(ResourceType.Energy) < energyCost) return BattleBlockReason.NotEnoughEnergy;
                 if (energyCost > 0 && !wallet.TrySpend(ResourceType.Energy, energyCost)) return BattleBlockReason.NotEnoughEnergy;
-
                 var player = defense ? BuildDefenders() : squad.BuildCombatGroups();
                 if (defense && extraDefenders != null) player.AddRange(extraDefenders);
+                BattlePresentationSession.NoteCombatZombies(zombies);
                 CombatResult result = CombatEngine.Run(player, zombies, SeedFor(seedSalt));
                 report = Finish(title, result, player, zombies, rewards);
                 Complete(result.victory);
@@ -174,9 +158,7 @@ namespace Deadzone.Combat
             }
             finally { busy = false; }
         }
-
         // ------------------------------------------------------------------ base defense
-
         public static StageDefinition WaveDefinition(int wave)
         {
             if (wave < 1) return null;
@@ -197,7 +179,6 @@ namespace Deadzone.Combat
             }
             return def;
         }
-
         /// <summary>Defenders: the squad plus defense towers (damage) and walls (front-row health) from the buildings.</summary>
         public List<CombatGroup> BuildDefenders()
         {
@@ -208,14 +189,12 @@ namespace Deadzone.Combat
             if (walls > 0) groups.Add(CombatGroup.FromStructure("defense_wall", "combat.wall", 1, 40 + 5.0 * walls, 1000.0 * walls, CombatRow.Front));
             return groups;
         }
-
         public BattleBlockReason CanDefend()
         {
             if (BaseHealth <= 0) return BattleBlockReason.BaseOverrun;
             if (squad.IsEmpty && buildingLevel(BuildingType.DefenseTurret) <= 0 && buildingLevel(BuildingType.DefensiveWall) <= 0) return BattleBlockReason.EmptySquad;
             return BattleBlockReason.None;
         }
-
         public BattleBlockReason DefendWave(out BattleReportData report)
         {
             report = null;
@@ -227,9 +206,9 @@ namespace Deadzone.Combat
                 if (reason != BattleBlockReason.None) return reason;
                 int wave = data.combat.defenseWave;
                 StageDefinition def = WaveDefinition(wave);
-
                 var player = BuildDefenders();
                 var zombies = StageCatalog.BuildZombies(def);
+                BattlePresentationSession.NoteCombatZombies(zombies);
                 CombatResult result = CombatEngine.Run(player, zombies, SeedFor(1000 + wave));
                 report = Finish("wave:" + wave, result, player, zombies, StageRewards(result, wave, def.isBoss));
                 if (result.victory) data.combat.defenseWave = wave + 1;
@@ -244,7 +223,6 @@ namespace Deadzone.Combat
             }
             finally { busy = false; }
         }
-
         /// <summary>Repairs missing base health for steel (1 per point). Returns the health restored.</summary>
         public long RepairBase()
         {
@@ -256,11 +234,8 @@ namespace Deadzone.Combat
             onChanged?.Invoke();
             return affordable;
         }
-
         // ------------------------------------------------------------------ shared
-
         private int SeedFor(int salt) => salt * 7919 + data.battleReports.Count + data.combat.battlesWon * 31 + data.combat.battlesLost * 17;
-
         private List<ResourceAmount> StageRewards(CombatResult result, int level, bool boss)
         {
             var rewards = new List<ResourceAmount>();
@@ -280,7 +255,6 @@ namespace Deadzone.Combat
             foreach (ResourceAmount r in rewards) if (r.type != ResourceType.Diamonds) r.amount = (long)(r.amount * bonus);
             return rewards;
         }
-
         private static ZombieDefinition ZombieDefinitionFor(CombatGroupReport group)
         {
             foreach (ZombieDefinition d in ZombieCatalog.Definitions)
@@ -289,7 +263,6 @@ namespace Deadzone.Combat
             }
             return null;
         }
-
         private BattleReportData Finish(string title, CombatResult result, List<CombatGroup> player, List<CombatGroup> zombies, List<ResourceAmount> rewards)
         {
             var report = new BattleReportData
@@ -297,14 +270,12 @@ namespace Deadzone.Combat
                 reportId = Guid.NewGuid().ToString("N"), title = title, utc = clock.UtcNowSeconds, victory = result.victory, rounds = result.rounds,
                 damageDealt = (long)result.totalDamageDealt, damageTaken = (long)result.totalDamageTaken
             };
-
             report.timeline = result.timeline;
             report.frontFellRound = BattleAdvisor.FrontFellRound(result.groups, result.timeline);
             foreach (CombatGroupReport g in result.groups)
             {
                 report.lines.Add(new BattleReportLine { nameKey = g.nameKey, side = g.side, isHero = g.isHero, isStructure = g.isStructure, row = (int)g.row, initial = g.initialCount, lost = g.lost, damage = (long)g.damageDealt });
             }
-
             // Casualties come only from troop groups (heroes and structures are never lost).
             foreach (CombatGroup group in player)
             {
@@ -316,7 +287,6 @@ namespace Deadzone.Combat
                 if (injured > 0) report.injured.Add(new TroopStackData { troopId = group.id, count = injured });
             }
             ClampSquadToStock();
-
             if (result.victory)
             {
                 foreach (ResourceAmount reward in rewards)
@@ -337,22 +307,18 @@ namespace Deadzone.Combat
                     foreach (string heroId in squadHeroes) report.heroExperience += heroes.AddExperience(heroId, each);
                 }
             }
-
             long killed = 0;
             foreach (CombatGroup z in zombies) killed += z.Lost;
             GameStats.Add(StatKeys.ZombiesKilled, killed);
-
             data.battleReports.Insert(0, report);
             if (data.battleReports.Count > MaxReports) data.battleReports.RemoveRange(MaxReports, data.battleReports.Count - MaxReports);
             return report;
         }
-
         private void ClampSquadToStock()
         {
             data.squad.slots.RemoveAll(s => s.count <= 0 || troops.GetCount(s.troopId) <= 0);
             foreach (SquadSlotData slot in data.squad.slots) slot.count = Math.Min(slot.count, troops.GetCount(slot.troopId));
         }
-
         private void Complete(bool victory)
         {
             if (victory) GameStats.Add(StatKeys.BattlesWon, 1);

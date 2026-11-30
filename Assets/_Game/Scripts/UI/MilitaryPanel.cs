@@ -8,10 +8,10 @@ using Deadzone.Data;
 using Deadzone.Heroes;
 using Deadzone.SaveSystem;
 using Deadzone.Troops;
+using Deadzone.Visuals;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
 namespace Deadzone.UI
 {
     /// <summary>
@@ -22,9 +22,7 @@ namespace Deadzone.UI
     public sealed partial class MilitaryPanel : MonoBehaviour
     {
         public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Mail, Help, Vip, Shop, Pass, Alliance, Season, Convoy }
-
         private static MilitaryPanel instance;
-
         private Tab tab = Tab.Troops;
         private int tier = 1;
         private RectTransform content;
@@ -42,7 +40,6 @@ namespace Deadzone.UI
         private readonly List<TMP_Text> groupLabels = new List<TMP_Text>();
         private readonly List<GameObject> groupDots = new List<GameObject>();
         private readonly List<GameObject> subRows = new List<GameObject>();
-
         /// <summary>Two-level navigation: four groups on top, the tabs of the active group below (instead of twenty buttons at once).</summary>
         private static readonly KeyValuePair<string, Tab[]>[] Groups =
         {
@@ -51,13 +48,11 @@ namespace Deadzone.UI
             new KeyValuePair<string, Tab[]>("nav.group.growth", new[] { Tab.Research, Tab.Quests, Tab.Daily, Tab.Events, Tab.Calendar, Tab.Pass }),
             new KeyValuePair<string, Tab[]>("nav.group.account", new[] { Tab.Profile, Tab.Mail, Tab.Help, Tab.Vip, Tab.Shop })
         };
-
         private static int GroupOf(Tab t)
         {
             for (int i = 0; i < Groups.Length; i++) if (Array.IndexOf(Groups[i].Value, t) >= 0) return i;
             return 0;
         }
-
         public static void Open(Tab start = Tab.Troops)
         {
             if (!Game.IsInitialized) return;
@@ -66,31 +61,24 @@ namespace Deadzone.UI
             instance.gameObject.SetActive(true);
             instance.Refresh();
         }
-
         /// <summary>True while the command centre covers the base view (overlays that sit on the base hide themselves then).</summary>
         public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
-
         public static void Close()
         {
             if (instance != null) instance.gameObject.SetActive(false);
         }
-
         private void OnDestroy() { if (instance == this) instance = null; }
-
         private void OnEnable()
         {
             GameEvents.LanguageChanged += Refresh;
             GameEvents.ResourceChanged += OnResource;
         }
-
         private void OnDisable()
         {
             GameEvents.LanguageChanged -= Refresh;
             GameEvents.ResourceChanged -= OnResource;
         }
-
         private void OnResource(ResourceType type, long amount) => refreshTimer = 0f;
-
         private void Update()
         {
             if (replayReport != null && tab == Tab.Battle)
@@ -106,12 +94,9 @@ namespace Deadzone.UI
             Game.Tick();
             if (tab != Tab.Map) Refresh(); // the map has many tiles: it redraws only on actions
         }
-
         private static bool HasLiveTimers(Tab t) =>
             t == Tab.Troops || t == Tab.Hospital || t == Tab.Marches || t == Tab.Research || t == Tab.Events || t == Tab.Alliance || t == Tab.Season || t == Tab.Radar || t == Tab.Convoy;
-
         // ------------------------------------------------------------------ construction
-
         private static MilitaryPanel Build()
         {
             var root = new GameObject("MilitaryPanel", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -127,12 +112,10 @@ namespace Deadzone.UI
             panel.BuildLayout();
             return panel;
         }
-
         private void BuildLayout()
         {
             Image background = NewImage("Background", transform, UIColors.Background);
             Stretch(background.rectTransform, 0, 0, 0, 0);
-
             var safe = new GameObject("Safe", typeof(RectTransform)).GetComponent<RectTransform>();
             safe.SetParent(transform, false);
             Stretch(safe, 24, 60, 24, 24);
@@ -140,14 +123,11 @@ namespace Deadzone.UI
             column.spacing = 12;
             column.childControlHeight = true; column.childControlWidth = true;
             column.childForceExpandHeight = false; column.childForceExpandWidth = true;
-
             RectTransform top = NewRow(safe, 90);
             header = NewText(top, "", 40, UIColors.Gold, TextAlignmentOptions.MidlineLeft);
             header.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             NewButton(top, "X", Close, 90, UIColors.Danger);
-
             BuildNavigation(safe);
-
             var scroll = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
             scroll.transform.SetParent(safe, false);
             scroll.GetComponent<Image>().color = UIColors.WithAlpha(UIColors.Panel, 0.6f);
@@ -165,7 +145,6 @@ namespace Deadzone.UI
             var rect = scroll.GetComponent<ScrollRect>();
             rect.viewport = viewport; rect.content = content; rect.horizontal = false; rect.movementType = ScrollRect.MovementType.Elastic;
         }
-
         private void BuildNavigation(RectTransform safe)
         {
             RectTransform groupRow = NewRow(safe, 96);
@@ -182,7 +161,6 @@ namespace Deadzone.UI
                 groupLabels.Add(label);
                 groupDots.Add(AddDot(chip.transform));
             }
-
             for (int g = 0; g < Groups.Length; g++)
             {
                 RectTransform row = NewRow(safe, 88);
@@ -191,7 +169,6 @@ namespace Deadzone.UI
                 foreach (Tab t in Groups[g].Value) AddTab(row, t, TabKey(t));
             }
         }
-
         private static string TabKey(Tab t)
         {
             switch (t)
@@ -219,7 +196,6 @@ namespace Deadzone.UI
                 default: return "season.title";
             }
         }
-
         private static GameObject AddDot(Transform parent)
         {
             // Red dot: something is waiting to be claimed here.
@@ -233,7 +209,6 @@ namespace Deadzone.UI
             dot.gameObject.SetActive(false);
             return dot.gameObject;
         }
-
         private void AddTab(RectTransform parent, Tab value, string key)
         {
             Button button = NewButton(parent, Loc.T(key), () => { tab = value; Refresh(); }, 0, UIColors.MilitaryGreen);
@@ -246,7 +221,6 @@ namespace Deadzone.UI
             tabLabels[value] = label;
             tabDots[value] = AddDot(button.transform);
         }
-
         /// <summary>True when the tab has a reward waiting. Cheap checks only: it runs on every refresh.</summary>
         private static bool HasClaimable(Tab t)
         {
@@ -264,12 +238,11 @@ namespace Deadzone.UI
                 default: return false;
             }
         }
-
         // ------------------------------------------------------------------ refresh
-
         private void Refresh()
         {
             if (content == null || !Game.IsInitialized) return;
+            ApplyBattleSceneResult();
             header.text = Loc.T("panel.command") + "  ·  " + Loc.T("hud.power") + " " + NumberFormatter.Compact(Game.Player.combatPower);
             Progress.QuestView? goal = Game.Quests.NextGoal();
             if (goal.HasValue)
@@ -293,12 +266,10 @@ namespace Deadzone.UI
                 tabLabels[pair.Key].fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
             }
             foreach (KeyValuePair<Tab, GameObject> pair in tabDots) pair.Value.SetActive(HasClaimable(pair.Key));
-
             if (tab == Tab.Map && ShowMapScreen()) return;   // the world tab is the full-screen map
             if (mapScreen != null) mapScreen.Hide();
             if (tab == Tab.Research && ShowTechScreen()) return;   // the research tab is the full-screen technology honeycomb
             if (techScreen != null) techScreen.Hide();
-
             DetachMapView(); // the 3D map keeps its camera state: parked before the content is cleared
             ReleaseTiles(); // pooled map tiles go back before their parent is destroyed
             for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
@@ -327,22 +298,16 @@ namespace Deadzone.UI
                 default: DrawHospital(); break;
             }
         }
-
         internal static string L(string key, params object[] args) => string.Format(Loc.T(key), args);
-
         private void Act(Action action) { action(); refreshTimer = 0f; Refresh(); }
-
         private void Block(TrainBlockReason reason) { if (reason != TrainBlockReason.None) ToastView.Warn(Loc.T("troop.block." + reason)); }
-
         private static string CostText(TroopDefinition d, int quantity)
         {
             var sb = new StringBuilder();
             foreach (ResourceAmount c in d.cost) sb.Append(NumberFormatter.Compact(c.amount * quantity)).Append(' ').Append(ResName(c.type)).Append("  ");
             return sb.ToString().TrimEnd();
         }
-
         // ------------------------------------------------------------------ troops tab
-
         private void DrawTroops()
         {
             RectTransform tiers = NewRow(content, 80);
@@ -352,7 +317,6 @@ namespace Deadzone.UI
                 Button b = NewButton(tiers, L("troop.tier", t), () => { tier = captured; Refresh(); }, 0, tier == t ? UIColors.Gold : UIColors.MilitaryGreen);
                 b.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             }
-
             NewText(content, Loc.T("troop.queue"), 34, UIColors.Gold);
             bool any = false;
             foreach (TrainingJobData job in new List<TrainingJobData>(Game.Troops.Queue))
@@ -368,7 +332,6 @@ namespace Deadzone.UI
                 NewButton(row, Loc.T("mil.cancel"), () => Act(() => Game.Troops.Cancel(id)), 170, UIColors.Danger);
             }
             if (!any) NewText(content, Loc.T("troop.queue.empty"), 26, UIColors.TextSecondary);
-
             foreach (TroopDefinition d in TroopCatalog.All)
             {
                 if (d.tier != tier || !d.active) continue;
@@ -389,14 +352,11 @@ namespace Deadzone.UI
                 }
             }
         }
-
         // ------------------------------------------------------------------ squad tab
-
         private void DrawSquad()
         {
             SquadService squad = Game.Squad;
             NewText(content, $"{L("combat.capacity", squad.TroopCount, squad.Capacity)} · {Loc.T("hud.power")} {NumberFormatter.Compact(squad.GetPower())} · {L("combat.synergy", LocaleFormat.Decimal(squad.SynergyPercent, "0.#", Loc.Current))}", 28, UIColors.TextPrimary);
-
             RectTransform presets = NewRow(content, 80);
             foreach (FormationPreset p in Enum.GetValues(typeof(FormationPreset)))
             {
@@ -408,7 +368,6 @@ namespace Deadzone.UI
             DrawQuickAssembly(squad);
             DrawPresetEffect(squad);
             DrawSquadTemplates(squad);
-
             foreach (HeroInstanceData hero in Game.Heroes.Owned)
             {
                 HeroDefinition def = Game.Heroes.GetDefinition(hero.heroId);
@@ -419,7 +378,6 @@ namespace Deadzone.UI
                 string id = hero.heroId;
                 NewButton(card, Loc.T(inSquad ? "mil.hero.remove" : "mil.hero.add"), () => Act(() => { if (inSquad) squad.RemoveHero(id); else if (squad.AddHero(id) != SquadResult.Success) ToastView.Warn(Loc.T("combat.block.EmptySquad")); }), 220, inSquad ? UIColors.Danger : UIColors.Success);
             }
-
             foreach (TroopStackData stack in Game.Troops.Stock)
             {
                 TroopDefinition d = TroopCatalog.Get(stack.troopId);
@@ -437,13 +395,20 @@ namespace Deadzone.UI
             }
         }
 
-        // ------------------------------------------------------------------ battle tab
+        private void ApplyBattleSceneResult()
+        {
+            if (BattlePresentationSession.LastBlockReason == BattleBlockReason.None && BattlePresentationSession.LastReport == null) return;
+            ShowResult(BattlePresentationSession.LastBlockReason);
+            if (BattlePresentationSession.LastReport != null) lastReport = BattlePresentationSession.LastReport;
+            tab = Tab.Battle;
+            BattlePresentationSession.ConsumeResult();
+        }
 
+        // ------------------------------------------------------------------ battle tab
         private void DrawBattle()
         {
             BattleService battles = Game.Battles;
             NewText(content, L("combat.energy", Game.Wallet.Get(ResourceType.Energy)), 28, UIColors.TextSecondary);
-
             int start = Math.Max(1, battles.NextStage - 2);
             for (int stage = battles.NextStage; stage >= start; stage--)
             {
@@ -451,14 +416,12 @@ namespace Deadzone.UI
                 StageDefinition def = StageCatalog.Get(stage);
                 RectTransform card = NewCard(content, 110);
                 NewText(card, $"{L("combat.stage", stage)}{(def.isBoss ? "  [B]" : "")}  ·  {L("combat.energy", def.energyCost)}", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
-                NewButton(card, Loc.T("combat.fight"), () => Act(() => ShowResult(battles.FightStage(captured, out lastReport))), 200, UIColors.Success);
+                NewButton(card, Loc.T("combat.fight"), () => Act(() => { BattlePresentationSession.QueueStageFight(captured); SceneLoader.Load(SceneNames.Battle); tab = Tab.Battle; }), 200, UIColors.Success);
             }
-
             RectTransform defense = NewCard(content, 140);
             NewText(defense, $"{L("combat.wave", battles.Progress.defenseWave)}\n<size=24><color=#8C97A3>{L("combat.basehealth", battles.BaseHealth, battles.MaxBaseHealth)}</color></size>", 30, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
-            NewButton(defense, Loc.T("combat.defend"), () => Act(() => ShowResult(battles.DefendWave(out lastReport))), 190, UIColors.Success);
+            NewButton(defense, Loc.T("combat.defend"), () => Act(() => { BattlePresentationSession.QueueDefenseWave(); SceneLoader.Load(SceneNames.Battle); tab = Tab.Battle; }), 190, UIColors.Success);
             NewButton(defense, Loc.T("combat.repair"), () => Act(() => battles.RepairBase()), 150, UIColors.Info);
-
             if (lastReport != null) DrawReport(lastReport, Loc.T("combat.reports"));
             for (int i = 0; i < battles.Reports.Count && i < 5; i++)
             {
@@ -466,12 +429,10 @@ namespace Deadzone.UI
                 DrawReport(battles.Reports[i], battles.Reports[i].title);
             }
         }
-
         private void ShowResult(BattleBlockReason reason)
         {
             if (reason != BattleBlockReason.None) { lastReport = null; ToastView.Warn(Loc.T("combat.block." + reason)); }
         }
-
         private static string Bar(long alive, long initial)
         {
             const int width = 14;
@@ -479,7 +440,6 @@ namespace Deadzone.UI
             filled = Mathf.Clamp(filled, alive > 0 ? 1 : 0, width);
             return new string('#', filled) + new string('-', width - filled);
         }
-
         /// <summary>Replay of a fight: one bar per group, advancing round by round.</summary>
         private void DrawReplay(BattleReportData report)
         {
@@ -496,7 +456,6 @@ namespace Deadzone.UI
             }
             NewText(NewCard(content, 60 + 34 * report.lines.Count), sb.ToString().TrimEnd(), 22, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
         }
-
         private void DrawReport(BattleReportData report, string title)
         {
             var sb = new StringBuilder();
@@ -522,14 +481,11 @@ namespace Deadzone.UI
                 if (replayReport == report) DrawReplay(report);
             }
         }
-
         // ------------------------------------------------------------------ hospital tab
-
         private void DrawHospital()
         {
             HospitalService hospital = Game.Hospital;
             NewText(content, $"{Loc.T("combat.injured")}: {hospital.TotalInjured} / {hospital.Capacity}", 32, UIColors.Gold);
-
             foreach (HealingJobData job in new List<HealingJobData>(hospital.Queue))
             {
                 TroopDefinition d = TroopCatalog.Get(job.troopId);
@@ -539,7 +495,6 @@ namespace Deadzone.UI
                 NewButton(row, hospital.GetInstantFinishCost(id) + " " + Loc.T("res.diamonds"), () => Act(() => hospital.TryInstantFinish(id)), 150, UIColors.Info);
                 NewButton(row, Loc.T("mil.cancel"), () => Act(() => hospital.Cancel(id)), 170, UIColors.Danger);
             }
-
             if (hospital.TotalInjured == 0) NewText(content, Loc.T("mil.none"), 26, UIColors.TextSecondary);
             foreach (TroopStackData stack in new List<TroopStackData>(hospital.Injured))
             {
@@ -556,15 +511,12 @@ namespace Deadzone.UI
                 }), 200, UIColors.Success);
             }
         }
-
         // ------------------------------------------------------------------ small uGUI helpers
-
         internal static void Stretch(RectTransform rt, float left, float top, float right, float bottom)
         {
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
             rt.offsetMin = new Vector2(left, bottom); rt.offsetMax = new Vector2(-right, -top);
         }
-
         internal static Image NewImage(string name, Transform parent, Color color)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
@@ -573,7 +525,6 @@ namespace Deadzone.UI
             image.color = color;
             return image;
         }
-
         internal static RectTransform NewRow(Transform parent, float height)
         {
             var go = new GameObject("Row", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
@@ -586,7 +537,6 @@ namespace Deadzone.UI
             go.GetComponent<LayoutElement>().flexibleHeight = 0; // a layout group would otherwise ask for all free height (its children force-expand)
             return (RectTransform)go.transform;
         }
-
         internal static RectTransform NewCard(Transform parent, float height)
         {
             RectTransform row = NewRow(parent, height);
@@ -594,7 +544,6 @@ namespace Deadzone.UI
             row.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(16, 16, 8, 8);
             return row;
         }
-
         internal static TMP_Text NewText(Transform parent, string text, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft)
         {
             var go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -604,7 +553,6 @@ namespace Deadzone.UI
             tmp.textWrappingMode = TextWrappingModes.Normal; tmp.overflowMode = TextOverflowModes.Truncate; tmp.richText = true;
             return tmp;
         }
-
         internal static Button NewButton(Transform parent, string label, Action onClick, float width, Color color)
         {
             var go = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button));

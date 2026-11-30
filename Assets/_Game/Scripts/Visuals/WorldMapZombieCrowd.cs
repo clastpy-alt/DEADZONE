@@ -20,25 +20,25 @@ namespace Deadzone.Visuals
         public const string SpeedParameter = "Speed";
         private readonly Transform root;
         private readonly WorldMapZombieSet set;
+        private readonly float displayHeight;
         private readonly List<Walker> pool = new List<Walker>();
 
         public int ActiveCount { get; private set; }
         public int PooledCount => pool.Count;
         public string NodeId { get; private set; }
 
-        public WorldMapZombieCrowd(Transform parent, WorldMapZombieSet set)
+        public WorldMapZombieCrowd(Transform parent, WorldMapZombieSet set, float displayHeightOverride = -1f)
         {
             this.set = set;
+            displayHeight = displayHeightOverride > 0f ? displayHeightOverride : set != null ? set.height : 1f;
             root = new GameObject("ZombieCrowd").transform;
             root.SetParent(parent, false);
         }
 
         public bool IsUsable => set != null && set.walker != null;
 
-        /// <summary>How many real zombies a profile may animate at once (the primitive horde has 3..7).</summary>
         public static int CapFor(GraphicsQuality quality) => quality == GraphicsQuality.Low ? 3 : quality == GraphicsQuality.Medium ? 5 : 7;
 
-        /// <summary>Spots around a horde centre (same ring as the primitive crowd), deterministic per seed.</summary>
         public static List<Vector3> Slots(Vector3 center, int count, int seed)
         {
             var slots = new List<Vector3>();
@@ -51,11 +51,16 @@ namespace Deadzone.Visuals
             return slots;
         }
 
-        public void Show(string nodeId, Vector3 center, int count, int seed)
+        public void Show(string nodeId, Vector3 center, int count, int seed) =>
+            Show(nodeId, center, count, seed, null);
+
+        public void Show(string nodeId, Vector3 center, int count, int seed, IReadOnlyList<Vector3> customLocalSlots)
         {
             if (!IsUsable) return;
             NodeId = nodeId;
-            List<Vector3> slots = Slots(center, count, seed);
+            List<Vector3> slots = customLocalSlots != null
+                ? new List<Vector3>(customLocalSlots)
+                : Slots(center, count, seed);
             while (pool.Count < count) pool.Add(Create());
             for (int i = 0; i < pool.Count; i++)
             {
@@ -79,7 +84,6 @@ namespace Deadzone.Visuals
             NodeId = null;
         }
 
-        /// <summary>Shamble on small loops around each spot; with reduced motion they stand still (idle).</summary>
         public void Tick(float time, bool reducedMotion, System.Func<float, float, float> heightAt)
         {
             for (int i = 0; i < ActiveCount && i < pool.Count; i++)
@@ -95,7 +99,8 @@ namespace Deadzone.Visuals
                     Vector3 tangent = new Vector3(-Mathf.Sin(a), 0f, Mathf.Cos(a));
                     w.go.transform.localRotation = Quaternion.LookRotation(tangent, Vector3.up);
                 }
-                if (w.animator != null && w.animator.runtimeAnimatorController != null) w.animator.SetFloat(SpeedParameter, reducedMotion ? 0f : 1f);
+                if (w.animator != null && w.animator.runtimeAnimatorController != null)
+                    w.animator.SetFloat(SpeedParameter, reducedMotion ? 0f : 1f);
             }
         }
 
@@ -109,21 +114,22 @@ namespace Deadzone.Visuals
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 r.receiveShadows = false;
             }
-            go.transform.localScale = Vector3.one * NormalisedScale(go, set.height);
+            go.transform.localScale = Vector3.one * NormalisedScale(go, displayHeight);
             var animator = go.GetComponentInChildren<Animator>(true);
             if (animator != null) animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
             go.SetActive(false);
             return new Walker { go = go, animator = animator };
         }
 
-        /// <summary>Scale that makes the model 'height' map cells tall, from its own mesh bounds (import units do not matter).</summary>
         public static float NormalisedScale(GameObject model, float height)
         {
             float tallest = 0f;
             foreach (SkinnedMeshRenderer s in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-                if (s.sharedMesh != null) tallest = Mathf.Max(tallest, s.sharedMesh.bounds.size.y * Mathf.Abs(s.transform.lossyScale.y / Mathf.Max(1e-5f, model.transform.lossyScale.y)));
+                if (s.sharedMesh != null)
+                    tallest = Mathf.Max(tallest, s.sharedMesh.bounds.size.y * Mathf.Abs(s.transform.lossyScale.y / Mathf.Max(1e-5f, model.transform.lossyScale.y)));
             foreach (MeshFilter f in model.GetComponentsInChildren<MeshFilter>(true))
-                if (f.sharedMesh != null) tallest = Mathf.Max(tallest, f.sharedMesh.bounds.size.y * Mathf.Abs(f.transform.lossyScale.y / Mathf.Max(1e-5f, model.transform.lossyScale.y)));
+                if (f.sharedMesh != null)
+                    tallest = Mathf.Max(tallest, f.sharedMesh.bounds.size.y * Mathf.Abs(f.transform.lossyScale.y / Mathf.Max(1e-5f, model.transform.lossyScale.y)));
             return tallest > 1e-4f ? height / tallest : 1f;
         }
 
