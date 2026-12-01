@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Deadzone.SaveSystem;
+using ResourceType = Deadzone.Data.ResourceType;
 
 namespace Deadzone.Progress
 {

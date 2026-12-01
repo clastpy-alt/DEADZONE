@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Deadzone.Tests.EditMode
 {
-    /// <summary>Building Visual Tier System (PHASE 02.5): level to tier mapping and additive tier switching.</summary>
+    /// <summary>BuildingVisualTiers: level-to-tier mapping and manual ShowTier. Dynamic upgrade switching removed.</summary>
     public sealed class BuildingVisualTierTests
     {
         [TestCase(1, 1)]
