@@ -15,7 +15,6 @@ namespace Deadzone.Core
             { "item.cat.training", new[] { "Eğitim Hızlandırma", "Training Speedups" } },
             { "item.cat.general",  new[] { "Genel Hızlandırıcı", "General Speedups" } },
             { "item.cat.equipment", new[] { "Ekipman", "Equipment" } },
-            { "item.cat.equipment", new[] { "Ekipman", "Equipment" } },
             { "item.cat.shard", new[] { "Kahraman Parçaları", "Hero Shards" } },
             { "item.cat.special", new[] { "Özel Eşyalar", "Special Items" } },
 
