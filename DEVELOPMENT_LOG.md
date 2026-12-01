@@ -1,3 +1,15 @@
+## 2026-12-01 — 1.txt WM.08 ortam katmanı
+
+**Yapılanlar:**
+- `WorldTimeOfDay`: gün fraksiyonu, gece, güneş açısı/şiddeti, ortam rengi.
+- `WorldWeatherService`: biyom bazlı deterministik hava ve yoğunluk.
+- `WorldQualityBudget`: LOW/MEDIUM/HIGH bütçeleri (chunk yarıçapı, prop, parçacık).
+- Testler: EM 25/25 hedefli.
+
+**Durum:** WM.08 çekirdeği tamam; render entegrasyonu sonraki görsel iş.
+**Sıradaki:** WM.09 kayıt göçü + tam doğrulama.
+
+---
 ## 2026-12-01 — 1.txt WM.07 stratejik hedefler
 
 **Yapılanlar:**
