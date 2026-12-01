@@ -202,10 +202,6 @@ namespace Deadzone.UI
 
         // ------------------------------------------------------------------ helpers
 
-        private TMP_Text totalConstruction;
-        private TMP_Text totalResearch;
-        private TMP_Text totalTraining;
-
         private static RectTransform NewRect(string name, Transform parent)
         {
             var go = new GameObject(name, typeof(RectTransform));
