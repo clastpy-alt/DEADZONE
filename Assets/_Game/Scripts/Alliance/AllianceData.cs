@@ -131,6 +131,10 @@ namespace Deadzone.Alliance
         public List<string> helpedOthers = new List<string>();
         public long helpDay = -1;
         public int helpsToday;
+        /// <summary>AL.02 alliance progression state.</summary>
+        public long upgradePoints;
+        public long credits;
+        public List<ResourceAmount> treasury = new List<ResourceAmount>();
         public List<AllianceTechData> techs = new List<AllianceTechData>();
         public string recommendedTech = "";
         public long donationDay = -1;

@@ -3,10 +3,10 @@
 Güncelleme: 2026-12-01
 
 ## Durum
-- **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
-- **Aktif faz:** 1.txt final doğrulama (WM.09 kayıt göçü tamam)
+- **Aktif TXT:** 2.txt — ADVANCED ALLIANCE & TERRITORY WARFARE (1.txt çekirdek fazları tamam, kapı yeşil)
+- **Aktif faz:** AL.02 (ittifak seviyesi, kredi, hazine) — çekirdek tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** temiz klon tam EditMode + tam PlayMode koşusu; yeşilse 2.txt'yi okuyup ilk faza geç.
+- **Sonraki kesin eylem:** tam PlayMode kapısı; ardından AL.06 boss çeşitliliği (Titan/Venom/Frostborn/Abomination/Patient Zero) ve AL.03/04 doğrulamaları.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,17 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 2.txt AL.02 durumu (çekirdek)
+- [x] `AllianceProgressionService`: seviye eşikleri (1–10), kredi, hazine (seviye başına 2.000 kapasite)
+- [x] Kayıt alanları: upgradePoints, credits, treasury; bozuk kayıt temizliği
+- [x] Testler: 56/56 (AL.02 + mevcut AllianceTests)
+- [ ] İttifak seviye UI'ı ve bağış akışı entegrasyonu
+
+## 1.txt durumu (kapı)
+- [x] Temiz klon tam EditMode: **1183 test, 1168 geçti, 0 hata, 15 atlandı** (55170f0)
+- [x] WM.01–WM.09 çekirdek fazları tamam
+- [ ] Tam PlayMode kapısı (bu turda koşuluyor)
 
 ## WM.09 durumu (çekirdek)
 - [x] `WorldSaveMigration.Ensure`: null listeler, sınır dışı hedefler, negatif zamanlar, geçersiz üs koordinatı

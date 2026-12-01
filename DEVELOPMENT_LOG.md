@@ -1,3 +1,14 @@
+## 2026-12-01 — 2.txt AL.02 ittifak ilerlemesi + 1.txt kapısı
+
+**Yapılanlar:**
+- `AllianceProgressionService`: seviye eşikleri 1–10, kredi, hazine (seviye başına 2.000 kapasite), R4+ çekim.
+- Kayıt alanları ve bozuk kayıt sanitize; testler EM 56/56.
+- 1.txt temiz klon tam EditMode: 1183 test, 1168 geçti, 0 hata, 15 atlandı (55170f0).
+
+**Durum:** 1.txt çekirdek fazları tamam (kapı yeşil); 2.txt AL.02 çekirdeği tamam.
+**Sıradaki:** tam PlayMode kapısı → AL.06 boss çeşitliliği.
+
+---
 ## 2026-12-01 — 1.txt WM.09 kayıt göçü
 
 **Yapılanlar:**
