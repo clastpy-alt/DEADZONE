@@ -41,6 +41,8 @@ namespace Deadzone.Inventory
                 {
                     case ItemEffect.HeroExperience: return ItemTargetKind.Hero;
                     case ItemEffect.ConstructionSpeedup: return ItemTargetKind.Construction;
+                    case ItemEffect.ResearchSpeedup: return ItemTargetKind.Research;
+                    case ItemEffect.TrainingSpeedup: return ItemTargetKind.Training;
                     default: return ItemTargetKind.None;
                 }
             }
@@ -81,7 +83,7 @@ namespace Deadzone.Inventory
                 case ItemCategory.ConstructionSpeedup:
                 case ItemCategory.ResearchSpeedup:
                 case ItemCategory.TrainingSpeedup:
-                    return string.Format(template, effectValue / 60);
+                    return string.Format(template, FormatMinutes(effectValue));
                 default:
                     return template;
             }
@@ -99,11 +101,18 @@ namespace Deadzone.Inventory
                 case ItemEffect.HeroExperience:
                     return string.Format(Loc.T("item.desc.xp"), effectValue);
                 case ItemEffect.ConstructionSpeedup:
-                    return string.Format(Loc.T("item.desc.construction"), effectValue / 60);
+                    return string.Format(Loc.T("item.desc.construction"), FormatMinutes(effectValue));
+                case ItemEffect.ResearchSpeedup:
+                    return string.Format(Loc.T("item.desc.research"), FormatMinutes(effectValue));
+                case ItemEffect.TrainingSpeedup:
+                    return string.Format(Loc.T("item.desc.training"), FormatMinutes(effectValue));
                 default:
                     return Loc.T("item.desc.locked");
             }
         }
+
+        private static string FormatMinutes(long seconds) =>
+            seconds >= 3600 ? $"{seconds / 3600}s" : $"{seconds / 60}dk";
 
         /// <summary>Name of an existing HUD icon (Resources/Icons) or null; no new artwork is needed for the first items.</summary>
         public string UiIconName

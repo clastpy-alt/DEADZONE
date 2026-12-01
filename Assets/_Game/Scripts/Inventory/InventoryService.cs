@@ -6,6 +6,8 @@ using Deadzone.Data;
 using Deadzone.Economy;
 using Deadzone.Heroes;
 using Deadzone.SaveSystem;
+using Deadzone.World;
+using Deadzone.Troops;
 
 namespace Deadzone.Inventory
 {
@@ -23,6 +25,11 @@ namespace Deadzone.Inventory
         private readonly BuildingUpgradeService upgrades;
         private readonly Action onChanged;
         private bool busy;
+
+        /// <summary>Set by Game after ResearchService is created so research speedups can be applied.</summary>
+        public ResearchService Research { get; set; }
+        /// <summary>Set by Game after TroopService is created so training speedups can be applied.</summary>
+        public TroopService Troops { get; set; }
 
         /// <param name="onChanged">Called after a successful change (the game saves).</param>
         public InventoryService(PlayerData data, ItemDatabase database, ResourceWallet wallet, HeroManager heroes, BuildingUpgradeService upgrades, Action onChanged)
@@ -169,6 +176,18 @@ namespace Deadzone.Inventory
                     long remaining = upgrades.RemainingSeconds(upgrades.GetJob(targetId));
                     return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
                 }
+                case ItemEffect.ResearchSpeedup:
+                {
+                    long remaining = Research != null ? Research.RemainingSeconds : 0;
+                    return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
+                }
+                case ItemEffect.TrainingSpeedup:
+                {
+                    if (Troops == null) return 0;
+                    TrainingJobData job = !string.IsNullOrEmpty(targetId) ? Troops.GetJobById(targetId) : Troops.AnyRunningJob();
+                    long remaining = Troops.RemainingSeconds(job);
+                    return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
+                }
                 default:
                     return 0;
             }
@@ -201,6 +220,17 @@ namespace Deadzone.Inventory
                     if (string.IsNullOrEmpty(targetId)) return ItemUseResult.NoTarget;
                     if (upgrades.GetJob(targetId) == null) return ItemUseResult.InvalidTarget;
                     break;
+                case ItemTargetKind.Research:
+                    if (Research == null || !Research.HasJob) return ItemUseResult.TargetFull;
+                    break;
+                case ItemTargetKind.Training:
+                {
+                    TrainingJobData tj = Troops != null
+                        ? (!string.IsNullOrEmpty(targetId) ? Troops.GetJobById(targetId) : Troops.AnyRunningJob())
+                        : null;
+                    if (tj == null) return ItemUseResult.TargetFull;
+                    break;
+                }
             }
 
             int max = MaxUsable(itemId, targetId);
@@ -251,6 +281,14 @@ namespace Deadzone.Inventory
                     return heroes.AddExperience(targetId, total);
                 case ItemEffect.ConstructionSpeedup:
                     return upgrades.ApplySpeedup(targetId, total) ? total : 0;
+                case ItemEffect.ResearchSpeedup:
+                    return (Research != null && Research.ApplySpeedup(total)) ? total : 0;
+                case ItemEffect.TrainingSpeedup:
+                {
+                    if (Troops == null) return 0;
+                    TrainingJobData tj = !string.IsNullOrEmpty(targetId) ? Troops.GetJobById(targetId) : Troops.AnyRunningJob();
+                    return (tj != null && Troops.ApplySpeedup(tj.jobId, total)) ? total : 0;
+                }
                 default:
                     return 0;
             }

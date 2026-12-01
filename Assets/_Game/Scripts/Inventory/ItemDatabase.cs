@@ -58,6 +58,8 @@ namespace Deadzone.Inventory
                 if (item.effect == ItemEffect.GrantResource && item.category != ItemCategory.ResourcePack) problems.Add($"{item.itemId}: resource effect outside ResourcePack");
                 if (item.effect == ItemEffect.HeroExperience && item.category != ItemCategory.HeroXpBook) problems.Add($"{item.itemId}: XP effect outside HeroXpBook");
                 if (item.effect == ItemEffect.ConstructionSpeedup && item.category != ItemCategory.ConstructionSpeedup) problems.Add($"{item.itemId}: speedup effect outside ConstructionSpeedup");
+                if (item.effect == ItemEffect.ResearchSpeedup && item.category != ItemCategory.ResearchSpeedup) problems.Add($"{item.itemId}: research speedup effect outside ResearchSpeedup");
+                if (item.effect == ItemEffect.TrainingSpeedup && item.category != ItemCategory.TrainingSpeedup) problems.Add($"{item.itemId}: training speedup effect outside TrainingSpeedup");
             }
             return problems;
         }

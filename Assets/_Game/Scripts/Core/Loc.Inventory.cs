@@ -28,9 +28,9 @@ namespace Deadzone.Core
             // ---- names (templates: {0}/{1} come from the item's numbers)
             { "item.name.pack", new[] { "{0} Paketi ({1})", "{0} Pack ({1})" } },
             { "item.name.xpbook", new[] { "{0} XP Kitabı", "{0} XP Book" } },
-            { "item.name.construction", new[] { "İnşaat Hızlandırma ({0} dk)", "Construction Speedup ({0} min)" } },
-            { "item.name.research", new[] { "Araştırma Hızlandırma ({0} dk) [PLACEHOLDER]", "Research Speedup ({0} min) [PLACEHOLDER]" } },
-            { "item.name.training", new[] { "Eğitim Hızlandırma ({0} dk) [PLACEHOLDER]", "Training Speedup ({0} min) [PLACEHOLDER]" } },
+            { "item.name.construction", new[] { "İnşaat Hızlandırma ({0})", "Construction Speedup ({0})" } },
+            { "item.name.research",     new[] { "Araştırma Hızlandırma ({0})", "Research Speedup ({0})" } },
+            { "item.name.training",     new[] { "Eğitim Hızlandırma ({0})", "Training Speedup ({0})" } },
             { "item.name.equip_rifle", new[] { "Av Tüfeği [PLACEHOLDER]", "Hunting Rifle [PLACEHOLDER]" } },
             { "item.name.shard_marcus", new[] { "Marcus Parçası [PLACEHOLDER]", "Marcus Shard [PLACEHOLDER]" } },
             { "item.name.special_crate", new[] { "Gizemli Sandık [PLACEHOLDER]", "Mystery Crate [PLACEHOLDER]" } },
@@ -38,8 +38,14 @@ namespace Deadzone.Core
             // ---- descriptions
             { "item.desc.grant", new[] { "{0} {1} ekler. Depo kapasitesini aşamaz.", "Adds {0} {1}. Cannot exceed storage capacity." } },
             { "item.desc.xp", new[] { "Seçili kahramana {0} deneyim verir. Deneyim çubuğunu aşan kısım boşa gider.", "Gives the chosen hero {0} experience. Anything above the full bar is wasted." } },
-            { "item.desc.construction", new[] { "Çalışan bir inşaatı {0} dakika kısaltır.", "Shortens a running construction by {0} minutes." } },
+            { "item.desc.construction", new[] { "Çalışan bir inşaatı {0} kısaltır.", "Shortens a running construction by {0}." } },
+            { "item.desc.research",     new[] { "Çalışan bir araştırmayı {0} kısaltır.", "Shortens a running research by {0}." } },
+            { "item.desc.training",     new[] { "Çalışan bir birlik eğitimini {0} kısaltır.", "Shortens a running troop training by {0}." } },
             { "item.desc.locked", new[] { "Bu eşyanın kullanılacağı sistem henüz geliştirilmedi.", "The system that uses this item is not available yet." } },
+            { "inventory.reason.noresearch", new[] { "Hızlandırılacak araştırma yok", "No running research to speed up" } },
+            { "inventory.reason.notraining", new[] { "Hızlandırılacak eğitim yok", "No running training to speed up" } },
+            { "inventory.toast.research_speedup", new[] { "Araştırma {0} kısaldı", "Research shortened by {0}" } },
+            { "inventory.toast.training_speedup", new[] { "Eğitim {0} kısaldı", "Training shortened by {0}" } },
 
             // ---- inventory screen
             { "inventory.title", new[] { "Envanter", "Inventory" } },

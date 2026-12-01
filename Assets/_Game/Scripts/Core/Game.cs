@@ -328,6 +328,7 @@ namespace Deadzone.Core
             PlayerPower.Register(Heroes);
             Inventory = new InventoryService(Player, ItemDb, Wallet, Heroes, Upgrades, () => Save(false));
             HeroProgression = new HeroProgressionService(Player, Heroes, Inventory, Wallet, Clock, heroProgressionConfig, SaveHeroChange);
+            // Inventory speedups wire after the services they target are created:
             InventoryService.AddStarterItems(Player, ItemDb);
             EquipmentService.AddStarterEquipment(Player, EquipDb);
             Equipment = new EquipmentService(Player, EquipDb, Heroes, Wallet, () => { Buildings.RecalculatePower(); Save(false); });
@@ -366,6 +367,8 @@ namespace Deadzone.Core
             Vip?.Dispose();
             Vip = new VipService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Upgrades.DurationMultiplier = () => Vip.ConstructionTimeMultiplier / Math.Max(0.1, Boost(ResearchEffect.ConstructionSpeed));
+            Inventory.Research = Research;
+            Inventory.Troops = Troops;
             Quests = new QuestService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false)) { Inventory = Inventory };
             Daily = new DailyRewardService(Player, Progress, () => Clock.UtcNowSeconds, () => Save(false));
             Events = new EventService(Player, Progress, EventCatalog.Load(), () => Clock.UtcNowSeconds, () => Save(false)) { PointMultiplier = () => Boost(ResearchEffect.EventPoints) };

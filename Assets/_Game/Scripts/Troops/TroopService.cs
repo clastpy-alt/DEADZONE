@@ -133,6 +133,21 @@ namespace Deadzone.Troops
             return null;
         }
 
+        /// <summary>Finds a job by its unique ID (used by inventory speedup items).</summary>
+        public TrainingJobData GetJobById(string jobId) =>
+            string.IsNullOrEmpty(jobId) ? null : data.trainingQueue.Find(j => j.jobId == jobId);
+
+        /// <summary>Returns the first running job (the one that finishes soonest), or null if the queue is empty.</summary>
+        public TrainingJobData AnyRunningJob()
+        {
+            TrainingJobData earliest = null;
+            foreach (TrainingJobData job in data.trainingQueue)
+            {
+                if (earliest == null || job.endUtc < earliest.endUtc) earliest = job;
+            }
+            return earliest;
+        }
+
         public long RemainingSeconds(TrainingJobData job) => job == null ? 0 : Math.Max(0, job.endUtc - clock.UtcNowSeconds);
 
         /// <summary>Cancels a batch and refunds the configured share of what was paid.</summary>

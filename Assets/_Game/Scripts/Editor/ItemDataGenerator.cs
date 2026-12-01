@@ -46,15 +46,26 @@ namespace Deadzone.EditorTools
             seeds.Add(new Seed { Id = "xp_book_500", NameKey = "item.name.xpbook", Category = ItemCategory.HeroXpBook, Rarity = Rarity.Uncommon, Effect = ItemEffect.HeroExperience, Value = 500, Starter = 5 });
             seeds.Add(new Seed { Id = "xp_book_1000", NameKey = "item.name.xpbook", Category = ItemCategory.HeroXpBook, Rarity = Rarity.Rare, Effect = ItemEffect.HeroExperience, Value = 1000, Starter = 3 });
 
-            // Construction speedups (value = seconds).
-            seeds.Add(new Seed { Id = "constr_speedup_1m", NameKey = "item.name.construction", Category = ItemCategory.ConstructionSpeedup, Rarity = Rarity.Common, Effect = ItemEffect.ConstructionSpeedup, Value = 60, Starter = 10 });
-            seeds.Add(new Seed { Id = "constr_speedup_5m", NameKey = "item.name.construction", Category = ItemCategory.ConstructionSpeedup, Rarity = Rarity.Uncommon, Effect = ItemEffect.ConstructionSpeedup, Value = 300, Starter = 5 });
-            seeds.Add(new Seed { Id = "constr_speedup_15m", NameKey = "item.name.construction", Category = ItemCategory.ConstructionSpeedup, Rarity = Rarity.Rare, Effect = ItemEffect.ConstructionSpeedup, Value = 900, Starter = 3 });
-            seeds.Add(new Seed { Id = "constr_speedup_60m", NameKey = "item.name.construction", Category = ItemCategory.ConstructionSpeedup, Rarity = Rarity.Epic, Effect = ItemEffect.ConstructionSpeedup, Value = 3600, Starter = 2 });
-
-            // Placeholders for systems that do not exist yet: cannot be used.
-            seeds.Add(new Seed { Id = "research_speedup_5m", NameKey = "item.name.research", Category = ItemCategory.ResearchSpeedup, Rarity = Rarity.Uncommon, Value = 300, Starter = 3, Placeholder = true });
-            seeds.Add(new Seed { Id = "training_speedup_5m", NameKey = "item.name.training", Category = ItemCategory.TrainingSpeedup, Rarity = Rarity.Uncommon, Value = 300, Starter = 3, Placeholder = true });
+            // ---- Hızlandırıcılar: İnşaat / Araştırma / Eğitim — 1dk / 5dk / 1sa / 3sa / 8sa
+            foreach (var cat in new[] {
+                (Category: ItemCategory.ConstructionSpeedup, Eff: ItemEffect.ConstructionSpeedup, Key: "item.name.construction"),
+                (Category: ItemCategory.ResearchSpeedup,     Eff: ItemEffect.ResearchSpeedup,     Key: "item.name.research"),
+                (Category: ItemCategory.TrainingSpeedup,     Eff: ItemEffect.TrainingSpeedup,     Key: "item.name.training"),
+            })
+            {
+                string prefix = cat.Category == ItemCategory.ConstructionSpeedup ? "constr"
+                              : cat.Category == ItemCategory.ResearchSpeedup     ? "research"
+                              : "training";
+                seeds.Add(new Seed { Id = $"{prefix}_speedup_1m",  NameKey = cat.Key, Category = cat.Category, Rarity = Rarity.Common,    Effect = cat.Eff, Value = 60,    Starter = 10 });
+                seeds.Add(new Seed { Id = $"{prefix}_speedup_5m",  NameKey = cat.Key, Category = cat.Category, Rarity = Rarity.Uncommon,  Effect = cat.Eff, Value = 300,   Starter = 5  });
+                seeds.Add(new Seed { Id = $"{prefix}_speedup_1h",  NameKey = cat.Key, Category = cat.Category, Rarity = Rarity.Rare,      Effect = cat.Eff, Value = 3600,  Starter = 3  });
+                seeds.Add(new Seed { Id = $"{prefix}_speedup_3h",  NameKey = cat.Key, Category = cat.Category, Rarity = Rarity.Epic,      Effect = cat.Eff, Value = 10800, Starter = 1  });
+                seeds.Add(new Seed { Id = $"{prefix}_speedup_8h",  NameKey = cat.Key, Category = cat.Category, Rarity = Rarity.Legendary, Effect = cat.Eff, Value = 28800, Starter = 0  });
+            }
+            // Legacy IDs — still referenced by existing save data; kept as aliases pointing to the same files.
+            // (1m and 5m already match above; 15m is the only legacy ID with no new equivalent)
+            seeds.Add(new Seed { Id = "constr_speedup_15m", NameKey = "item.name.construction", Category = ItemCategory.ConstructionSpeedup, Rarity = Rarity.Uncommon, Effect = ItemEffect.ConstructionSpeedup, Value = 900, Starter = 2 });
+            seeds.Add(new Seed { Id = "constr_speedup_60m", NameKey = "item.name.construction", Category = ItemCategory.ConstructionSpeedup, Rarity = Rarity.Rare,     Effect = ItemEffect.ConstructionSpeedup, Value = 3600, Starter = 0 });
             seeds.Add(new Seed { Id = "equip_rifle", NameKey = "item.name.equip_rifle", Category = ItemCategory.Equipment, Rarity = Rarity.Rare, Starter = 1, Placeholder = true });
             seeds.Add(new Seed { Id = "special_crate", NameKey = "item.name.special_crate", Category = ItemCategory.Special, Rarity = Rarity.Legendary, Starter = 1, Placeholder = true });
             seeds.Add(new Seed { Id = "scrap_metal", NameKey = "item.name.scrap_metal", Category = ItemCategory.Special, Rarity = Rarity.Common });

@@ -21,7 +21,9 @@ namespace Deadzone.Inventory
         None = 0,
         GrantResource = 1,
         HeroExperience = 2,
-        ConstructionSpeedup = 3
+        ConstructionSpeedup = 3,
+        ResearchSpeedup = 4,
+        TrainingSpeedup = 5
     }
 
     /// <summary>What kind of target the player has to pick before using the item.</summary>
@@ -29,7 +31,9 @@ namespace Deadzone.Inventory
     {
         None,
         Hero,
-        Construction
+        Construction,
+        Research,     // no explicit target — applies to the running research job
+        Training      // target = jobId of the running training queue
     }
 
     public enum ItemUseResult
