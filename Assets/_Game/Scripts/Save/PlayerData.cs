@@ -29,6 +29,10 @@ namespace Deadzone.SaveSystem
     public sealed class PlayerData
     {
         public string playerId;
+        /// <summary>NET.01/03: linked account provider and selected game server (empty in old saves).</summary>
+        public string accountProvider = "";
+        public long accountLinkedUtc;
+        public string selectedServerId = "";
         public string playerName;
         public Language language;
         public int commanderLevel = 1;

@@ -1,3 +1,16 @@
+## 2026-12-01 — 5.txt NET.01–03 istemci temeli
+
+**Yapılanlar:**
+- `SessionIdentity`: misafir/bağlı hesap, tek seferlik bağlama, aktarım uygunluğu.
+- `NetEnvironment` + config: üretimde https zorunluluğu, istemcide sır yok.
+- `ServerTimeGuard`: 300 sn skew, eski/gelecek zaman reddi.
+- `GameServerCatalog` + seçim servisi: bakım/dolu reddi, kayıtlı seçim, TR/EN adlar.
+- Testler: EM 24/24. 4.txt kapısı: 1210 test, 1195 geçti, 0 hata.
+
+**Durum:** NET.01–03 tamam; NET.04 sosyal grafik sırada. Arka uç gerektiren NET.05–10 bloke olarak kayıtlı.
+**Sıradaki:** NET.04 arkadaş/engel/özel mesaj → 5.txt kapısı → 6.txt.
+
+---
 ## 2026-12-01 — 4.txt VIP ödülleri
 
 **Yapılanlar:**

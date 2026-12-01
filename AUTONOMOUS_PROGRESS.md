@@ -3,10 +3,10 @@
 Güncelleme: 2026-12-01
 
 ## Durum
-- **Aktif TXT:** 4.txt — VIP / PREMIUM STORE / BATTLE PASS (1–3.txt çekirdek fazları tamam, kapılar yeşil)
-- **Aktif faz:** 4.txt VIP seviye ödülleri + ilk satın alma bonusu — tamam
+- **Aktif TXT:** 5.txt — MULTIPLAYER/SOSYAL/SUNUCU (NET.01–03 istemci temeli tamam; arka uç yok)
+- **Aktif faz:** NET.01–03 (kimlik bağlama, ortam config, zaman koruması, sunucu seçimi) — tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** 4.txt mağaza/paket boşluk analizi (günlük/haftalık/aylık paketler, BP izleri) → 4.txt kapısı → 5.txt.
+- **Sonraki kesin eylem:** NET.04 sosyal grafik (arkadaş/engel/özel mesaj, yerel simülasyon) + NET.05 istemci doğrulaması → 5.txt kapısı.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,20 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 5.txt NET.01–03 durumu
+- [x] `SessionIdentity`: misafir → bağlı hesap (tek sefer), aktarım uygunluk bayrağı
+- [x] `NetEnvironment`: geliştirme/üretim, üretimde https zorunlu, istemcide sır yok
+- [x] `ServerTimeGuard`: skew, eski/gelecek zaman reddi
+- [x] `GameServerCatalog` + `GameServerSelection`: 4 sunucu, bakım/dolu reddi, kayıtlı seçim
+- [x] TR/EN sunucu adları; testler 24/24
+- [ ] NET.04 arkadaş/engel/PM, NET.05–10 arka uç gerektiren kısımlar (bloke)
+
+## 4.txt mağaza/BP durumu (mevcut doğrulandı)
+- [x] Günlük/haftalık/aylık sıfırlamalı ürünler (`ResetSchedule`), VIP mağazası, ücretsiz hediye
+- [x] Battle Pass (max 50 seviye, ödül talepleri, premium iz) mevcut
+- [x] Satın alma defteri + iade durumu mevcut
+- [ ] VIP seviye atlama animasyonu ve mağaza vitrin görselleri (görsel faz)
 
 ## 4.txt VIP ödülleri durumu
 - [x] `VipRewardsService`: seviye başına tek seferlik ödül (bit maskesi), all-or-nothing, seviye sınırı
