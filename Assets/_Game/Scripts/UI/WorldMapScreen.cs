@@ -373,6 +373,20 @@ namespace Deadzone.UI
             string id = node.id;
             MilitaryPanel.NewButton(card, Loc.T("world.send"), () => { MilitaryPanel.SendArmy(id); ActionDone?.Invoke(); }, 250, UIColors.Success);
 
+            // WM.03: bookmark the selected home node at its large-world coordinates.
+            UnityEngine.Vector2Int worldTile = WorldNavigation.HomeToWorld(new UnityEngine.Vector2Int(node.x, node.y));
+            bool bookmarked = Game.IsInitialized && Game.Player != null
+                && WorldBookmarks.Ensure(Game.Player).Exists(b => b.x == worldTile.x && b.y == worldTile.y);
+            MilitaryPanel.NewButton(card, Loc.T(bookmarked ? "world.bookmark.remove" : "world.bookmark.add"), () =>
+            {
+                if (!Game.IsInitialized || Game.Player == null) return;
+                bool ok = bookmarked
+                    ? WorldBookmarks.Remove(Game.Player, worldTile.x, worldTile.y)
+                    : WorldBookmarks.Add(Game.Player, Loc.T("world.node." + node.kind.ToString().ToLowerInvariant()), worldTile.x, worldTile.y);
+                ToastView.Show(Loc.T(ok ? "world.bookmark.saved" : "world.bookmark.failed"));
+                ActionDone?.Invoke();
+            }, 170, UIColors.Gold);
+
             // Roadmap #3/#5: jump to a like-named target nearby or the most valuable one already explored.
             WorldNode nearest = WorldNodeFinder.Nearest(node, node.kind, marches.ExploredRadius);
             if (nearest != null)

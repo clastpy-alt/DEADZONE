@@ -1,3 +1,15 @@
+## 2026-12-01 — 1.txt WM.04 dünya görevleri
+
+**Yapılanlar:**
+- `WorldMissionService`: kaynak düğümüne yolculuk, kapasite sınırlı toplama, dönüş ve teslim; max 2 görev, iptal.
+- Kalıcı UTC durum + çevrimdışı tamamlanma + bozuk kayıt Sanitize.
+- Harita düğüm kartına yer imi ekle/kaldır düğmesi.
+- Testler: EM 46/46 (WM.01–WM.04).
+
+**Durum:** WM.04 çekirdeği tamam; görev UI ve savaş görevleri sırada.
+**Sıradaki:** WM.05 savaş çözümü (CombatEngine köprüsü) + raporlar.
+
+---
 ## 2026-12-01 — 1.txt WM.03 dünya varlıkları
 
 **Yapılanlar:**

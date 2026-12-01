@@ -14,7 +14,11 @@ namespace Deadzone.Core
             { "world.region.frozenfrontier", new[] { "Donmuş Sınır", "Frozen Frontier" } },
             { "world.region.desertbadlands", new[] { "Çöl Çoraklığı", "Desert Badlands" } },
             { "world.region.infectedforest", new[] { "Enfekte Orman", "Infected Forest" } },
-            { "world.region.deadzonecore", new[] { "Ölü Bölge Çekirdeği", "Deadzone Core" } }
+            { "world.region.deadzonecore", new[] { "Ölü Bölge Çekirdeği", "Deadzone Core" } },
+            { "world.bookmark.add", new[] { "Yer İmi", "Bookmark" } },
+            { "world.bookmark.remove", new[] { "İmi Kaldır", "Remove" } },
+            { "world.bookmark.saved", new[] { "Yer imi güncellendi.", "Bookmark updated." } },
+            { "world.bookmark.failed", new[] { "Yer imi eklenemedi (sınır dolu).", "Bookmark was not added (list full)." } }
         };
     }
 }

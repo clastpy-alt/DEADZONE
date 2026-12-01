@@ -92,6 +92,24 @@ namespace Deadzone.World
         public int y;
     }
 
+    /// <summary>WM.04: one army travelling to a large-world entity and back.</summary>
+    [Serializable]
+    public sealed class WorldMissionData
+    {
+        public string missionId;
+        public string entityId;
+        public int targetX;
+        public int targetY;
+        public int phase;              // 0 outbound, 1 working, 2 returning
+        public long startUtc;
+        public long arriveUtc;
+        public long workEndUtc;
+        public long returnUtc;
+        public List<TroopStackData> troops = new List<TroopStackData>();
+        public int resource;           // ResourceType
+        public long amount;
+    }
+
     /// <summary>Save-version-9 world progress.</summary>
     [Serializable]
     public sealed class WorldProgressData
@@ -103,6 +121,8 @@ namespace Deadzone.World
         public long radarRefreshUtc;
         public int radarMissionsDone;
         public List<ResearchLevelData> research = new List<ResearchLevelData>();
+        /// <summary>WM.04 large-world missions; old saves load as null and are sanitized on first use.</summary>
+        public List<WorldMissionData> missions = new List<WorldMissionData>();
         /// <summary>WM.03 bookmarks; old saves load as null and are sanitized on first use.</summary>
         public List<WorldBookmarkData> bookmarks = new List<WorldBookmarkData>();
         public ResearchJobData researchJob;

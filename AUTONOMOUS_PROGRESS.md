@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
-- **Aktif faz:** WM.03 (dünya varlıkları, arama, yer imleri) — çekirdek tamam
+- **Aktif faz:** WM.04 (ordu görevleri: yolculuk/toplama/dönüş) — çekirdek tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** WM.03 UI kalanı — arama paneli/koordinat git, yer imi listesi kartı; ardından WM.04 ordu formasyonu/hareket (MarchService köprüsü).
+- **Sonraki kesin eylem:** WM.05 — büyük dünya savaş çözümü (CombatEngine köprüsü), boss temeli ve görev raporları; ardından WM.04 görev UI paneli.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,15 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## WM.04 durumu (çekirdek)
+- [x] `WorldMissionService`: yolculuk → toplama → dönüş, taşıma kapasitesi, max 2 görev, iptal
+- [x] Kalıcı UTC zaman damgaları + çevrimdışı tamamlanma + Sanitize
+- [x] `WorldMissionData` kayıt alanı (eski kayıtlarda güvenli)
+- [x] Yer imi düğmesi (harita düğüm kartı) ve yerelleştirme
+- [x] Testler: 46/46 (WM.01–WM.04)
+- [ ] Görev paneli UI (Marches sekmesinde büyük dünya görevleri)
+- [ ] Savaş görevleri (WM.05)
 
 ## WM.03 durumu (çekirdek)
 - [x] `WorldEntity` + `WorldEntityGenerator`: kaynak düğümü/sürü/elit/boss, deterministik, kararlı id
