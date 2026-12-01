@@ -36,10 +36,10 @@ function Get-Queue {
     $tasks = @()
     $order = 0
     foreach ($line in ($m.Groups[1].Value -split "`r?`n")) {
-        $t = [regex]::Match($line, '^- \[(?<st>[ /x!?])\] (?<p>P[0-4]) · (?<id>(?:DZ|GFX)-\d+) ·(?<title>.+?) · bağımlı: (?<deps>.+?) · onay: (?<ok>\S+)(?<rest>.*)$')
+        $t = [regex]::Match($line, '^- \[(?<st>[ /x!?])\] (?<p>P[0-4]) · (?<id>[A-Z]+-\d+) ·(?<title>.+?) · bağımlı: (?<deps>.+?) · onay: (?<ok>\S+)(?<rest>.*)$')
         if (-not $t.Success) { continue }
         $deps = @()
-        if ($t.Groups['deps'].Value.Trim() -notin @('—', '-', '')) { $deps = @($t.Groups['deps'].Value -split '[,\s]+' | Where-Object { $_ -match '^(?:DZ|GFX)-\d+$' }) }
+        if ($t.Groups['deps'].Value.Trim() -notin @('—', '-', '')) { $deps = @($t.Groups['deps'].Value -split '[,\s]+' | Where-Object { $_ -match '^[A-Z]+-\d+$' }) }
         $tasks += [pscustomobject]@{
             Status = $t.Groups['st'].Value; Priority = $t.Groups['p'].Value; Id = $t.Groups['id'].Value
             Title = $t.Groups['title'].Value.Trim(); Deps = $deps; Approved = ($t.Groups['ok'].Value -eq 'evet'); Order = $order++
