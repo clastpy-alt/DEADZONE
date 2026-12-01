@@ -166,9 +166,9 @@ namespace Deadzone.UI
             {
                 var selection = new GameServerSelection(Game.Player, () => Game.Save(false));
                 TMP_Text note = NewText("ServerNote", panel, Loc.T("login.server.note"), 24, UIColors.TextSecondary, FontStyles.Normal);
-                Anchor(note.rectTransform, 0.06f, 0.66f, 0.94f, 0.80f);
+                Anchor(note.rectTransform, 0.06f, 0.82f, 0.94f, 0.88f);
 
-                float y = 360f;
+                float y = 330f;
                 foreach (GameServerInfo server in GameServerCatalog.All)
                 {
                     GameServerInfo captured = server;
@@ -185,7 +185,7 @@ namespace Deadzone.UI
                 }
                 TMP_Text selected = NewText("ServerSelected", panel, string.Format(Loc.T("login.server.selected"),
                     selection.Selected != null ? Loc.T(selection.Selected.nameKey) : Loc.T("login.server.recommended")), 26, UIColors.Gold, FontStyles.Bold);
-                Anchor(selected.rectTransform, 0.06f, 0.16f, 0.94f, 0.22f);
+                Anchor(selected.rectTransform, 0.06f, 0.28f, 0.94f, 0.34f);
             });
         }
 
@@ -205,7 +205,7 @@ namespace Deadzone.UI
             OpenSheet("login.settings", panel =>
             {
                 GraphicsQuality quality = GraphicsSettingsService.Current;
-                float y = 340f;
+                float y = 300f;
                 MakeButton("QualityButton", panel, Loc.T("gfx.title") + ": " + Loc.T("gfx." + quality.ToString().ToLowerInvariant()),
                     0f, y, 780f, 84f, UIColors.Panel, UIColors.TextPrimary, () =>
                     {
@@ -257,7 +257,7 @@ namespace Deadzone.UI
             TMP_Text title = NewText("SheetTitle", panel.transform, Loc.T(titleKey), 46f, UIColors.Gold, FontStyles.Bold);
             Anchor(title.rectTransform, 0.06f, 0.86f, 0.94f, 0.96f);
             fill(panel.rectTransform);
-            MakeButton("SheetClose", panel.transform, Loc.T("popup.close"), 0f, -540f, 420f, 96f, UIColors.MilitaryGreen, UIColors.TextPrimary, CloseSheet);
+            MakeButton("SheetClose", panel.transform, Loc.T("popup.close"), 0f, -470f, 420f, 96f, UIColors.MilitaryGreen, UIColors.TextPrimary, CloseSheet);
         }
 
         private void CloseSheet()
