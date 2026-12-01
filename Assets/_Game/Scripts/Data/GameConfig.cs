@@ -107,6 +107,8 @@ namespace Deadzone.Data
                 case ResourceType.Diamonds:
                 case ResourceType.AllianceCredits:
                 case ResourceType.VipPoints:
+                case ResourceType.TrainingData:
+                case ResourceType.BattleChip:
                     return 999999999L;
                 default:
                     return defaultResourceCapacity;

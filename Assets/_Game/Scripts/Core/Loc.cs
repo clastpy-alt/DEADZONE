@@ -90,6 +90,8 @@ namespace Deadzone.Core
             { "res.energy", new[] { "Enerji", "Energy" } },
             { "res.alliancecredits", new[] { "İttifak Kredisi", "Alliance Credits" } },
             { "res.vippoints", new[] { "VIP Puanı", "VIP Points" } },
+            { "res.trainingdata", new[] { "Eğitim Verisi", "Training Data" } },
+            { "res.battlechip", new[] { "Savaş Çipi", "Battle Chip" } },
 
             { "building.level", new[] { "Seviye", "Level" } },
             { "building.upgrade", new[] { "Geliştir", "Upgrade" } }

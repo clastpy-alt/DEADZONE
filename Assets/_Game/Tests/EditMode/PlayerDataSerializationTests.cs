@@ -79,6 +79,8 @@ namespace Deadzone.Tests
             Assert.AreEqual(6, (int)ResourceType.Energy);
             Assert.AreEqual(7, (int)ResourceType.AllianceCredits);
             Assert.AreEqual(8, (int)ResourceType.VipPoints);
+            Assert.AreEqual(9, (int)ResourceType.TrainingData);
+            Assert.AreEqual(10, (int)ResourceType.BattleChip);
         }
     }
 }
