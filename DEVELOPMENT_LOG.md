@@ -1,3 +1,14 @@
+## 2026-12-01 — 4.txt VIP ödülleri
+
+**Yapılanlar:**
+- `VipRewardsService`: seviye başına tek seferlik ödül, all-or-nothing, VIP seviye sınırı, bit maskesi.
+- İlk satın alma bonusu (satın alma defteri + tek sefer).
+- Testler: EM 56/56. 3.txt temiz klon kapısı: 1206 test, 1191 geçti, 0 hata.
+
+**Durum:** 4.txt VIP ödül çekirdeği tamam; paket/BP boşluk analizi sırada.
+**Sıradaki:** günlük/haftalık paketler ve BP izleri analizi → 4.txt kapısı → 5.txt.
+
+---
 ## 2026-12-01 — 3.txt EV.06 şans çarkı
 
 **Yapılanlar:**

@@ -3,10 +3,10 @@
 Güncelleme: 2026-12-01
 
 ## Durum
-- **Aktif TXT:** 3.txt — LIVE EVENTS / CALENDAR / WS (1.txt ve 2.txt çekirdek fazları tamam; 2.txt TEMİZ KLON KAPISI KOŞUYOR)
-- **Aktif faz:** EV.06 (şans çarkı) — tamam; 3.txt çekirdek kapanışı
+- **Aktif TXT:** 4.txt — VIP / PREMIUM STORE / BATTLE PASS (1–3.txt çekirdek fazları tamam, kapılar yeşil)
+- **Aktif faz:** 4.txt VIP seviye ödülleri + ilk satın alma bonusu — tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** 3.txt temiz klon kapısı → 4.txt okunup ilk fazına geçiş.
+- **Sonraki kesin eylem:** 4.txt mağaza/paket boşluk analizi (günlük/haftalık/aylık paketler, BP izleri) → 4.txt kapısı → 5.txt.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,12 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 4.txt VIP ödülleri durumu
+- [x] `VipRewardsService`: seviye başına tek seferlik ödül (bit maskesi), all-or-nothing, seviye sınırı
+- [x] İlk satın alma bonusu (defterde satın alma varsa, tek sefer)
+- [x] Kayıt alanları (vipLevelClaims, firstPurchaseRewarded) + testler 56/56
+- [ ] VIP seviye atlama animasyonu / mağaza vitrin UI (görsel faz)
 
 ## 3.txt EV.06 durumu
 - [x] `LuckyWheelService`: günlük tek ücretsiz spin, deterministik segment (restart ile reroll yok), all-or-nothing ödül, dolu depoda spin korunur
