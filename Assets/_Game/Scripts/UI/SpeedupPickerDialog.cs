@@ -82,7 +82,7 @@ namespace Deadzone.UI
                 use.onClick.AddListener(() =>
                 {
                     ItemUseOutcome outcome = Game.Inventory.TryUse(captured.itemId, 1, capturedTarget);
-                    if (outcome.Success) ToastView.Show(string.Format(Loc.T("speedup.picker.used"), captured.GetName()));
+                    if (outcome.Success) { Deadzone.Audio.SoundService.PlayUi("ui.use"); ToastView.Show(string.Format(Loc.T("speedup.picker.used"), captured.GetName())); }
                     else ToastView.Warn(Loc.T("inventory.toast.failed"));
                     Close();
                 });

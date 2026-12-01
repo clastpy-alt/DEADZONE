@@ -1,3 +1,4 @@
+using Deadzone.Audio;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -77,6 +78,9 @@ namespace Deadzone.UI
         private TMP_Text timerText, jobNameText;
         private RectTransform barFill;
         private ResearchCategory? selected;
+        private ResearchBranch? branchFilter;
+        private string lastJobTech;
+        private int lastTargetLevel;
         private string stateKey;
         private float tickTimer;
         private Sprite backgroundSprite;
@@ -109,6 +113,7 @@ namespace Deadzone.UI
 
             BuildScroll();
             BuildTopBar();
+            BuildBranchBar();
             BuildBottomBar();
         }
 
@@ -144,13 +149,49 @@ namespace Deadzone.UI
             return washSprite;
         }
 
+        private const float BranchBar = 112f;
+
+        /// <summary>2026-12-01 spec: five large branch cards (Ekonomi/Askerî/İnşaat/Savunma/Sezon) above the tree.</summary>
+        private void BuildBranchBar()
+        {
+            var bar = new GameObject("BranchBar", typeof(RectTransform));
+            bar.transform.SetParent(transform, false);
+            var rect = (RectTransform)bar.transform;
+            rect.anchorMin = new Vector2(0, 1); rect.anchorMax = new Vector2(1, 1); rect.pivot = new Vector2(0.5f, 1);
+            rect.sizeDelta = new Vector2(0, BranchBar); rect.anchoredPosition = new Vector2(0, -TopBar);
+
+            ResearchService research = Game.Research;
+            ResearchBranch[] branches = { ResearchBranch.Economy, ResearchBranch.Military, ResearchBranch.Construction, ResearchBranch.Defense, ResearchBranch.Seasonal };
+            Color[] colors = { new Color32(0x5F, 0xB1, 0x5A, 255), new Color32(0xD1, 0x5B, 0x3A, 255), new Color32(0xD9, 0xA4, 0x41, 255), new Color32(0x4C, 0x9F, 0xE8, 255), new Color32(0x8B, 0x5C, 0xD6, 255) };
+            for (int i = 0; i < branches.Length; i++)
+            {
+                ResearchBranch branch = branches[i];
+                bool active = branchFilter == branch;
+                Button button = MilitaryPanel.NewButton(rect, "", () =>
+                {
+                    branchFilter = active ? (ResearchBranch?)null : branch;
+                    SoundService.PlayUi("ui.click");
+                    RebuildAll();
+                }, 0, active ? colors[i] : UIColors.WithAlpha(colors[i], 0.45f));
+                var buttonRect = (RectTransform)button.transform;
+                buttonRect.anchorMin = new Vector2(0.01f + i * 0.198f, 0.12f);
+                buttonRect.anchorMax = new Vector2(0.01f + i * 0.198f + 0.188f, 0.9f);
+                buttonRect.offsetMin = buttonRect.offsetMax = Vector2.zero;
+
+                var label = MilitaryPanel.NewText(buttonRect, Loc.T(ResearchBranches.KeyOf(branch)) + "\n<size=20><color=#E8E8E8>%" + research.GetBranchProgressPercent(branch) + "</color></size>",
+                    22, Color.white, TextAlignmentOptions.Center);
+                label.raycastTarget = false;
+                MilitaryPanel.Stretch(label.rectTransform, 2, 2, 2, 2);
+            }
+        }
+
         private void BuildScroll()
         {
             var scrollObject = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect));
             scrollObject.transform.SetParent(transform, false);
             var scrollRect = (RectTransform)scrollObject.transform;
             scrollRect.anchorMin = Vector2.zero; scrollRect.anchorMax = Vector2.one;
-            scrollRect.offsetMin = new Vector2(0, BottomBar); scrollRect.offsetMax = new Vector2(0, -TopBar);
+            scrollRect.offsetMin = new Vector2(0, BottomBar); scrollRect.offsetMax = new Vector2(0, -(TopBar + BranchBar));
 
             var viewportObject = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D), typeof(Image));
             viewportObject.transform.SetParent(scrollRect, false);
@@ -312,8 +353,31 @@ namespace Deadzone.UI
             tickTimer -= Time.unscaledDeltaTime;
             if (tickTimer > 0f) return;
             tickTimer = 0.5f;
+            DetectCompletion();
             if (StateKey() != stateKey) { RebuildAll(); return; }
             UpdateQueueValues();
+        }
+
+        /// <summary>Shows the completion popup and plays the cue when the active research was finished.</summary>
+        private void DetectCompletion()
+        {
+            ResearchService research = Game.Research;
+            if (research.HasJob)
+            {
+                lastJobTech = research.Job.techId;
+                lastTargetLevel = research.Job.targetLevel;
+                return;
+            }
+            if (string.IsNullOrEmpty(lastJobTech)) return;
+            string tech = lastJobTech;
+            int target = lastTargetLevel;
+            lastJobTech = null;
+            if (research.GetLevel(tech) < target) return;
+
+            ResearchDefinition definition = ResearchCatalog.Get(tech);
+            SoundService.PlayUi("research.complete");
+            ResearchCompletionPopup.Show(definition, target);
+            ActionDone?.Invoke();
         }
 
         private void RefreshTexts()
@@ -394,6 +458,7 @@ namespace Deadzone.UI
             foreach (KeyValuePair<ResearchCategory, Vector2Int> cell in Layout)
             {
                 ResearchCategory category = cell.Key;
+                if (branchFilter.HasValue && ResearchBranches.BranchOf(category) != branchFilter.Value) continue;
                 bool locked = LockedBy(category) != null;
                 bool active = running.HasValue && running.Value == category;
                 Color accent = Accents[category];
@@ -625,6 +690,7 @@ namespace Deadzone.UI
 
         private void SelectTech(string techId)
         {
+            SoundService.PlayUi("ui.click");
             selectedTech = selectedTech == techId ? null : techId;
             if (selected.HasValue) BuildTree(selected.Value);
             BuildSheet();
@@ -700,6 +766,7 @@ namespace Deadzone.UI
         {
             ResearchBlockReason reason = Game.Research.Start(techId);
             if (reason != ResearchBlockReason.None) { ToastView.Warn(Loc.T("research.block." + reason)); return; }
+            SoundService.PlayUi("research.start");
             selectedTech = null;
             RebuildAll();
             ActionDone?.Invoke();
@@ -714,6 +781,17 @@ namespace Deadzone.UI
             ResearchService research = Game.Research;
             RectTransform card = MilitaryPanel.NewCard(queueHolder, 160);
             MilitaryPanel.Stretch(card, 0, 0, 0, 0);
+
+            if (research.Queue.Count > 0)
+            {
+                var queued = new StringBuilder(Loc.T("research.queue.title") + ": ");
+                foreach (ResearchJobData entry in research.Queue)
+                {
+                    ResearchDefinition qd = ResearchCatalog.Get(entry.techId);
+                    queued.Append(Loc.T(qd != null ? qd.nameKey : entry.techId)).Append(" → Sv.").Append(entry.targetLevel).Append("   ");
+                }
+                MilitaryPanel.NewText(queueHolder, queued.ToString(), 22, UIColors.Gold);
+            }
 
             if (!research.HasJob)
             {

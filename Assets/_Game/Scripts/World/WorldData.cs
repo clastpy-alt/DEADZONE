@@ -96,6 +96,8 @@ namespace Deadzone.World
         public List<ResearchLevelData> research = new List<ResearchLevelData>();
         public ResearchJobData researchJob;
         public bool hasResearchJob;
+        /// <summary>Research queue (2026-12-01 spec): paid entries that start when the active slot frees up.</summary>
+        public List<ResearchJobData> researchQueue = new List<ResearchJobData>();
         /// <summary>Save version 15: fuel runs, the base threat they cause and the vehicle parts.</summary>
         public FuelRunProgressData fuelRun = new FuelRunProgressData();
     }

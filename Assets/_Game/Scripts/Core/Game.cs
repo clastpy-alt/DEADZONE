@@ -350,7 +350,8 @@ namespace Deadzone.Core
             Battles = new BattleService(Player, Squad, Troops, Hospital, Heroes, Wallet, Clock, TrainingBuildingLevel, SaveCombatChange);
             if (Research != null) PlayerPower.Unregister(Research);
             Research = new ResearchService(Player, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.ResearchLaboratory),
-                Config.cancelRefundPercent, Config.instantFinishGoldPerMinute, SaveCombatChange);
+                Config.cancelRefundPercent, Config.instantFinishGoldPerMinute, SaveCombatChange)
+            { ExtraSlots = () => Vip != null && Vip.Level >= 10 ? 1 : 0 }; // 2026-12-01 spec: VIP 10 opens a second slot
             PlayerPower.Register(Research);
             Squad.Research = Boost;
             Squad.HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters);

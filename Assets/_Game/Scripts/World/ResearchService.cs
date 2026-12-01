@@ -213,10 +213,17 @@ namespace Deadzone.World
             this.diamondsPerMinute = Math.Max(1, diamondsPerMinute);
             this.onChanged = onChanged;
             if (data.world == null) data.world = new WorldProgressData();
+            SanitizeQueue();
         }
 
         public PowerCategory Category => PowerCategory.Research;
         private WorldProgressData World => data.world;
+
+        /// <summary>Extra research slots from VIP/progression (2026-12-01 spec: default one active slot).</summary>
+        public System.Func<int> ExtraSlots { get; set; }
+        public int Slots => 1 + Math.Max(0, ExtraSlots?.Invoke() ?? 0);
+        public IReadOnlyList<ResearchJobData> Queue => World.researchQueue;
+        public int QueueFree => Math.Max(0, Slots - World.researchQueue.Count);
         public bool HasJob => World.hasResearchJob;
         public ResearchJobData Job => World.hasResearchJob ? World.researchJob : null;
 
@@ -297,7 +304,13 @@ namespace Deadzone.World
             if (d == null) return ResearchBlockReason.UnknownTech;
             int next = GetLevel(techId) + 1;
             if (next > d.maxLevel) return ResearchBlockReason.MaxLevel;
-            if (HasJob) return ResearchBlockReason.Busy;
+            if (HasJob)
+            {
+                // Busy slots queue the technology when a slot is free; otherwise the standard busy answer.
+                if (QueueFree <= 0) return ResearchBlockReason.Busy;
+                foreach (ResearchJobData queued in World.researchQueue)
+                    if (queued != null && queued.techId == techId) return ResearchBlockReason.Busy;
+            }
             int lab = labLevel();
             if (lab <= 0) return ResearchBlockReason.LabMissing;
             if (lab < ResearchCatalog.RequiredLabLevel(next)) return ResearchBlockReason.LabLevelTooLow;
@@ -315,12 +328,35 @@ namespace Deadzone.World
             List<ResourceAmount> cost = NextCost(techId);
             if (!wallet.TrySpendAll(cost)) return ResearchBlockReason.CannotAfford;
 
+            if (HasJob)
+            {
+                World.researchQueue.Add(new ResearchJobData { techId = techId, targetLevel = next, paid = cost });
+                Changed();
+                return ResearchBlockReason.None;
+            }
+
             long seconds = NextDurationSeconds(techId);
             long now = clock.UtcNowSeconds;
             World.researchJob = new ResearchJobData { techId = techId, targetLevel = next, startUtc = now, endUtc = now + seconds, paid = cost };
             World.hasResearchJob = true;
             Changed();
             return ResearchBlockReason.None;
+        }
+
+        /// <summary>Removes a queued technology and refunds its full price. False when it is not queued.</summary>
+        public bool CancelQueued(string techId)
+        {
+            int index = World.researchQueue.FindIndex(q => q.techId == techId);
+            if (index < 0) return false;
+            ResearchJobData entry = World.researchQueue[index];
+            World.researchQueue.RemoveAt(index);
+            foreach (ResourceAmount paid in entry.paid)
+            {
+                long refund = paid.amount * refundPercent / 100;
+                if (refund > 0) wallet.Add(paid.type, refund);
+            }
+            Changed();
+            return true;
         }
 
         public bool Cancel()
@@ -334,6 +370,7 @@ namespace Deadzone.World
                 long refund = paid.amount * refundPercent / 100;
                 if (refund > 0) wallet.Add(paid.type, refund);
             }
+            PromoteQueue();
             Changed();
             return true;
         }
@@ -371,8 +408,38 @@ namespace Deadzone.World
             if (entry == null) World.research.Add(new ResearchLevelData { techId = job.techId, level = job.targetLevel });
             else entry.level = Math.Max(entry.level, job.targetLevel);
             GameStats.Add(StatKeys.ResearchCompleted, 1);
+            PromoteQueue();
             Changed();
             return true;
+        }
+
+        /// <summary>Starts the first queued technology with the current research-speed multiplier.</summary>
+        private void PromoteQueue()
+        {
+            if (HasJob || World.researchQueue.Count == 0) return;
+            ResearchJobData entry = World.researchQueue[0];
+            World.researchQueue.RemoveAt(0);
+            ResearchDefinition definition = ResearchCatalog.Get(entry.techId);
+            if (definition == null || GetLevel(entry.techId) >= definition.maxLevel) return;
+            long now = clock.UtcNowSeconds;
+            long seconds = (long)Math.Max(1, ResearchCatalog.Seconds(entry.targetLevel, definition.tier) / Multiplier(ResearchEffect.ResearchSpeed));
+            entry.startUtc = now;
+            entry.endUtc = now + seconds;
+            World.researchJob = entry;
+            World.hasResearchJob = true;
+        }
+
+        /// <summary>Old saves and hand-edited data: drop unknown or already-finished queue entries.</summary>
+        private void SanitizeQueue()
+        {
+            if (World.researchQueue == null) World.researchQueue = new List<ResearchJobData>();
+            World.researchQueue.RemoveAll(entry =>
+            {
+                if (entry == null) return true;
+                ResearchDefinition definition = ResearchCatalog.Get(entry.techId);
+                return definition == null || entry.targetLevel <= 0 || GetLevel(entry.techId) >= definition.maxLevel;
+            });
+            if (!World.hasResearchJob) World.researchJob = null;
         }
 
         private void Changed()
