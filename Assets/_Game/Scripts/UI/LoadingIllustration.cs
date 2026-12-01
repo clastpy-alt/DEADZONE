@@ -135,15 +135,20 @@ namespace Deadzone.UI
             Color c = new Color(0.015f, 0.02f, 0.02f);
             // 2026-12-01 design pass: the shambling silhouettes sit in the fog band above the ground line,
             // where the loading screen actually shows them (they used to be hidden behind the bottom shade).
-            int[] xs = { 46, 120, 196, 268, 330 };
-            int baseY = (int)(Height * 0.30f) - 2;
+            // Against the orange horizon band, like the preview: the silhouettes read clearly there
+            // (their old spot sat behind the base roofline and disappeared).
+            int[] xs = { 16, 58, 112, 204, 246 };
+            int baseY = (int)(Height * 0.405f);
             for (int i = 0; i < xs.Length; i++)
             {
-                int x = xs[i], y = baseY + (i % 2) * 5, h = 30 + (i % 3) * 5;
-                Rect(p, x, y, 4 + (i % 2), h, c);                 // body
-                Rect(p, x - 1, y + h, 7, 6, c);                   // head
-                Rect(p, x + 5, y + h - 8, 8, 2, c);               // reaching arm
-                Rect(p, x - 3, y + 2, 3, h / 2, c);               // hanging arm
+                int x = xs[i], y = baseY + (i % 2) * 4, h = 34 + (i % 3) * 4;
+                float alpha = 0.95f - i * 0.13f;                  // distance fades the far ones
+                Rect(p, x, y, 5, h, c, alpha);                    // body
+                Rect(p, x - 1, y + h, 8, 6, c, alpha);            // head
+                Rect(p, x + 6, y + h - 9, 9, 2, c, alpha);        // reaching arm
+                Rect(p, x - 4, y + 3, 3, h / 2, c, alpha);        // hanging arm
+                Rect(p, x + 1, y - 1, 2, 12, c, alpha);           // legs
+                Rect(p, x + 4, y - 1, 2, 12, c, alpha);
             }
         }
     }
