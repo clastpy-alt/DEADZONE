@@ -13,6 +13,7 @@ namespace Deadzone.Visuals
         public static BattleBlockReason LastBlockReason { get; private set; } = BattleBlockReason.None;
         public static BattleReportData LastReport { get; private set; }
         public static int LastWalkerDisplayCount { get; private set; } = 5;
+        public static bool HasResult => LastBlockReason != BattleBlockReason.None || LastReport != null;
 
         public static void QueueStageFight(int stage)
         {

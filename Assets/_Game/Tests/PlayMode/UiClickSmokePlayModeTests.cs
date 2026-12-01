@@ -97,8 +97,24 @@ namespace Deadzone.Tests.PlayMode
                 if (doubleTap) AssertInvariants(screen + " -> " + pressedName);
                 clicks++;
                 yield return Frames(2);
+                yield return SettleScene(screen + " -> " + pressedName);
             }
             log.AppendLine($"{screen}: {pressed} button(s) pressed");
+        }
+
+        /// <summary>
+        /// A press can start a scene change (DZ-023: a battle button goes Base -> Battle -> Base). Wait for the round trip to end,
+        /// so the tour goes on in the Base scene instead of pressing buttons of a scene that is being torn down.
+        /// </summary>
+        private static IEnumerator SettleScene(string after)
+        {
+            float end = Time.realtimeSinceStartup + 60f;
+            while (SceneLoader.State != SceneLoadState.Idle || SceneManager.GetActiveScene().name != SceneNames.Base)
+            {
+                if (SceneLoader.State == SceneLoadState.Failed) Assert.Fail("scene change failed after " + after + ": " + SceneLoader.FailureReason);
+                if (Time.realtimeSinceStartup > end) Assert.Fail($"never back in {SceneNames.Base} after {after} (active {SceneManager.GetActiveScene().name}, loader {SceneLoader.State})");
+                yield return null;
+            }
         }
 
         /// <summary>Things that must hold whatever the player presses: no negative or over-full stock, no impossible squad, no queue longer than its slots.</summary>

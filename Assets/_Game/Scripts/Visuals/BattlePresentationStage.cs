@@ -13,11 +13,21 @@ namespace Deadzone.Visuals
         public const float WalkerHeightUnits = 1.75f;
         private static readonly Vector3 StageOrigin = new Vector3(-5500f, 0f, -7000f);
 
-        public static IReadOnlyList<Vector3> LineSlots(int count, float spacing = 1.25f)
+        public const int WalkersPerRow = 4;
+        public const float RowDepth = 1.2f;
+
+        /// <summary>Enemy line in rows of four (portrait frame), each row centred on x = 0, rows step away from the camera.</summary>
+        public static IReadOnlyList<Vector3> LineSlots(int count, float spacing = 1.1f)
         {
             var slots = new List<Vector3>(count);
-            float start = -(count - 1) * spacing * 0.5f;
-            for (int i = 0; i < count; i++) slots.Add(new Vector3(start + i * spacing, 0f, 2.5f));
+            for (int i = 0; i < count; i++)
+            {
+                int row = i / WalkersPerRow;
+                int inRow = Mathf.Min(WalkersPerRow, count - row * WalkersPerRow);
+                int col = i % WalkersPerRow;
+                float x = (col - (inRow - 1) * 0.5f) * spacing;
+                slots.Add(new Vector3(x, 0f, 2.5f + row * RowDepth));
+            }
             return slots;
         }
 
@@ -57,8 +67,10 @@ namespace Deadzone.Visuals
             camera.backgroundColor = new Color(0.04f, 0.05f, 0.06f);
             camera.nearClipPlane = 0.1f;
             camera.farClipPlane = 120f;
-            camera.transform.position = new Vector3(0f, 1.35f, -6.5f);
-            camera.transform.rotation = Quaternion.Euler(8f, 0f, 0f);
+            camera.depth = 10f;   // above the scene's placeholder camera
+            // Local to the stage root: the stage sits far from the world origin (isolated from Base / world map).
+            camera.transform.localPosition = new Vector3(0f, 2.1f, -7.5f);
+            camera.transform.localRotation = Quaternion.Euler(9f, 0f, 0f);
             return root;
         }
     }

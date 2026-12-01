@@ -14,7 +14,9 @@ namespace Deadzone.Tests
     /// </summary>
     public sealed class HeroCombatBalanceTests
     {
-        private static readonly (string name, int level, int stars)[] Checkpoints = { ("start", 1, 1), ("mid", 50, 3), ("max", 100, 5) };
+        /// <summary>"cap" = HeroRules.MaxLevel (officer cap at HQ 30), DZ-022: rarity order must also hold after the 150-level extension.</summary>
+        private static readonly (string name, int level, int stars)[] Checkpoints = { ("start", 1, 1), ("mid", 50, 3), ("max", 100, 5), ("cap", HeroRules.MaxLevel, 5) };
+        private static readonly int[] InvestedCheckpoints = { 1, 2, 3 };
         private static readonly int[] Seeds = { 20261129, 7, 91, 1234, 5150 };
 
         private HeroDatabase db;
@@ -85,6 +87,45 @@ namespace Deadzone.Tests
             Assert.Pass();
         }
 
+        /// <summary>DZ-022 tuning aid: contribution at the level cap for each late-growth share (0..1). Writes Logs/hero_late_growth_sweep.txt.</summary>
+        [Test, Explicit("DZ-022 design sweep: run on demand")]
+        public void SweepLateGrowthFactor()
+        {
+            var sb = new System.Text.StringBuilder("DZ-022 late growth sweep: contribution at level " + HeroRules.MaxLevel + ", 5 stars\nshare ");
+            List<HeroDefinition> heroes = db.definitions.OrderBy(x => (int)x.rarity).ToList();
+            foreach (HeroDefinition h in heroes) sb.Append($"| {h.heroId} {h.rarity} ");
+            sb.AppendLine();
+            for (int step = 0; step <= 10; step++)
+            {
+                double share = step / 10.0;
+                sb.Append($"{share,5:0.0} ");
+                foreach (HeroDefinition h in heroes)
+                {
+                    double total = 0;
+                    HeroStats stats = HeroRules.StatsFor(h, HeroRules.MaxLevel, 5, h.starBonus, share);
+                    foreach (int seed in Seeds)
+                    {
+                        CombatResult without = Fight(null, 1, 1, seed), with = FightWith(h, HeroRules.MaxLevel, 5, stats, seed);
+                        total += (with.ZombiesKilled() - without.ZombiesKilled()) + (TroopsSaved(with) - TroopsSaved(without));
+                    }
+                    sb.Append($"| {total / Seeds.Length,7:0} ");
+                }
+                sb.AppendLine();
+            }
+            System.IO.Directory.CreateDirectory("Logs");
+            System.IO.File.WriteAllText("Logs/hero_late_growth_sweep.txt", sb.ToString());
+            TestContext.WriteLine(sb.ToString());
+            Assert.Pass();
+        }
+
+        private static CombatResult FightWith(HeroDefinition hero, int level, int stars, HeroStats stats, int seed)
+        {
+            List<CombatGroup> player = Army();
+            var instance = new HeroInstanceData { heroId = hero.heroId, level = level, stars = stars };
+            player.Insert(0, SquadService.HeroGroup(hero, instance, stats, 1, 1));
+            return CombatEngine.Run(player, Horde(), seed);
+        }
+
         private double[] Row(HeroDefinition hero) => Checkpoints.Select(c => Contribution(hero, c.level, c.stars)).ToArray();
 
         [Test]
@@ -102,6 +143,7 @@ namespace Deadzone.Tests
                 double[] row = Row(hero);
                 Assert.GreaterOrEqual(row[1], 100, hero.heroId + " at mid investment");
                 Assert.GreaterOrEqual(row[2], 150, hero.heroId + " at max investment");
+                Assert.GreaterOrEqual(row[3], row[2], hero.heroId + " must not get worse from level 100 to the level cap");
             }
         }
 
@@ -109,7 +151,7 @@ namespace Deadzone.Tests
         public void CombatContribution_FollowsRarity_AtMidAndMaxInvestment()
         {
             var rows = db.definitions.Select(h => (hero: h, values: Row(h))).ToList();
-            foreach (int checkpoint in new[] { 1, 2 })
+            foreach (int checkpoint in InvestedCheckpoints)
             {
                 var averages = rows.GroupBy(r => r.hero.rarity).OrderBy(g => (int)g.Key).Select(g => (rarity: g.Key, average: g.Average(r => r.values[checkpoint]))).ToList();
                 TestContext.WriteLine(Checkpoints[checkpoint].name + ": " + string.Join("  ", averages.Select(a => $"{a.rarity} {a.average:0}")));
@@ -122,7 +164,7 @@ namespace Deadzone.Tests
         public void NoHeroCarriesOrTrailsItsRarityByMoreThanAThird_InCombat()
         {
             var rows = db.definitions.Select(h => (hero: h, values: Row(h))).ToList();
-            foreach (int checkpoint in new[] { 1, 2 })
+            foreach (int checkpoint in InvestedCheckpoints)
                 foreach (var group in rows.GroupBy(r => r.hero.rarity).Where(g => g.Count() > 1))
                 {
                     double average = group.Average(r => r.values[checkpoint]);

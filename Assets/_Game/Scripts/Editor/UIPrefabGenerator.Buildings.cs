@@ -115,14 +115,14 @@ namespace Deadzone.EditorTools
             w.costText = Body(content.transform, "Cost", 30f, 20f, TextAlignmentOptions.TopLeft, UIColors.TextPrimary);
             Strip(w.costText.rectTransform, 28f, 28f, 426f, 112f);
             w.requirementsText = Body(content.transform, "Requirements", 28f, 20f, TextAlignmentOptions.TopLeft, UIColors.TextPrimary);
-            Strip(w.requirementsText.rectTransform, 28f, 28f, 544f, 128f);
+            Strip(w.requirementsText.rectTransform, 28f, 28f, 540f, 124f);
 
             // Reason (disabled upgrade) / running construction
             w.reasonText = Body(content.transform, "Reason", 30f, 20f, TextAlignmentOptions.Center, UIColors.Danger, FontStyles.Bold);
-            Strip(w.reasonText.rectTransform, 28f, 28f, 684f, 56f);
+            Strip(w.reasonText.rectTransform, 28f, 28f, 672f, 52f);
 
             RectTransform progress = UIFactory.Rect("Progress", content.transform);
-            Strip(progress, 28f, 28f, 684f, 56f);
+            Strip(progress, 28f, 28f, 672f, 52f);
             GameObject bar = Instantiate(ProgressBarPath, progress);
             var barRect = (RectTransform)bar.transform;
             barRect.anchorMin = new Vector2(0f, 0.5f);

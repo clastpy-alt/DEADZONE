@@ -37,6 +37,9 @@ namespace Deadzone.World
         private readonly Func<ResearchEffect, double> research;
         private readonly Action onChanged;
 
+        /// <summary>DZ-012 option C: HQ level for the army command bonus on march troops (null = no bonus). Set by Game.</summary>
+        public Func<int> HeadquartersLevel { get; set; }
+
         public MarchService(PlayerData data, TroopService troops, HospitalService hospital, ResourceWallet wallet, IGameClock clock,
             Func<int> maxMarches, Func<ResearchEffect, double> researchMultiplier, Action onChanged)
         {
@@ -255,10 +258,13 @@ namespace Deadzone.World
         private void Fight(MarchData m, WorldNode node)
         {
             var player = new List<CombatGroup>();
+            int hq = HeadquartersLevel?.Invoke() ?? 0;
+            double commandAttack = Buildings.HeadquartersProgression.CommandAttackScale(hq);
+            double commandDefense = Buildings.HeadquartersProgression.CommandDefenseScale(hq);
             foreach (TroopStackData s in m.troops)
             {
                 TroopDefinition d = TroopCatalog.Get(s.troopId);
-                CombatGroup g = CombatGroup.FromTroop(d, s.count, SquadService.DefaultRow(d.branch));
+                CombatGroup g = CombatGroup.FromTroop(d, s.count, SquadService.DefaultRow(d.branch), commandAttack, commandDefense);
                 ResearchEffects.Apply(g, d, research);
                 player.Add(g);
             }

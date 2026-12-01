@@ -1,5 +1,7 @@
 # BUG_TRACKER
 
+> 2026-12-01 V24 — ÇÖZÜLDÜ: (1) **Satır numarası ön eki (kalıcı):** 4 dosya bozuktu (`BuildingInfoPanel.cs`, `UIPrefabGenerator.Buildings/Components.cs`, bu dosya) → proje derlenmiyordu. Eski onarım betiği üç kez sarılmış boş satırlarda çıplak sayı (`6`) bırakıyordu. Yeni kapı `Tools/file_integrity.py` (onarım + JSON/C#/Markdown/çakışma denetimi, 12 öz test) + PostToolUse kancası (her Write/Edit sonrası otomatik onarım) + `.githooks/pre-commit` (bozuk dosya commit'lenemez) + `qa_all.ps1` adımı. (2) **TOOL-009/B-022:** bu oturumda kabuk, Unity batch ve `git commit` çalıştı (sınıflandırıcı zaman aşımı dış kaynaklı, kalıcı garanti yok). `_run_em_local.ps1`: zaman aşımı, derleme hatası ve başarısız test özetini yazar. (3) Test derlemesi: `BattleFlowPlayModeTests` `Deadzone.Buildings` using eksikti; EditMode asmdef `Unity.TextMeshPro` referansı eksikti. (4) **DZ-022 / DZ-012** uygulandı (ECONOMY_BALANCE §0.0).
+
 > 2026-11-30 V21 — AÇIK (DZ-021): Windows build sırasında sistem belleği kritik düştü, Claude Code arka plan build'ini durdurdu. Yetim Unity build süreci durduruldu, `Resources_NotInBuild` klasörleri geri alındı, v0.17.0 build sağlam. Lisans koruması log'da doğrulandı. Build'i kullanıcı başlatmalı.
 
 > 2026-11-30 V21 GFX-005 — ÇÖZÜLDÜ: Blender kopyalarında yön (Unity `bakeAxisConversion` ayarı `.meta`'da kalınca ikinci dönüşüm → ters dağ); kural artık `false` sabitler ve iki yön testi (ağaç tacı üstte, dağ kenarı altta) korur. KARAR: gerçekçi ağaç harita ölçeğinde kötü görünüyor → kapalı.
@@ -18,26 +20,28 @@
 
 > 2026-11-29 V9 P0 — Kök `.md`/JSON satır ön eki (`N\t…`) bozulması: `Tools/fix_repo_line_prefix.py` / `.ps1`. **Kalan:** `library.json`, `BUG_TRACKER.md`, `00_DASHBOARD.md`, `NEXT_TASK.md`, `TASK_STATUS.md`, `DEVELOPMENT_LOG.md`, `AI_TOOLCHAIN.md`, vb. İkinci tarama: betik 0 dosya değiştirmeli.
 
-> 2026-11-29 V5 — AÇIK denge bulgusu (DZ-022): Sv.125–150 (HQ 25–30) Nadir Marcus katkısı SR ortalamasını geçiyor (526 vs 308, HQ30 5★), SSR'ye yetişiyor. `HeroRules.MaxLevel = 150` genişlemesinin sonucu; mevcut test Sv.100'de ölçtüğü için kırmızı değil. Düzeltme yöntemi ürün kararı. ENGEL (DZ-021): build/gerçek uygulama/temiz klon, boş RAM < 1 GB ve Editor açık.
+> 2026-11-29 V5 — ÇÖZÜLDÜ 2026-12-01 (nadirliğe göre geç büyüme, Sv.150 denetim testi) denge bulgusu (DZ-022): Sv.125–150 (HQ 25–30) Nadir Marcus katkısı SR ortalamasını geçiyor (526 vs 308, HQ30 5★), SSR'ye yetişiyor. `HeroRules.MaxLevel = 150` genişlemesinin sonucu; mevcut test Sv.100'de ölçtüğü için kırmızı değil. Düzeltme yöntemi ürün kararı. ENGEL (DZ-021): build/gerçek uygulama/temiz klon, boş RAM < 1 GB ve Editor açık.
 
 > 2026-11-29 Karargâh V4 — çözülenler: HQ dokunuşunda eski alt sayfa; eski/yeni ekranda farklı süre (temel/bonuslu); bilgi tablosu arkasından yazı görünmesi ve modal arkasına tıklama; önizleme dokusunun gerilmesi; tamamlanma bildirim zemininin yazıyı örtmesi; U+2212 glifi; `Guid.ToString("N")`. AÇIK (engel): Windows build + gerçek uygulama turu, boş RAM < 1 GB ve Editor açık (DZ-021).
 
 > 2026-11-29 Karargâh V2 — çözülenler: (1) `HeroCombatBalanceTests.CombatContribution_FollowsRarity` kırmızıydı. Kök neden `HeroRules.MaxLevel=150` DEĞİL (kontrol noktası Sv.100, kırpma değişmiyor); Nadir Marcus'a eklenen iki orduya yayılan pasif (+%12 savunma, +%15 can) son seviyede katkıyı 268 → 600'e çıkarıyordu (Epik ort. 279). Tarama: +%2 pasif bile 287 veriyor. Çözüm: iki yetenek aktif/süreli (savunma %10 15 sn, iyileştirme %10, 60 sn bekleme) → orta 184 / son 270; test değiştirilmedi. (2) Eski HQ 31–35 kayıtları eski eğriden ~14 bin güç alıyordu (HQ 30 V1 = 842.300) → güç en az HQ 30 satırı. (3) `DEVELOPMENT_LOG.md` satır numarası önekleri (RepoHygieneTests yakaladı) temizlendi. (4) HQ ekranında alttaki HUD sızıyordu ve başlık kırpılıyordu (ekran görüntüsünde görüldü) → opak arka plan, otomatik başlık boyutu.
 
-> Açık: subay saldırı/SP/savunma savaşa uygulanmıyor (SP tanımsız, ürün kararı). Android/cihaz ölçümü yok.
+> 2026-12-01: subay saldırı/savunma askerlere en fazla +%10 komuta bonusu olarak uygulanıyor (DZ-012 A + C); SP yalnız gösterim. Android/cihaz ölçümü yok.
 
 > 2026-11-29 GitHub checkpoint BLOCKED: PowerShell/Bash git/gh/LFS denetimleri izin sınıflandırıcısı zaman aşımıyla çalışmadı. Güvenlik izinleri değiştirilmedi. Stage/commit/push yok.
 
 > 2026-11-29 · Kahraman detay (DZ-001): QA testleri yazıldı (`HeroQuestAbilityBookTests`, ItemSourceTests, HeroPreviewPlayModeTests`). EditMode/PlayMode ve yerel commit hâlâ yapılmadı — TOOL-009. DZ-001 tamamlandı sayılmaz.
 
 | ID | Durum | Açıklama |
+| B-022 | ÇÖZÜLDÜ (2026-12-01, V24 notu) | Bash/PowerShell izin sınıflandırıcısı sürekli zaman aşımı (claude-sonnet-5/auto mode check). `git add`/`git commit`, Unity batch (`_run_em_local.ps1`) ve Windows build çalıştırılamıyor. Read/Write/Grep/ReadMcpResourceTool çalışır. Çözüm: kullanıcı `!` ile komutu çalıştırır veya sınıflandırıcı erişimi恢復 eder. DZ-023 PlayMode testleri (BattleFlowPlayModeTests, BattlePresentationPlayModeTests) ve yerel commit bu engelle bekliyor. |
+
 |---|---|---|
 | B-001 | ÇÖZÜLDÜ | Faz 02: `BuildingWorldLabel`/`HudFeature` eski API (CS0618/CS0619) → düzeltildi, derleme temiz. |
 | B-002 | ÇÖZÜLDÜ | Bina bilgi sayfasında ilerleme/neden metni düğmelerin üstüne biniyordu → yerleşim yeniden ayarlandı, `layoutVersion` ile eski sahneler otomatik yenilenir. |
 | B-003 | ÇÖZÜLDÜ | Toast, uzun bilgi sayfasının arkasında kalıyordu → 470 → 1140 ve son kardeş yapıldı (`BuildingUiTools.PatchBaseScene`). |
 | B-004 | ÇÖZÜLDÜ | Varsayılan kamera yakınlığı portrede fazla yakındı → startZoom 14 → 22. |
 | B-005 | ÇÖZÜLDÜ (02.5) | Çevrimdışı biten inşaat bildirimi: `Game.OfflineCompletions` listesi tutuluyor, HUD açılışta tüketip toast gösteriyor. PlayMode testi (`SaveReload_KeepsProgress_AndOfflineCompletionIsReported`) doğruladı. |
-| B-006 | AÇIK | Onay penceresinin (ConfirmationDialog) uzun metinlerde taşma riski var; mevcut metinler sığıyor. |
+| B-006 | ÇÖZÜLDÜ (kod) | `ConfirmationDialogView.PrepareMessageText` (sarma, autosize, ellipsis) + pencere 680px + `ConfirmationDialogLayoutTests`. Eski prefab için Unity: Tools > DEADZONE > Generate UI Prefabs (overwrite onaylı). Onay: batch test bekliyor (B-022). |
 | B-007 | AÇIK | Safe Area gerçek çentikli cihazda denenmedi (simülatör/Game görünümü yalnız). |
 | B-008 | AÇIK (kısmi) | Topla/İptal toast'ı süresi 2.6 sn'ye çıkarıldı; hâlâ ekran görüntüsünde elle doğrulanmadı. |
 | B-009 | ÇÖZÜLDÜ (02.5) | Depo işlevsel (depolama 20.000 × 1.42^(L-1)); `StorageTooSmall` nedeni açık mesaj. |
@@ -49,10 +53,10 @@
 | B-015 | BİLGİ | Test Runner ayrı penceredeyken derleme gecikir. |
 | B-016 | ÇÖZÜLDÜ (02.5) | Bina önizleme kamerası ayrı nesne. |
 | B-017 | ÇÖZÜLDÜ (02.5) | HUD ikonları SerializedObject ile yazılıyor. |
-| B-018 | AÇIK | Bina bilgi panelinde kozmetik boşluk. |
+| B-018 | ÇÖZÜLDÜ (kod) | Bina bilgi şeridi: gereksinim/ilerleme aralığı sıkılaştırıldı (`CurrentLayout=4`, `UIPrefabGenerator.Buildings`). Sahne: `Tools > DEADZONE > Patch Base Scene` yenileme. Onay: batch test bekliyor (B-022). |
 | B-019 | BİLGİ | LOD/cihaz ölçümü gerekli. |
 | B-020 | AÇIK | Tank Fabrikası / Hava Üssü TF/AB yer tutucu. |
-| B-021 | AÇIK (düşük) | Komutan FBX Icosphere; `HeroPreviewScreen.RemoveStrayPrimitives` geçici gizler. |
+| B-021 | ÇÖZÜLDÜ | `HeroPreviewScreen.RemoveStrayPrimitives` skinned mesh varken varsayılan Blender icosphere'ı kaldırır/gizler. |
 
 ## Bilinen riskler
 

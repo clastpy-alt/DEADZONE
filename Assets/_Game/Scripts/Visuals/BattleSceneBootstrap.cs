@@ -22,6 +22,7 @@ namespace Deadzone.Visuals
 
             int walkers = ResolveWalkerCount();
             stageRoot = BattlePresentationStage.Build(walkers, out _, out crowd);
+            HidePlaceholderTitle();
 
             float elapsed = 0f;
             while (elapsed < presentationSeconds)
@@ -54,6 +55,13 @@ namespace Deadzone.Visuals
             SceneLoader.Load(SceneNames.Base);
         }
 
+        /// <summary>The generated Battle.unity still carries the PHASE 04 placeholder label (untranslated); the stage replaces it.</summary>
+        private void HidePlaceholderTitle()
+        {
+            GameObject title = GameObject.Find("Title");
+            if (title != null && title.scene == gameObject.scene) title.SetActive(false);
+        }
+
         private static int ResolveWalkerCount()
         {
             if (BattlePresentationSession.PendingStage > 0)
@@ -72,11 +80,25 @@ namespace Deadzone.Visuals
             return BattlePresentationSession.LastWalkerDisplayCount;
         }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void EnsureOnBattleScene()
+        /// <summary>
+        /// Every load of Battle.unity gets the bootstrap, also when the saved scene asset is older than the generator (no component in it).
+        /// A one-time AfterSceneLoad hook is not enough: it only runs for the first scene of the session.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void HookSceneLoads()
         {
-            Scene active = SceneManager.GetActiveScene();
-            if (active.name != SceneNames.Battle) return;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void EnsureOnFirstScene() => EnsureOnBattleScene(SceneManager.GetActiveScene());
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => EnsureOnBattleScene(scene);
+
+        private static void EnsureOnBattleScene(Scene scene)
+        {
+            if (scene.name != SceneNames.Battle) return;
             if (FindFirstObjectByType<BattleSceneBootstrap>() != null) return;
             new GameObject("BattleSceneBootstrap").AddComponent<BattleSceneBootstrap>();
         }

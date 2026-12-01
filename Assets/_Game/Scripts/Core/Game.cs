@@ -343,13 +343,15 @@ namespace Deadzone.Core
                 Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
             PlayerPower.Register(Research);
             Squad.Research = Boost;
+            Squad.HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters);
             Buildings.ProductionMultiplier = () => Boost(ResearchEffect.ProductionSpeed);
             Troops.ResearchLevel = Research.GetLevel;
             Troops.TrainingSpeed = () => Boost(ResearchEffect.TrainingSpeed);
             Hospital.HealingSpeed = () => Boost(ResearchEffect.HealingSpeed);
             Battles.RewardMultiplier = () => Boost(ResearchEffect.RewardBonus);
             Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5 + Vip.ExtraMarches,
-                effect => Boost(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange);
+                effect => Boost(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange)
+            { HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters) };
             Progress?.Dispose();
             Progress = new ProgressTracker(Player, Wallet, () => Save(false));
             Vip?.Dispose();

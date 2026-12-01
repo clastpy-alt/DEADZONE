@@ -1,0 +1,1 @@
+# Pending: run GraphicsSliceProfilePlayModeTests in Unity batch (GFX-008).

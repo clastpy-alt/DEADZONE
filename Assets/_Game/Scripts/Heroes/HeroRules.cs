@@ -51,11 +51,42 @@ namespace Deadzone.Heroes
         public static HeroStats StatsFor(HeroDefinition definition, int level, int stars) =>
             StatsFor(definition, level, stars, definition.starBonus);
 
-        internal static HeroStats StatsFor(HeroDefinition definition, int level, int stars, float starBonus)
+        /// <summary>DZ-022: levels above this grow at a rarity share of the hero's levelGrowth (the 101-150 extension of the officer cap).</summary>
+        public const int LateGrowthStartLevel = 100;
+
+        /// <summary>
+        /// DZ-022: share of levelGrowth a hero keeps per level above LateGrowthStartLevel. Higher rarity keeps more, so the
+        /// rarity order measured at level 100 still holds at the 150 cap (HeroCombatBalanceTests "cap"). Design seed.
+        /// </summary>
+        public static double LateGrowthFactor(Rarity rarity)
+        {
+            switch (rarity)
+            {
+                case Rarity.Mythic: return LateGrowthMythic;
+                case Rarity.Legendary: return LateGrowthLegendary;
+                case Rarity.Epic: return LateGrowthEpic;
+                default: return LateGrowthRare;
+            }
+        }
+
+        /// <summary>
+        /// Measured with HeroCombatBalanceTests.SweepLateGrowthFactor (Logs/hero_late_growth_sweep.txt): any late growth lets the R
+        /// front-line Marcus cross a survival threshold (share 0.1: 270 -> 391, above every SR), and SSR above 0.5 lets Viktor
+        /// outgrow Engineer by more than a third. So R stats stop at level 100; SR/SSR keep half; UR keeps all.
+        /// </summary>
+        public const double LateGrowthRare = 0.0, LateGrowthEpic = 0.5, LateGrowthLegendary = 0.5, LateGrowthMythic = 1.0;
+
+        internal static HeroStats StatsFor(HeroDefinition definition, int level, int stars, float starBonus) =>
+            StatsFor(definition, level, stars, starBonus, LateGrowthFactor(definition.rarity));
+
+        /// <summary>Stats with an explicit late-growth share (balance tools and tests); gameplay uses the rarity share.</summary>
+        public static HeroStats StatsFor(HeroDefinition definition, int level, int stars, float starBonus, double lateGrowthFactor)
         {
             level = Math.Max(1, Math.Min(MaxLevel, level));
             stars = Math.Max(1, Math.Min(MaxStars, stars));
-            double multiplier = (1.0 + definition.levelGrowth * (level - 1)) * (1.0 + starBonus * (stars - 1));
+            int earlyLevels = Math.Min(level, LateGrowthStartLevel) - 1, lateLevels = Math.Max(0, level - LateGrowthStartLevel);
+            double levelMultiplier = 1.0 + definition.levelGrowth * (earlyLevels + lateGrowthFactor * lateLevels);
+            double multiplier = levelMultiplier * (1.0 + starBonus * (stars - 1));
             return new HeroStats
             {
                 attack = (int)Math.Round(definition.baseAttack * multiplier),

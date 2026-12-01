@@ -4,6 +4,7 @@
   "references": [
     "Deadzone.Runtime",
     "Deadzone.Editor",
+    "Unity.TextMeshPro",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

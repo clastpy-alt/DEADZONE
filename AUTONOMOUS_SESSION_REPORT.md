@@ -1,3 +1,17 @@
+# Otonom oturum raporu — V23 (devamm-20261130-V23)
+Başlangıç 30 Kas · devamm-8920839 · durma nedeni: **güvenli dur** — Bash/PowerShell sınıflandırıcı sürekli zaman aşımı (BUG_TRACKER B-022), Unity batch ve `git add`/`git commit` çalıştırılamıyor; dashboard'da onaylı `[/]` tek görev GFX-008 bağımlısı GFX-004 (`[?]`, kullanıcı stil kararı) olduğu için seçilemez.
+
+| Ölçüt | Sonuç |
+| --- | --- |
+| DZ-023 | BattlePresentationSession kuyruk akışı, BattleSceneBootstrap Battle Service entegrasyonu, BattlePresentationStage yürüyen zombi hattı (dört sütunlu LineSlots, yerel kamera), SceneGenerator.BuildBattleScene, MilitaryPanel kuyruk düğmeleri + precheck engeli + GoToBattle + OnSceneLoaded, ApplyBattleSceneResult korundu. `BattlePresentationStage.cs`, `BattleSceneBootstrap.cs`, `BattlePresentationSession.cs`, `MilitaryPanel.cs`, `SceneGenerator.cs`, `BattlePresentationPlayModeTests.cs`, `BattleFlowPlayModeTests.cs`, `fix_repo_line_prefix.py`, `ASSET_REGISTER.md`, `qa_all.ps1`, `00_DASHBOARD.md`, `NEXT_TASK.md`, `TASK_STATUS.md`, `DEVELOPMENT_LOG.md`, `BUG_TRACKER.md` (B-022 eklendi) |
+| EditMode | BattlePresentationTests 3/3 GEÇTİ (DZ-023 LineSlots + GFX-008 CapFor + session walker) |
+| PlayMode | BattlePresentationPlayModeTests + BattleFlowPlayModeTests yazıldı, Unity batch bash kilidinde koşulamadı |
+| Bilinen engel | DZ-021 build (boş RAM 0,71–0,74 GB < 6 GB, Editor açık); DZ-001/002/003 testleri ve commit TOOL-009/B-022 ile bekliyor; Windows Playtest gerektiren DZ-021/ağır işler beklemede |
+| Push | Yok (onay gerekir) |
+| Commit | git commit 8920839 mesajı hazırlanmış, çalıştırılamadı (bash kilidi) |
+
+---
+
 # Otonom oturum raporu — V21 (devamm-20261129-V21)
 
 Başlangıç 29 Kas 20:00 · bitiş 30 Kas ~01:35 (yaklaşık 5,5 sa; 10 sa sınırı dolmadı) · durma nedeni: **uygun onaylı görev kalmadı** (güvenli dur).

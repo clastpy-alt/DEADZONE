@@ -75,6 +75,23 @@ namespace Deadzone.Buildings
         public static HeadquartersProgressionConfig.Level Row(int hqLevel) =>
             hqLevel < 1 ? null : Config.GetLevel(Mathf.Min(hqLevel, HeadquartersProgressionConfig.MaxLevel));
 
+        /// <summary>DZ-012 option C: largest army command bonus (HQ 30), applied to troop attack and defense. Heroes are not scaled.</summary>
+        public const double MaxCommandBonus = 0.10;
+
+        /// <summary>DZ-012 option C: troop attack multiplier from the officer attack of this HQ level (1.0 below HQ 1, at most 1.10 at HQ 30).</summary>
+        public static double CommandAttackScale(int hqLevel) => CommandScale(hqLevel, r => r.officerAttack);
+
+        /// <summary>DZ-012 option C: troop defense multiplier from the officer defense of this HQ level (1.0 below HQ 1, at most 1.10 at HQ 30).</summary>
+        public static double CommandDefenseScale(int hqLevel) => CommandScale(hqLevel, r => r.officerDefense);
+
+        private static double CommandScale(int hqLevel, System.Func<HeadquartersProgressionConfig.Level, long> stat)
+        {
+            HeadquartersProgressionConfig.Level row = Row(hqLevel), max = Row(HeadquartersProgressionConfig.MaxLevel);
+            if (row == null || max == null || stat(max) <= 0) return 1.0;
+            double share = Mathf.Clamp01((float)((double)stat(row) / stat(max)));
+            return 1.0 + MaxCommandBonus * share;
+        }
+
         public static int FacilityCapForHeadquarters(int hqLevel)
         {
             HeadquartersProgressionConfig.Level row = Config.GetLevel(Mathf.Clamp(hqLevel, 1, HeadquartersProgressionConfig.MaxLevel));

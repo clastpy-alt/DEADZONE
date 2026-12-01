@@ -24,9 +24,12 @@ namespace Deadzone.UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
         {
-            SceneManager.sceneLoaded += (scene, mode) => Ensure(scene);
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
             Ensure(SceneManager.GetActiveScene());
         }
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => Ensure(scene);
 
         private static void Ensure(Scene scene)
         {

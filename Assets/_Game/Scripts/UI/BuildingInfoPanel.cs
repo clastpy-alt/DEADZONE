@@ -31,7 +31,7 @@ namespace Deadzone.UI
             public TMP_Text collectLabel, upgradeLabel;
         }
         /// <summary>Bump when the generated layout changes: the scene patcher then rebuilds older panels.</summary>
-        public const int CurrentLayout = 3;
+        public const int CurrentLayout = 4;
         [SerializeField] private int layoutVersion;
         [SerializeField] private GameObject content;
         [SerializeField] private Image iconImage;

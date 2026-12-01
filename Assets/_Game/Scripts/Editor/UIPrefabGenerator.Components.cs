@@ -116,15 +116,15 @@ namespace Deadzone.EditorTools
 
         private static GameObject BuildConfirmationDialog()
         {
-            GameObject root = BuildPopupRoot("ConfirmationDialog", new Vector2(860f, 560f), out UIPanel panel, out RectTransform window, out Button dim);
+            GameObject root = BuildPopupRoot("ConfirmationDialog", new Vector2(860f, 680f), out UIPanel panel, out RectTransform window, out Button dim);
 
             TextMeshProUGUI title = AddTitle(window, "Title");
 
-            TextMeshProUGUI message = UIFactory.Text("Message", window, "Message", 34f, UIColors.TextPrimary, TextAlignmentOptions.Center);
+            TextMeshProUGUI message = UIFactory.Text("Message", window, "Message", 34f, UIColors.TextPrimary, TextAlignmentOptions.TopLeft);
             UIFactory.Stretch(message.rectTransform);
             message.rectTransform.offsetMin = new Vector2(48f, 170f);
-            message.rectTransform.offsetMax = new Vector2(-48f, -130f);
-            message.overflowMode = TextOverflowModes.Overflow;
+            message.rectTransform.offsetMax = new Vector2(-48f, -140f);
+            ConfirmationDialogView.PrepareMessageText(message);
 
             Button confirm = AddBottomButton(window, "ConfirmButton", "confirm.yes", UIColors.MilitaryGreen, UIColors.Gold, 0.27f, 0.5f);
             Button cancel = AddBottomButton(window, "CancelButton", "confirm.no", UIColors.Panel, UIColors.Silver, 0.73f, 0.5f);

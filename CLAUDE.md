@@ -20,6 +20,7 @@ Bu proje eski DEADZONE projesinden BAĞIMSIZDIR; eski dosyalar kullanılmaz/değ
 - Testler silinerek/devre dışı bırakılarak "geçirilmez". Test edilmemiş kod "başarılı" raporlanmaz.
 - Gerçek ödeme, canlı sunucu, mağaza yayını: yalnızca kullanıcı onayıyla.
 - Gizli anahtar istemci koduna yazılmaz. Proje dışı dosyalara erişilmez.
+- **Dosya Bütünlüğü:** Dosya yazma işlemlerinde `1\t1\t1\t` gibi satır numarası önekleri EKLEME. Yalnızca temiz dosya içeriğini yaz.
 
 ## Klasörler
 Assets/_Game/{Scripts,Scenes,Prefabs,Art,ScriptableObjects,Resources,Tests}

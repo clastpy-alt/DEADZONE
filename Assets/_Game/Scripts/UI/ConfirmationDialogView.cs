@@ -37,9 +37,23 @@ namespace Deadzone.UI
             cancelButton.onClick.RemoveListener(OnCancelClicked);
         }
 
+        /// <summary>Long localized confirm text: wrap + autosize so buttons are not covered (BUG_TRACKER B-006).</summary>
+        public static void PrepareMessageText(TMP_Text message)
+        {
+            if (message == null) return;
+            message.textWrappingMode = TextWrappingModes.Normal;
+            message.alignment = TextAlignmentOptions.TopLeft;
+            message.enableAutoSizing = true;
+            message.fontSizeMin = 22f;
+            message.fontSizeMax = 34f;
+            message.overflowMode = TextOverflowModes.Ellipsis;
+            message.lineSpacing = 8f;
+        }
+
         public void Show(string title, string message, Action confirmed, Action cancelled = null)
         {
             titleText.text = title;
+            PrepareMessageText(messageText);
             messageText.text = message;
             onConfirm = confirmed;
             onCancel = cancelled;

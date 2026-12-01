@@ -37,6 +37,9 @@ namespace Deadzone.Combat
         /// <summary>Research bonuses (multipliers, 1 = none). Set by Game once the research service exists.</summary>
         public Func<ResearchEffect, double> Research { get; set; }
 
+        /// <summary>DZ-012 option C: HQ level for the army command bonus on troops (null = no bonus). Set by Game.</summary>
+        public Func<int> HeadquartersLevel { get; set; }
+
         public SquadData Squad => data.squad;
 
         /// <summary>Troop room from the squad heroes' leadership (never below a minimum so troops-only squads work).</summary>
@@ -406,6 +409,9 @@ namespace Deadzone.Combat
             PresetScales(data.squad.preset, out double presetAttack, out double presetDefense);
             double presetHealth = PresetHealthScale(data.squad.preset);
             double synergy = 1 + SynergyPercent / 100.0;
+            int hq = HeadquartersLevel?.Invoke() ?? 0;
+            double commandAttack = Buildings.HeadquartersProgression.CommandAttackScale(hq);
+            double commandDefense = Buildings.HeadquartersProgression.CommandDefenseScale(hq);
             var groups = new List<CombatGroup>();
 
             foreach (string id in data.squad.heroIds)
@@ -423,7 +429,7 @@ namespace Deadzone.Combat
                 long count = Effective(slot);
                 TroopDefinition d = TroopCatalog.Get(slot.troopId);
                 if (d == null || count <= 0) continue;
-                CombatGroup troopGroup = CombatGroup.FromTroop(d, count, slot.row, presetAttack * synergy, presetDefense * synergy);
+                CombatGroup troopGroup = CombatGroup.FromTroop(d, count, slot.row, presetAttack * synergy * commandAttack, presetDefense * synergy * commandDefense);
                 ResearchEffects.Apply(troopGroup, d, Research);
                 ScaleHealth(troopGroup, presetHealth);
                 groups.Add(troopGroup);

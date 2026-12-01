@@ -1,5 +1,9 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-11-30 — DZ-023 Zombie_Walker savaş görseli (kod + EditMode testleri tamamlandı; PlayMode/test çalıştırma ve git commit Bash kilidiyle bekliyor, BUG_TRACKER B-022)
+- BattlePresentationSession (QueueStageFight/QueueDefenseWave/ConsumeResult/HasResult), BattleSceneBootstrap (presentation → BattleService → SceneNames.Base), BattlePresentationStage yürüyen zombi hattı (dört sütunlu LineSlots, kamera yerel), SceneGenerator.BuildBattleScene, MilitaryPanel kuyruk düğmeleri + precheck engeli + GoToBattle + OnSceneLoaded (Battle sekmesine dönüşte rapor göster). EditMode BattlePresentationTests 3/3 geçti (DZ-023 LineSlots + GFX-008 CapFor + session walker).
+- PlayMode BattlePresentationPlayModeTests + BattleFlowPlayModeTests yazıldı (tek rapor, tek enerji, tek sefer, Battle sekmesinde rapor; intent olmadan Battle sahnesi hiçbir şey değiştirmez). Unity batch/PowerShell çalıştırılamadı; `git add`/`git commit` de kilitli (güvenlik sınıflandırıcı timeout). Dosyalar yazıya tamamlandı, commit bekliyor.
+
 ### 2026-11-30 — DZ-006 Marcus mobil LOD
 - Gerçek ölçüm: premium Marcus 128.551 görünür üçgen / 69.655 köşe (8 skinned parça; önceki "≈132K" tahminiydi). Premium model ve önizleme kalitesi korunur.
 - `MarcusMobileLodTools`: her parçaya kopya üzerinde Unity Mesh LOD, seviye seçimi açgözlü (en büyük parça önce, LOD0'da baş korunur), seçilen seviye sıkıştırılmış mesh olarak çıkarılır (orijinal bind pose, kemik ağırlıkları, kemik sırası) → `Marcus_Renegade_Mobile` (LODGroup). Satıcı FBX Read/Write geçici açılıp geri kapatılır.
