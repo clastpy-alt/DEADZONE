@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 5.txt — MULTIPLAYER/SOSYAL/SUNUCU (NET.01–03 istemci temeli tamam; arka uç yok)
-- **Aktif faz:** NET.01–03 (kimlik bağlama, ortam config, zaman koruması, sunucu seçimi) — tamam
+- **Aktif faz:** NET.04 (arkadaş/engel/özel mesaj, yerel) — tamam; 5.txt çekirdek kapanışı
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** NET.04 sosyal grafik (arkadaş/engel/özel mesaj, yerel simülasyon) + NET.05 istemci doğrulaması → 5.txt kapısı.
+- **Sonraki kesin eylem:** 5.txt temiz klon kapısı → 6.txt okunup ilk fazına geçiş. Arka uç gerektiren NET.05–10 bloke.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,11 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 5.txt NET.04 durumu
+- [x] `SocialGraphService`: arkadaş (max 50), engel, özel mesaj (300 karakter, tag temizliği, 100 kayıt), okunmamış sayısı
+- [x] Kayıt alanı `social`; testler 25/25 hedefli
+- [ ] Gerçek zamanlı teslimat/çok oyunculu doğrulama: arka uç gerektirir (bloke)
 
 ## 5.txt NET.01–03 durumu
 - [x] `SessionIdentity`: misafir → bağlı hesap (tek sefer), aktarım uygunluk bayrağı

@@ -1,3 +1,13 @@
+## 2026-12-01 — 5.txt NET.04 sosyal grafik
+
+**Yapılanlar:**
+- `SocialGraphService`: arkadaş listesi (max 50), engel, özel mesaj (300 karakter, tag temizliği, 100 kayıt), okunmamış sayısı.
+- Kayıt alanı `social`; testler EM 25/25 hedefli.
+
+**Durum:** 5.txt istemci çekirdeği tamam; gerçek çok oyunculu teslimat arka uç gerektirir (bloke, sahte doğrulama yok).
+**Sıradaki:** 5.txt kapısı → 6.txt.
+
+---
 ## 2026-12-01 — 5.txt NET.01–03 istemci temeli
 
 **Yapılanlar:**

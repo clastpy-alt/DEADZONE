@@ -1,3 +1,4 @@
+using Deadzone.Net;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -33,6 +34,8 @@ namespace Deadzone.SaveSystem
         public string accountProvider = "";
         public long accountLinkedUtc;
         public string selectedServerId = "";
+        /// <summary>NET.04 local social graph (friends, blocks, private messages).</summary>
+        public SocialSaveData social = new SocialSaveData();
         public string playerName;
         public Language language;
         public int commanderLevel = 1;

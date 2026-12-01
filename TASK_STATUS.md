@@ -1,5 +1,6 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- COMPLETED · 2026-12-01 5.txt NET.04: yerel sosyal grafik (arkadaş/engel/PM, sanitize, kapak). Test: EM 25/25. Gerçek çok oyunculu teslimat arka uç gerektirir (bloke).
 - COMPLETED · 2026-12-01 5.txt NET.01–03 istemci temeli: kimlik bağlama, ortam config, sunucu zaman koruması, sunucu kataloğu/seçimi. Test: EM 24/24. 4.txt temiz klon kapısı: 1195/1210 + 15 atlandı (0 hata).
 - COMPLETED · 2026-12-01 4.txt VIP ödülleri: seviye başına tek seferlik ödül + ilk satın alma bonusu (kayıtlı). Test: EM 56/56. 3.txt temiz klon kapısı: 1191/1206 + 15 atlandı (0 hata).
 - COMPLETED · 2026-12-01 3.txt EV.06 çekirdeği: günlük şans çarkı (deterministik, tek spin, all-or-nothing). Test: EM 23/23 hedefli. Çark UI'sı EV.07 görsel iş.
