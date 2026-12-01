@@ -114,12 +114,15 @@ namespace Deadzone.Visuals
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 r.receiveShadows = false;
             }
-            go.transform.localScale = Vector3.one * NormalisedScale(go, displayHeight);
+            go.transform.localScale = Vector3.one * NormalisedScale(go, displayHeight) * VariantScale(pool.Count);
             var animator = go.GetComponentInChildren<Animator>(true);
             if (animator != null) animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
             go.SetActive(false);
             return new Walker { go = go, animator = animator };
         }
+
+        /// <summary>7.txt §14: deterministic size variation so a close-up horde does not look like clones.</summary>
+        public static float VariantScale(int index) => 0.94f + (((index % 3) + 3) % 3) * 0.05f;
 
         public static float NormalisedScale(GameObject model, float height)
         {

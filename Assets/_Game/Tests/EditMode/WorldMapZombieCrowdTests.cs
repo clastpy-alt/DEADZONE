@@ -52,6 +52,16 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void VariantScale_GivesThreeDeterministicSizes()
+        {
+            Assert.AreEqual(0.94f, WorldMapZombieCrowd.VariantScale(0), 1e-4f);
+            Assert.AreEqual(0.99f, WorldMapZombieCrowd.VariantScale(1), 1e-4f);
+            Assert.AreEqual(1.04f, WorldMapZombieCrowd.VariantScale(2), 1e-4f);
+            Assert.AreEqual(WorldMapZombieCrowd.VariantScale(0), WorldMapZombieCrowd.VariantScale(3), "the cycle repeats");
+            Assert.AreEqual(WorldMapZombieCrowd.VariantScale(1), WorldMapZombieCrowd.VariantScale(-2), "negative indices are safe");
+        }
+
+        [Test]
         public void NormalisedScale_MakesTheModelTheRequestedHeight()
         {
             GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);   // 1 unit tall
