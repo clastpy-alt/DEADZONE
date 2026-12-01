@@ -517,7 +517,10 @@ namespace Deadzone.Tests
             SetRank(AllianceRank.R4);
             Assert.AreEqual(AllianceResult.Success, alliance.StartTitanHunt());
             Assert.IsTrue(alliance.TitanActive);
-            Assert.AreEqual(AllianceService.TitanHpPerLevel, alliance.State.titan.maxHp);
+            // AL.06: the weekly boss applies its hp scale (Venom 0.85 etc.); the base value stays the reference.
+            long expectedHp = (long)(AllianceService.TitanHpPerLevel * AllianceBossCatalog.BossForWeek(world.Clock.Now).hpScale);
+            Assert.AreEqual(expectedHp, alliance.State.titan.maxHp);
+            Assert.IsNotEmpty(alliance.State.titan.bossId);
             Assert.AreEqual(AllianceResult.AlreadyRunning, alliance.StartTitanHunt());
         }
 

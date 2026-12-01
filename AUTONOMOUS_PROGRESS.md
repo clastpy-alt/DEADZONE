@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 2.txt — ADVANCED ALLIANCE & TERRITORY WARFARE (1.txt çekirdek fazları tamam, kapı yeşil)
-- **Aktif faz:** AL.02 (ittifak seviyesi, kredi, hazine) — çekirdek tamam
+- **Aktif faz:** AL.06 (haftalık boss rotasyonu) — tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** tam PlayMode kapısı; ardından AL.06 boss çeşitliliği (Titan/Venom/Frostborn/Abomination/Patient Zero) ve AL.03/04 doğrulamaları.
+- **Sonraki kesin eylem:** tam PlayMode kapısı (düzenleme yapmadan) → AL.07 sosyal sistemler boşluk analizi.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,12 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 2.txt AL.06 durumu (kod hazır)
+- [x] `AllianceBossCatalog`: 5 boss, haftalık deterministik rotasyon, element/isim anahtarları
+- [x] Titan avı başlangıcı `bossId` ve boss hp ölçeğini kaydeder (eski kayıtta boş = titan)
+- [x] Testler geçti: AllianceBossTests + AllianceTests 59/59
+- [ ] Boss hasar/ödül dağıtımı boss türüne göre farklılaştırma (sonraki iterasyon)
 
 ## 2.txt AL.02 durumu (çekirdek)
 - [x] `AllianceProgressionService`: seviye eşikleri (1–10), kredi, hazine (seviye başına 2.000 kapasite)

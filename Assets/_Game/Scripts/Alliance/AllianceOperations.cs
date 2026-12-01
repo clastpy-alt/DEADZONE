@@ -219,10 +219,12 @@ namespace Deadzone.Alliance
             if (CanClaimTitan) return AllianceResult.NothingToDo; // claim the last reward first
             State.titanHunts++;
             int level = 1 + State.titanHunts / 2;
+            AllianceBossDefinition boss = AllianceBossCatalog.BossForWeek(Now);
+            long hp = (long)(TitanHpPerLevel * level * boss.hpScale);
             State.titan = new TitanHuntData
             {
-                active = true, huntNumber = State.titanHunts, level = level, maxHp = TitanHpPerLevel * level, hp = TitanHpPerLevel * level,
-                startUtc = Now, endUtc = Now + TitanHours * 3600L, lastSimUtc = Now
+                active = true, huntNumber = State.titanHunts, level = level, maxHp = hp, hp = hp,
+                startUtc = Now, endUtc = Now + TitanHours * 3600L, lastSimUtc = Now, bossId = boss.id
             };
             Changed();
             return AllianceResult.Success;

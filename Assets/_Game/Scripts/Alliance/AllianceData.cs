@@ -95,6 +95,8 @@ namespace Deadzone.Alliance
         public long attemptsDay = -1;
         public int attemptsUsed;
         public bool defeated;
+        /// <summary>AL.06 weekly boss id (empty in old saves = titan).</summary>
+        public string bossId = "";
         public bool rewardClaimed;
         public List<TitanDamageData> damage = new List<TitanDamageData>();
     }

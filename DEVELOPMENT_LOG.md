@@ -1,3 +1,14 @@
+## 2026-12-01 — 2.txt AL.06 boss rotasyonu
+
+**Yapılanlar:**
+- `AllianceBossCatalog`: 5 boss, haftalık deterministik rotasyon, isim/element anahtarları.
+- Titan avı başlangıcı bossId ve hp ölçeğini kaydeder; eski kayıtta boş = titan.
+- Testler: EM 59/59 (AllianceBoss + Alliance + Utility).
+
+**Durum:** AL.06 çekirdeği tamam; tam PlayMode kapısı sırada (düzenleme yok).
+**Sıradaki:** AL.07 sosyal sistemler.
+
+---
 ## 2026-12-01 — 2.txt AL.02 ittifak ilerlemesi + 1.txt kapısı
 
 **Yapılanlar:**
