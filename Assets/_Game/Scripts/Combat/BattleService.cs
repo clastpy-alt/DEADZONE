@@ -27,6 +27,16 @@ namespace Deadzone.Combat
         public const int StageCount = 30;
         public const int EnergyPerBattle = 5;
 
+        /// <summary>Training Data dropped by a won fight: 460 at stage 1 rising evenly to 680 at stage 20, 680 from there on (design seed).</summary>
+        public const long TrainingDataFirstStage = 460, TrainingDataStage20 = 680;
+
+        public static long TrainingDataDrop(int level)
+        {
+            if (level <= 1) return TrainingDataFirstStage;
+            if (level >= 20) return TrainingDataStage20;
+            return TrainingDataFirstStage + (long)Math.Round((level - 1) * (TrainingDataStage20 - TrainingDataFirstStage) / 19.0);
+        }
+
         public static StageDefinition Get(int stage)
         {
             if (stage < 1 || stage > StageCount) return null;
@@ -279,6 +289,7 @@ namespace Deadzone.Combat
             rewards.Add(new ResourceAmount { type = ResourceType.Gold, amount = Math.Max(1, gold) });
             rewards.Add(new ResourceAmount { type = ResourceType.Steel, amount = 20L * level });
             rewards.Add(new ResourceAmount { type = ResourceType.Food, amount = 30L * level });
+            rewards.Add(new ResourceAmount { type = ResourceType.TrainingData, amount = StageCatalog.TrainingDataDrop(level) });
             if (boss) rewards.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 10 });
             double bonus = RewardMultiplier?.Invoke() ?? 1.0;
             foreach (ResourceAmount r in rewards) if (r.type != ResourceType.Diamonds) r.amount = (long)(r.amount * bonus);

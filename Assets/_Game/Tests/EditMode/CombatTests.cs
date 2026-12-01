@@ -324,9 +324,11 @@ namespace Deadzone.Tests
             squad.AddHero("marcus");
             long energy = world.Get(ResourceType.Energy);
             long gold = world.Get(ResourceType.Gold);
+            long trainingData = world.Get(ResourceType.TrainingData);
             long stockBefore = troops.GetCount("recruit_t1");
 
             Assert.AreEqual(BattleBlockReason.None, battles.FightStage(1, out BattleReportData report));
+            Assert.AreEqual(trainingData + StageCatalog.TrainingDataDrop(1), world.Get(ResourceType.TrainingData), "a won stage pays its Training Data once");
 
             Assert.IsTrue(report.victory);
             Assert.AreEqual(energy - StageCatalog.EnergyPerBattle, world.Get(ResourceType.Energy));
