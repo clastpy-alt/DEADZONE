@@ -21,5 +21,5 @@ MonoBehaviour:
   effect: 6
   effectResource: 0
   effectValue: 10800
-  starterAmount: 0
+  starterAmount: 1
   placeholder: 0

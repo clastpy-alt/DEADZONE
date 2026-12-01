@@ -49,7 +49,7 @@ namespace Deadzone.EditorTools
             // ---- Genel Hızlandırıcı: her kuyruğa uygulanır — 1dk / 5dk / 15dk / 1s / 3s / 8s
             foreach (var size in new[] { ("1m", 60L, Rarity.Common, 5), ("5m", 300L, Rarity.Uncommon, 3),
                                          ("15m", 900L, Rarity.Rare, 2), ("1h", 3600L, Rarity.Epic, 1),
-                                         ("3h", 10800L, Rarity.Legendary, 0), ("8h", 28800L, Rarity.Legendary, 0) })
+                                         ("3h", 10800L, Rarity.Legendary, 1), ("8h", 28800L, Rarity.Legendary, 1) })
                 seeds.Add(new Seed { Id = $"general_speedup_{size.Item1}", NameKey = "item.name.general",
                     Category = ItemCategory.GeneralSpeedup, Rarity = size.Item3,
                     Effect = ItemEffect.GeneralSpeedup, Value = size.Item2, Starter = size.Item4 });
@@ -63,7 +63,7 @@ namespace Deadzone.EditorTools
             {
                 foreach (var size in new[] { ("1m", 60L, Rarity.Common, 10), ("5m", 300L, Rarity.Uncommon, 5),
                                              ("15m", 900L, Rarity.Rare, 3), ("1h", 3600L, Rarity.Epic, 1),
-                                             ("3h", 10800L, Rarity.Legendary, 0), ("8h", 28800L, Rarity.Legendary, 0) })
+                                             ("3h", 10800L, Rarity.Legendary, 1), ("8h", 28800L, Rarity.Legendary, 1) })
                     seeds.Add(new Seed { Id = $"{cat.Pfx}_speedup_{size.Item1}", NameKey = cat.Key, Category = cat.Category, Rarity = size.Item3,
                         Effect = cat.Eff, Value = size.Item2, Starter = size.Item4 });
             }

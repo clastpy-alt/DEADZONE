@@ -59,7 +59,10 @@ namespace Deadzone.Tests
             // list below must be updated, so the gap can only shrink on purpose.
             var recorded = new[]
             {
-                "constr_speedup_15m", "constr_speedup_1m", "constr_speedup_5m", "constr_speedup_60m",
+                "constr_speedup_15m", "constr_speedup_1h", "constr_speedup_1m", "constr_speedup_3h", "constr_speedup_5m", "constr_speedup_60m", "constr_speedup_8h",
+                "general_speedup_15m", "general_speedup_1h", "general_speedup_1m", "general_speedup_3h", "general_speedup_5m", "general_speedup_8h",
+                "research_speedup_15m", "research_speedup_1h", "research_speedup_1m", "research_speedup_3h", "research_speedup_5m", "research_speedup_8h",
+                "training_speedup_15m", "training_speedup_1h", "training_speedup_1m", "training_speedup_3h", "training_speedup_5m", "training_speedup_8h",
                 "res_food_1000", "res_food_5000", "res_fuel_1000", "res_fuel_5000", "res_gold_1000", "res_gold_5000",
                 "res_steel_1000", "res_steel_5000", "res_wood_1000", "res_wood_5000",
                 "xp_book_100", "xp_book_1000", "xp_book_500"
