@@ -128,12 +128,15 @@ namespace Deadzone.UI
         {
             current = building;
             timer = 0f;
-            // HQ V2: tapping the Headquarters opens its full upgrade screen directly; every other building keeps this sheet.
-            if (building != null && building.Definition != null && building.Definition.IsHeadquarters && Game.IsInitialized)
+            // Premium upgrade page: HQ + Barracks + Tank Factory + Air Base + Research Lab + Hospital
+            if (building != null && building.Definition != null && Game.IsInitialized
+                && BuildingUpgradeScreenRouter.HasPremiumPage(building.Definition.type))
             {
                 if (preview != null) preview.Clear();
                 if (content != null) content.SetActive(false);
-                if (HeadquartersScreen.Current == null) HeadquartersScreen.Open(building);
+                IBuildingUpgradeStats stats = BuildingUpgradeScreenRouter.StatsFor(building.Definition.type);
+                if (BuildingUpgradePanel.Current == null || BuildingUpgradePanel.Current.BuildingId != building.BuildingId)
+                    BuildingUpgradePanel.Open(stats, building);
                 return;
             }
             if (preview != null) preview.Show(building);
@@ -154,9 +157,10 @@ namespace Deadzone.UI
         private void OnUpgradeClicked()
         {
             if (current == null || !Game.IsInitialized) return;
-            if (current.Definition != null && current.Definition.IsHeadquarters)
+            if (current.Definition != null && BuildingUpgradeScreenRouter.HasPremiumPage(current.Definition.type))
             {
-                HeadquartersScreen.Open(current); // HQ V1: upgrade, instant finish and speed-up live on the premium screen
+                IBuildingUpgradeStats stats = BuildingUpgradeScreenRouter.StatsFor(current.Definition.type);
+                BuildingUpgradePanel.Open(stats, current);
                 return;
             }
             if (Game.Upgrades.GetJob(current.BuildingId) != null)
@@ -207,9 +211,10 @@ namespace Deadzone.UI
             if (current == null || !Game.IsInitialized) return;
             BuildingDefinition definition = Game.Buildings.GetDefinition(current.BuildingId);
             if (definition == null) return;
-            if (definition.IsHeadquarters)
+            if (BuildingUpgradeScreenRouter.HasPremiumPage(definition.type))
             {
-                HeadquartersScreen.Open(current)?.ShowTable();
+                IBuildingUpgradeStats stats = BuildingUpgradeScreenRouter.StatsFor(definition.type);
+                BuildingUpgradePanel.Open(stats, current)?.ShowTable();
                 return;
             }
             UIOverlay.ShowPopup(Loc.T(definition.nameKey), BuildInfoBody(definition));

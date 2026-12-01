@@ -142,7 +142,14 @@ namespace Deadzone.Core
             { "up.table.hint", new[] { "Tam değerler için bir satıra dokun", "Tap a row for the full values" } },
             { "up.table.current", new[] { "Mevcut", "Current" } },
             { "up.table.next", new[] { "Sonraki", "Next" } },
-            { "up.table.detail", new[] { "Seviye {0}", "Level {0}" } }
+            { "up.table.detail", new[] { "Seviye {0}", "Level {0}" } },
+
+            // ---- Yeni bina premium sayfaları (Kışla / Tank / Hava / Lab / Hastane)
+            { "bi.stat.training",      new[] { "Eğitim Kapasitesi", "Training Capacity" } },
+            { "bi.stat.trainbatch",    new[] { "Toplu Eğitim Sınırı", "Batch Train Limit" } },
+            { "bi.stat.research",      new[] { "Araştırma", "Research" } },
+            { "bi.stat.healing",       new[] { "Tedavi Kapasitesi", "Healing Capacity" } },
+            { "bi.stat.heal_capacity", new[] { "Yaralı Kapasitesi", "Injured Capacity" } }
         };
     }
 }
