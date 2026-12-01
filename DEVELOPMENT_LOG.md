@@ -1,3 +1,13 @@
+## 2026-12-01 — 3.txt EV.06 şans çarkı
+
+**Yapılanlar:**
+- `LuckyWheelService`: günlük tek spin, deterministik segment, all-or-nothing ödül, dolu depo koruması.
+- Kayıt alanları (wheelDay/wheelSegment); testler EM 23/23 hedefli.
+
+**Durum:** EV.06 çekirdeği tamam; 3.txt kapısı ve 4.txt sırada.
+**Sıradaki:** 3.txt temiz klon EM kapısı → 4.txt ilk fazı.
+
+---
 ## 2026-12-01 — 3.txt EV.04 haftalık ittifak savaşı
 
 **Yapılanlar:**

@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 3.txt — LIVE EVENTS / CALENDAR / WS (1.txt ve 2.txt çekirdek fazları tamam; 2.txt TEMİZ KLON KAPISI KOŞUYOR)
-- **Aktif faz:** EV.04 (haftalık WS: eşleşme, 7 günlük hedef, günlük puan tavanı, haftalık ödeme) — tamam
+- **Aktif faz:** EV.06 (şans çarkı) — tamam; 3.txt çekirdek kapanışı
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** EV.06 özel etkinlikler boşluk analizi (lucky wheel/günlük giriş/boss etkinliği mevcut mu) → 3.txt kapı; sonra 4.txt.
+- **Sonraki kesin eylem:** 3.txt temiz klon kapısı → 4.txt okunup ilk fazına geçiş.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,12 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 3.txt EV.06 durumu
+- [x] `LuckyWheelService`: günlük tek ücretsiz spin, deterministik segment (restart ile reroll yok), all-or-nothing ödül, dolu depoda spin korunur
+- [x] Kayıt alanları (wheelDay/segment) + testler 23/23 hedefli
+- [x] Günlük giriş (`DailyRewardService`) ve olay takvimi (`EventService`) mevcut — doğrulandı
+- [ ] Çark UI/animasyon (EV.07 görsel)
 
 ## 3.txt EV.04 durumu
 - [x] `AllianceWarService`: haftalık deterministik rakip, 7 günlük hedef rotasyonu, günlük 5.000 tavan, tek seferlik ödeme, hafta dönüşü

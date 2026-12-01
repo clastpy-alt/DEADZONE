@@ -39,6 +39,9 @@ namespace Deadzone.Shop
     public sealed class ShopSaveData
     {
         public long vipExperience;
+        /// <summary>EV.06 lucky wheel: last free-spin day and the deterministic segment (old saves: -1).</summary>
+        public long wheelDay = -1;
+        public int wheelSegment;
         public long vipChestDay = -1;
         public List<ProductPurchaseData> products = new List<ProductPurchaseData>();
         public List<PurchaseRecord> ledger = new List<PurchaseRecord>();
