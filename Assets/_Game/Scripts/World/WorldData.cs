@@ -108,6 +108,10 @@ namespace Deadzone.World
         public List<TroopStackData> troops = new List<TroopStackData>();
         public int resource;           // ResourceType
         public long amount;
+        public bool isCombat;
+        public bool victory;
+        public int entityKind;
+        public int level;
     }
 
     /// <summary>Save-version-9 world progress.</summary>

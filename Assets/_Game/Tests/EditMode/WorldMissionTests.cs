@@ -71,9 +71,11 @@ namespace Deadzone.Tests
             WorldEntity entity = Resource(WorldSettings.WorldCenter.x + 1, WorldSettings.WorldCenter.y);
             Assert.AreEqual(WorldDispatchBlockReason.NoArmy, missions.Dispatch(entity, new List<TroopStackData>(), out _));
             var horde = new WorldEntity { id = "w:1:1:h", kind = WorldEntityKind.ZombieHorde, x = 601, y = 600 };
-            Assert.AreEqual(WorldDispatchBlockReason.NotGatherTarget, missions.Dispatch(horde, Army(), out _), "combat missions are WM.05");
+            Assert.AreEqual(WorldDispatchBlockReason.None, missions.Dispatch(horde, Army(), out WorldMissionData combatMission), "hordes are now combat missions");
+            Assert.IsTrue(combatMission.isCombat);
             Assert.AreEqual(WorldDispatchBlockReason.None, missions.Dispatch(entity, Army(), out _));
             Assert.AreEqual(WorldDispatchBlockReason.AlreadyTargeted, missions.Dispatch(entity, Army(), out _), "one army per target");
+            Assert.AreEqual(2, missions.Missions.Count);
         }
 
         [Test]
@@ -102,6 +104,44 @@ namespace Deadzone.Tests
                 Assert.AreEqual(mission.amount, reloaded.Get(ResourceType.Steel));
             }
             finally { reloaded.Cleanup(); }
+        }
+
+        [Test]
+        public void CombatMission_StrongArmyWins_AndBringsLoot()
+        {
+            var horde = new WorldEntity { id = "w:600:600:h", kind = WorldEntityKind.ZombieHorde, x = 601, y = 600, level = 3 };
+            var army = new List<TroopStackData> { new TroopStackData { troopId = "recruit_t1", count = 5000 } };
+            long before = world.Get(ResourceType.Steel);
+            Assert.AreEqual(WorldDispatchBlockReason.None, missions.Dispatch(horde, army, out WorldMissionData mission));
+            Assert.IsTrue(mission.isCombat);
+
+            world.Clock.Advance(mission.returnUtc - mission.startUtc + 1);
+            Assert.GreaterOrEqual(missions.Process(), 1);
+            Assert.IsTrue(mission.victory, "a large army wins against a level-3 horde");
+            Assert.Greater(mission.amount, 0);
+            Assert.Greater(world.Get(ResourceType.Steel), before, "loot is delivered on return");
+        }
+
+        [Test]
+        public void CombatMission_WeakArmyLoses_AndBringsNothing()
+        {
+            var horde = new WorldEntity { id = "w:600:600:h", kind = WorldEntityKind.ZombieHorde, x = 601, y = 600, level = 30 };
+            var army = new List<TroopStackData> { new TroopStackData { troopId = "recruit_t1", count = 1 } };
+            long before = world.Get(ResourceType.Steel);
+            Assert.AreEqual(WorldDispatchBlockReason.None, missions.Dispatch(horde, army, out WorldMissionData mission));
+            world.Clock.Advance(mission.returnUtc - mission.startUtc + 1);
+            missions.Process();
+            Assert.IsFalse(mission.victory);
+            Assert.AreEqual(0, mission.amount);
+            Assert.AreEqual(before, world.Get(ResourceType.Steel));
+        }
+
+        [Test]
+        public void BossMission_RequiresAFreeSlot()
+        {
+            var boss = new WorldEntity { id = "w:600:600:b", kind = WorldEntityKind.WorldBoss, x = 600, y = 600, level = 30 };
+            missions.Dispatch(Resource(602, 600), Army(), out _);
+            Assert.AreEqual(WorldDispatchBlockReason.NoRoom, missions.Dispatch(boss, Army(), out _));
         }
 
         [Test]

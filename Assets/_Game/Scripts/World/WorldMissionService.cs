@@ -5,6 +5,7 @@ using Deadzone.Core;
 using Deadzone.Data;
 using Deadzone.Economy;
 using Deadzone.SaveSystem;
+using Deadzone.Combat;
 using Deadzone.Troops;
 using UnityEngine;
 
@@ -12,7 +13,7 @@ namespace Deadzone.World
 {
     public enum WorldMissionPhase { Outbound = 0, Working = 1, Returning = 2 }
 
-    public enum WorldDispatchBlockReason { None, UnknownEntity, NotGatherTarget, NoArmy, NoRoom, AlreadyTargeted }
+    public enum WorldDispatchBlockReason { None, UnknownEntity, NoArmy, NoRoom, AlreadyTargeted }
 
     /// <summary>
     /// WM.04 large-world missions: travel to a resource entity, gather for a while, return home with the load.
@@ -79,15 +80,16 @@ namespace Deadzone.World
         {
             mission = null;
             if (entity == null) return WorldDispatchBlockReason.UnknownEntity;
-            if (entity.kind != WorldEntityKind.ResourceNode) return WorldDispatchBlockReason.NotGatherTarget; // WM.05
+            if (entity.kind == WorldEntityKind.WorldBoss && World.missions.Count > 0) return WorldDispatchBlockReason.NoRoom; // boss needs a free slot
             if (army == null || army.Count == 0) return WorldDispatchBlockReason.NoArmy;
-            if (World.missions.Count >= MaxMissions) return WorldDispatchBlockReason.NoRoom;
             if (World.missions.Exists(m => m.entityId == entity.id)) return WorldDispatchBlockReason.AlreadyTargeted;
+            if (World.missions.Count >= MaxMissions) return WorldDispatchBlockReason.NoRoom;
 
             long travel = TravelSeconds(entity, army);
             long now = clock.UtcNowSeconds;
             long capacity = CarryCapacity(army);
-            long amount = Math.Min(capacity, entity.amount);
+            bool isCombat = entity.kind != WorldEntityKind.ResourceNode;
+            long amount = isCombat ? WorldEntityCombat.LootFor(entity) : Math.Min(capacity, entity.amount);
             mission = new WorldMissionData
             {
                 missionId = Guid.NewGuid().ToString("N"),
@@ -95,12 +97,15 @@ namespace Deadzone.World
                 targetX = entity.x,
                 targetY = entity.y,
                 phase = (int)WorldMissionPhase.Outbound,
+                isCombat = isCombat,
+                entityKind = (int)entity.kind,
+                level = entity.level,
                 startUtc = now,
                 arriveUtc = now + travel,
                 workEndUtc = now + travel + GatherSeconds(entity.amount),
                 returnUtc = now + travel + GatherSeconds(entity.amount) + travel,
                 troops = new List<TroopStackData>(),
-                resource = (int)entity.resource,
+                resource = isCombat ? (int)ResourceType.Steel : (int)entity.resource,
                 amount = amount
             };
             foreach (TroopStackData stack in army) mission.troops.Add(new TroopStackData { troopId = stack.troopId, count = stack.count });
@@ -129,6 +134,7 @@ namespace Deadzone.World
                     }
                     else if (mission.phase == (int)WorldMissionPhase.Working && mission.workEndUtc <= now)
                     {
+                        if (mission.isCombat) ResolveCombat(mission);
                         mission.phase = (int)WorldMissionPhase.Returning;
                         progressed = true;
                         changes++;
@@ -154,6 +160,17 @@ namespace Deadzone.World
             World.missions.RemoveAt(index);
             onChanged?.Invoke();
             return true;
+        }
+
+        private void ResolveCombat(WorldMissionData mission)
+        {
+            var entity = new WorldEntity { id = mission.entityId, x = mission.targetX, y = mission.targetY,
+                level = Mathf.Max(1, mission.level), kind = (WorldEntityKind)mission.entityKind,
+                biome = WorldRegions.BiomeAt(mission.targetX, mission.targetY) };
+            int seed = mission.targetX * 7919 ^ mission.targetY * 104729;
+            CombatResult result = WorldEntityCombat.Resolve(entity, mission.troops, seed);
+            mission.victory = result.victory;
+            if (!result.victory) mission.amount = 0;
         }
 
         private void Deliver(WorldMissionData mission)

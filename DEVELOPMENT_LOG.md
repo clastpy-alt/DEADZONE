@@ -1,3 +1,14 @@
+## 2026-12-01 — 1.txt WM.05 dünya savaşı
+
+**Yapılanlar:**
+- `WorldEntityCombat`: sürü/elit/boss savunmaları, CombatEngine ile çözüm, kayıpların dönüş ordusuna yansıması, ganimet ölçeği.
+- Görev servisi: savaş görevleri (varışta savaş, zafer/yenilgi, ganimet teslimi), boss için boş yuva kuralı, kayıtta tür/seviye.
+- Testler: EM 46/46 (WM.01–WM.05).
+
+**Durum:** WM.05 çekirdeği tamam; rapor UI'sı sırada.
+**Sıradaki:** savaş raporu kartı/bildirimi, WM.06 kalkan/keşif.
+
+---
 ## 2026-12-01 — 1.txt WM.04 dünya görevleri
 
 **Yapılanlar:**

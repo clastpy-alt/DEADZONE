@@ -1,5 +1,6 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- COMPLETED · 2026-12-01 1.txt WM.05 çekirdeği: büyük dünya savaşı (CombatEngine köprüsü, sürü/elit/boss), zafer ganimeti ve kayıp yansıması. Test: EM 46/46 (WM.01–WM.05).
 - COMPLETED · 2026-12-01 1.txt WM.04 çekirdeği: büyük dünya görevleri (yolculuk/toplama/dönüş, kapasite, kalıcı, çevrimdışı) + yer imi düğmesi. Test: EM 46/46 (WM.01–WM.04).
 - COMPLETED · 2026-12-01 1.txt WM.03 çekirdeği: deterministik dünya varlıkları (kaynak/sürü/elit/boss), uzamsal indeks + arama, kayıtlı yer imleri (max 20, Sanitize). Test: EM 40/40 (WM.01–WM.03).
 - COMPLETED · 2026-12-01 1.txt WM.01: büyük dünya temeli (WorldSettings 1200×1200/32, WorldGrid, ChunkStreaming, 8 biyom, TR/EN adlar). Test: EM WorldGridTests+ChunkStreamingTests 12/12 (toplam 28/28). Tam PlayMode 113/115 + 2 atlandı, 0 hata (BUG-032 kapandı).
