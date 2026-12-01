@@ -14,7 +14,7 @@ namespace Deadzone.Tests
         {
             BuildingType.Headquarters, BuildingType.Barracks, BuildingType.MilitaryHospital,
             BuildingType.ResearchLaboratory, BuildingType.FoodFarm, BuildingType.SteelFactory, BuildingType.Warehouse,
-            BuildingType.LumberMill, BuildingType.OilRefinery, BuildingType.GoldMine, BuildingType.RadarStation,
+            BuildingType.LumberMill, BuildingType.OilRefinery, BuildingType.RadarStation,
             BuildingType.TankFactory, BuildingType.AirBase, BuildingType.DefenseTurret, BuildingType.DefensiveWall, BuildingType.ConvoyGarage, BuildingType.PowerPlant, BuildingType.Watchtower, BuildingType.DroneBase
         };
 
@@ -55,7 +55,6 @@ namespace Deadzone.Tests
 
         [TestCase("lumber_mill", ResourceType.Wood)]
         [TestCase("oil_refinery", ResourceType.Fuel)]
-        [TestCase("gold_mine", ResourceType.Gold)]
         public void ActivatedProducers_ProduceTheirResourceAndAreBuildableEarly(string id, ResourceType resource)
         {
             BuildingDefinition definition = database.Get(id);
@@ -70,7 +69,7 @@ namespace Deadzone.Tests
         [Test]
         public void ActivatedBuildings_AreInTheStartingBase()
         {
-            foreach (string id in new[] { "lumber_mill", "oil_refinery", "gold_mine", "radar_station", "tank_factory", "air_base", "defense_turret", "defensive_wall", "convoy_garage", "power_plant", "watchtower" })
+            foreach (string id in new[] { "lumber_mill", "oil_refinery", "radar_station", "tank_factory", "air_base", "defense_turret", "defensive_wall", "convoy_garage", "power_plant", "watchtower" })
             {
                 Assert.IsTrue(GameConfig.DefaultStartingBuildings().Exists(b => b.buildingId == id), id);
                 Assert.IsNotNull(database.Get(id).prefab, id + " prefab");
@@ -176,5 +175,14 @@ namespace Deadzone.Tests
             var curve = new BuildingBalanceCurve { baseCost = new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Food, amount = 10 } } };
             foreach (BuildingLevelData row in curve.BuildLevels(10, "hq", true)) Assert.IsEmpty(row.requirements);
         }
+        [Test]
+        public void GoldMine_IsPlanned_NotInStartingBase()
+        {
+            BuildingDefinition gold = database.Get("gold_mine");
+            Assert.IsNotNull(gold);
+            Assert.IsFalse(gold.IsFunctional);
+            Assert.IsFalse(GameConfig.DefaultStartingBuildings().Exists(b => b.buildingId == "gold_mine"));
+        }
+
     }
 }

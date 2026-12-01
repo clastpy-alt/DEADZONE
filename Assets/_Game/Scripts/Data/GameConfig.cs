@@ -50,7 +50,6 @@ namespace Deadzone.Data
                 new StartingBuilding("warehouse", 1),
                 new StartingBuilding("lumber_mill", 1),
                 new StartingBuilding("oil_refinery", 1),
-                new StartingBuilding("gold_mine", 1),
                 new StartingBuilding("radar_station", 1),
                 new StartingBuilding("tank_factory", 1),
                 new StartingBuilding("air_base", 1),

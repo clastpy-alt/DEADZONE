@@ -7,6 +7,7 @@ namespace Deadzone.Core
         private static readonly Dictionary<string, string[]> DroneTable = new Dictionary<string, string[]>
         {
             { "drone.title", new[] { "İHA Filosu", "Drone Fleet" } },
+            { "drone.unit.combat", new[] { "Muharip İHA", "Combat Drone" } },
             { "drone.base_level", new[] { "İHA Üssü Lv.{0}  ·  {1}/{2} slot", "Drone Base Lv.{0}  ·  {1}/{2} slots" } },
             { "drone.slot", new[] { "Slot {0}", "Slot {0}" } },
             { "drone.locked", new[] { "Kilitli (üs seviyesi)", "Locked (upgrade base)" } },

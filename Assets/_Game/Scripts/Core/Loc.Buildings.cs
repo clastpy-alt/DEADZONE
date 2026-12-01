@@ -37,7 +37,7 @@ namespace Deadzone.Core
             { "building.lumber_mill.desc", new[] { "Saatlik odun üretir.", "Produces wood every hour." } },
             { "building.steel.desc", new[] { "Saatlik çelik üretir.", "Produces steel every hour." } },
             { "building.oil_refinery.desc", new[] { "Saatlik yakıt üretir.", "Produces fuel every hour." } },
-            { "building.gold_mine.desc", new[] { "Saatlik altın üretir.", "Produces gold every hour." } },
+            { "building.gold_mine.desc", new[] { "Planlı yapı: pasif altın üretimi kapalı; altın savaş ve etkinliklerden gelir.", "Planned: passive gold production is off; gold comes from battles and events." } },
             { "building.power_plant.desc", new[] { "Saatlik enerji üretir.", "Produces energy every hour." } },
             { "building.warehouse.desc", new[] { "Kaynak depolama kapasitesini artırır.", "Raises the resource storage capacity." } },
             { "building.lab.desc", new[] { "Yeni teknolojilerin araştırılmasını sağlar.", "Allows new technologies to be researched." } },

@@ -68,7 +68,7 @@ namespace Deadzone.EditorTools
                 Cost = new[] { (ResourceType.Food, 200L), (ResourceType.Wood, 250L), (ResourceType.Gold, 40L) } },
             new Seed { Id = "oil_refinery", FileName = "OilRefinery", PrefabFile = "OilRefinery", Functional = true, NameKey = "building.oil_refinery", DescKey = "building.oil_refinery.desc", Label = "FU", Color = "#7C6A2E",
                 Type = BuildingType.OilRefinery, Category = BuildingCategory.Economy, UnlockHq = 2, Power = 25, Produces = ResourceType.Fuel, Production = 500, Storage = 2000 },
-            new Seed { Id = "gold_mine", FileName = "GoldMine", PrefabFile = "GoldMine", Functional = true, NameKey = "building.gold_mine", DescKey = "building.gold_mine.desc", Label = "GD", Color = "#8A7A3A",
+            new Seed { Id = "gold_mine", FileName = "GoldMine", PrefabFile = "GoldMine", Functional = false, NameKey = "building.gold_mine", DescKey = "building.gold_mine.desc", Label = "GD", Color = "#8A7A3A",
                 Type = BuildingType.GoldMine, Category = BuildingCategory.Economy, UnlockHq = 2, Power = 25, Produces = ResourceType.Gold, Production = 300, Storage = 1500 },
             new Seed { Id = "power_plant", FileName = "PowerPlant", PrefabFile = "PowerPlant", Functional = true, NameKey = "building.power_plant", DescKey = "building.power_plant.desc", Label = "PW", Color = "#3E6A8A",
                 Type = BuildingType.PowerPlant, Category = BuildingCategory.Economy, UnlockHq = 2, Power = 30, Produces = ResourceType.Energy, Production = 30, Storage = 150 },

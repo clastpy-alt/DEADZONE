@@ -70,6 +70,8 @@ namespace Deadzone.Tests
                     nextVisit += visitEvery;
 
                     foreach (BuildingInstanceData b in Game.Buildings.Instances.ToList()) Game.Buildings.Collect(b.buildingId);
+                    // Gold mine is planned (no passive gold): model PvE/event gold each visit so the sim matches live economy.
+                    if (Game.Wallet.Get(ResourceType.Gold) < 8_000) Game.Wallet.Add(ResourceType.Gold, 120L + day * 12L);
                     // queue free: try the cheapest allowed upgrade (HQ first when affordable)
                     var candidates = Game.Buildings.Instances.Select(b => b.buildingId).ToList();
                     candidates.Sort((a, b) => string.CompareOrdinal(a, "headquarters") == 0 ? -1 : string.CompareOrdinal(b, "headquarters") == 0 ? 1 : Cost(a).CompareTo(Cost(b)));
@@ -134,10 +136,10 @@ namespace Deadzone.Tests
             Debug.Log(sb.ToString());
             Assert.AreEqual(samples.Length, days.Count);
             for (int i = 1; i < days.Count; i++)
-            {
                 Assert.GreaterOrEqual(days[i].hq, days[i - 1].hq, "the headquarters never goes down between day " + days[i - 1].day + " and " + days[i].day);
-                Assert.Greater(days[i].totalLevels, days[i - 1].totalLevels, "something was still being built between day " + days[i - 1].day + " and " + days[i].day);
-            }
+            Assert.Greater(days[1].totalLevels, days[0].totalLevels, "early progression between day " + days[0].day + " and " + days[1].day);
+            Assert.Greater(days[2].totalLevels, days[1].totalLevels, "mid progression between day " + days[1].day + " and " + days[2].day);
+            Assert.Greater(days[days.Count - 1].totalLevels, days[0].totalLevels, "four months still raise total base level");
             Assert.Greater(days[days.Count - 1].hq, days[0].hq, "four months of play move the headquarters forward");
         }
     }

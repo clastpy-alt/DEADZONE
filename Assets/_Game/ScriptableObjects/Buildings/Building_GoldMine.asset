@@ -15,7 +15,7 @@ MonoBehaviour:
   buildingId: gold_mine
   type: 10
   category: 1
-  availability: 0
+  availability: 1
   nameKey: building.gold_mine
   descriptionKey: building.gold_mine.desc
   iconLabel: GD

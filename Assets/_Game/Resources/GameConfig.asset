@@ -51,8 +51,6 @@ MonoBehaviour:
     level: 1
   - buildingId: oil_refinery
     level: 1
-  - buildingId: gold_mine
-    level: 1
   - buildingId: radar_station
     level: 1
   - buildingId: tank_factory

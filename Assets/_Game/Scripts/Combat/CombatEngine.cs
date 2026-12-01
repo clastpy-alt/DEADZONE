@@ -96,6 +96,26 @@ namespace Deadzone.Combat
                 attack = attack, defense = defense, isStructure = true, critChancePercent = 0
             };
         }
+
+        public static CombatGroup FromDrone(Deadzone.Drones.DroneDefinition definition, int slotIndex, int attack, int defense, int health)
+        {
+            return new CombatGroup
+            {
+                id = "drone." + definition.droneId + "." + slotIndex,
+                nameKey = definition.nameKey,
+                side = CombatSide.Player,
+                row = CombatRow.Back,
+                initialCount = 1,
+                hpPerUnit = health,
+                totalHp = health,
+                attack = attack,
+                defense = defense,
+                branch = TroopBranch.Aircraft,
+                hasBranch = true,
+                ignoresFrontline = true,
+                critChancePercent = 6
+            };
+        }
     }
 
     public sealed class CombatGroupReport

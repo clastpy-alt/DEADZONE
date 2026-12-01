@@ -340,7 +340,10 @@ namespace Deadzone.Core
             if (Drones != null) PlayerPower.Unregister(Drones);
             Drones = new DroneService(Player, Wallet, () => TrainingBuildingLevel(BuildingType.DroneBase), SaveCombatChange);
             PlayerPower.Register(Drones);
-            Squad = new SquadService(Player, Heroes, Troops, SaveCombatChange);
+            Squad = new SquadService(Player, Heroes, Troops, SaveCombatChange)
+            {
+                BuildDroneGroups = () => DroneCombatRules.BuildCombatGroups(Player, TrainingBuildingLevel(BuildingType.DroneBase))
+            };
             Hospital = new HospitalService(Player, Troops, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.MilitaryHospital),
                 Config.cancelRefundPercent, Config.instantFinishGoldPerMinute, SaveCombatChange);
             Battles = new BattleService(Player, Squad, Troops, Hospital, Heroes, Wallet, Clock, TrainingBuildingLevel, SaveCombatChange);

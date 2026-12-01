@@ -40,6 +40,9 @@ namespace Deadzone.Combat
         /// <summary>DZ-012 option C: HQ level for the army command bonus on troops (null = no bonus). Set by Game.</summary>
         public Func<int> HeadquartersLevel { get; set; }
 
+        /// <summary>Extra player combat groups (e.g. activated drones). Set by Game after DroneService is wired.</summary>
+        public Func<List<CombatGroup>> BuildDroneGroups { get; set; }
+
         public SquadData Squad => data.squad;
 
         /// <summary>Troop room from the squad heroes' leadership (never below a minimum so troops-only squads work).</summary>
@@ -433,6 +436,11 @@ namespace Deadzone.Combat
                 ResearchEffects.Apply(troopGroup, d, Research);
                 ScaleHealth(troopGroup, presetHealth);
                 groups.Add(troopGroup);
+            }
+            if (BuildDroneGroups != null)
+            {
+                List<CombatGroup> droneGroups = BuildDroneGroups();
+                if (droneGroups != null) groups.AddRange(droneGroups);
             }
             return groups;
         }

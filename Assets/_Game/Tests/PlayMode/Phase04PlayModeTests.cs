@@ -297,20 +297,18 @@ namespace Deadzone.Tests.PlayMode
         public IEnumerator NewPlayerBase_ActivatedBuildingsProduceAndUnlockSystems()
         {
             yield return LoadBase();
-            foreach (string id in new[] { "lumber_mill", "oil_refinery", "gold_mine", "radar_station", "tank_factory", "air_base", "defense_turret", "defensive_wall" })
+            foreach (string id in new[] { "lumber_mill", "oil_refinery", "radar_station", "tank_factory", "air_base", "defense_turret", "defensive_wall" })
                 Assert.GreaterOrEqual(Game.Buildings.GetLevel(id), 1, id + " is part of the starting base");
 
-            foreach (ResourceType type in new[] { ResourceType.Wood, ResourceType.Fuel, ResourceType.Gold })
+            foreach (ResourceType type in new[] { ResourceType.Wood, ResourceType.Fuel })
                 Game.Wallet.TrySpend(type, Game.Wallet.Get(type) / 2); // starting stock may sit at the storage cap
-            long wood = Game.Wallet.Get(ResourceType.Wood), fuel = Game.Wallet.Get(ResourceType.Fuel), gold = Game.Wallet.Get(ResourceType.Gold);
+            long wood = Game.Wallet.Get(ResourceType.Wood), fuel = Game.Wallet.Get(ResourceType.Fuel);
             clock.Now += 3_600;
             Game.Tick();
             Assert.Greater(Game.Buildings.Collect("lumber_mill"), 0, "the lumber mill produces wood");
             Assert.Greater(Game.Buildings.Collect("oil_refinery"), 0, "the refinery produces fuel");
-            Assert.Greater(Game.Buildings.Collect("gold_mine"), 0, "the gold mine produces gold");
             Assert.Greater(Game.Wallet.Get(ResourceType.Wood), wood);
             Assert.Greater(Game.Wallet.Get(ResourceType.Fuel), fuel);
-            Assert.Greater(Game.Wallet.Get(ResourceType.Gold), gold);
             Assert.Greater(Game.Radar.Level, 0, "the radar station enables radar missions");
         }
 
