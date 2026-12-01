@@ -175,7 +175,7 @@ namespace Deadzone.UI
             var artHolder = NewRect("Art", root.transform);
             Stretch(artHolder);
             var art = artHolder.gameObject.AddComponent<RawImage>();
-            art.texture = LoadingIllustration.Create();
+            art.texture = LoadingIllustration.Create(Random.Range(0, LoadingIllustration.VariantCount));
             art.raycastTarget = true; // swallows taps while loading
             var fitter = artHolder.gameObject.AddComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;

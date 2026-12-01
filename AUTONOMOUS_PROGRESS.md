@@ -14,13 +14,16 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] 7.txt §34: en az 30 yapılandırılabilir TR/EN yükleme ipucu — `Resources/LoadingTips.json` (35 ipucu) + `Scripts/UI/LoadingTips.cs` + `LoadingTipsTests` 6/6; `LoadingOverlay` veri odaklı servise geçti
 - [x] 7.txt FINAL.01: `Tools/asset_audit.py` statik denetim aracı; 25.072 GUID, 0 çift GUID, 0 boş materyal, 0 oyun scripti kırık referansı, 400,2 MB Assets, 10 MB üzeri dosya yok
 - [x] Dokümanlar: `GRAPHICS_AUDIT.md`, `ASSET_PIPELINE.md`, `CHARACTER_ANIMATION.md`, `GRAPHICS_SETTINGS.md`, `BUILD_SIZE_REPORT.md`, `PLAYER_EXPERIENCE_REPORT.md`
-- [x] Gerçek görsel inceleme: `graphics_overhaul_v20/13_battle_zombie_line.png` içinde **magenta parçacık kareleri** bulundu → URP'de kodla üretilen ParticleSystem varsayılan (built-in) materyal kullanıyor; düzeltme uygulanacak
+- [x] Gerçek görsel inceleme: `graphics_overhaul_v20/13_battle_zombie_line.png` içinde **magenta parçacık kareleri** bulundu → URP'de kodla üretilen ParticleSystem varsayılan (built-in) materyal kullanıyor; düzeltme uygulandı, URP materyal testi + magenta piksel testi eklendi
+- [x] 7.txt §23–24: `WorldEnvironmentPresenter` — Base/WorldMap sahnelerinde gece/gündüz ışığı, ortam, sis + deterministik hava parçacıkları; gece okunabilirlik tabanı %60; LOW profilde hava kapalı, hareket azaltmada parçacık yok. Test: `WorldEnvironmentPresenterTests` 5/5, `WorldEnvironmentPlayModeTests` 1/1; kanıt `Docs/Screenshots/world_environment/01_day.png` (luma 0.287) ve `02_night.png` (luma 0.169)
+- [x] 7.txt §30–32: premium giriş katmanı (`LoginScreenDecorator`) — illüstrasyon arka planı + yavaş zoom, logo, Oyuna Başla/Yeni Oyun/Dil (mevcut), Hesaba Giriş (geliştirme modu bilgisi), Misafir, Sunucu Seçimi (4 sunucu, bakım/dolu reddi, kayda yazma), Ayarlar (kalite/hareket/müzik/efekt/dil), Destek, sürüm + geliştirme rozeti. Test: `LoginScreenPlayModeTests` 1/1; kanıt `Docs/Screenshots/login/01_login.png`
+- [x] 7.txt §33: yükleme arka planı üç prosedürel varyant (alacakaranlık/gece/fırtına) arasında dönüyor; `LoadingIllustrationTests` 3/3
+- [x] `LoginTour` (-logintour): gerçek build'de giriş ekranı PNG + tour.txt
 
 ## Sıradaki işler (öncelik)
-1. VFX düzeltmesi: `Fx_Additive_PH.mat` → `Resources/Effects/`, `BattleVfxPresets` URP materyali atar, PlayMode testi magenta piksel = 0 doğrular
-2. `REGRESSION_TEST_REPORT.md`, `RELEASE_READINESS.md` (gerçek test sonuçlarıyla)
-3. Çalışma ağacı tam PlayMode sonucu + yerel commit
-4. 7.txt FINAL.02–.06 sanat: Blender üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt `ArtIncoming/DEADZONE_Pack_01` gelince (B-034)
+1. v0.20.0 Windows build + `-hqtour` + `-logintour` sonuçları
+2. Full regresyon kapısı (EM+PM) sonucu + commit
+3. 7.txt FINAL.02–.06 sanat: Blender üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt `ArtIncoming/DEADZONE_Pack_01` gelince (B-034)
 
 ## Bilinen engeller
 - `ArtIncoming/DEADZONE_Pack_01` yok → 8.txt uygulanamaz (B-034)

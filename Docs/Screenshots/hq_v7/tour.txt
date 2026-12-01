@@ -1,0 +1,20 @@
+save folder (temporary): C:\Users\Clast\AppData\Local\Temp\deadzone-hqtour-639317528711544160
+[OK]   HQ page opens in the player
+[OK]   upgrade possible at HQ 1
+[SHOT] 01_hq_upgrade
+[OK]   missing requirements block both buttons and offer Go
+[SHOT] 02_requirements_missing
+[OK]   requirements met
+[SHOT] 03_requirements_met
+[OK]   short of food: upgrade disabled
+[SHOT] 04_resources_short
+[OK]   30-row table
+[SHOT] 05_info_table
+[OK]   construction started, food charged once
+[OK]   level unchanged while building
+[SHOT] 06_active_construction
+[OK]   finished with diamonds, completion banner
+[SHOT] 07_instant_finish
+[OK]   max level 30, officer cap 150
+[SHOT] 08_max_level
+RESULT: PASS

@@ -210,3 +210,11 @@ Obsidian: [[OBSIDIAN_TEST]] · [[AI_TOOLCHAIN]] · [[EXTERNAL_REFERENCES]] · [[
 - COMPLETED  Belgeler: SERVER_DECISION, DATA_INVENTORY, THIRD_PARTY_LICENSES, MONETIZATION_DESIGN, ENVIRONMENTS
 - PENDING    Ürün sahibi kararları: sunucu D1–D10, gelir M1–M6, veri Q1–Q7, 06.6 hedefleri, 09.5 görsel onay
 - BLOCKED    10.6.3–10.6.6 Android ortamı/cihaz (`TOOL-006`)
+
+## 7.txt FINAL gece oturumu 2 (2026-12-01)
+- COMPLETED  §23–24 Gece/gündüz + hava render katmanı: `WorldEnvironmentPresenter`, Base/WorldMap otomatik bağlama, okunabilir gece tabanı, LOW/hareket azaltma sınırları. EditMode 5/5, PlayMode 1/1; kanıt kareleri.
+- COMPLETED  §30–32 Premium giriş katmanı: `LoginScreenDecorator`, hesap/misafir/sunucu/ayarlar/dil/sürüm/destek, mevcut Oyna/Yeni Oyun/Dil korunur; 16 yeni Loc anahtarı. PlayMode 1/1; kanıt `Docs/Screenshots/login/01_login.png`.
+- COMPLETED  Magenta savaş parçacığı hatası (B-035): URP materyali + magenta piksel testi.
+- PENDING    Windows Playtest v0.20.0 build ve `-hqtour` (bu blok tamamlanınca güncellenecek).
+- PENDING    7.txt §5–22 sanat üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt B-034 bloke.
+- COMPLETED  Windows Playtest v0.20.0 (286 MB): `-hqtour` PASS (hq_v7), `-logintour` PASS (login/build); B-035/B-036 düzeltmeleri dahil.

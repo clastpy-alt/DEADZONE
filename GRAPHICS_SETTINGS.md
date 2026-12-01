@@ -32,7 +32,15 @@ Render scale, MSAA, gölge çözünürlüğü ve SSAO URP asset seviyesinde tan�
 - Düşük profilde dahi okunabilirlik korunur: UI ölçeklenmez, yalnız 3D kalitesi düşer.
 - Yeni ayar eklenirse `SettingsPanel` + `MilitaryPanel.Progress` ikisine de bağlanır; iki ekran aynı servisi kullanır.
 
-## 4. Bilinen eksikler
+## 4. Gece/gündüz ve hava (WM.08 render katmanı)
+
+- `WorldEnvironmentPresenter` Base ve WorldMap sahnelerinde otomatik çalışır: güneş açısı/şiddeti, ortam ışığı ve sis `WorldTimeOfDay` değerlerine göre yumuşakça güncellenir (saniyede 1 kez).
+- Gece ışığı en fazla %40 kısılır (gözle okunabilir kalır); gece ortam rengi maviye kayar, sis biraz yoğunlaşır.
+- Hava durumu `WorldWeatherService` ile 20 dakikalık slotlarda belirlenir: yağmur/fırtına/kar parçacıkları, sis yoğunluğu. LOW profilde hava parçacıkları kapalı; hareket azaltma açıkken de parçacık çizilmez.
+- Görsel kanıt: `Docs/Screenshots/world_environment/01_day.png`, `02_night.png` (gerçek Base sahnesi, aynı kamera).
+- Bu katman yalnız görseldir; üretim, savaş, sayaç veya kayıt değerlerine dokunmaz. Test: `WorldEnvironmentPresenterTests` 5/5 + `WorldEnvironmentPlayModeTests` 1/1.
+
+## 5. Bilinen eksikler
 
 - Cihazda FPS/frame-time ölçümü yok; Windows playtest 60 FPS (RX 580, 540×960, 164 MB) yalnız PC ölçümüdür.
 - Çözünürlük ölçeği ve gölge kalitesi için ayrı kullanıcı kaydırıcısı yok; üç ön ayar üzerinden yönetilir (7.txt §37'nin "configurable frame rate + preset" kısmı karşılandı, ayrı slider'lar ertelendi).

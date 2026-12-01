@@ -68,3 +68,8 @@ Kaynak: `C:\packet\VaultCache\FabLibrary` (salt okunur kullanıldı) ve `%APPDAT
 
 ## Eksik beklenen paket (2026-12-01)
 - 8.txt kapsamında `ArtIncoming/DEADZONE_Pack_01/` (4×4 ikon atlası + sinematik kale arka planı) bekleniyor; projede bulunamadı. Gelince 128×128 sprite'lar, atlas import ayarları ve login/yükleme arka planı işlenecek; kaynak görseller `Assets` dışında korunacak.
+
+## Giriş ekranı / gece-gündüz (2026-12-01)
+- Premium giriş katmanı (`LoginScreenDecorator`) mevcut `LoadingIllustration_PH` prosedürel dokusunu ve `UIColors` paletini kullanır; yeni harici varlık eklenmedi.
+- WM.08 hava parçacıkları mevcut `Resources/Effects/Fx_Additive_PH.mat` + `SoftDot_PH.png` (kendi üretimimiz) üzerinden çalışır; yeni doku yok.
+- İkon atlası ve sinematik arka plan hâlâ `ArtIncoming/DEADZONE_Pack_01/` bekliyor (B-034).

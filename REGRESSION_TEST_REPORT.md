@@ -1,0 +1,45 @@
+# REGRESSION_TEST_REPORT — DEADZONE: LAST EMPIRE
+
+Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
+
+## 1. Kapı sonuçları
+
+| Koşu | Toplam | Geçti | Hata | Atlandı | Derleme hatası |
+| --- | --- | --- | --- | --- | --- |
+| Temiz klon EditMode (HEAD ff7ca87) | 1223 | 1206 | 0 | 17 | 0 |
+| Temiz klon PlayMode (HEAD ff7ca87) | 115 | 107 | 0 | 8 | 0 |
+| Çalışma ağacı EditMode | 1237 | 1235 | 0 | 2 | 0 |
+| Çalışma ağacı PlayMode (giriş ekranı dahil) | 117 | 114 | 0 | 3 | 0 |
+
+Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klon). Raporlar: `Reports/qa/20261201-222943`, `Reports/qa/20261201-230152` ve son koşu.
+
+## 2. Bu oturumda eklenen hedefli testler
+
+| Test | Platform | Sonuç | Kapsam |
+| --- | --- | --- | --- |
+| `LoadingTipsTests` | EditMode | 6/6 | ≥30 TR/EN ipucu, dil, sarma, uzunluk |
+| `LoadingIllustrationTests` | EditMode | 3/3 | 3 arka plan varyantı, gece koyuluğu, önbellek/kırpma |
+| `BattleVfxPoolTests` | EditMode | 4/4 | havuz sınırları + URP parçacık materyali (magenta koruması) |
+| `WorldEnvironmentPresenterTests` | EditMode | 5/5 | gece tabanı, ortam, sis, `Apply` |
+| `WorldEnvironmentPlayModeTests` | PlayMode | 1/1 | gerçek Base, gündüz > gece parlaklığı, kare kanıtı |
+| `LoginScreenPlayModeTests` | PlayMode | 1/1 | MainMenu dekorasyonu, sunucu seçimi kaydı, başlık/Oyna korunur, kare |
+| `BattlePresentationPlayModeTests` | PlayMode | 1/1 | zombi hattı + magenta piksel = 0 |
+
+## 3. Gerçek build doğrulaması
+
+| Tur | Sonuç | Kanıt |
+| --- | --- | --- |
+| `-hqtour` | **RESULT: PASS** | `Docs/Screenshots/hq_v7` (8 kare) |
+| `-logintour` | **RESULT: PASS** | `Docs/Screenshots/login/build/01_login.png` + `tour.txt` |
+
+`-logintour` gerçek build'de B-036'yı (giriş katmanının VersionOverlay canvas'ına eklenmesi) yakaladı; düzeltme sonrası tur geçti.
+
+## 4. Atlanan testler ve nedenleri
+
+- Temiz klonda 17 EditMode + 8 PlayMode atlaması: git dışı lisanslı Fab varlıkları (Marcus Renegade, Zombie_Walker, Dekogon, Golem) ve isteğe bağlı ekran görüntüsü testleri.
+- Çalışma ağacında 2 EditMode + 3 PlayMode atlaması: açık editör/Game View gerektiren isteğe bağlı testler ve lisans kapıları.
+- **Yürütülmedi:** Android cihaz testi (TOOL-006), uzun süreli soak (60 dk), gerçek çok oyunculu (sunucu yok), gerçek mağaza satın alımı (onay yok).
+
+## 5. Dürüst sonuç
+
+Otomatik testler ve iki gerçek build turu geçti. Bu, cihaz üzerinde oynanış doğrulaması veya mağaza yayın onayı anlamına gelmez.

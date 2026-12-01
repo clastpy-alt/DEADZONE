@@ -90,3 +90,15 @@
 - 8.txt, `ArtIncoming/DEADZONE_Pack_01/` içindeki 4×4 ikon atlası ve sinematik arka planı bekliyor; klasör projede yok.
 - Etki: ikon dilimleme, login/yükleme arka planı ve efekt entegrasyonu yapılamadı. Mevcut prosedürel ikonlar ve yükleme illüstrasyonu kullanılmaya devam ediyor.
 - Çözüm: kullanıcı paketi `ArtIncoming/DEADZONE_Pack_01/` altına koyduğunda 8.txt uygulanacak.
+
+## B-035 · Savaş parçacıkları magenta çiziliyordu (2026-12-01) — ÇÖZÜLDÜ (d53c0d8)
+- Belirti: `Docs/Screenshots/graphics_overhaul_v20/13_battle_zombie_line.png` içinde zombilerin üzerinde parlak magenta dikdörtgenler.
+- Kök neden: `BattleVfxPresets.Create()` kodla `ParticleSystem` ekliyor ama materyal atamıyordu; Unity'nin built-in varsayılan parçacık materyali URP'de desteklenmediği için magenta çiziyordu. Test yalnız "boş kare değil" ve "hata logu yok" kontrol ettiği için hatayı kaçırmıştı.
+- Düzeltme: `Fx_Additive_PH.mat` `Assets/_Game/Resources/Effects/` altına taşındı (GUID korunur); `BattleVfxPresets.ParticleMaterial` URP Particles/Unlit materyalini yükler, yoksa çalışma zamanında URP shader'ıyla oluşturur.
+- Test güvencesi: `BattleVfxPoolTests.Presets_UseAUrpCompatibleParticleMaterial`; `BattlePresentationPlayModeTests` karede magenta piksel = 0 kontrolü.
+
+## B-036 · Giriş katmanı yanlış canvas'a ekleniyordu (2026-12-01) — ÇÖZÜLDÜ
+- Belirti: gerçek v0.20.0 build'inde `-logintour` görüntüsünde ana menü başlığı ve Oyna/Yeni Oyun/Dil düğmeleri görünmüyordu; yalnız yeni hesap/misafir/sunucu/ayarlar/destek düğmeleri vardı.
+- Kök neden: `LoginScreenDecorator` `FindFirstObjectByType<Canvas>()` kullanıyordu; AfterSceneLoad sırasında oluşan kalıcı `VersionOverlay` canvas'ı (sortingOrder 500, CanvasScaler yok) MainMenu canvas'ından önce bulunabiliyordu. Dekorasyon o canvas'a eklenince opak arka plan MainMenu'yü örtüyordu. PlayMode testi doğrudan MainMenu yüklediği için hatayı yakalamamıştı.
+- Düzeltme: `FindMenuCanvas()` yalnız adı "Canvas" olan, CanvasScaler + GraphicRaycaster taşıyan sahne canvas'ını seçer.
+- Test güvencesi: `LoginScreenPlayModeTests` artık dekore edilen canvas'ta "DEADZONE" başlığını ve "PlayButton"u arar; gerçek build `-logintour` turu tekrar koşulur.

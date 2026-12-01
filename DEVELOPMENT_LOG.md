@@ -827,3 +827,15 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **7.txt gerektirdiği dokümanlar oluşturuldu:** GRAPHICS_AUDIT.md, ASSET_PIPELINE.md, CHARACTER_ANIMATION.md, GRAPHICS_SETTINGS.md, BUILD_SIZE_REPORT.md, PLAYER_EXPERIENCE_REPORT.md, RELEASE_READINESS.md.
 - **Kapılar:** Temiz klon (`qa_all.ps1 -Clean`) EM **1223 / 1206 / 0 hata / 17 atlandı** · PM **115 / 107 / 0 hata / 8 atlandı**; çalışma ağacı EM **1229 / 1227 / 0** · PM **115 / 112 / 0**. Commit: `d53c0d8`.
 - **8.txt:** `ArtIncoming/DEADZONE_Pack_01` paketi projede yok → B-034 bloke; paket gelince uygulama.
+
+## 7.txt §23–24, §30–32: gece/gündüz, hava, premium giriş (2026-12-01, gece oturumu 2)
+- **`WorldEnvironmentPresenter`** eklendi: Base/WorldMap sahnelerinde otomatik bağlanır; `WorldTimeOfDay` değerleriyle güneş rengi/şiddeti, ortam ışığı ve sis güncellenir (saniyede 1). Gece ışığı %60 tabanında kalır; `WorldWeatherService` 20 dk slotlarıyla yağmur/kar/sis parçacıkları ve sis yoğunluğu uygulanır. LOW profilde hava parçacıkları kapalı; hareket azaltmada parçacık çizilmez. Oynanışa dokunmaz.
+- Testler: `WorldEnvironmentPresenterTests` **5/5**; `WorldEnvironmentPlayModeTests` **1/1** (gerçek Base sahnesi, gündüz/gece kareleri; luma 0.287 vs 0.169). Kanıt: `Docs/Screenshots/world_environment/01_day.png`, `02_night.png`.
+- **`LoginScreenDecorator`** eklendi (7.txt §32): MainMenu sahnesine çalışma anında premium katman — illüstrasyon arka planı + yavaş zoom, geliştirme rozeti, sürüm, Hesaba Giriş (arka uç yok bilgisi), Misafir Olarak Başla, Sunucu Seçimi (4 sunucu; bakım/dolu reddi; `selectedServerId` kaydı), Ayarlar (kalite/hareket/müzik/efekt/dil), Destek. Mevcut Oyna/Yeni Oyun/Dil düğmeleri korunur.
+- Yerelleştirme: `Loc.Login.cs` 16 TR/EN anahtar; `Loc` tablosuna birleştirildi.
+- Test: `LoginScreenPlayModeTests` **1/1** (katman kurulur, sunucu seçimi kayda yazılır, ekran görüntüsü). Kanıt: `Docs/Screenshots/login/01_login.png`.
+- Full kapı sonucu ve Windows build bu bloğun altına eklenecek.
+- **LoadingIllustration varyantları:** yükleme ekranı artık üç prosedürel arka planı (alacakaranlık/gece/fırtına) her yüklemede döndürür; `LoadingIllustrationTests` 3/3. Giriş ekranı marka tutarlılığı için alacakaranlık varyantını kullanır.
+- **`LoginTour` (-logintour):** gerçek geliştirme build'inde giriş ekranını açar, PNG + tour.txt yazar, çıkar; oyuncu kaydına dokunmaz.
+- Sürüm **0.20.0**'a yükseltildi; Windows build ve tur sonuçları bu bloğun altına eklenecek.
+- **v0.20.0 Windows build:** 286 MB; `-hqtour` **RESULT: PASS** (`Docs/Screenshots/hq_v7`, 8 kare) ve `-logintour` **RESULT: PASS** (`Docs/Screenshots/login/build`, 1 kare + tour.txt). Login turu gerçek build'de canvas seçim hatasını (B-036) yakaladı; düzeltme sonrası başlık ve Oyna/Yeni Oyun/Dil görünür durumda.

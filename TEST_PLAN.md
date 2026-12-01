@@ -70,3 +70,12 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 ## Batch mod notu (2026-12-01)
 - `WaitForEndOfFrame` batch PlayMode'da tamamlanmaz; ekran görüntüsü testleri `yield return null` kullanır.
 - `ScreenCapture.CaptureScreenshotAsTexture` Game View ister; `Phase025ScreenshotTests` batch'te `Assert.Ignore` ile atlanır, gerçek doğrulama exe turuyla yapılır.
+
+## 7.txt yükleme — yeni testler (2026-12-01)
+- `LoadingTipsTests` (EditMode, 6): Resources/LoadingTips.json en az 30 ipucu; her girişte TR+EN dolu ve farklı; `TextAt` dile göre döner; tüm indeksler sarar; rastgele indeks aralıkta; metin uzunluğu yükleme etiketi genişliğine uygun.
+- `BattleVfxPoolTests.Presets_UseAUrpCompatibleParticleMaterial` (EditMode): kodla üretilen her parçacık ön ayarı URP parçacık shader'ı taşır (magenta shader hatası koruması).
+- `BattlePresentationPlayModeTests.BattleLine_WalkersAnimate_AndCaptureFrame` (PlayMode): karede magenta (r>0.8, b>0.8, g<0.25) piksel sayısı 0.
+- `WorldEnvironmentPresenterTests` (EditMode, 5): gece/gündüz güneş ölçeği tabanı 0.60, gece ortamı siyah değil, sis ölçeği, `Apply` gündüz/gece ışık şiddeti.
+- `WorldEnvironmentPlayModeTests` (PlayMode, 1): gerçek Base sahnesi yüklenir, presenter bağlanır, gündüz karesi gece karesinden daha parlak ve gece karesi siyah değil; `Docs/Screenshots/world_environment/01_day.png`, `02_night.png` yazılır.
+- `LoadingIllustrationTests` (EditMode, 3): üç boya varyantı (gündüz batımı/gece/fırtına) aynı boyutta ve birbirinden farklı; gece varyantı daha koyu; doku bir kez boyanıp önbelleğe alınır, aralık dışı indeks kırpılır.
+- `LoginScreenPlayModeTests` (PlayMode, 1): gerçek MainMenu'de giriş katmanı kurulur; sunucu seçimi kayda yazılır; ekran görüntüsü `Docs/Screenshots/login/01_login.png`.

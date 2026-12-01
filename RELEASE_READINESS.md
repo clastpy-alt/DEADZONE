@@ -7,7 +7,7 @@ Tarih: 2026-12-01 · Durum: **Release candidate DEĞİL** · Sürüm: Windows Pl
 | Ölçüt | Durum | Kanıt / engel |
 | --- | --- | --- |
 | Oyun başarıyla açılıyor | PASS | Windows playtest exe; `-hqtour` RESULT: PASS |
-| Giriş ve yükleme ekranları çalışıyor | PARTIAL | Yükleme ekranı gerçek ilerleme ile çalışıyor; hesap girişi arka uç gerektiriyor (geliştirme modu açıkça yazıyor) |
+| Giriş ve yükleme ekranları çalışıyor | PARTIAL | Premium giriş katmanı (logo, misafir, hesap bilgisi, sunucu seçimi, ayarlar, dil, sürüm) çalışıyor; hesap girişi arka uç gerektiriyor (geliştirme modu açıkça yazıyor) |
 | Ana üs yükleniyor | PASS | PlayMode testleri + playtest turu |
 | Çekirdek oynanış döngüsü | PASS | EditMode 1229 (1227 geçti), PlayMode 115 (107 geçti) |
 | İlk oyuncu eğitimi | PARTIAL | `GuideService` ve hedef ipucu var; 18 adımlı akış uçtan uca doğrulanmadı |

@@ -10,12 +10,55 @@ namespace Deadzone.UI
     public static class LoadingIllustration
     {
         public const int Width = 270, Height = 480;
+        public const int VariantCount = 3;
 
-        private static Texture2D cached;
+        private static Color[] basePixels;
+        private static readonly Texture2D[] cached = new Texture2D[VariantCount];
 
-        public static Texture2D Create()
+        public static Texture2D Create() => Create(0);
+
+        /// <summary>0 = dusk (default), 1 = night, 2 = storm. The loading overlay rotates them per load.</summary>
+        public static Texture2D Create(int variant)
         {
-            if (cached != null) return cached;
+            variant = Mathf.Clamp(variant, 0, VariantCount - 1);
+            if (cached[variant] != null) return cached[variant];
+            Color[] pixels = VariantPixels(variant);
+            var texture = new Texture2D(Width, Height, TextureFormat.RGB24, false)
+            {
+                name = "LoadingIllustration_PH_" + variant,
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            texture.SetPixels(pixels);
+            texture.Apply(false, true);
+            cached[variant] = texture;
+            return texture;
+        }
+
+        /// <summary>Palette-transformed copy of the painted frame (pure, so every variant is unit-tested).</summary>
+        public static Color[] VariantPixels(int variant)
+        {
+            variant = Mathf.Clamp(variant, 0, VariantCount - 1);
+            Color[] source = PaintedPixels();
+            var pixels = new Color[source.Length];
+            for (int i = 0; i < source.Length; i++)
+            {
+                Color c = source[i];
+                if (variant == 1)
+                    pixels[i] = new Color(c.r * 0.58f + 0.02f, c.g * 0.68f + 0.03f, c.b * 0.92f + 0.05f, c.a);
+                else if (variant == 2)
+                {
+                    float luma = 0.3f * c.r + 0.59f * c.g + 0.11f * c.b;
+                    pixels[i] = Color.Lerp(c, new Color(luma * 0.82f, luma * 0.85f, luma * 0.90f, c.a), 0.62f);
+                }
+                else pixels[i] = c;
+            }
+            return pixels;
+        }
+
+        private static Color[] PaintedPixels()
+        {
+            if (basePixels != null) return basePixels;
             var pixels = new Color[Width * Height];
             Sky(pixels);
             Skyline(pixels, 0.44f, 0.12f, new Color(0.16f, 0.19f, 0.25f), 11);
@@ -24,11 +67,8 @@ namespace Deadzone.UI
             Base(pixels);
             Ground(pixels);
             Zombies(pixels);
-
-            cached = new Texture2D(Width, Height, TextureFormat.RGB24, false) { name = "LoadingIllustration_PH", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-            cached.SetPixels(pixels);
-            cached.Apply(false, true);
-            return cached;
+            basePixels = pixels;
+            return basePixels;
         }
 
         // y counts from the bottom of the texture
