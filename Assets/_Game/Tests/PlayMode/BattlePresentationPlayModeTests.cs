@@ -71,16 +71,19 @@ namespace Deadzone.Tests.PlayMode
             // A blank frame (camera pointed at nothing) used to pass; require the ground and walkers to be visible.
             Color background = camera.backgroundColor;
             Color32[] pixels = frame.GetPixels32();
-            int differing = 0, walkerPixels = 0;
+            int differing = 0, walkerPixels = 0, magentaPixels = 0;
             for (int i = 0; i < pixels.Length; i++)
             {
                 Color c = pixels[i];
                 float d = Mathf.Abs(c.r - background.r) + Mathf.Abs(c.g - background.g) + Mathf.Abs(c.b - background.b);
                 if (d > 0.06f) differing++;
                 if (i / 1080 > 1920 / 3 && i / 1080 < 1920 * 3 / 4 && d > 0.25f) walkerPixels++;
+                // Missing/unsupported shaders render as pure magenta; the battle VFX must never do that.
+                if (c.r > 0.8f && c.b > 0.8f && c.g < 0.25f) magentaPixels++;
             }
             Assert.Greater(differing, pixels.Length / 10, "stage ground visible in the frame");
             Assert.Greater(walkerPixels, 2000, "walkers visible in the middle band of the frame");
+            Assert.AreEqual(0, magentaPixels, "no magenta (missing-shader) particles in the battle frame");
 
             string folder = Path.Combine(Application.dataPath, "..", "Docs", "Screenshots", "graphics_overhaul_v20");
             Directory.CreateDirectory(folder);

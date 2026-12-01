@@ -1,10 +1,10 @@
 01_base_overview.png 1080x1920 luma_stddev=0,124
-02_steel_factory.png 1080x1920 luma_stddev=0,133
+02_steel_factory.png 1080x1920 luma_stddev=0,134
 steel_factory dressing showing=True props=11
 04_construction_active.png 1080x1920 luma_stddev=0,134
 steel_factory after completion props=0
-05_construction_done.png 1080x1920 luma_stddev=0,133
-03_tank_factory.png 1080x1920 luma_stddev=0,132
+05_construction_done.png 1080x1920 luma_stddev=0,134
+03_tank_factory.png 1080x1920 luma_stddev=0,131
 11_low_profile.png 1080x1920 luma_stddev=0,133
-12_high_profile.png 1080x1920 luma_stddev=0,133
+12_high_profile.png 1080x1920 luma_stddev=0,134
 diff before->active=0,0034 active->done=0,0036 before->done=0,0002

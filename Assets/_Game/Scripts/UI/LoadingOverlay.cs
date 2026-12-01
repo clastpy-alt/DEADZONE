@@ -15,7 +15,6 @@ namespace Deadzone.UI
     public sealed class LoadingOverlay : MonoBehaviour
     {
         public static float LongWaitSeconds = 8f;
-        private static readonly string[] TipKeys = { "loading.tip.1", "loading.tip.2", "loading.tip.3", "loading.tip.4" };
 
         public static LoadingOverlay Instance { get; private set; }
         public LoadingOverlayState State { get; private set; } = LoadingOverlayState.Hidden;
@@ -89,7 +88,7 @@ namespace Deadzone.UI
             shownSeconds = 0f;
             longHint.gameObject.SetActive(false);
             retry.gameObject.SetActive(false);
-            tipIndex = Random.Range(0, TipKeys.Length);
+            tipIndex = LoadingTips.RandomIndex();
             SetStatus(statusKey);
             SetProgress(progress);
             Relabel();
@@ -139,7 +138,7 @@ namespace Deadzone.UI
             if (status == null) return;
             if (!string.IsNullOrEmpty(statusKey)) status.text = Loc.T(statusKey);
             subtitle.text = Loc.T("loading.subtitle");
-            tip.text = Loc.T(TipKeys[tipIndex]);
+            tip.text = LoadingTips.TextAt(tipIndex);
             longHint.text = Loc.T("loading.long");
             retry.GetComponentInChildren<TMP_Text>().text = Loc.T("loading.retry");
             if (btnSupport != null) btnSupport.text = Loc.T("loading.btn.support");

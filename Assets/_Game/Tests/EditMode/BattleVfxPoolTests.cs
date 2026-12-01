@@ -49,5 +49,26 @@ namespace Deadzone.Tests
             Assert.AreEqual(1, pool.Count(BattleVfxKind.DeathDust));
             Assert.IsNull(pool.Spawn((BattleVfxKind)99, Vector3.zero), "unknown kind returns null instead of throwing");
         }
+
+        [Test]
+        public void Presets_UseAUrpCompatibleParticleMaterial()
+        {
+            foreach (BattleVfxKind kind in new[] { BattleVfxKind.Explosion, BattleVfxKind.Tracer, BattleVfxKind.DeathDust })
+            {
+                GameObject go = BattleVfxPresets.Create(kind);
+                try
+                {
+                    var renderer = go.GetComponent<ParticleSystemRenderer>();
+                    Assert.IsNotNull(renderer, kind + " has no particle renderer");
+                    Assert.IsNotNull(renderer.sharedMaterial, kind + " has no material; URP draws the built-in default as magenta");
+                    StringAssert.Contains("Universal Render Pipeline", renderer.sharedMaterial.shader.name,
+                        kind + " must use a URP particle shader");
+                }
+                finally
+                {
+                    Object.DestroyImmediate(go);
+                }
+            }
+        }
     }
 }

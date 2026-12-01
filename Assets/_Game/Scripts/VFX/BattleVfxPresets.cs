@@ -16,11 +16,51 @@ namespace Deadzone.VFX
     /// </summary>
     public static class BattleVfxPresets
     {
+        private const string MaterialResourcePath = "Effects/Fx_Additive_PH";
+        private static Material particleMaterial;
+
+        /// <summary>
+        /// URP-compatible particle material. Creating a ParticleSystem from code leaves the renderer with Unity's
+        /// built-in default particle material, which URP does not support and draws as magenta squares
+        /// (seen in Docs/Screenshots/graphics_overhaul_v20/13_battle_zombie_line.png).
+        /// </summary>
+        public static Material ParticleMaterial
+        {
+            get
+            {
+                if (particleMaterial != null) return particleMaterial;
+                particleMaterial = Resources.Load<Material>(MaterialResourcePath);
+                if (particleMaterial != null) return particleMaterial;
+
+                // Fallback keeps the effect visible (soft white particles) even if the resource is stripped.
+                Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+                if (shader == null) shader = Shader.Find("Sprites/Default");
+                if (shader == null) return null;
+                particleMaterial = new Material(shader) { name = "BattleParticle_PH" };
+                particleMaterial.SetFloat("_Surface", 1f);
+                particleMaterial.SetFloat("_Blend", 2f);
+                particleMaterial.SetFloat("_ZWrite", 0f);
+                particleMaterial.SetOverrideTag("RenderType", "Transparent");
+                particleMaterial.renderQueue = 3000;
+                return particleMaterial;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => particleMaterial = null;
+
         public static GameObject Create(BattleVfxKind kind)
         {
             var go = new GameObject(PresetName(kind));
             var system = go.AddComponent<ParticleSystem>();
             system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            if (renderer != null)
+            {
+                renderer.sharedMaterial = ParticleMaterial;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+            }
 
             ParticleSystem.MainModule main = system.main;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
@@ -67,7 +107,7 @@ namespace Deadzone.VFX
                     break;
             }
 
-            // No rendering module tweaks: the default particle material keeps the build free of extra assets.
+            // URP material is assigned above; the built-in default particle material is magenta in URP.
             return go;
         }
 

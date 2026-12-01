@@ -14,7 +14,10 @@ namespace Deadzone.EditorTools
         private const string Folder = EditorPaths.Root + "/Prefabs/Effects";
         private const string ArtFolder = EditorPaths.Root + "/Art/Effects";
         private const string TexturePath = ArtFolder + "/SoftDot_PH.png";
-        private const string MaterialPath = ArtFolder + "/Fx_Additive_PH.mat";
+        private const string ResourcesEffectsFolder = EditorPaths.Resources + "/Effects";
+        // The material lives in Resources so runtime-created battle particles can use it too (the built-in
+        // default particle material is unsupported in URP and renders magenta).
+        private const string MaterialPath = ResourcesEffectsFolder + "/Fx_Additive_PH.mat";
 
         private struct Fx { public string Name; public Color Color; public float Life, Speed, Size; public int Count; public bool Burst; }
 
@@ -32,6 +35,7 @@ namespace Deadzone.EditorTools
         {
             EditorPaths.EnsureFolder(Folder);
             EditorPaths.EnsureFolder(ArtFolder);
+            EditorPaths.EnsureFolder(ResourcesEffectsFolder);
             Material material = EnsureMaterial();
             int created = 0;
             foreach (Fx fx in Effects)
