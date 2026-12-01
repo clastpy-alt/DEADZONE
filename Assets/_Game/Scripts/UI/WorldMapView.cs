@@ -350,6 +350,7 @@ namespace Deadzone.UI
                 nature = WorldMapNature.Place(radius, natureSet.TreeCap, natureSet.maxRocks,
                                               WorldMapNature.DensityFor(GraphicsSettingsService.Current), natureSet.RockVariants);
             markers = WorldMapMarkers.Build(radius, cleared, depleted, nature != null ? WorldMapNature.Cells(nature) : null, crowdNodeId);
+            HordeMigrationColumn.Create(markerRoot, radius); // roadmap #8: ambient migrating horde (visual only)
             int renderers = 3;
             NatureProps = nature != null ? nature.Count : 0;
             NatureTriangles = 0;

@@ -22,7 +22,7 @@ namespace Deadzone.Shop
     /// </summary>
     public sealed class VipService : IDisposable
     {
-        public const int MaxLevel = 20;
+        public const int MaxLevel = VipPlan.MaxLevel;
         public const string ExperienceStat = "vip_exp";
         public const int ConstructionBonusCapLevel = 10;
         public const int GatherBonusCapLevel = 15;
@@ -64,8 +64,8 @@ namespace Deadzone.Shop
         public int Level => LevelFor(Shop.vipExperience);
         public static IReadOnlyList<VipBenefit> AllBenefits => Benefits;
 
-        /// <summary>Total experience needed to reach a level: 50 * n * (n + 1) (VIP 1 = 100, VIP 10 = 5500, VIP 20 = 21000).</summary>
-        public static long ExperienceFor(int level) => level <= 0 ? 0 : 50L * level * (level + 1);
+        /// <summary>Cumulative VIP points needed for a level, from the VIP 1–18 design table (VIP 10 = 250.000).</summary>
+        public static long ExperienceFor(int level) => VipPlan.CostFor(level);
 
         public static int LevelFor(long experience)
         {
@@ -104,6 +104,21 @@ namespace Deadzone.Shop
 
         /// <summary>Gathering speed factor: +1% per VIP level up to VIP 15.</summary>
         public double GatherSpeedMultiplier => 1.0 + 0.01 * Math.Min(Level, GatherBonusCapLevel);
+
+        /// <summary>Wood production bonus from the VIP 1–18 table (+25% at VIP 18).</summary>
+        public double WoodProductionMultiplier => 1.0 + VipPlan.BonusFor(Level, VipBonus.WoodProduction) / 100.0;
+
+        public double EnergyProductionMultiplier => 1.0 + VipPlan.BonusFor(Level, VipBonus.EnergyProduction) / 100.0;
+
+        public double ResearchSpeedMultiplier => 1.0 + VipPlan.BonusFor(Level, VipBonus.ResearchSpeed) / 100.0;
+
+        public double RecruitSpeedMultiplier => 1.0 + VipPlan.BonusFor(Level, VipBonus.RecruitSpeed) / 100.0;
+
+        public double OfficerSpMultiplier => 1.0 + VipPlan.BonusFor(Level, VipBonus.OfficerSp) / 100.0;
+
+        public double OfficerAttackMultiplier => 1.0 + VipPlan.BonusFor(Level, VipBonus.OfficerAttack) / 100.0;
+
+        public double OfficerDefenceMultiplier => 1.0 + VipPlan.BonusFor(Level, VipBonus.OfficerDefence) / 100.0;
 
         public int ExtraMarches => Level >= ExtraMarchLevel ? 1 : 0;
 

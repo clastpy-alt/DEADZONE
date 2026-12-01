@@ -288,6 +288,7 @@ namespace Deadzone.UI
                 NewText(card, $"{name}\n<size=24><color=#8C97A3>{Loc.T("world.phase." + (int)march.phase)} · {NumberFormatter.Duration(TimeSpan.FromSeconds(marches.RemainingSeconds(march)))} · {army}</color></size>",
                     28, UIColors.TextPrimary, TextAlignmentOptions.MidlineLeft).gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 string id = march.marchId;
+                NewButton(card, Loc.T("inventory.summary"), () => SpeedupPickerDialog.Open(Deadzone.Inventory.ItemTargetKind.March, id), 190, UIColors.Gold);
                 if (march.phase == MarchPhase.Outbound) NewButton(card, Loc.T("world.recall"), () => Act(() => marches.Recall(id)), 200, UIColors.Danger);
             }
         }

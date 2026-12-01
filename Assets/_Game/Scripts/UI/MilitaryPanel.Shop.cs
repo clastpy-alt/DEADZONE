@@ -40,6 +40,33 @@ namespace Deadzone.UI
             if (!any) NewText(content, Loc.T("mil.none"), 24, UIColors.TextSecondary);
             NewText(content, Loc.T("vip.upcoming"), 30, UIColors.Gold);
             foreach (VipBenefit b in vip.Upcoming()) NewText(content, L("vip.from", b.level) + ": " + Loc.T(b.key), 24, UIColors.TextSecondary);
+
+            // VIP 1–18 design table (2026-12-01 spec): cost and the bonus each level adds.
+            NewText(content, Loc.T("vip.table.title"), 30, UIColors.Gold);
+            for (int level = 1; level <= VipPlan.MaxLevel; level++)
+            {
+                string line = "VIP " + level + " · " + NumberFormatter.Compact(VipPlan.CostFor(level)) + " · " + VipBonusLine(level);
+                NewText(content, line, 24, level <= vip.Level ? UIColors.Gold : UIColors.TextSecondary);
+            }
+        }
+
+        /// <summary>One compact line with the bonuses this VIP level adds.</summary>
+        private static string VipBonusLine(int level)
+        {
+            var parts = new List<string>();
+            void Add(VipBonus kind, string key)
+            {
+                double delta = VipPlan.BonusDelta(level, kind);
+                if (delta > 0) parts.Add(Loc.T(key) + " +%" + delta.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture));
+            }
+            Add(VipBonus.WoodProduction, "vip.bonus.wood");
+            Add(VipBonus.EnergyProduction, "vip.bonus.energy");
+            Add(VipBonus.OfficerSp, "vip.bonus.sp");
+            Add(VipBonus.OfficerAttack, "vip.bonus.attack");
+            Add(VipBonus.OfficerDefence, "vip.bonus.defence");
+            Add(VipBonus.ResearchSpeed, "vip.bonus.research");
+            Add(VipBonus.RecruitSpeed, "vip.bonus.recruit");
+            return parts.Count == 0 ? Loc.T("vip.bonus.none") : string.Join(", ", parts);
         }
 
         // ------------------------------------------------------------------ shop

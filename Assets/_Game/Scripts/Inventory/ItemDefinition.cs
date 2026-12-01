@@ -64,6 +64,12 @@ namespace Deadzone.Inventory
                     case ItemCategory.HeroShard: return "item.cat.shard";
                     case ItemCategory.RecruitmentTicket: return "recruit.ticket";
                     case ItemCategory.AbilityBook: return "item.cat.ability";
+                    case ItemCategory.VipPoints: return "item.cat.vippoints";
+                    case ItemCategory.OfficerXp: return "item.cat.officerxp";
+                    case ItemCategory.CommanderToken: return "item.cat.token";
+                    case ItemCategory.GatherBoost: return "item.cat.gatherboost";
+                    case ItemCategory.ShardChest: return "item.cat.chest";
+                    case ItemCategory.Scrap: return "item.cat.scrap";
                     default: return "item.cat.special";
                 }
             }
@@ -78,6 +84,8 @@ namespace Deadzone.Inventory
             switch (category)
             {
                 case ItemCategory.ResourcePack:
+                    if (effect == ItemEffect.AddRandomResource)
+                        return string.Format(template, effectValue.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.'));
                     return string.Format(template, Loc.T("res." + effectResource.ToString().ToLowerInvariant()), effectValue.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.'));
                 case ItemCategory.HeroXpBook:
                     return string.Format(template, effectValue);
@@ -86,6 +94,14 @@ namespace Deadzone.Inventory
                 case ItemCategory.TrainingSpeedup:
                 case ItemCategory.GeneralSpeedup:
                     return string.Format(template, FormatMinutes(effectValue));
+                case ItemCategory.VipPoints:
+                case ItemCategory.OfficerXp:
+                case ItemCategory.GatherBoost:
+                case ItemCategory.ShardChest:
+                case ItemCategory.CommanderToken:
+                    return string.Format(template, effectValue.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.'));
+                case ItemCategory.Scrap:
+                    return template;
                 default:
                     return template;
             }
@@ -110,6 +126,10 @@ namespace Deadzone.Inventory
                     return string.Format(Loc.T("item.desc.training"), FormatMinutes(effectValue));
                 case ItemEffect.GeneralSpeedup:
                     return string.Format(Loc.T("item.desc.general"), FormatMinutes(effectValue));
+                case ItemEffect.AddVipPoints:
+                    return string.Format(Loc.T("item.desc.vippoints"), effectValue);
+                case ItemEffect.AddRandomResource:
+                    return string.Format(Loc.T("item.desc.randompack"), effectValue);
                 default:
                     return Loc.T("item.desc.locked");
             }
@@ -131,6 +151,12 @@ namespace Deadzone.Inventory
                     case ItemCategory.ResearchSpeedup:     return "side_research";
                     case ItemCategory.TrainingSpeedup:     return "nav_troops";
                     case ItemCategory.GeneralSpeedup:      return "hud_speed";
+                    case ItemCategory.VipPoints:           return "hud_vip";
+                    case ItemCategory.OfficerXp:           return "nav_heroes";
+                    case ItemCategory.CommanderToken:      return "nav_heroes";
+                    case ItemCategory.GatherBoost:         return "res_wood";
+                    case ItemCategory.ShardChest:          return "nav_heroes";
+                    case ItemCategory.Scrap:               return "res_steel";
                     default: return null;
                 }
             }

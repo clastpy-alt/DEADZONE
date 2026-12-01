@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff08b17b90352914f8995767bd79265f, type: 3}
+  m_Name: Item_token_epic_PH
+  m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Inventory.ItemDefinition
+  itemId: token_epic
+  nameKey: item.name.token
+  category: 13
+  rarity: 3
+  icon: {fileID: 0}
+  maxStack: 999999
+  effect: 0
+  effectResource: 0
+  effectValue: 1
+  starterAmount: 1
+  placeholder: 1

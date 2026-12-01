@@ -65,7 +65,17 @@ namespace Deadzone.Tests
                 "training_speedup_15m", "training_speedup_1h", "training_speedup_1m", "training_speedup_3h", "training_speedup_5m", "training_speedup_8h",
                 "res_food_1000", "res_food_5000", "res_fuel_1000", "res_fuel_5000", "res_gold_1000", "res_gold_5000",
                 "res_steel_1000", "res_steel_5000", "res_wood_1000", "res_wood_5000",
-                "xp_book_100", "xp_book_1000", "xp_book_500"
+                "xp_book_100", "xp_book_1000", "xp_book_500",
+                // 2026-12-01 envanter spec: VIP puanları, rastgele kaynak/altın paketleri ve kilitli yer tutucular
+                "vip_points_10", "vip_points_50", "vip_points_100", "vip_points_500", "vip_points_1000", "vip_points_2500",
+                "respack_1k", "respack_10k", "respack_30k", "respack_50k", "respack_100k", "respack_1m",
+                "gold_pack_10", "gold_pack_20", "gold_pack_50", "gold_pack_100",
+                "officer_xp_100k", "officer_xp_1m",
+                "token_elite", "token_epic", "token_legendary",
+                "gather_wood_1h", "gather_wood_8h", "gather_wood_12h", "gather_wood_24h",
+                "chest_shards_elite", "chest_shards_epic", "scrap",
+                "energy_pack_500", "energy_pack_2500", "drone_chip", "tactical_transport",
+                "barrier_8h", "barrier_12h", "barrier_24h", "territory_relocate", "dev_chest_small", "dev_chest_large"
             };
             CollectionAssert.IsSubsetOf(starterOnly, recorded.Concat(starterOnly.Where(i => !recorded.Contains(i) && Item(i).placeholder)).ToList(),
                 "an item with only the starter gift is not on the recorded list: give it a source or record the gap");

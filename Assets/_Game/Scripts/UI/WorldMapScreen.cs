@@ -360,6 +360,11 @@ namespace Deadzone.UI
             else if (marches.IsCleared(node)) sb.Append(Loc.T("world.cleared"));
             else foreach (KeyValuePair<ResourceType, long> loot in WorldMap.Loot(node)) sb.Append(NumberFormatter.Compact(loot.Value)).Append(' ').Append(loot.Key).Append("  ");
             sb.Append("</color></size>");
+            if (node.kind == WorldNodeKind.StrategicLocation)
+            {
+                string owner = WorldTerritory.OwnerText(node); // roadmap #7: alliance territory owner
+                if (!string.IsNullOrEmpty(owner)) sb.Append("\n<size=24><color=#F2C94C>").Append(owner).Append("</color></size>");
+            }
             if (!marches.IsTargeted(node.id)) sb.Append("\n<size=24><color=#8FEBFF>").Append(RoutePreviewText(node, marches)).Append("</color></size>");
 
             RectTransform card = MilitaryPanel.NewCard(detailHolder, 180);
@@ -367,6 +372,14 @@ namespace Deadzone.UI
             text.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             string id = node.id;
             MilitaryPanel.NewButton(card, Loc.T("world.send"), () => { MilitaryPanel.SendArmy(id); ActionDone?.Invoke(); }, 250, UIColors.Success);
+
+            // Roadmap #3/#5: jump to a like-named target nearby or the most valuable one already explored.
+            WorldNode nearest = WorldNodeFinder.Nearest(node, node.kind, marches.ExploredRadius);
+            if (nearest != null)
+                MilitaryPanel.NewButton(card, Loc.T("world.nearest"), () => Select(nearest.id, true), 170, UIColors.Info);
+            WorldNode richest = WorldNodeFinder.Richest(node.kind, marches.ExploredRadius);
+            if (richest != null && richest != nearest)
+                MilitaryPanel.NewButton(card, Loc.T("world.richest"), () => Select(richest.id, true), 170, UIColors.Gold);
         }
 
         /// <summary>One line under the location card that matches the route drawn on the map: distance and one-way travel time of the squad. Read-only.</summary>

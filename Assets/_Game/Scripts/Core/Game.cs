@@ -361,7 +361,7 @@ namespace Deadzone.Core
             Battles.RewardMultiplier = () => Boost(ResearchEffect.RewardBonus);
             Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5 + Vip.ExtraMarches,
                 effect => Boost(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange)
-            { HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters) };
+            { HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters), Inventory = Inventory };
             Progress?.Dispose();
             Progress = new ProgressTracker(Player, Wallet, () => Save(false));
             Vip?.Dispose();

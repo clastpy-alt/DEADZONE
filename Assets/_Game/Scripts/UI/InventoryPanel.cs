@@ -168,19 +168,17 @@ namespace Deadzone.UI
             if (!Game.IsInitialized) return;
 
             AddFilter(AllFilter, Loc.T("inventory.all"));
-            foreach (ItemCategory category in Categories())
-            {
-                AddFilter((int)category, Loc.T(CategoryKey(category)));
-            }
+            foreach (int page in Deadzone.Inventory.InventoryPages.All())
+                AddFilter(page, Loc.T(Deadzone.Inventory.InventoryPages.KeyOf(page)));
 
             var owned = new List<InventoryItemData>(Game.Inventory.Items);
             owned.RemoveAll(s => s.amount <= 0 || Game.Inventory.GetDefinition(s.itemId) == null);
-            if (filter != AllFilter) owned.RemoveAll(s => (int)Game.Inventory.GetDefinition(s.itemId).category != filter);
+            if (filter != AllFilter) owned.RemoveAll(s => !Deadzone.Inventory.InventoryPages.Contains(filter, Game.Inventory.GetDefinition(s.itemId).category));
             owned.Sort((a, b) =>
             {
                 ItemDefinition x = Game.Inventory.GetDefinition(a.itemId);
                 ItemDefinition y = Game.Inventory.GetDefinition(b.itemId);
-                int byCategory = (int)x.category - (int)y.category;
+                int byCategory = Deadzone.Inventory.InventoryPages.PageOf(x.category) - Deadzone.Inventory.InventoryPages.PageOf(y.category);
                 if (byCategory != 0) return byCategory;
                 int byValue = x.effectValue.CompareTo(y.effectValue);
                 return byValue != 0 ? byValue : string.CompareOrdinal(x.itemId, y.itemId);

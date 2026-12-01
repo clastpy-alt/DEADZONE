@@ -39,6 +39,7 @@ namespace Deadzone.Tests
                 Assert.AreEqual("research", SpeedupPickerDialog.TargetFor(general, ItemTargetKind.Research, ""));
                 Assert.AreEqual("training:job7", SpeedupPickerDialog.TargetFor(general, ItemTargetKind.Training, "job7"));
                 Assert.AreEqual(string.Empty, SpeedupPickerDialog.TargetFor(general, ItemTargetKind.Training, ""));
+                Assert.AreEqual("march:m9", SpeedupPickerDialog.TargetFor(general, ItemTargetKind.March, "m9"));
                 Assert.AreEqual("", SpeedupPickerDialog.TargetFor(general, ItemTargetKind.AnyQueue, ""));
             }
             finally { UnityEngine.Object.DestroyImmediate(general); }

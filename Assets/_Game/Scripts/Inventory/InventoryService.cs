@@ -194,6 +194,15 @@ namespace Deadzone.Inventory
                     long remaining = GeneralRemaining(targetId);
                     return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
                 }
+                case ItemEffect.AddVipPoints:
+                    return have;
+                case ItemEffect.AddRandomResource:
+                {
+                    // Usable while at least one basic resource still has room for one pack.
+                    foreach (ResourceType type in PackPool())
+                        if (wallet.GetCapacity(type) - wallet.Get(type) >= value) return have;
+                    return 0;
+                }
                 default:
                     return 0;
             }
@@ -213,15 +222,22 @@ namespace Deadzone.Inventory
                     TrainingJobData tj2 = Troops.GetJobById(targetId.Substring(9));
                     return (tj2 != null && Troops.ApplySpeedup(tj2.jobId, seconds)) ? seconds : 0;
                 }
+                if (targetId.StartsWith("march:"))
+                    return (Game.Marches != null && Game.Marches.ApplySpeedup(targetId.Substring(6), seconds)) ? seconds : 0;
             }
             // Auto-apply to the longest remaining queue
             long rc = upgrades.RemainingSeconds(null);
             long rr = Research != null ? Research.RemainingSeconds : 0;
             TrainingJobData tj = Troops?.AnyRunningJob();
             long rt = Troops != null ? Troops.RemainingSeconds(tj) : 0;
-            if (rc >= rr && rc >= rt) { ConstructionJobData cj = FindAnyConstructionJob(); return cj != null && upgrades.ApplySpeedup(cj.buildingId, seconds) ? seconds : 0; }
-            if (rr >= rc && rr >= rt) return (Research != null && Research.ApplySpeedup(seconds)) ? seconds : 0;
-            return (tj != null && Troops!.ApplySpeedup(tj.jobId, seconds)) ? seconds : 0;
+            MarchData march = Game.Marches != null ? Game.Marches.LongestMarch() : null;
+            long rm = march != null ? Game.Marches.RemainingSeconds(march) : 0;
+            long best = Math.Max(rc, Math.Max(rr, Math.Max(rt, rm)));
+            if (best <= 0) return 0;
+            if (rc == best) { ConstructionJobData cj = FindAnyConstructionJob(); return cj != null && upgrades.ApplySpeedup(cj.buildingId, seconds) ? seconds : 0; }
+            if (rr == best) return (Research != null && Research.ApplySpeedup(seconds)) ? seconds : 0;
+            if (rt == best) return (tj != null && Troops!.ApplySpeedup(tj.jobId, seconds)) ? seconds : 0;
+            return Game.Marches.ApplySpeedup(march.marchId, seconds) ? seconds : 0;
         }
 
         private ConstructionJobData FindAnyConstructionJob()
@@ -246,14 +262,33 @@ namespace Deadzone.Inventory
                     return Research != null ? Research.RemainingSeconds : 0;
                 if (targetId.StartsWith("training:"))
                     return Troops != null ? Troops.RemainingSeconds(Troops.GetJobById(targetId.Substring(9))) : 0;
+                if (targetId.StartsWith("march:"))
+                {
+                    MarchData chosen = Game.Marches != null ? FindMarch(targetId.Substring(6)) : null;
+                    return chosen != null ? Game.Marches.RemainingSeconds(chosen) : 0;
+                }
             }
-            // Auto-pick the longest remaining queue
+            // Auto-pick the longest remaining queue (marches included)
             long c = upgrades.RemainingSeconds(null); // will return 0 for null job
             long r = Research != null ? Research.RemainingSeconds : 0;
             TrainingJobData tj = Troops?.AnyRunningJob();
             long t = Troops != null ? Troops.RemainingSeconds(tj) : 0;
-            return Math.Max(c, Math.Max(r, t));
+            long m = Game.Marches != null && Game.Marches.LongestMarch() != null
+                ? Game.Marches.RemainingSeconds(Game.Marches.LongestMarch()) : 0;
+            return Math.Max(Math.Max(c, r), Math.Max(t, m));
         }
+
+        private static MarchData FindMarch(string marchId)
+        {
+            if (Game.Marches == null || string.IsNullOrEmpty(marchId)) return null;
+            foreach (MarchData march in Game.Marches.Marches) if (march.marchId == marchId) return march;
+            return null;
+        }
+
+        private static readonly ResourceType[] RandomPackPool =
+            { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold };
+
+        private static ResourceType[] PackPool() => RandomPackPool;
 
         private long HeroXpRemaining(string heroId)
         {
@@ -357,6 +392,24 @@ namespace Deadzone.Inventory
                 }
                 case ItemEffect.GeneralSpeedup:
                     return ApplyGeneralSpeedup(targetId, total);
+                case ItemEffect.AddVipPoints:
+                {
+                    if (Game.Vip == null) return 0;
+                    Game.Vip.AddExperience(total);
+                    return total;
+                }
+                case ItemEffect.AddRandomResource:
+                {
+                    ResourceType[] pool = PackPool();
+                    int start = UnityEngine.Random.Range(0, pool.Length);
+                    for (int i = 0; i < pool.Length; i++)
+                    {
+                        ResourceType type = pool[(start + i) % pool.Length];
+                        if (wallet.GetCapacity(type) - wallet.Get(type) < total) continue;
+                        return wallet.Add(type, total);
+                    }
+                    return 0;
+                }
                 default:
                     return 0;
             }

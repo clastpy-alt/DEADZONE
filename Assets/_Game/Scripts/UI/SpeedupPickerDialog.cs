@@ -97,6 +97,7 @@ namespace Deadzone.UI
             ItemEffect wanted = kind == ItemTargetKind.Construction ? ItemEffect.ConstructionSpeedup
                 : kind == ItemTargetKind.Research ? ItemEffect.ResearchSpeedup
                 : kind == ItemTargetKind.Training ? ItemEffect.TrainingSpeedup
+                : kind == ItemTargetKind.March ? ItemEffect.GeneralSpeedup
                 : ItemEffect.GeneralSpeedup;
             foreach (ItemDefinition item in Game.ItemDb.definitions)
             {
@@ -118,6 +119,7 @@ namespace Deadzone.UI
         public static string TargetFor(ItemDefinition item, ItemTargetKind kind, string targetId)
         {
             if (kind == ItemTargetKind.Research) return "research";
+            if (kind == ItemTargetKind.March) return "march:" + targetId;
             if (item == null || item.effect != ItemEffect.GeneralSpeedup) return targetId;
             switch (kind)
             {
