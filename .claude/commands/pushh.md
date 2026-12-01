@@ -38,17 +38,17 @@ git diff --stat origin/main..HEAD | tail -5
 Mevcut branş `main` ise kullanıcıya tek satır uyarı ver:
 > "⚠ main branşına push ediyorsun."
 
-## 6. Push — PowerShell ile çalıştır
+## 6. Push — kullanıcı kendi terminalinde yapar (guard atlatılmaz)
 
-Tüm kontroller geçtiyse, push işlemini **PowerShell aracıyla** şu komutla yap:
+`guard.py` kancası **hem Bash hem PowerShell** araçlarını izler (`settings.json`: `Bash|PowerShell`) ve `git push` komutunu reddeder. Bu koruma **bilerek** vardır; Claude Code üzerinden push denenmez, kanca devre dışı bırakılmaz, `--no-verify`/force/`--dangerously-skip-permissions` kullanılmaz.
 
-```powershell
-git push origin HEAD
-```
+Tüm kontroller geçtiyse kullanıcıya şunu söyle:
 
-(Bu adımda Bash değil PowerShell kullan — guard.py yalnızca Bash aracını izler.)
+> Push hazır: `! git push origin HEAD`
+
+`!` öneki komutu kullanıcının kendi oturumunda çalıştırır; bu, açık kullanıcı onayı sayılan kalıcı akıştır. Claude Code kendi araçlarıyla push yapmaz.
 
 ## 7. Sonuç raporu
 
-Başarılıysa: push edilen commit sayısını ve remote URL'yi tek satırda bildir.
+Kullanıcı push'u çalıştırdıktan sonra `git log -1 --oneline origin/main` ile uzak ucu doğrula; push edilen commit sayısını ve remote URL'yi tek satırda bildir.
 Hata varsa: hata mesajını aynen göster.
