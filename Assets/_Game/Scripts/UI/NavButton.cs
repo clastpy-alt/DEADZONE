@@ -11,18 +11,21 @@ namespace Deadzone.UI
         [SerializeField] private HudFeature feature;
         [SerializeField] private GameObject lockOverlay;
         [SerializeField] private CanvasGroup canvasGroup;
+        private NotificationBadgeView badge;
 
         public void Configure(HudFeature newFeature, GameObject overlay, CanvasGroup group)
         {
             feature = newFeature;
             lockOverlay = overlay;
             canvasGroup = group;
+            CreateBadge();
             Refresh();
         }
 
         public void SetFeature(HudFeature newFeature)
         {
             feature = newFeature;
+            CreateBadge();
             Refresh();
         }
 
@@ -30,7 +33,58 @@ namespace Deadzone.UI
         {
             GetComponent<Button>().onClick.AddListener(OnClicked);
             ApplyHudStyle();
+            CreateBadge();
             Refresh();
+        }
+
+        private void OnEnable()
+        {
+            HudBadges.Changed += RefreshBadge;
+            RefreshBadge();
+        }
+
+        private void OnDisable() => HudBadges.Changed -= RefreshBadge;
+
+        /// <summary>Small red counter on the features whose claimable state is tracked (free recruit, quests).</summary>
+        private void CreateBadge()
+        {
+            if (badge != null || !UsesBadge(feature)) return;
+            HudBadges.EnsureDriver();
+
+            var dot = new GameObject("Badge", typeof(RectTransform), typeof(Image));
+            var dotRect = (RectTransform)dot.transform;
+            dotRect.SetParent(transform, false);
+            dotRect.anchorMin = dotRect.anchorMax = new Vector2(1f, 1f);
+            dotRect.pivot = new Vector2(1f, 1f);
+            dotRect.sizeDelta = new Vector2(42f, 42f);
+            dotRect.anchoredPosition = new Vector2(6f, 6f);
+            var circle = dot.GetComponent<Image>();
+            circle.color = new Color(0.86f, 0.26f, 0.26f, 1f);
+            circle.raycastTarget = false;
+
+            var labelGo = new GameObject("Count", typeof(RectTransform), typeof(TextMeshProUGUI));
+            var labelRect = (RectTransform)labelGo.transform;
+            labelRect.SetParent(dotRect, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+            var label = labelGo.GetComponent<TextMeshProUGUI>();
+            label.fontSize = 24f;
+            label.fontStyle = FontStyles.Bold;
+            label.alignment = TextAlignmentOptions.Center;
+            label.color = Color.white;
+            label.raycastTarget = false;
+
+            badge = dot.AddComponent<NotificationBadgeView>();
+            badge.Bind(label);
+            RefreshBadge();
+        }
+
+        private static bool UsesBadge(HudFeature value) => value == HudFeature.Heroes || value == HudFeature.Missions;
+
+        private void RefreshBadge()
+        {
+            if (badge != null) badge.SetCount(HudBadges.Get(feature));
         }
 
         private void ApplyHudStyle()
