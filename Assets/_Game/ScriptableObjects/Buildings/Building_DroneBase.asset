@@ -1,0 +1,492 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269525840687987498bc3a9135f11c3b, type: 3}
+  m_Name: Building_DroneBase
+  m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Buildings.BuildingDefinition
+  buildingId: drone_base
+  type: 23
+  category: 0
+  availability: 0
+  nameKey: building.drone_base
+  descriptionKey: building.drone_base.desc
+  iconLabel: DB
+  accentColor: {r: 0.30980393, g: 0.35686275, b: 0.4, a: 1}
+  maxLevel: 30
+  unlockHeadquartersLevel: 5
+  production:
+    producesResource: 0
+    resource: 0
+    storageIsGlobal: 0
+  prefab: {fileID: 6609239061085990621, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+  icon: {fileID: 0}
+  balance:
+    baseCost:
+    - type: 2
+      amount: 350
+    - type: 1
+      amount: 200
+    - type: 3
+      amount: 120
+    costGrowth: 1.4
+    firstDurationsSeconds: 1e000000780000002c01000084030000i
+    durationGrowth: 1.25
+    durationMultiplier: 1
+    powerBase: 70
+    powerExponent: 1.4
+    productionBase: 0
+    productionGrowth: 1.18
+    storageBase: 0
+    storageGrowth: 1.2
+    hqLevelOffset: 1
+  levels:
+  - level: 1
+    upgradeCost: []
+    upgradeDurationSeconds: 0
+    powerContribution: 70
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements: []
+  - level: 2
+    upgradeCost:
+    - type: 2
+      amount: 350
+    - type: 1
+      amount: 200
+    - type: 3
+      amount: 120
+    upgradeDurationSeconds: 30
+    powerContribution: 185
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 1
+  - level: 3
+    upgradeCost:
+    - type: 2
+      amount: 490
+    - type: 1
+      amount: 280
+    - type: 3
+      amount: 170
+    upgradeDurationSeconds: 120
+    powerContribution: 326
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 2
+  - level: 4
+    upgradeCost:
+    - type: 2
+      amount: 690
+    - type: 1
+      amount: 390
+    - type: 3
+      amount: 240
+    upgradeDurationSeconds: 300
+    powerContribution: 488
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 3
+  - level: 5
+    upgradeCost:
+    - type: 2
+      amount: 960
+    - type: 1
+      amount: 550
+    - type: 3
+      amount: 330
+    upgradeDurationSeconds: 900
+    powerContribution: 666
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 4
+  - level: 6
+    upgradeCost:
+    - type: 2
+      amount: 1350
+    - type: 1
+      amount: 770
+    - type: 3
+      amount: 460
+    upgradeDurationSeconds: 1125
+    powerContribution: 860
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 5
+  - level: 7
+    upgradeCost:
+    - type: 2
+      amount: 1880
+    - type: 1
+      amount: 1080
+    - type: 3
+      amount: 650
+    upgradeDurationSeconds: 1406
+    powerContribution: 1067
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 6
+  - level: 8
+    upgradeCost:
+    - type: 2
+      amount: 2640
+    - type: 1
+      amount: 1510
+    - type: 3
+      amount: 900
+    upgradeDurationSeconds: 1758
+    powerContribution: 1287
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 7
+  - level: 9
+    upgradeCost:
+    - type: 2
+      amount: 3690
+    - type: 1
+      amount: 2110
+    - type: 3
+      amount: 1270
+    upgradeDurationSeconds: 2197
+    powerContribution: 1517
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 8
+  - level: 10
+    upgradeCost:
+    - type: 2
+      amount: 5170
+    - type: 1
+      amount: 2950
+    - type: 3
+      amount: 1770
+    upgradeDurationSeconds: 2747
+    powerContribution: 1758
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 9
+  - level: 11
+    upgradeCost:
+    - type: 2
+      amount: 7230
+    - type: 1
+      amount: 4130
+    - type: 3
+      amount: 2480
+    upgradeDurationSeconds: 3433
+    powerContribution: 2009
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 10
+  - level: 12
+    upgradeCost:
+    - type: 2
+      amount: 10120
+    - type: 1
+      amount: 5790
+    - type: 3
+      amount: 3470
+    upgradeDurationSeconds: 4292
+    powerContribution: 2270
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 11
+  - level: 13
+    upgradeCost:
+    - type: 2
+      amount: 14170
+    - type: 1
+      amount: 8100
+    - type: 3
+      amount: 4860
+    upgradeDurationSeconds: 5364
+    powerContribution: 2539
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 12
+  - level: 14
+    upgradeCost:
+    - type: 2
+      amount: 19840
+    - type: 1
+      amount: 11340
+    - type: 3
+      amount: 6800
+    upgradeDurationSeconds: 6706
+    powerContribution: 2816
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 13
+  - level: 15
+    upgradeCost:
+    - type: 2
+      amount: 27780
+    - type: 1
+      amount: 15870
+    - type: 3
+      amount: 9530
+    upgradeDurationSeconds: 8382
+    powerContribution: 3102
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 14
+  - level: 16
+    upgradeCost:
+    - type: 2
+      amount: 38890
+    - type: 1
+      amount: 22220
+    - type: 3
+      amount: 13330
+    upgradeDurationSeconds: 10477
+    powerContribution: 3395
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 15
+  - level: 17
+    upgradeCost:
+    - type: 2
+      amount: 54450
+    - type: 1
+      amount: 31110
+    - type: 3
+      amount: 18670
+    upgradeDurationSeconds: 13097
+    powerContribution: 3696
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 16
+  - level: 18
+    upgradeCost:
+    - type: 2
+      amount: 76230
+    - type: 1
+      amount: 43560
+    - type: 3
+      amount: 26140
+    upgradeDurationSeconds: 16371
+    powerContribution: 4004
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 17
+  - level: 19
+    upgradeCost:
+    - type: 2
+      amount: 106720
+    - type: 1
+      amount: 60980
+    - type: 3
+      amount: 36590
+    upgradeDurationSeconds: 20464
+    powerContribution: 4319
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 18
+  - level: 20
+    upgradeCost:
+    - type: 2
+      amount: 149410
+    - type: 1
+      amount: 85380
+    - type: 3
+      amount: 51230
+    upgradeDurationSeconds: 25580
+    powerContribution: 4640
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 19
+  - level: 21
+    upgradeCost:
+    - type: 2
+      amount: 209170
+    - type: 1
+      amount: 119530
+    - type: 3
+      amount: 71720
+    upgradeDurationSeconds: 31974
+    powerContribution: 4968
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 20
+  - level: 22
+    upgradeCost:
+    - type: 2
+      amount: 292840
+    - type: 1
+      amount: 167340
+    - type: 3
+      amount: 100400
+    upgradeDurationSeconds: 39968
+    powerContribution: 5303
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 21
+  - level: 23
+    upgradeCost:
+    - type: 2
+      amount: 409970
+    - type: 1
+      amount: 234270
+    - type: 3
+      amount: 140560
+    upgradeDurationSeconds: 49960
+    powerContribution: 5643
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 22
+  - level: 24
+    upgradeCost:
+    - type: 2
+      amount: 573960
+    - type: 1
+      amount: 327980
+    - type: 3
+      amount: 196790
+    upgradeDurationSeconds: 62450
+    powerContribution: 5990
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 23
+  - level: 25
+    upgradeCost:
+    - type: 2
+      amount: 803550
+    - type: 1
+      amount: 459170
+    - type: 3
+      amount: 275500
+    upgradeDurationSeconds: 78063
+    powerContribution: 6342
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 24
+  - level: 26
+    upgradeCost:
+    - type: 2
+      amount: 1124970
+    - type: 1
+      amount: 642840
+    - type: 3
+      amount: 385700
+    upgradeDurationSeconds: 97578
+    powerContribution: 6700
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 25
+  - level: 27
+    upgradeCost:
+    - type: 2
+      amount: 1574960
+    - type: 1
+      amount: 899980
+    - type: 3
+      amount: 539990
+    upgradeDurationSeconds: 121973
+    powerContribution: 7063
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 26
+  - level: 28
+    upgradeCost:
+    - type: 2
+      amount: 2204940
+    - type: 1
+      amount: 1259970
+    - type: 3
+      amount: 755980
+    upgradeDurationSeconds: 152466
+    powerContribution: 7432
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 27
+  - level: 29
+    upgradeCost:
+    - type: 2
+      amount: 3086920
+    - type: 1
+      amount: 1763950
+    - type: 3
+      amount: 1058370
+    upgradeDurationSeconds: 190582
+    powerContribution: 7806
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 28
+  - level: 30
+    upgradeCost:
+    - type: 2
+      amount: 4321680
+    - type: 1
+      amount: 2469530
+    - type: 3
+      amount: 1481720
+    upgradeDurationSeconds: 238228
+    powerContribution: 8186
+    productionPerHour: 0
+    storageCapacity: 0
+    requirements:
+    - buildingId: headquarters
+      level: 29

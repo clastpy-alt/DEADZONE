@@ -46866,6 +46866,7 @@ Transform:
   - {fileID: 1749391507}
   - {fileID: 1964129844}
   - {fileID: 1304626755}
+  - {fileID: 1777037107}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1294711391
@@ -56785,7 +56786,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.UI.ToastView
   group: {fileID: 1522571976}
   label: {fileID: 1498668339}
-  visibleSeconds: 1.8
 --- !u!225 &1522571976
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -65263,6 +65263,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1774855541}
   m_CullTransparentMesh: 1
+--- !u!1001 &1777037106
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1292904924}
+    m_Modifications:
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6609239061085990621, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+      propertyPath: m_Name
+      value: DroneBase
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+--- !u!4 &1777037107 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3539989235130495632, guid: 22f5d02360df34244830f537f7780c9d, type: 3}
+  m_PrefabInstance: {fileID: 1777037106}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1777864041
 PrefabInstance:
   m_ObjectHideFlags: 0

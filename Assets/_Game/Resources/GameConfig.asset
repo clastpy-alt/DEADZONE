@@ -69,6 +69,8 @@ MonoBehaviour:
     level: 1
   - buildingId: watchtower
     level: 1
+  - buildingId: drone_base
+    level: 1
   maxOfflineHours: 8
   constructionQueueSlots: 1
   cancelRefundPercent: 80

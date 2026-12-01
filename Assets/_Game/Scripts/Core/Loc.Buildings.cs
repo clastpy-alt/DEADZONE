@@ -22,6 +22,7 @@ namespace Deadzone.Core
             { "building.recruitment_center", new[] { "Askere Alma Merkezi", "Recruitment Center" } },
             { "building.trading_center", new[] { "Ticaret Merkezi", "Trading Center" } },
             { "building.watchtower", new[] { "Gözetleme Kulesi", "Watchtower" } },
+            { "building.drone_base", new[] { "İHA Üssü", "Drone Base" } },
             { "building.defense_turret", new[] { "Savunma Taretı", "Defense Turret" } },
             { "building.defensive_wall", new[] { "Savunma Duvarı", "Defensive Wall" } },
 
@@ -46,6 +47,7 @@ namespace Deadzone.Core
             { "building.recruitment_center.desc", new[] { "Yeni kahramanların işe alınmasını sağlar.", "Allows new heroes to be recruited." } },
             { "building.trading_center.desc", new[] { "Kaynak takası ve ticaret sağlar.", "Allows resource trading." } },
             { "building.watchtower.desc", new[] { "Üssün çevresini gözetler.", "Watches the surroundings of the base." } },
+            { "building.drone_base.desc", new[] { "İHA'lar burada konuşlanır; seviye arttıkça aynı anda savaşa katılan İHA sayısı artar.", "Drones are stationed here; a higher level lets more drones join a fight." } },
             { "building.defense_turret.desc", new[] { "Saldırganlara karşı üssü savunur.", "Defends the base against attackers." } },
             { "building.defensive_wall.desc", new[] { "Üssü saldırılara karşı korur.", "Protects the base from attacks." } },
 

@@ -21,6 +21,7 @@ namespace Deadzone.EditorTools
             public BuildingCategory Category;
             public bool Functional;
             public int UnlockHq = 1;
+            public int MaxLevel = BuildingDefinition.AbsoluteMaxLevel;
             public long Power = 40;
             public ResourceType? Produces;
             public long Production, Storage;
@@ -48,6 +49,9 @@ namespace Deadzone.EditorTools
             new Seed { Id = "convoy_garage", FileName = "ConvoyGarage", PrefabFile = "ConvoyGarage", Functional = true, NameKey = "building.convoy_garage", DescKey = "building.convoy_garage.desc", Label = "CG", Color = "#5B5E48",
                 Type = BuildingType.ConvoyGarage, Category = BuildingCategory.Military, UnlockHq = 3, Power = 55,
                 Cost = new[] { (ResourceType.Steel, 300L), (ResourceType.Wood, 200L), (ResourceType.Fuel, 100L) } },
+            new Seed { Id = "drone_base", FileName = "DroneBase", PrefabFile = "DroneBase", Functional = true, NameKey = "building.drone_base", DescKey = "building.drone_base.desc", Label = "DB", Color = "#4F5B66",
+                Type = BuildingType.DroneBase, Category = BuildingCategory.Military, UnlockHq = 5, MaxLevel = 30, Power = 70,
+                Cost = new[] { (ResourceType.Steel, 350L), (ResourceType.Wood, 200L), (ResourceType.Fuel, 120L) } },
             new Seed { Id = "training_ground", FileName = "TrainingGround", NameKey = "building.training_ground", DescKey = "building.training_ground.desc", Label = "TG", Color = "#5B6B4B",
                 Type = BuildingType.TrainingGround, Category = BuildingCategory.Military, UnlockHq = 2, Power = 45 },
 
@@ -202,7 +206,7 @@ namespace Deadzone.EditorTools
             definition.descriptionKey = seed.DescKey;
             definition.iconLabel = seed.Label;
             if (ColorUtility.TryParseHtmlString(seed.Color, out Color color)) definition.accentColor = color;
-            definition.maxLevel = BuildingDefinition.AbsoluteMaxLevel;
+            definition.maxLevel = seed.MaxLevel;
             definition.unlockHeadquartersLevel = seed.UnlockHq;
 
             definition.production = new BuildingProductionData

@@ -15,7 +15,7 @@ namespace Deadzone.Tests
             BuildingType.Headquarters, BuildingType.Barracks, BuildingType.MilitaryHospital,
             BuildingType.ResearchLaboratory, BuildingType.FoodFarm, BuildingType.SteelFactory, BuildingType.Warehouse,
             BuildingType.LumberMill, BuildingType.OilRefinery, BuildingType.GoldMine, BuildingType.RadarStation,
-            BuildingType.TankFactory, BuildingType.AirBase, BuildingType.DefenseTurret, BuildingType.DefensiveWall, BuildingType.ConvoyGarage, BuildingType.PowerPlant, BuildingType.Watchtower
+            BuildingType.TankFactory, BuildingType.AirBase, BuildingType.DefenseTurret, BuildingType.DefensiveWall, BuildingType.ConvoyGarage, BuildingType.PowerPlant, BuildingType.Watchtower, BuildingType.DroneBase
         };
 
         private BuildingDatabase database;
@@ -34,9 +34,9 @@ namespace Deadzone.Tests
         }
 
         [Test]
-        public void ShippedDatabase_ContainsAll23BuildingTypes()
+        public void ShippedDatabase_ContainsAll24BuildingTypes()
         {
-            Assert.AreEqual(23, database.definitions.Count);
+            Assert.AreEqual(24, database.definitions.Count); // 23 + the Drone Base
             foreach (BuildingType type in System.Enum.GetValues(typeof(BuildingType)))
             {
                 Assert.IsNotNull(database.definitions.Find(d => d.type == type), "missing building type " + type);
@@ -82,8 +82,9 @@ namespace Deadzone.Tests
         {
             foreach (BuildingDefinition definition in database.definitions)
             {
-                Assert.AreEqual(35, definition.maxLevel, definition.buildingId);
-                Assert.AreEqual(35, definition.levels.Count, definition.buildingId);
+                int expected = definition.type == BuildingType.DroneBase ? DroneBaseRules.MaxLevel : 35; // the Drone Base is the one building that stops at 30
+                Assert.AreEqual(expected, definition.maxLevel, definition.buildingId);
+                Assert.AreEqual(expected, definition.levels.Count, definition.buildingId);
             }
         }
 
