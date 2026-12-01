@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
-- **Aktif faz:** WM.08 (gece/gündüz, hava, kalite bütçeleri) — çekirdek tamam
+- **Aktif faz:** 1.txt final doğrulama (WM.09 kayıt göçü tamam)
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** WM.09 — kayıt göçü/sanitize merkezi, tam EditMode doğrulaması; sonra 2.txt.
+- **Sonraki kesin eylem:** temiz klon tam EditMode + tam PlayMode koşusu; yeşilse 2.txt'yi okuyup ilk faza geç.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,11 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## WM.09 durumu (çekirdek)
+- [x] `WorldSaveMigration.Ensure`: null listeler, sınır dışı hedefler, negatif zamanlar, geçersiz üs koordinatı
+- [x] Idempotent; testler 25/25 hedefli
+- [ ] Temiz klon tam EditMode + tam PlayMode (1.txt kapısı)
 
 ## WM.08 durumu (çekirdek)
 - [x] `WorldTimeOfDay`: gün fraksiyonu, gece bayrağı, güneş açısı/şiddeti, ortam rengi

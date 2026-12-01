@@ -1,5 +1,6 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- COMPLETED · 2026-12-01 1.txt WM.09 çekirdeği: merkezi kayıt göçü/sanitize (idempotent). Test: EM 25/25 hedefli. Kalan: tam süit doğrulaması.
 - COMPLETED · 2026-12-01 1.txt WM.08 çekirdeği: gece/gündüz değerleri, deterministik hava, kalite bütçeleri. Test: EM 25/25 hedefli.
 - COMPLETED · 2026-12-01 1.txt WM.07 çekirdeği: biyom başına stratejik hedef, katkı ve tek seferlik sahiplik (kayıtlı). Test: EM 34/34 hedefli.
 - COMPLETED · 2026-12-01 1.txt WM.06 çekirdeği: kalkan (72s cap), keşif raporları (24s ömür), üs taşıma (24s bekleme) — hepsi kayıtlı. Test: EM 37/37 hedefli.

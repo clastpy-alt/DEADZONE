@@ -1,3 +1,13 @@
+## 2026-12-01 — 1.txt WM.09 kayıt göçü
+
+**Yapılanlar:**
+- `WorldSaveMigration.Ensure`: eski kayıtlarda null listeler, sınır dışı hedefler, negatif zamanlar ve geçersiz üs koordinatı güvenli hale getirilir; idempotent.
+- Testler: EM 25/25 hedefli.
+
+**Durum:** 1.txt tüm fazların çekirdeği tamam; tam süit kapısı koşulacak.
+**Sıradaki:** temiz klon EM + tam PM; yeşilse 2.txt.
+
+---
 ## 2026-12-01 — 1.txt WM.08 ortam katmanı
 
 **Yapılanlar:**
