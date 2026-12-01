@@ -60,12 +60,17 @@ namespace Deadzone.Progress
                 Q(QuestCategory.ChapterMission, "chap_1_power", StatKeys.PowerPeak, 2000, ResourceType.Gold, 1500),
                 Q(QuestCategory.ChapterMission, "chap_2_kill", StatKeys.ZombiesKilled, 500, ResourceType.Steel, 3000, "chap_1_kill"),
                 Q(QuestCategory.ChapterMission, "chap_2_power", StatKeys.PowerPeak, 10000, ResourceType.Gold, 30, "chap_1_power"),
-                // Daily
-                Q(QuestCategory.Daily, "daily_battles", StatKeys.BattlesWon, 3, ResourceType.Gold, 300),
-                Q(QuestCategory.Daily, "daily_train", StatKeys.TroopsTrained, 20, ResourceType.Food, 300),
-                Q(QuestCategory.Daily, "daily_upgrade", StatKeys.BuildingUpgrades, 1, ResourceType.Steel, 300),
-                Q(QuestCategory.Daily, "daily_gather", StatKeys.ResourcesGathered, 1000, ResourceType.Fuel, 200),
-                Q(QuestCategory.Daily, "daily_convoy", StatKeys.FuelRunsDelivered, 1, ResourceType.Gold, 400),
+                // ------------------------------------------------------------------ Daily (10 görev — HQ seviyesine göre hedefler DailyQuestScaling.Scale() ile ölçeklenir)
+                Q(QuestCategory.Daily, "daily_battles",    StatKeys.BattlesWon,         3,    ResourceType.Gold,  300),
+                Q(QuestCategory.Daily, "daily_train",      StatKeys.TroopsTrained,       20,   ResourceType.Food,  300),
+                Q(QuestCategory.Daily, "daily_upgrade",    StatKeys.BuildingUpgrades,    1,    ResourceType.Steel, 300),
+                Q(QuestCategory.Daily, "daily_gather",     StatKeys.ResourcesGathered,   1000, ResourceType.Fuel,  200),
+                Q(QuestCategory.Daily, "daily_convoy",     StatKeys.FuelRunsDelivered,   1,    ResourceType.Gold,  400),
+                Q(QuestCategory.Daily, "daily_kill",       StatKeys.ZombiesKilled,       10,   ResourceType.Steel, 350),
+                Q(QuestCategory.Daily, "daily_research",   StatKeys.ResearchCompleted,   1,    ResourceType.Gold,  500),
+                Q(QuestCategory.Daily, "daily_march",      StatKeys.MarchesSent,         1,    ResourceType.Food,  250),
+                Q(QuestCategory.Daily, "daily_hero",       StatKeys.HeroLevelUps,        1,    ResourceType.Gold,  450),
+                Q(QuestCategory.Daily, "daily_radar",      StatKeys.RadarMissions,       1,    ResourceType.Gold,  600),
                 // Weekly
                 Q(QuestCategory.Weekly, "weekly_kill", StatKeys.ZombiesKilled, 300, ResourceType.Gold, 20),
                 Q(QuestCategory.Weekly, "weekly_radar", StatKeys.RadarMissions, 5, ResourceType.Gold, 2000),
