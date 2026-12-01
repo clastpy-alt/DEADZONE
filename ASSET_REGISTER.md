@@ -64,3 +64,7 @@ Kaynak: `C:\packet\VaultCache\FabLibrary` (salt okunur kullanıldı) ve `%APPDAT
 - Teknoloji düğümleri ve beş dal kartı, çalışma anında üretilen `HexArt` prosedürel ikonlarını ve mevcut HUD ikon paketini kullanır (`_PH`).
 - Nihai sanat geldiğinde: 5 dal kartı, 72 teknoloji düğümü ve kategori ikonları için atlas (300 MB arayüz bütçesi içinde), ardından `UiIcons` eşlemesi güncellenecek.
 - Yeni harici varlık eklenmedi; 5 GB kurulu boyut sınırı korunur.
+
+
+## Eksik beklenen paket (2026-12-01)
+- 8.txt kapsamında `ArtIncoming/DEADZONE_Pack_01/` (4×4 ikon atlası + sinematik kale arka planı) bekleniyor; projede bulunamadı. Gelince 128×128 sprite'lar, atlas import ayarları ve login/yükleme arka planı işlenecek; kaynak görseller `Assets` dışında korunacak.

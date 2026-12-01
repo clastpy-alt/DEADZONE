@@ -81,3 +81,12 @@
 - Geçici çözüm: hedefli PlayMode filtreleri (ör. HudBadgePlayModeTests, ResearchScreenPlayModeTests) ve gerçek exe turu.
 - Kök neden: `WaitForEndOfFrame` batch PlayMode'da hiç tamamlanmıyor; `Phase025ScreenshotTests` ve `ResearchScreenPlayModeTests` süiti kilitliyordu.
 - Düzeltme: ekran görüntüsü testlerinde `yield return null`; grup bisect (7 grup) ile doğrulandı. Tam PlayMode sonucu rapora işlenecek.
+
+
+## B-033 · 6.txt boş (2026-12-01)
+- `C:/Users/Clast/OneDrive/Desktop/6.txt` 0 bayt; uygulanacak gereksinim yok. Sıra atlanmadı, dosya içeriği olmadığı için geliştirme yapılamadı; 7.txt'ye geçildi.
+
+## B-034 · 8.txt girdi görselleri yok (2026-12-01)
+- 8.txt, `ArtIncoming/DEADZONE_Pack_01/` içindeki 4×4 ikon atlası ve sinematik arka planı bekliyor; klasör projede yok.
+- Etki: ikon dilimleme, login/yükleme arka planı ve efekt entegrasyonu yapılamadı. Mevcut prosedürel ikonlar ve yükleme illüstrasyonu kullanılmaya devam ediyor.
+- Çözüm: kullanıcı paketi `ArtIncoming/DEADZONE_Pack_01/` altına koyduğunda 8.txt uygulanacak.

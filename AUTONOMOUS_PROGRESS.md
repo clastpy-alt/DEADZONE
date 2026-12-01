@@ -3,10 +3,10 @@
 Güncelleme: 2026-12-01
 
 ## Durum
-- **Aktif TXT:** 5.txt — MULTIPLAYER/SOSYAL/SUNUCU (NET.01–03 istemci temeli tamam; arka uç yok)
-- **Aktif faz:** NET.04 (arkadaş/engel/özel mesaj, yerel) — tamam; 5.txt çekirdek kapanışı
+- **Aktif TXT:** 7.txt — kapanış (6.txt boş, 8.txt girdi varlıkları yok)
+- **Aktif faz:** 7.txt kod kapısı (5 GB bütçe + QA) — tamam; 6.txt boş, 8.txt bloke
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** 5.txt temiz klon kapısı → 6.txt okunup ilk fazına geçiş. Arka uç gerektiren NET.05–10 bloke.
+- **Sonraki kesin eylem:** 7.txt temiz klon kapısı → final rapor. 8.txt, `ArtIncoming/DEADZONE_Pack_01` gelince uygulanacak; 6.txt boş.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,12 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 6.txt / 7.txt / 8.txt durumu
+- [x] 6.txt: boş (0 bayt) — B-033 kayıtlı, uygulanacak gereksinim yok
+- [x] 7.txt kod kapısı: `ProjectBudgetTests` (5 GB bütçe, PERFORMANCE_BUDGET kategorileri, büyük varlık kopya koruması) — 19/19
+- [ ] 7.txt sanat/3D/animasyon üretimi: varlık üretimi gerekiyor (mevcut prosedürel/PBR setler korunuyor)
+- [ ] 8.txt: `ArtIncoming/DEADZONE_Pack_01` yok — B-034 bloke; paket gelince ikon dilimleme + login/yükleme arka planı
 
 ## 5.txt NET.04 durumu
 - [x] `SocialGraphService`: arkadaş (max 50), engel, özel mesaj (300 karakter, tag temizliği, 100 kayıt), okunmamış sayısı

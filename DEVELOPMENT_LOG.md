@@ -1,3 +1,14 @@
+## 2026-12-01 — 7.txt bütçe kapısı; 6.txt/8.txt durumları
+
+**Yapılanlar:**
+- `ProjectBudgetTests`: `Assets/_Game` boyutu 5 GB altında, PERFORMANCE_BUDGET kategorileri doğrulandı, büyük varlık kopya koruması.
+- 6.txt boş (B-033), 8.txt girdi paketi yok (B-034, bloke) — sahte tamamlanma yok.
+- 5.txt temiz klon kapısı: 1219 test, 1204 geçti, 0 hata.
+
+**Durum:** Kodla doğrulanabilen tüm fazlar kapandı; sanat üretimi ve 8.txt varlıkları bekliyor.
+**Sıradaki:** 7.txt temiz klon kapısı → final rapor.
+
+---
 ## 2026-12-01 — 5.txt NET.04 sosyal grafik
 
 **Yapılanlar:**
