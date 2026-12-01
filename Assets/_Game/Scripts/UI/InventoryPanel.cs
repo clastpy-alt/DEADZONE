@@ -194,7 +194,6 @@ namespace Deadzone.UI
                 case ItemCategory.ConstructionSpeedup: return "item.cat.construction";
                 case ItemCategory.ResearchSpeedup: return "item.cat.research";
                 case ItemCategory.TrainingSpeedup: return "item.cat.training";
-                case ItemCategory.GeneralSpeedup: return "item.cat.general";
                 case ItemCategory.Equipment: return "item.cat.equipment";
                 case ItemCategory.HeroShard: return "item.cat.shard";
                 case ItemCategory.RecruitmentTicket: return "recruit.ticket";
