@@ -150,6 +150,12 @@ namespace Deadzone.Alliance
         public TitanHuntData titan = new TitanHuntData();
         public int titanHunts;
         public long competitionWeek = -1;
+        /// <summary>AL.07 social foundation (simulated until a backend exists).</summary>
+        public List<AllianceChatMessageData> chat = new List<AllianceChatMessageData>();
+        public List<AllianceAnnouncementData> announcements = new List<AllianceAnnouncementData>();
+        public List<AllianceLogEntryData> logs = new List<AllianceLogEntryData>();
+        public List<DiplomacyRelationData> diplomacy = new List<DiplomacyRelationData>();
+        public List<DiplomacyProposalData> proposals = new List<DiplomacyProposalData>();
         public long competitionClaimedWeek = -1;
         public long previousWeek = -1;
         public long previousWeekScore;

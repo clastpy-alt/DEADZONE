@@ -1,5 +1,6 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- COMPLETED · 2026-12-01 2.txt AL.07 çekirdeği: sohbet (kanal/izin/hız sınırı/tag temizliği), duyuru, günlük, diplomasi teklifleri. Test: EM 65/65. Tam PlayMode kapısı: 113/115 + 2 atlandı (0 hata).
 - COMPLETED · 2026-12-01 2.txt AL.06 çekirdeği: 5 boss (Titan/Venom/Frostborn/Abomination/Patient Zero), haftalık deterministik rotasyon, av başlangıcında bossId + hp ölçeği. Test: EM 59/59.
 - COMPLETED · 2026-12-01 2.txt AL.02 çekirdeği: ittifak seviyesi (1–10), kredi, hazine (kapasite + R4 çekim) — kayıtlı. Test: EM 56/56. 1.txt temiz klon kapısı: 1168/1183 + 15 atlandı (0 hata).
 - COMPLETED · 2026-12-01 1.txt WM.09 çekirdeği: merkezi kayıt göçü/sanitize (idempotent). Test: EM 25/25 hedefli. Kalan: tam süit doğrulaması.

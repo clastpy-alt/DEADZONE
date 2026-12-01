@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 2.txt — ADVANCED ALLIANCE & TERRITORY WARFARE (1.txt çekirdek fazları tamam, kapı yeşil)
-- **Aktif faz:** AL.06 (haftalık boss rotasyonu) — tamam
+- **Aktif faz:** AL.07 (sohbet/duyuru/diplomasi/log) — tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** tam PlayMode kapısı (düzenleme yapmadan) → AL.07 sosyal sistemler boşluk analizi.
+- **Sonraki kesin eylem:** AL.09 kayıt göçü + izin matrisi testleri; sonra AL.08 görsel cilaya kadar 2.txt çekirdek kapanışı.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,12 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 2.txt AL.07 durumu
+- [x] `AllianceSocialService`: kanallı sohbet, tag temizleme, hız sınırı, sabitleme
+- [x] Duyurular (R4+), olay günlüğü (100), diplomasi teklifleri (kabul/ret/48s süre)
+- [x] Kayıt alanları + Ensure; testler 65/65
+- [ ] Sohbet/duyuru UI ekranları (AL.08 ile)
 
 ## 2.txt AL.06 durumu (kod hazır)
 - [x] `AllianceBossCatalog`: 5 boss, haftalık deterministik rotasyon, element/isim anahtarları

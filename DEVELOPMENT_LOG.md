@@ -1,3 +1,14 @@
+## 2026-12-01 — 2.txt AL.07 sosyal temel
+
+**Yapılanlar:**
+- `AllianceSocialService`: kanallı sohbet (R4 subay kanalı), tag/control temizliği, 5 sn hız sınırı, 100 mesaj.
+- Duyurular (R4+), 100 kayıtlık olay günlüğü, diplomasi teklifleri (48 saat, kabul/ret, tek taraflı ilişki yok).
+- Testler: EM 65/65. Tam PlayMode: 113/115 + 2 atlandı, 0 hata.
+
+**Durum:** AL.07 çekirdeği tamam; UI AL.08'de.
+**Sıradaki:** AL.09 kayıt göçü + izin matrisi, sonra 3.txt.
+
+---
 ## 2026-12-01 — 2.txt AL.06 boss rotasyonu
 
 **Yapılanlar:**
