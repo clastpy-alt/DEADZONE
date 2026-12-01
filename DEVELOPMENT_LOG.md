@@ -1,5 +1,14 @@
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
+### 2026-12-01 — Altın para birimi (kayıt v16), Drone filosu + savaş; Gold Mine Planned
+- **Ekonomi / kayıt:** SaveMigration V15→V16: eski Elmas bakiyesi Altın’a birleştirildi; mağaza ve anında bitirme harcamaları Altın üzerinden. Drone filosu adımı 10 (DroneService, DroneBase kuralları, aktivasyon/yükseltme).
+- **Drone savaş:** `DroneCombatRules.BuildCombatGroups`, `CombatGroup.FromDrone` (arka sıra, `TroopBranch.Aircraft`, `ignoresFrontline`); `SquadService.BuildDroneGroups` → `Game` delegesi; `DroneService` güç kategorisi `PowerCategory.Drone`. Kaynaklar: `TrainingData` (9), `BattleChip` (10); kazanılmış aşamalarda Training Data düşüşü (adım 7).
+- **DroneBase (tip 23):** Max seviye 30, Military; HQ 5; slot 0–4 → Lv 1/5/10/20/30’da 1/2/3/4/5 drone; `DroneDefinition` / `DroneCatalog` (`Resources/Drones/Drone_Combat`).
+- **Gold Mine → Planned:** `Building_GoldMine.asset` availability Planned; başlangıç binalarından ve pasif üretimden çıkarıldı; `Loc` açıklaması güncellendi; `ProgressionSimulationTests` PvE/etkinlik altın girişiyle uyumlu.
+- **UI:** UI-001/UI-003 `AnimatedCounter` kaynak HUD + `BattleResultScreen` (başlık, kayıp, ödül sayımı).
+- **Testler:** EditMode tam koşu **1059** (1057 geçti, 2 atlandı); `DroneCombatTests`, `GoldMine_IsPlanned_NotInStartingBase`, `BuildingDataTests` / simülasyon düzeltmeleri. Commit: `06f5ff5` (Altın v16 + drone filosu), `ef3b222` (drone savaş + Gold Mine planned); önceki oturumdan drone adım 1/7/9 commit’leri aynı dalda.
+- **Araçlar / dokümantasyon (yan):** OmniRoute kombinasyonları, kalıcı satır-ön eki bütünlük kapısı, `/pushh` ve uzman ajanlar; DZ-021 Windows v0.17.0 HQ turu dokümantasyonu; DZ-012/DZ-022 denge kaydı ve savaş düzeltmeleri (`HudQueueChip` sızıntısı).
+
 ### 2026-11-30 — DZ-023 Zombie_Walker savaş görseli (kod + EditMode testleri tamamlandı; PlayMode/test çalıştırma ve git commit Bash kilidiyle bekliyor, BUG_TRACKER B-022)
 - BattlePresentationSession (QueueStageFight/QueueDefenseWave/ConsumeResult/HasResult), BattleSceneBootstrap (presentation → BattleService → SceneNames.Base), BattlePresentationStage yürüyen zombi hattı (dört sütunlu LineSlots, kamera yerel), SceneGenerator.BuildBattleScene, MilitaryPanel kuyruk düğmeleri + precheck engeli + GoToBattle + OnSceneLoaded (Battle sekmesine dönüşte rapor göster). EditMode BattlePresentationTests 3/3 geçti (DZ-023 LineSlots + GFX-008 CapFor + session walker).
 - PlayMode BattlePresentationPlayModeTests + BattleFlowPlayModeTests yazıldı (tek rapor, tek enerji, tek sefer, Battle sekmesinde rapor; intent olmadan Battle sahnesi hiçbir şey değiştirmez). Unity batch/PowerShell çalıştırılamadı; `git add`/`git commit` de kilitli (güvenlik sınıflandırıcı timeout). Dosyalar yazıya tamamlandı, commit bekliyor.

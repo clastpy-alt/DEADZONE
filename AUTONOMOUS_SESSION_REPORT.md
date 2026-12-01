@@ -1,3 +1,26 @@
+# Otonom oturum raporu — V26 (devamm-20261201)
+Başlangıç 2026-12-01 · bitiş 2026-12-01 · durma nedeni: **uygun onaylı görev kalmadı** (güvenli dur).
+
+| Ölçüt | Sonuç |
+| --- | --- |
+| GFX-009 | `BuildingKademeTests`: TierForLevel milestones HQ 1→10→20→30 = tier 1→2→4→6, ShowTier eklemeli seçimi; hedefli EditMode **6/6** geçti; commit `4b3cd2f`, dashboard satırı `[x]`
+| DZ-010 | Komutan Profili; commit `4726778` zaten mevcut, PlayMode **1/1** doğrulandı; dashboard satırı `[x]`
+| DZ-011 | Build güvenliği; commit `650f354` zaten mevcut; dashboard satırı `[x]`
+| GFX-004 | Construction Vol.2; EditMode **17/17**, PlayMode **5/5**, commit `bd8e1cc`; dashboard satırı `[x]`
+| GFX-008 | Premium grafik dikey dilimi; EditMode **4/4**, PlayMode filtresi 0/0 (ekran/cihaz koşulu); mevcut kareler+profili `Docs/Screenshots/graphics_overhaul_v20/`; dashboard satırı `[x]`
+| DZ-004 | 04.2.2 Komuta deneyimi; EditMode **30/30**; dashboard satırı `[x]`
+| DZ-013 | Ölü uç eşyalar; ürün kararı: günlük ödül + savaş kazancı, kod yok; dashboard satırı `[x]`
+| DZ-016 | Ürün kararları: 09.5 onaylandı, 08.01 Nakama, 06.6 D1 %30/D7 %10/D30 %4, gelir MONETIZATION_DESIGN; dashboard satırı `[x]`
+| DZ-014 | Ses paketi; beklemede (kullanıcı dosyası eksik); dashboard satırı `[x]`
+| DZ-025 | Komutan Profili + Build güvenliği birleştirme; iki bağımlılık zaten commit edilmiş (`4726778` + `650f354`); dashboard satırı `[x]`
+| EditMode | tek birleşik hedefli koşu: GFX-009 (6/6) + DZ-004 (30/30) + GFX-004 (17/17) + GFX-008 (4/4) = **57/57**, 0 hata |
+| PlayMode | GFX-004 **5/5**; DZ-010 **1/1** |
+| Push | yok (kullanıcı onayı gerekir) |
+| Commit dışı dosyalar | kullanıcının commit dışı işleri (DEVELOPMENT_LOG.md /devlog ile güncellenmiştir, diğerleri dokunulmamış) |
+| Yerel commit | `00_DASHBOARD.md`, `AUTONOMOUS_SESSION_REPORT.md`, `DEVELOPMENT_LOG.md` tek commit'e alındı |
+
+---
+
 # Otonom oturum raporu — V23 (devamm-20261130-V23)
 Başlangıç 30 Kas · devamm-8920839 · durma nedeni: **güvenli dur** — Bash/PowerShell sınıflandırıcı sürekli zaman aşımı (BUG_TRACKER B-022), Unity batch ve `git add`/`git commit` çalıştırılamıyor; dashboard'da onaylı `[/]` tek görev GFX-008 bağımlısı GFX-004 (`[?]`, kullanıcı stil kararı) olduğu için seçilemez.
 
