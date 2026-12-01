@@ -29,6 +29,7 @@ namespace Deadzone.Tests.PlayMode
         {
             saveDirectory = Path.Combine(Path.GetTempPath(), "deadzone-research-" + Guid.NewGuid().ToString("N"));
             Game.ResetForTests(saveDirectory, new TestClock());
+            Game.EnsureInitialized(); // no scene is loaded here: build the services explicitly
             canvas = new GameObject("ResearchCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var created = canvas.GetComponent<Canvas>();
             created.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -58,6 +59,7 @@ namespace Deadzone.Tests.PlayMode
             Assert.IsTrue(Game.IsInitialized, "the research screen needs the game services");
             var screen = TechTreeScreen.Create(canvas.transform);
             Assert.IsNotNull(screen);
+            screen.Show(); // Create builds the shell only; Show fills the tree
             yield return null;
             yield return null;
 
@@ -71,9 +73,11 @@ namespace Deadzone.Tests.PlayMode
             int buttons = canvas.GetComponentsInChildren<UnityEngine.UI.Button>(true).Length;
             Assert.Greater(buttons, 10, "the tree and its cards are built");
 
+            // ScreenCapture needs a Game View; in batch mode the UI checks above are the real gate.
+            if (Application.isBatchMode) yield break;
             string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Docs", "Screenshots", "research"));
             Directory.CreateDirectory(directory);
-            yield return null; // batch PlayMode never delivers WaitForEndOfFrame
+            yield return null;
             yield return null;
             Texture2D frame = ScreenCapture.CaptureScreenshotAsTexture();
             try

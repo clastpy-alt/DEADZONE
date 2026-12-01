@@ -104,10 +104,11 @@ namespace Deadzone.Tests.PlayMode
             Assert.IsTrue(Game.Inventory.UseBestXpBook("marcus").Success, "the hero screen's XP book button");
             Assert.Greater(Game.Heroes.Get("marcus").experience, xp);
 
-            int count = Game.Inventory.Count("research_speedup_5m");
+            // 2026-12-01: research_speedup_5m is a real speed-up now; use a still-locked placeholder instead.
+            int count = Game.Inventory.Count("barrier_8h");
             Assert.Greater(count, 0, "placeholder item exists in the starter set");
-            Assert.AreEqual(ItemUseResult.NotUsable, Game.Inventory.TryUse("research_speedup_5m", 1, null).result);
-            Assert.AreEqual(count, Game.Inventory.Count("research_speedup_5m"));
+            Assert.AreEqual(ItemUseResult.NotUsable, Game.Inventory.TryUse("barrier_8h", 1, null).result);
+            Assert.AreEqual(count, Game.Inventory.Count("barrier_8h"));
         }
 
         [UnityTest]
