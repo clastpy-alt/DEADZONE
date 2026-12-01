@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
-- **Aktif faz:** WM.02 (kamera matematiği, koordinat navigasyonu, dünya HUD'ı) — çekirdek tamam
+- **Aktif faz:** WM.03 (dünya varlıkları, arama, yer imleri) — çekirdek tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** WM.02 kalanı — gerçek dünya kamera bileşeni (mevcut diorama üstünde), üs↔dünya geçişi ve kalıcı dünya HUD'ı; ardından WM.03 kaynak düğümleri.
+- **Sonraki kesin eylem:** WM.03 UI kalanı — arama paneli/koordinat git, yer imi listesi kartı; ardından WM.04 ordu formasyonu/hareket (MarchService köprüsü).
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,14 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## WM.03 durumu (çekirdek)
+- [x] `WorldEntity` + `WorldEntityGenerator`: kaynak düğümü/sürü/elit/boss, deterministik, kararlı id
+- [x] `WorldEntityIndex`: chunk yükle/boşalt, `Get`, mesafe sıralı `Query` (tür filtresi)
+- [x] `WorldBookmarks` + `WorldBookmarkData` (kayıtta, en fazla 20, Sanitize)
+- [x] Testler: 40/40 (WM.01–WM.03)
+- [ ] Arama/koordinat git ve yer imi UI'ı (mevcut map ekranına)
+- [ ] Varlık görselleri/işaretleri (WM.08 render)
 
 ## WM.02 durumu
 - [x] `WorldCameraMath`: pan/zoom sınırları, ekran↔tile eşlemesi, merkez chunk

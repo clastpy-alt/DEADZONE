@@ -1,3 +1,15 @@
+## 2026-12-01 — 1.txt WM.03 dünya varlıkları
+
+**Yapılanlar:**
+- `WorldEntityGenerator`: seed tabanlı kaynak düğümleri, zombi sürüleri, elit mutantlar, 8×8 chunk bloğunda dünya boss'u; kararlı id'ler.
+- `WorldEntityIndex`: chunk bazlı yükleme/boşaltma, `Get`, mesafe sıralı tür filtreli `Query`.
+- `WorldBookmarks`: kayıtlı yer imleri (max 20), eski kayıt Sanitize.
+- Testler: EM 40/40 (WM.01–WM.03).
+
+**Durum:** WM.03 çekirdeği tamam; UI kalanı sırada.
+**Sıradaki:** arama/koordinat git + yer imi kartı; WM.04 ordu hareketi.
+
+---
 ## 2026-12-01 — 1.txt WM.01 açık dünya temeli
 
 **Yapılanlar:**

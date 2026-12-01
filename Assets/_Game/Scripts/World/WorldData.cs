@@ -83,6 +83,15 @@ namespace Deadzone.World
         public List<ResourceAmount> paid = new List<ResourceAmount>();
     }
 
+    /// <summary>WM.03 bookmark: a named large-world coordinate, saved with the player.</summary>
+    [Serializable]
+    public sealed class WorldBookmarkData
+    {
+        public string name;
+        public int x;
+        public int y;
+    }
+
     /// <summary>Save-version-9 world progress.</summary>
     [Serializable]
     public sealed class WorldProgressData
@@ -94,6 +103,8 @@ namespace Deadzone.World
         public long radarRefreshUtc;
         public int radarMissionsDone;
         public List<ResearchLevelData> research = new List<ResearchLevelData>();
+        /// <summary>WM.03 bookmarks; old saves load as null and are sanitized on first use.</summary>
+        public List<WorldBookmarkData> bookmarks = new List<WorldBookmarkData>();
         public ResearchJobData researchJob;
         public bool hasResearchJob;
         /// <summary>Research queue (2026-12-01 spec): paid entries that start when the active slot frees up.</summary>
