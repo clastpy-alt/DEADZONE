@@ -1,3 +1,14 @@
+## 2026-12-01 — 1.txt WM.07 stratejik hedefler
+
+**Yapılanlar:**
+- `WorldObjectiveService`: 8 biyom için birer hedef, 5.000 puanla sahiplik, tek seferlik.
+- `WorldObjectiveData` kayıtta; eski kayıtlarda güvenli oluşturma.
+- Testler: EM 34/34 hedefli.
+
+**Durum:** WM.07 çekirdeği tamam; ittifak UI sırada.
+**Sıradaki:** WM.08 görsel katman iskeleti (kalite/hava/gece-gündüz mantığı), WM.09 optimizasyon.
+
+---
 ## 2026-12-01 — 1.txt WM.06 kalkan/keşif/taşınma
 
 **Yapılanlar:**

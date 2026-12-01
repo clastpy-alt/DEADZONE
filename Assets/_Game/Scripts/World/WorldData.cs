@@ -92,6 +92,18 @@ namespace Deadzone.World
         public int y;
     }
 
+    /// <summary>WM.07 strategic objective: one capturable point per biome.</summary>
+    [Serializable]
+    public sealed class WorldObjectiveData
+    {
+        public string objectiveId;
+        public int x;
+        public int y;
+        public string owner = "";
+        public long progress;
+        public long required;
+    }
+
     /// <summary>WM.06 scout report: target intel becomes readable at <see cref="arriveUtc"/>.</summary>
     [Serializable]
     public sealed class WorldScoutReportData
@@ -139,6 +151,8 @@ namespace Deadzone.World
         public long radarRefreshUtc;
         public int radarMissionsDone;
         public List<ResearchLevelData> research = new List<ResearchLevelData>();
+        /// <summary>WM.07 strategic objectives (created deterministically, progress saved).</summary>
+        public List<WorldObjectiveData> objectives = new List<WorldObjectiveData>();
         /// <summary>WM.06 shield timestamp, scout reports and base tile on the large world.</summary>
         public long shieldUntilUtc;
         public List<WorldScoutReportData> scouts = new List<WorldScoutReportData>();

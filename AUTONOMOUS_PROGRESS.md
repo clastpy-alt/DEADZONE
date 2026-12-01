@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
-- **Aktif faz:** WM.06 (kalkan, keşif, üs taşıma) — çekirdek tamam
+- **Aktif faz:** WM.07 (stratejik hedefler) — çekirdek tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** WM.06 kalanı — kalkan/keşif/taşınma UI'ı ve takviye/rally temeli; ardından WM.07 ittifak bölgeleri.
+- **Sonraki kesin eylem:** WM.08 — görsel tercihleri (kalite katmanı, hava/gece-gündüz mantığı) ve prosedürel arazi iskeleti; ardından WM.09 optimizasyon/kayıt göçü.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,12 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## WM.07 durumu (çekirdek)
+- [x] `WorldObjectiveService`: her biyomda bir stratejik hedef, katkı puanı, tek seferlik sahiplik
+- [x] Kayıt alanı (`objectives`) + eski kayıt güvenliği
+- [x] Testler: 34/34 (WM.07 hedefli)
+- [ ] İttifak entegrasyonu ve hedef UI kartları
 
 ## WM.06 durumu (çekirdek)
 - [x] `WorldShieldService`: UTC kalkan, +72 saate kadar uzatma, kaldırma

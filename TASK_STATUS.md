@@ -1,5 +1,6 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- COMPLETED · 2026-12-01 1.txt WM.07 çekirdeği: biyom başına stratejik hedef, katkı ve tek seferlik sahiplik (kayıtlı). Test: EM 34/34 hedefli.
 - COMPLETED · 2026-12-01 1.txt WM.06 çekirdeği: kalkan (72s cap), keşif raporları (24s ömür), üs taşıma (24s bekleme) — hepsi kayıtlı. Test: EM 37/37 hedefli.
 - COMPLETED · 2026-12-01 1.txt WM.05 çekirdeği: büyük dünya savaşı (CombatEngine köprüsü, sürü/elit/boss), zafer ganimeti ve kayıp yansıması. Test: EM 46/46 (WM.01–WM.05).
 - COMPLETED · 2026-12-01 1.txt WM.04 çekirdeği: büyük dünya görevleri (yolculuk/toplama/dönüş, kapasite, kalıcı, çevrimdışı) + yer imi düğmesi. Test: EM 46/46 (WM.01–WM.04).
