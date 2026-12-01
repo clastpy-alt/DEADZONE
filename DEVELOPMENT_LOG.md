@@ -1,3 +1,14 @@
+## 2026-12-01 — 2.txt AL.09 kayıt göçü + izin matrisi
+
+**Yapılanlar:**
+- `AllianceSaveMigration.Ensure`: tüm ittifak listeleri, negatif değerler ve geçersiz üyeler; idempotent.
+- R1–R5 izin matrisi testleri.
+- Testler: EM 61/61 hedefli.
+
+**Durum:** 2.txt çekirdek fazları tamam; AL.08 görsel cila sanat varlığı gerektiriyor.
+**Sıradaki:** 2.txt temiz klon EM kapısı → 3.txt.
+
+---
 ## 2026-12-01 — 2.txt AL.07 sosyal temel
 
 **Yapılanlar:**

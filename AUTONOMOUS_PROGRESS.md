@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 2.txt — ADVANCED ALLIANCE & TERRITORY WARFARE (1.txt çekirdek fazları tamam, kapı yeşil)
-- **Aktif faz:** AL.07 (sohbet/duyuru/diplomasi/log) — tamam
+- **Aktif faz:** AL.09 (kayıt göçü + izin matrisi) — tamam; 2.txt çekirdek kapanışı
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** AL.09 kayıt göçü + izin matrisi testleri; sonra AL.08 görsel cilaya kadar 2.txt çekirdek kapanışı.
+- **Sonraki kesin eylem:** temiz klon EM kapısı (2.txt) → 3.txt okunup ilk fazına geçiş. AL.08 görsel cila sanat varlığı gerektiriyor (kayıtlı kalan).
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,12 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 2.txt AL.09 durumu
+- [x] `AllianceSaveMigration`: tüm listeler, negatif değerler, geçersiz üyeler; idempotent
+- [x] R1–R5 izin matrisi testleri
+- [x] Testler: 61/61 hedefli
+- [ ] AL.08 premium görsel/emblem/animasyon: sanat varlığı gerektiriyor (bloke değil, ertelenen görsel iş)
 
 ## 2.txt AL.07 durumu
 - [x] `AllianceSocialService`: kanallı sohbet, tag temizleme, hız sınırı, sabitleme
