@@ -1,6 +1,7 @@
 using System;
 using Deadzone.Buildings;
 using Deadzone.Core;
+using Deadzone.Inventory;
 using Deadzone.SaveSystem;
 using TMPro;
 using UnityEngine;
@@ -127,6 +128,14 @@ namespace Deadzone.UI
             if (job == null) return;
 
             string buildingId = job.buildingId;
+
+            // UI-007: owned speed-up items come first; diamonds remain the fallback.
+            if (SpeedupPickerDialog.PickableItems(ItemTargetKind.Construction).Count > 0)
+            {
+                SpeedupPickerDialog.Open(ItemTargetKind.Construction, buildingId);
+                return;
+            }
+
             long cost = Game.Upgrades.GetInstantFinishCost(buildingId);
             string message = string.Format(Loc.T("cq.speedup.confirm"), cost);
 

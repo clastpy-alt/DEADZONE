@@ -54,11 +54,13 @@ namespace Deadzone.Visuals
 
             WorldMapZombieSet set = WorldMapZombieSet.Active;
             crowd = new WorldMapZombieCrowd(root.transform, set, WalkerHeightUnits);
+            int cap = 0;
             if (crowd.IsUsable)
             {
-                int cap = Mathf.Min(walkerCount, WorldMapZombieCrowd.CapFor(GraphicsSettingsService.Current));
+                cap = Mathf.Min(walkerCount, WorldMapZombieCrowd.CapFor(GraphicsSettingsService.Current));
                 crowd.Show("battle", Vector3.zero, cap, 90210, LineSlots(cap));
             }
+            BattleVfxPresenter.Attach(root.transform, Mathf.Max(1, cap), crowd); // VFX-001 + ANIM-001 triggers on the enemy line
 
             camera = new GameObject("BattleCamera").AddComponent<Camera>();
             camera.transform.SetParent(root.transform, false);

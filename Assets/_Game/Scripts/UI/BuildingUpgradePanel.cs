@@ -324,6 +324,7 @@ namespace Deadzone.UI
         {
             HideBanner(); // a new action replaces an older completion notice
             UpgradeBlockReason reason = Game.Upgrades.TryStartUpgrade(BuildingId); // the service re-checks: a disabled or double tap charges nothing
+            if (reason == UpgradeBlockReason.None) Deadzone.Audio.SoundService.PlayUi("building.upgrade");
             Message(Loc.T(reason == UpgradeBlockReason.None ? "up.started" : BuildingInfoPanel.ReasonKey(reason)));
             Refresh();
         }
@@ -350,14 +351,7 @@ namespace Deadzone.UI
         }
 
         private static List<ItemDefinition> SpeedupItems()
-        {
-            var list = new List<ItemDefinition>();
-            if (Game.ItemDb == null || Game.Inventory == null) return list;
-            foreach (ItemDefinition item in Game.ItemDb.definitions)
-                if (item != null && item.effect == ItemEffect.ConstructionSpeedup && Game.Inventory.Count(item.itemId) > 0) list.Add(item);
-            list.Sort((a, b) => a.effectValue.CompareTo(b.effectValue));
-            return list;
-        }
+            => SpeedupPickerDialog.PickableItems(ItemTargetKind.Construction);
 
         private static int SpeedupCount()
         {
@@ -366,12 +360,17 @@ namespace Deadzone.UI
             return total;
         }
 
-        /// <summary>Uses ONE speed-up item from the inventory: the biggest that does not overshoot the remaining time, else the smallest.</summary>
+        /// <summary>
+        /// Uses inventory speed-ups on this building's job. With several kinds the picker opens (UI-007);
+        /// with one kind the biggest that does not overshoot is used, else the smallest.
+        /// </summary>
         public void OnUseSpeedup()
         {
             ConstructionJobData job = Game.Upgrades.GetJob(BuildingId);
             List<ItemDefinition> items = SpeedupItems();
             if (job == null || items.Count == 0) { Message(Loc.T("up.speed.none")); return; }
+            if (items.Count > 1) { SpeedupPickerDialog.Open(ItemTargetKind.Construction, BuildingId); return; }
+
             long remaining = Game.Upgrades.RemainingSeconds(job);
             ItemDefinition pick = items[0];
             foreach (ItemDefinition item in items) if (item.effectValue <= remaining) pick = item;

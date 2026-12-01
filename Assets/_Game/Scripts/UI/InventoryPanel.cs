@@ -61,6 +61,7 @@ namespace Deadzone.UI
             instance.ShowList();
             SpeedupSummaryPanel.EnsureExists();
             instance.EnsureSpeedupButton();
+            Deadzone.Audio.SoundService.PlayUi("ui.panel");
         }
 
         public void Hide() => w.panel.Hide();

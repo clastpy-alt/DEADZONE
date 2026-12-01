@@ -189,6 +189,23 @@ namespace Deadzone.UI
         {
             foreach ((AnimatedCounter counter, long amount) in pendingRewards)
                 if (counter != null) counter.SetValue(amount, true);
+            FlyRewardsToHud();
+        }
+
+        /// <summary>UI-004: each reward row sends an icon to the resource HUD once its number starts rolling.</summary>
+        private void FlyRewardsToHud()
+        {
+            if (!Application.isPlaying || pendingRewards.Count == 0) return;
+            FlyingRewardSystem system = FlyingRewardSystem.EnsureExists();
+            Vector2 target = new Vector2(Screen.width * 0.5f, Screen.height * 0.92f);
+            foreach ((AnimatedCounter counter, long amount) in pendingRewards)
+            {
+                if (counter == null || amount <= 0) continue;
+                var rect = counter.transform as RectTransform;
+                if (rect == null) continue;
+                Vector2 from = RectTransformUtility.WorldToScreenPoint(null, rect.position);
+                system.Fly(null, from, target, (int)System.Math.Min(amount, int.MaxValue));
+            }
         }
 
         public IReadOnlyList<(AnimatedCounter counter, long amount)> PendingRewards => pendingRewards;

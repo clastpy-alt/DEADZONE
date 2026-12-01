@@ -371,6 +371,7 @@ namespace Deadzone.UI
                 string id = job.jobId;
                 long gem = Game.Troops.GetInstantFinishCost(id);
                 NewButton(row, gem + " " + Loc.T("res.diamonds"), () => Act(() => { if (!Game.Troops.TryInstantFinish(id)) ToastView.Warn(Loc.T("troop.block.CannotAfford")); }), 150, UIColors.Info);
+                NewButton(row, Loc.T("inventory.summary"), () => SpeedupPickerDialog.Open(Deadzone.Inventory.ItemTargetKind.Training, id), 190, UIColors.Gold);
                 NewButton(row, Loc.T("mil.cancel"), () => Act(() => Game.Troops.Cancel(id)), 170, UIColors.Danger);
             }
             if (!any) NewText(content, Loc.T("troop.queue.empty"), 26, UIColors.TextSecondary);

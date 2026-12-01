@@ -338,6 +338,7 @@ namespace Deadzone.UI
                 NewText(card, $"{Loc.T(job.nameKey)} → {research.Job.targetLevel}  {NumberFormatter.Duration(TimeSpan.FromSeconds(research.RemainingSeconds))}", 28, UIColors.Gold, TextAlignmentOptions.MidlineLeft)
                     .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
                 NewButton(card, research.GetInstantFinishCost() + " " + Loc.T("res.diamonds"), () => Act(() => research.TryInstantFinish()), 150, UIColors.Info);
+                NewButton(card, Loc.T("inventory.summary"), () => SpeedupPickerDialog.Open(Deadzone.Inventory.ItemTargetKind.Research, "research"), 190, UIColors.Gold);
                 NewButton(card, Loc.T("mil.cancel"), () => Act(() => research.Cancel()), 170, UIColors.Danger);
             }
 

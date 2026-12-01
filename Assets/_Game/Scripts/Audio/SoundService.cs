@@ -106,9 +106,33 @@ namespace Deadzone.Audio
             return source;
         }
 
-        /// <summary>Plays a named clip from the catalog; a missing name is silent and returns null.</summary>
+        /// <summary>Plays a named clip from the catalog; a missing name falls back to a generated [PLACEHOLDER] tone.</summary>
         public AudioSource PlayNamed(string name, float volume = 1f, SoundChannel channel = SoundChannel.Sfx)
-            => Play(channel, catalog.Get(name), volume);
+        {
+            AudioClip clip = catalog.Get(name);
+            if (clip == null) clip = PlaceholderFor(name);
+            return Play(channel, clip, volume);
+        }
+
+        private readonly Dictionary<string, AudioClip> placeholders = new Dictionary<string, AudioClip>();
+
+        /// <summary>One cached in-memory tone per name, so every cue is audible before real audio ships.</summary>
+        private AudioClip PlaceholderFor(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            if (placeholders.TryGetValue(name, out AudioClip cached)) return cached;
+            float frequency = 380f + Mathf.Abs(name.GetHashCode() % 500);
+            AudioClip clip = PlaceholderTone.CreatePlaceholderTone(name, frequency);
+            placeholders[name] = clip;
+            return clip;
+        }
+
+        /// <summary>Shortcut used by UI code: silent when the game is not running yet.</summary>
+        public static void PlayUi(string name)
+        {
+            if (!Application.isPlaying) return;
+            EnsureExists().PlayNamed(name, 1f, SoundChannel.Ui);
+        }
 
         /// <summary>Free source first; when every source is busy the oldest (lowest time) one is reused.</summary>
         private AudioSource NextSource(SoundChannel channel)

@@ -133,8 +133,27 @@ namespace Deadzone.Visuals
             return tallest > 1e-4f ? height / tallest : 1f;
         }
 
-        public void Dispose()
+        /// <summary>ANIM-001: fires an animator trigger ("Attack"/"Hit"/"Death") on one visible walker. Index wraps.</summary>
+        public bool SetTrigger(int index, string trigger)
         {
+            if (string.IsNullOrEmpty(trigger)) return false;
+            int visible = 0;
+            foreach (Walker w in pool) if (w.go != null && w.go.activeSelf) visible++;
+            if (visible == 0) return false;
+            index = ((index % visible) + visible) % visible;
+            int seen = 0;
+            foreach (Walker w in pool)
+            {
+                if (w.go == null || !w.go.activeSelf) continue;
+                if (seen++ != index) continue;
+                if (w.animator == null || w.animator.runtimeAnimatorController == null) return false;
+                w.animator.SetTrigger(trigger);
+                return true;
+            }
+            return false;
+        }
+
+        public void Dispose()        {
             foreach (Walker w in pool) if (w.go != null) Object.Destroy(w.go);
             pool.Clear();
             if (root != null) Object.Destroy(root.gameObject);

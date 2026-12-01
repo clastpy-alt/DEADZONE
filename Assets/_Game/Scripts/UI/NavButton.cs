@@ -104,7 +104,11 @@ namespace Deadzone.UI
             label.color = feature == HudFeature.Base ? UIColors.Gold : UIColors.TextPrimary;
         }
 
-        private void OnClicked() => FeatureRouter.Open(feature);
+        private void OnClicked()
+        {
+            Deadzone.Audio.SoundService.PlayUi("ui.click");
+            FeatureRouter.Open(feature);
+        }
 
         private void Refresh()
         {

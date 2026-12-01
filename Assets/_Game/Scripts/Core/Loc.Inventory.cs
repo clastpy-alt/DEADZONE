@@ -103,6 +103,17 @@ namespace Deadzone.Core
             { "speedup.cat.construction", new[] { "İnşaat Hızlandırma",   "Construction Speedups" } },
             { "speedup.cat.research",     new[] { "Araştırma Hızlandırma", "Research Speedups" } },
             { "speedup.cat.training",     new[] { "Eğitim Hızlandırma",   "Training Speedups" } },
+
+            // ---- hızlandırıcı seçici (UI-007)
+            { "speedup.picker.title", new[] { "Hızlandırıcı Seç", "Choose a Speed-up" } },
+            { "speedup.picker.empty", new[] { "Bu kuyruk için hızlandırıcın yok. Envanterden hızlandırıcı kazanabilirsin.", "You have no speed-up for this queue. Speed-ups come from your inventory." } },
+            { "speedup.picker.used", new[] { "{0} kullanıldı", "{0} used" } },
+
+            // ---- HUD çipleri ve görev izleyici (UI-005 / UI-006)
+            { "progress.more", new[] { "+{0} daha", "+{0} more" } },
+            { "tracker.title", new[] { "Görevler", "Quests" } },
+            { "tracker.claim", new[] { "Ödülü al!", "Claim reward!" } },
+            { "tracker.progress", new[] { "{0}/{1} tamamlandı", "{0}/{1} complete" } },
         };
     }
 }

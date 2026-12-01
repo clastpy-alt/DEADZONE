@@ -49,14 +49,17 @@ namespace Deadzone.Tests
         }
 
         [Test]
-        public void Pools_HaveFixedSizes_AndPlayingAMissingClipIsSilent()
+        public void Pools_HaveFixedSizes_AndUnknownNamesFallBackToAPlaceholderTone()
         {
             Assert.AreEqual(8, sound.PoolSize(SoundChannel.Sfx));
             Assert.AreEqual(2, sound.PoolSize(SoundChannel.Ui));
             Assert.AreEqual(1, sound.PoolSize(SoundChannel.Music));
             Assert.IsNull(sound.Play(SoundChannel.Sfx, null), "missing clip returns null");
-            Assert.IsNull(sound.PlayNamed("no.such.sound"), "unknown name is silent");
-            Assert.IsFalse(sound.Catalog.Has("no.such.sound"));
+            Assert.IsFalse(sound.Catalog.Has("no.such.sound"), "no real clip is shipped for the name");
+
+            AudioSource fallback = sound.PlayNamed("no.such.sound");
+            Assert.IsNotNull(fallback, "a generated [PLACEHOLDER] tone keeps the cue audible");
+            StringAssert.Contains("[PLACEHOLDER]", fallback.clip.name);
         }
 
         [Test]
