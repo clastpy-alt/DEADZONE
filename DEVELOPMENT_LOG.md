@@ -1,3 +1,15 @@
+## 2026-12-01 — BUG-032 PlayMode takılması çözüldü
+
+**Yapılanlar:**
+- Kök neden: `WaitForEndOfFrame` batch PlayMode'da hiç tamamlanmıyor; `Phase025ScreenshotTests` + `ResearchScreenPlayModeTests` süiti kilitliyordu.
+- 7 gruplu bisect ile doğrulandı; ekran görüntüsü beklemeleri `yield return null` oldu.
+- Ek hatalar: çift `loading.long` anahtarı, `LongWaitSeconds` sıfırlaması, QuestTracker sekme dokunma boyutu (80 px), başlangıç altını (1000), HQ Go/Confirm geçiş zamanlamaları.
+- Hedefli PlayMode 24/25 (1 batch-ortam Ignore). Temiz klon EditMode 1108/1108 + 15 atlandı (4a2d7c6).
+
+**Durum:** PlayMode tam süit koşusunda; engel yok.
+**Sıradaki:** Kullanıcının yeni görevi.
+
+---
 # DEVELOPMENT_LOG — DEADZONE: LAST EMPIRE
 
 ### 2026-12-01 — Altın para birimi (kayıt v16), Drone filosu + savaş; Gold Mine Planned

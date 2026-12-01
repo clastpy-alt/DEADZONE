@@ -75,8 +75,9 @@
 - **TOOL-008 (açık, Fab)** VaultCache `listings_v1.db` boş; Hangar yerel kopya yok.
 - **TOOL-009 (açık, V9–V10)** Auto mod Bash/PowerShell/MCP shell → sınıflandırıcı timeout. Read/Write/Grep çalışır. **Geçiş:** kullanıcı `! python -I Tools/fix_repo_line_prefix.py`; Epic indirme için kullanıcı Launcher veya `Tools/V10_HANGAR_DOWNLOAD.md`; sınıflandırıcıyı atlama yok.
 
-## B-032 · Tam PlayMode süiti takılıyor (2026-12-01)
+## B-032 · Tam PlayMode süiti takılıyor (2026-12-01) — ÇÖZÜLDÜ (4a2d7c6)
 - Belirti: `_run_em_local.ps1 -Platform PlayMode -Filter Deadzone.Tests` 20+ dk sonra log yazmayı durduruyor, XML üretmiyor; iki Unity süreci kalıyor.
 - Etki: tam PlayMode kapısı bu oturumda alınamadı. EditMode temiz klonda 1108/1108.
 - Geçici çözüm: hedefli PlayMode filtreleri (ör. HudBadgePlayModeTests, ResearchScreenPlayModeTests) ve gerçek exe turu.
-- Sıradaki: hang eden testi tespit etmek için `-Filter` ile sınıf sınıf koşmak; test adı log'a yazılmıyorsa `LogAssert`/timeout eklenmeli.
+- Kök neden: `WaitForEndOfFrame` batch PlayMode'da hiç tamamlanmıyor; `Phase025ScreenshotTests` ve `ResearchScreenPlayModeTests` süiti kilitliyordu.
+- Düzeltme: ekran görüntüsü testlerinde `yield return null`; grup bisect (7 grup) ile doğrulandı. Tam PlayMode sonucu rapora işlenecek.

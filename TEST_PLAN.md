@@ -65,3 +65,8 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - PlayMode: 14/14 geçti — `Phase025PlayModeTests`: grafik kalitesi kaydı (3 seviye), Ayarlar paneli dişliden açılır/kapanır, HUD dişlisi, bina önizleme render + ortalama regresyonu, kamera zoom aralığı.
 - `Phase025ScreenshotTests` ([Explicit], Run All'a girmez): Game görünümü Portrait 1080x1920 iken 8 ekran görüntüsünü `Docs/Screenshots/Phase025/` altına yazar.
 - Hâlâ elle/cihazda: Android FPS/RAM, Safe Area, kademe 2–7 görsel kontrolü, ışık/probe bake.
+
+
+## Batch mod notu (2026-12-01)
+- `WaitForEndOfFrame` batch PlayMode'da tamamlanmaz; ekran görüntüsü testleri `yield return null` kullanır.
+- `ScreenCapture.CaptureScreenshotAsTexture` Game View ister; `Phase025ScreenshotTests` batch'te `Assert.Ignore` ile atlanır, gerçek doğrulama exe turuyla yapılır.
