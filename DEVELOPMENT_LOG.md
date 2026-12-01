@@ -819,3 +819,11 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - Parçalar: ekipman yuvaları; dokununca ekipman ekranına gider.
 - Testler: EditMode 892/892; PlayMode 82 test, 81 geçti, 0 hata, 1 atlandı.
 - Bilinen eksikler: yetenek kitabı para birimi yok (altınla yükseltme), Marcus'a özel 4 yetenek yok, sınıfa özel ekipman yuvaları yok, "Git" düğmesi karargaha yönlendirmiyor (kapatır + bildirim).
+
+## 7.txt FINAL kapısı (2026-12-01, gece oturumu)
+- **Yükleme ipuçları veri odaklı sisteme geçti (7.txt §34):** `Resources/LoadingTips.json` (35 TR/EN ipucu, minimum 30) + `Scripts/UI/LoadingTips.cs` servisi; `LoadingOverlay` artık veri dosyasını kullanıyor. `LoadingTipsTests` 6/6 (minimum sayı, dil, sarma, uzunluk kontrolü).
+- **Magenta VFX hatası düzeltildi (gerçek hata, kanıt: 13_battle_zombie_line.png):** Kod yoluyla oluşturulan `ParticleSystem` URP'de varsayılan built-in particle materyalini bırakıyordu; magenta kare olarak görünüyordu. `BattleVfxPresets` artık `Resources/Effects/Fx_Additive_PH.mat` (URP Particles/Unlit) atıyor; `MobileEffectsTools` materyal yolunu `Resources/Effects/` altına taşıdı. `BattleVfxPoolTests` +1 magenta shader testi (4/4); `BattlePresentationPlayModeTests` magenta piksel = 0 koşulu eklendi.
+- **Statik varlık denetim aracı:** `Tools/asset_audit.py` — 25.072 GUID, 0 çift, 0 kırık oyun scripti, 0 boş materyal yuvası, 400,2 MB Assets, 0 × 10 MB üzeri dosya.
+- **7.txt gerektirdiği dokümanlar oluşturuldu:** GRAPHICS_AUDIT.md, ASSET_PIPELINE.md, CHARACTER_ANIMATION.md, GRAPHICS_SETTINGS.md, BUILD_SIZE_REPORT.md, PLAYER_EXPERIENCE_REPORT.md, RELEASE_READINESS.md.
+- **Kapılar:** Temiz klon (`qa_all.ps1 -Clean`) EM **1223 / 1206 / 0 hata / 17 atlandı** · PM **115 / 107 / 0 hata / 8 atlandı**; çalışma ağacı EM **1229 / 1227 / 0** · PM **115 / 112 / 0**. Commit: `d53c0d8`.
+- **8.txt:** `ArtIncoming/DEADZONE_Pack_01` paketi projede yok → B-034 bloke; paket gelince uygulama.
