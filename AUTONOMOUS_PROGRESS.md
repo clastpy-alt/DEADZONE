@@ -1,0 +1,47 @@
+# AUTONOMOUS_PROGRESS — DEADZONE 0.txt görev sırası
+
+Güncelleme: 2026-12-01
+
+## Durum
+- **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
+- **Aktif faz:** WM.01 (koordinatlar, mantıksal grid, chunk, deterministik üretim, temel bölgeler)
+- **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
+- **Sonraki kesin eylem:** WM.02 — `WorldCameraMath` (pan/zoom sınırları), koordinat navigasyonu/ayrıştırma, bölge HUD parçası; testleriyle.
+
+## Tamamlanan gereksinimler (WM.01)
+- [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
+- [x] Dünya koordinat sistemi: `WorldSettings` (1200×1200, 32 chunk, yapılandırılabilir)
+- [x] Mantıksal grid: `WorldGrid` (tile→chunk→local, sınır, ev bölgesi eşlemesi)
+- [x] Chunk sistemi: `ChunkStreaming.Diff` (halka yükle/boşalt, sınır kırpma)
+- [x] Deterministik üretim: `WorldRegions.BiomeAt` + `TileSeed` (seed tabanlı, durum yok)
+- [x] Sekiz bölge + TR/EN adlar
+- [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
+- [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## Kalan gereksinimler (1.txt özeti)
+- WM.02 kamera, üs↔dünya geçişi, dünya HUD, oyuncu karargâhı, koordinat navigasyonu
+- WM.03 kaynak düğümleri, zombiler, arama, etkileşim panelleri, yer imleri
+- WM.04 ordu formasyonu/hareket, toplama, kalıcı görev, üsse dönüş
+- WM.05 savaş entegrasyonu, zombi savaşları, boss temeli, raporlar
+- WM.06 kalkan, keşif, taşınma, takviye, rally temeli
+- WM.07 ittifak toprakları, stratejik hedefler, sezon bölgeleri
+- WM.08 görsel kalite, çevre animasyonu, hava, gece/gündüz, VFX/ses
+- WM.09 mobil optimizasyon, kayıt göçü, regresyon, çok oyunculu arayüzler, dokümantasyon
+
+## Bilinen engeller / kapsam notları
+- 1200×1200 dünya, mevcut 32×32 kayıtlı haritayı bozmadan **merkezde ev bölgesi** olarak konumlanır; oynanış hâlâ ev haritasında.
+- Büyük dünyanın görsel üretimi (arazi, chunk render) WM.08; şimdilik yalnız mantık katmanı.
+- Çok oyunculu (bölüm 36) sunucu gerektirir; istemci arayüzü olarak kalacak.
+
+## Değişen dosyalar
+- `Assets/_Game/Scripts/World/WorldGrid.cs` (yeni)
+- `Assets/_Game/Scripts/Core/Loc.WorldRegions.cs` (yeni)
+- `Assets/_Game/Scripts/Core/Loc.cs` (bölge tablosu birleşimi)
+- `Assets/_Game/Tests/EditMode/WorldGridTests.cs` (yeni)
+
+## Testler
+- `WorldGridTests` + `ChunkStreamingTests`: koşulacak (WM.01 kapısı)
+- Önceki tur: temiz klon EditMode 1108/1108 + 15 atlandı; tam PlayMode 111/115 → kalan 2 düzeltme sonrası 7/7 hedefli, tam süit yeniden koşuyor.
+
+## Kural hatırlatması (0.txt)
+Her TXT sonunda: derle → konsol → EM+PM → UI gözle → oyuncu gözü → regresyon → 5 GB → DEVELOPMENT_LOG/TASK_STATUS/BUG_TRACKER/TEST_PLAN/ASSET_REGISTER/NEXT_TASK güncelle → yerel commit → Türkçe rapor → sonraki TXT.

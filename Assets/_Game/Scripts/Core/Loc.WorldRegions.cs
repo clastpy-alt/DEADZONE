@@ -1,0 +1,20 @@
+using System.Collections.Generic;
+
+namespace Deadzone.Core
+{
+    /// <summary>Eight world biomes from the 2026-12-01 open-world spec.</summary>
+    public static partial class Loc
+    {
+        private static readonly Dictionary<string, string[]> WorldRegionTable = new Dictionary<string, string[]>
+        {
+            { "world.region.survivoroutskirts", new[] { "Hayatta Kalanların Bölgesi", "Survivor Outskirts" } },
+            { "world.region.abandonedmetropolis", new[] { "Terk Edilmiş Metropol", "Abandoned Metropolis" } },
+            { "world.region.industrialwasteland", new[] { "Endüstriyel Çorak Bölge", "Industrial Wasteland" } },
+            { "world.region.quarantinezone", new[] { "Karantina Bölgesi", "Quarantine Zone" } },
+            { "world.region.frozenfrontier", new[] { "Donmuş Sınır", "Frozen Frontier" } },
+            { "world.region.desertbadlands", new[] { "Çöl Çoraklığı", "Desert Badlands" } },
+            { "world.region.infectedforest", new[] { "Enfekte Orman", "Infected Forest" } },
+            { "world.region.deadzonecore", new[] { "Ölü Bölge Çekirdeği", "Deadzone Core" } }
+        };
+    }
+}

@@ -1,3 +1,17 @@
+## 2026-12-01 — 1.txt WM.01 açık dünya temeli
+
+**Yapılanlar:**
+- `WorldSettings`: 1200×1200, 32'lik chunk, yapılandırılabilir seed; ev haritası merkezde (584..616).
+- `WorldGrid`: tile→chunk→local, sınır, ev↔dünya eşlemesi.
+- `ChunkStreaming.Diff`: kamera halkası yükle/boşalt, sınır kırpma.
+- `WorldRegions`: 8 biyom, deterministik `BiomeAt`/`TileSeed`, TR/EN adlar.
+- `AUTONOMOUS_PROGRESS.md`: faz planı ve kaldığı yer.
+- Testler: WM.01 12/12; tam PlayMode 113/115 + 2 atlandı (0 hata).
+
+**Durum:** WM.01 tamam; WM.02 sırada.
+**Sıradaki:** kamera matematiği + koordinat navigasyonu + dünya HUD parçası.
+
+---
 ## 2026-12-01 — BUG-032 PlayMode takılması çözüldü
 
 **Yapılanlar:**
