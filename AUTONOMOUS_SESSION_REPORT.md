@@ -93,6 +93,17 @@ Başlangıç 29 Kas 20:00 · bitiş 30 Kas ~01:35 (yaklaşık 5,5 sa; 10 sa sın
 ## Hedef
 Industrial Area Hangar otomatik indirme + Fab pipeline (V10.1 brief).
 
+## V26b — Hızlandırma v2 ve temiz klon test kök nedeni (2026-12-01)
+
+| Ölçüt | Sonuç |
+| --- | --- |
+| SPEED-001 | Genel + İnşaat/Araştırma/Eğitim hızlandırıcıları 1dk/5dk/15dk/1s/3s/8s; `SpeedupSummaryPanel`; commit `7b62f19`, `15def2f`, `b37e9b8` |
+| Test kök nedeni | `Loc.Inventory` içindeki çift `item.cat.equipment` anahtarı Loc statik kurucusunu düşürüyordu → 61 zincirleme hata; düzeltme `1fce7df` |
+| QA klonu | commit `1fce7df`: UtilityTests `16/16` GEÇTİ; tam EditMode koşusu başlatıldı |
+| TOOL-010 | `/pushh` guard atlatma önerisi kaldırıldı; uzak itme yalnız kullanıcının `! git push origin HEAD` komutuyla; commit `7d894c3` |
+| DZ-021 | Build RAM kapısında bekliyor (~4,9 GB < 6 GB); `Tools/wait_and_build_windows.ps1` arka planda; v0.17.0 korunuyor |
+| Push | yok (kullanıcı onayı gerekir) |
+
 ## Sonuç özeti
 
 | Ölçüt | Durum |
