@@ -76,6 +76,7 @@ namespace Deadzone.Tests.PlayMode
         }
 
         private bool doubleTap;
+        private bool loaderFailedAtStart;
 
         private IEnumerator PressAll(string screen, Action open, Func<Component> root, int cap)
         {
@@ -106,12 +107,14 @@ namespace Deadzone.Tests.PlayMode
         /// A press can start a scene change (DZ-023: a battle button goes Base -> Battle -> Base). Wait for the round trip to end,
         /// so the tour goes on in the Base scene instead of pressing buttons of a scene that is being torn down.
         /// </summary>
-        private static IEnumerator SettleScene(string after)
+        private IEnumerator SettleScene(string after)
         {
             float end = Time.realtimeSinceStartup + 60f;
-            while (SceneLoader.State != SceneLoadState.Idle || SceneManager.GetActiveScene().name != SceneNames.Base)
+            // SceneLoader.State is static: an earlier test (the loading-screen failure tests) can leave it in Failed. That is not this press.
+            while ((SceneLoader.State != SceneLoadState.Idle && !(loaderFailedAtStart && SceneLoader.State == SceneLoadState.Failed))
+                   || SceneManager.GetActiveScene().name != SceneNames.Base)
             {
-                if (SceneLoader.State == SceneLoadState.Failed) Assert.Fail("scene change failed after " + after + ": " + SceneLoader.FailureReason);
+                if (SceneLoader.State == SceneLoadState.Failed && !loaderFailedAtStart) Assert.Fail("scene change failed after " + after + ": " + SceneLoader.FailureReason);
                 if (Time.realtimeSinceStartup > end) Assert.Fail($"never back in {SceneNames.Base} after {after} (active {SceneManager.GetActiveScene().name}, loader {SceneLoader.State})");
                 yield return null;
             }
@@ -163,6 +166,7 @@ namespace Deadzone.Tests.PlayMode
             while (!load.isDone) yield return null;
             yield return null;
             yield return null;
+            loaderFailedAtStart = SceneLoader.State == SceneLoadState.Failed;
             Game.Guide.Skip();
             Game.Guide.SetTipsEnabled(false);
             foreach (ResourceType type in Enum.GetValues(typeof(ResourceType))) Game.Wallet.Add(type, 200000);
