@@ -7,8 +7,8 @@
       "description": "DEADZONE kesintisiz zincir: abonelikler (Claude > ChatGPT/Codex > Cursor > Gemini) sonra ucretsiz yedekler (Groq, NVIDIA NIM, OpenRouter free).",
       "strategy": "priority",
       "models": [
-        "cc/claude-opus-5-5",
         "cc/claude-sonnet-5-5",
+        "cc/claude-opus-5-5",
         "cx/gpt-6.1-sol",
         "cu/composer-2.5",
         "gemini/gemini-3.1-flash-lite",
