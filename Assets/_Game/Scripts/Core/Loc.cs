@@ -94,7 +94,31 @@ namespace Deadzone.Core
             { "res.battlechip", new[] { "Savaş Çipi", "Battle Chip" } },
 
             { "building.level", new[] { "Seviye", "Level" } },
-            { "building.upgrade", new[] { "Geliştir", "Upgrade" } }
+            { "building.upgrade", new[] { "Geliştir", "Upgrade" } },
+
+            // ---- Loading screen (09.17) ----
+            { "loading.subtitle",  new[] { "SON İMPARATORLUK", "LAST EMPIRE" } },
+            { "loading.status.save",  new[] { "Kaydediliyor...", "Saving..." } },
+            { "loading.status.scene", new[] { "Harita yükleniyor...", "Loading map..." } },
+            { "loading.failed",    new[] { "Yükleme başarısız. Tekrar dene.", "Load failed. Please retry." } },
+            { "loading.failed.save", new[] { "Kayıt başarısız. Tekrar dene.", "Save failed. Please retry." } },
+            { "loading.long",      new[] { "Bu biraz uzuyor, lütfen bekle...", "This is taking a while, please wait..." } },
+            { "loading.retry",     new[] { "Tekrar Dene", "Retry" } },
+            { "loading.tip.1",     new[] { "Karargâhını geliştirerek daha fazla kaderine hükmet.", "Upgrade your HQ to unlock more of your destiny." } },
+            { "loading.tip.2",     new[] { "Birliklerini tedavi etmeyi unutma — her asker önemlidir.", "Don't forget to heal your troops — every soldier matters." } },
+            { "loading.tip.3",     new[] { "Radar, düşman hareketlerini saatler öncesinden sezebilir.", "The radar can detect enemy movements hours in advance." } },
+            { "loading.tip.4",     new[] { "İttifak teknolojileri tüm üyeler için güç çarpar.", "Alliance tech multiplies power for every member." } },
+            { "loading.step.map",      new[] { "Harita oluşturuluyor...", "Building the map..." } },
+            { "loading.step.resources",new[] { "Kaynaklar yerleştiriliyor...", "Placing resources..." } },
+            { "loading.step.threats",  new[] { "Zombi tehdidi simüle ediliyor...", "Simulating zombie threats..." } },
+            { "loading.step.base",     new[] { "Üs sistemleri başlatılıyor...", "Starting base systems..." } },
+            { "loading.btn.support",   new[] { "Destek", "Support" } },
+            { "loading.btn.network",   new[] { "Ağ Tanılama", "Network Diagnostics" } },
+            { "loading.btn.repair",    new[] { "Onar", "Repair" } },
+            { "loading.network.pinging", new[] { "Ping ölçülüyor...", "Measuring ping..." } },
+            { "loading.network.ok",    new[] { "Bağlantı iyi · {0} ms", "Connection good · {0} ms" } },
+            { "loading.repair.start",  new[] { "Dosyalar doğrulanıyor...", "Verifying files..." } },
+            { "loading.repair.done",   new[] { "Onarım tamamlandı.", "Repair complete." } }
         };
 
         public static Language Current { get; private set; } = Language.Turkish;

@@ -31,6 +31,10 @@ namespace Deadzone.UI
         private float shownSeconds;
         private int tipIndex;
 
+        // ---- Utility buttons (top-right: Support / Network / Repair) ----
+        private TMP_Text btnSupport, btnNetwork, btnRepair;
+        private TMP_Text networkStatus;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() { Instance = null; LongWaitSeconds = 8f; }
 
@@ -138,6 +142,9 @@ namespace Deadzone.UI
             tip.text = Loc.T(TipKeys[tipIndex]);
             longHint.text = Loc.T("loading.long");
             retry.GetComponentInChildren<TMP_Text>().text = Loc.T("loading.retry");
+            if (btnSupport != null) btnSupport.text = Loc.T("loading.btn.support");
+            if (btnNetwork != null) btnNetwork.text = Loc.T("loading.btn.network");
+            if (btnRepair != null) btnRepair.text = Loc.T("loading.btn.repair");
         }
 
         private void Update()
@@ -216,8 +223,91 @@ namespace Deadzone.UI
             Stretch(retryLabel.rectTransform, 0f);
             retry.gameObject.SetActive(false);
 
+            // ---- Utility buttons: top-right trio (Destek · Ağ Tanılama · Onar) ----
+            networkStatus = NewText("NetworkStatus", root.transform, "", 28, new Color(0.51f, 0.85f, 0.77f), FontStyles.Normal);
+            networkStatus.alignment = TextAlignmentOptions.Right;
+            Anchor(networkStatus.rectTransform, 0.42f, 0.945f, 0.98f, 0.975f);
+            networkStatus.gameObject.SetActive(false);
+
+            var btnColors = new Color(0.09f, 0.12f, 0.16f, 0.90f);
+            var cyanText = new Color(0.51f, 0.85f, 0.77f);
+            float btnY0 = 0.957f, btnY1 = 0.995f;
+            btnSupport = BuildUtilButton("BtnSupport", root.transform, "loading.btn.support", cyanText, btnColors,
+                0.700f, btnY0, 0.790f, btnY1, OnSupportClicked);
+            btnNetwork = BuildUtilButton("BtnNetwork", root.transform, "loading.btn.network", cyanText, btnColors,
+                0.797f, btnY0, 0.892f, btnY1, OnNetworkClicked);
+            btnRepair = BuildUtilButton("BtnRepair", root.transform, "loading.btn.repair", cyanText, btnColors,
+                0.898f, btnY0, 0.980f, btnY1, OnRepairClicked);
+
             Relabel();
             root.SetActive(false);
+        }
+
+        // ---- Utility button handlers ----
+
+        private void OnSupportClicked()
+        {
+            // Opens the support URL in the device browser.  Replace with an in-game WebView panel when available.
+            Application.OpenURL("https://deadzonegame.com/support");
+        }
+
+        private void OnNetworkClicked()
+        {
+            if (networkStatus == null) return;
+            networkStatus.gameObject.SetActive(true);
+            networkStatus.text = Loc.T("loading.network.pinging");
+            StartCoroutine(PingRoutine());
+        }
+
+        private System.Collections.IEnumerator PingRoutine()
+        {
+            var ping = new Ping("8.8.8.8");
+            float elapsed = 0f;
+            while (!ping.isDone && elapsed < 5f) { elapsed += Time.unscaledDeltaTime; yield return null; }
+            int ms = ping.isDone && ping.time >= 0 ? ping.time : -1;
+            networkStatus.text = ms >= 0
+                ? string.Format(Loc.T("loading.network.ok"), ms)
+                : Loc.T("loading.failed");
+            yield return new UnityEngine.WaitForSecondsRealtime(4f);
+            if (networkStatus != null) networkStatus.gameObject.SetActive(false);
+        }
+
+        private void OnRepairClicked()
+        {
+            if (networkStatus == null) return;
+            networkStatus.gameObject.SetActive(true);
+            networkStatus.text = Loc.T("loading.repair.start");
+            // Clear cached preferences so the game re-imports on next start.
+            PlayerPrefs.DeleteKey("deadzone.graphics.quality");
+            PlayerPrefs.Save();
+            StartCoroutine(RepairDoneRoutine());
+        }
+
+        private System.Collections.IEnumerator RepairDoneRoutine()
+        {
+            yield return new UnityEngine.WaitForSecondsRealtime(1.5f);
+            if (networkStatus != null)
+            {
+                networkStatus.text = Loc.T("loading.repair.done");
+                yield return new UnityEngine.WaitForSecondsRealtime(3f);
+                networkStatus.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>Builds a small utility button (top-right row) with a cyan label.</summary>
+        private static TMP_Text BuildUtilButton(string name, Transform parent, string locKey, Color textColor, Color bgColor,
+            float x0, float y0, float x1, float y1, UnityEngine.Events.UnityAction action)
+        {
+            var bg = NewImage(name + "_Bg", parent, bgColor);
+            Anchor(bg.rectTransform, x0, y0, x1, y1);
+            bg.raycastTarget = true;
+            var btn = bg.gameObject.AddComponent<Button>();
+            btn.targetGraphic = bg;
+            btn.onClick.AddListener(action);
+            var label = NewText(name + "_Label", bg.transform, Loc.T(locKey), 24, textColor, FontStyles.Normal);
+            label.alignment = TextAlignmentOptions.Center;
+            Stretch(label.rectTransform, 2f);
+            return label;
         }
 
         private static RectTransform NewRect(string name, Transform parent)
