@@ -19,6 +19,7 @@ namespace Deadzone.UI
         private bool visible;
 
         // ---- row references to update when inventory changes
+        private TMP_Text headerTime;
         private TMP_Text totalGeneral, totalConstruction, totalResearch, totalTraining;
 
         // ------------------------------------------------------------------ singleton
@@ -114,8 +115,9 @@ namespace Deadzone.UI
                 new Vector2(0.04f, 0.86f), new Vector2(0.60f, 0.98f));
 
             // Total time header (sum of all categories)
-            totalGeneral = NewLabel("HeaderTime", root, "", 24, new Color(0.83f, 0.84f, 0.87f, 1f), FontStyles.Normal,
+            headerTime = NewLabel("HeaderTime", root, "", 24, new Color(0.83f, 0.84f, 0.87f, 1f), FontStyles.Normal,
                 new Vector2(0.60f, 0.86f), new Vector2(0.98f, 0.98f));
+            headerTime.alignment = TextAlignmentOptions.MidlineRight;
 
             // ---- Row definitions (icon color, label key)
             BuildRow(root, 0, 0.84f, 0.655f, out totalGeneral,     new Color(0.56f, 0.84f, 0.52f),  "speedup.cat.general");
@@ -163,15 +165,16 @@ namespace Deadzone.UI
         {
             if (!Game.IsInitialized || Game.Inventory == null) return;
 
-            long general      = TotalSeconds(ItemCategory.GeneralSpeedup);
-            long construction = TotalSeconds(ItemCategory.ConstructionSpeedup) + TotalSeconds(ItemCategory.GeneralSpeedup);
-            long research     = TotalSeconds(ItemCategory.ResearchSpeedup)     + TotalSeconds(ItemCategory.GeneralSpeedup);
-            long training     = TotalSeconds(ItemCategory.TrainingSpeedup)     + TotalSeconds(ItemCategory.GeneralSpeedup);
+            long general = TotalSeconds(ItemCategory.GeneralSpeedup);
+            long construction = TotalSeconds(ItemCategory.ConstructionSpeedup);
+            long research = TotalSeconds(ItemCategory.ResearchSpeedup);
+            long training = TotalSeconds(ItemCategory.TrainingSpeedup);
 
-            if (totalGeneral     != null) totalGeneral.text     = FormatDuration(general);
-            if (totalConstruction != null) totalConstruction.text = FormatDuration(TotalSeconds(ItemCategory.ConstructionSpeedup));
-            if (totalResearch     != null) totalResearch.text     = FormatDuration(TotalSeconds(ItemCategory.ResearchSpeedup));
-            if (totalTraining     != null) totalTraining.text     = FormatDuration(TotalSeconds(ItemCategory.TrainingSpeedup));
+            if (headerTime != null) headerTime.text = FormatDuration(general + construction + research + training);
+            if (totalGeneral != null) totalGeneral.text = FormatDuration(general);
+            if (totalConstruction != null) totalConstruction.text = FormatDuration(construction);
+            if (totalResearch != null) totalResearch.text = FormatDuration(research);
+            if (totalTraining != null) totalTraining.text = FormatDuration(training);
         }
 
         private static long TotalSeconds(ItemCategory cat)

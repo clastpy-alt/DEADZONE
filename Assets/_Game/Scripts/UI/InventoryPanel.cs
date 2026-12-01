@@ -41,6 +41,7 @@ namespace Deadzone.UI
         private string selectedTargetId;
         private int quantity = 1;
         private bool listLayoutApplied;
+        private Button speedupButton;
         private readonly List<GameObject> cards = new List<GameObject>();
         private readonly List<GameObject> filters = new List<GameObject>();
         private readonly List<GameObject> targets = new List<GameObject>();
@@ -59,6 +60,7 @@ namespace Deadzone.UI
             instance.w.panel.Show();
             instance.ShowList();
             SpeedupSummaryPanel.EnsureExists();
+            instance.EnsureSpeedupButton();
         }
 
         public void Hide() => w.panel.Hide();
@@ -97,6 +99,40 @@ namespace Deadzone.UI
 
         private void OnHeroChanged(string heroId) => RefreshAll();
         private void OnResourceChanged(ResourceType type, long amount) { if (w.detailView != null && w.detailView.activeSelf) RefreshDetail(); }
+
+        /// <summary>Sağ alt köşedeki "HIZLANDIRMA" düğmesi: hızlandırıcı özet panelini açar (prefab değişmez).</summary>
+        private void EnsureSpeedupButton()
+        {
+            if (speedupButton != null || w == null || w.panel == null) return;
+
+            var go = new GameObject("SpeedupSummaryButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(w.panel.transform, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(1f, 0f);
+            rect.sizeDelta = new Vector2(300f, 96f);
+            rect.anchoredPosition = new Vector2(-24f, 24f);
+
+            var image = go.GetComponent<Image>();
+            image.color = new Color(0.16f, 0.17f, 0.19f, 0.96f);
+
+            var labelGo = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            var labelRect = (RectTransform)labelGo.transform;
+            labelRect.SetParent(rect, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+            var label = labelGo.GetComponent<TextMeshProUGUI>();
+            label.text = Loc.T("inventory.summary");
+            label.fontSize = 30;
+            label.fontStyle = FontStyles.Bold;
+            label.alignment = TextAlignmentOptions.Center;
+            label.color = new Color(0.86f, 0.70f, 0.36f, 1f);
+            label.raycastTarget = false;
+
+            speedupButton = go.GetComponent<Button>();
+            speedupButton.onClick.AddListener(SpeedupSummaryPanel.Toggle);
+        }
 
         private void RefreshAll()
         {
