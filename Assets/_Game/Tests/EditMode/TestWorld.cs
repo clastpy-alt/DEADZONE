@@ -48,7 +48,7 @@ namespace Deadzone.Tests
             world.Config.maxOfflineHours = 8f;
             world.Config.constructionQueueSlots = 1;
             world.Config.cancelRefundPercent = 80;
-            world.Config.instantFinishDiamondsPerMinute = 1;
+            world.Config.instantFinishGoldPerMinute = 1;
 
             world.Database = world.Track(ScriptableObject.CreateInstance<BuildingDatabase>());
             world.Database.definitions.Add(world.MakeDefinition(Hq, BuildingType.Headquarters, isProducer: false, global: false, productionBase: 0, storageBase: 0));
@@ -59,7 +59,7 @@ namespace Deadzone.Tests
             var data = new PlayerData { playerId = "test", playerName = "Tester", lastLoginUtc = StartTime, lastSeenUtc = StartTime };
             foreach (ResourceType type in System.Enum.GetValues(typeof(ResourceType)))
             {
-                data.resources.Add(new ResourceAmount { type = type, amount = type == ResourceType.Diamonds ? 10 : 10_000 });
+                data.resources.Add(new ResourceAmount { type = type, amount = type == ResourceType.Energy ? 100 : 10_000 });
             }
             world.AddInstance(data, Hq);
             world.AddInstance(data, Farm);

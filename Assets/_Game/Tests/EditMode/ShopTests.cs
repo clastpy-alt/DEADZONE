@@ -122,11 +122,11 @@ namespace Deadzone.Tests
             long gold = world.Get(ResourceType.Gold);
             Assert.AreEqual(VipClaimResult.Success, vip.ClaimChest());
             Assert.AreEqual(VipClaimResult.AlreadyClaimed, vip.ClaimChest());
-            Assert.AreEqual(gold + 400, world.Get(ResourceType.Gold));
+            Assert.AreEqual(gold + 402, world.Get(ResourceType.Gold));
             world.Clock.Advance(Day);
             SetVip(8);
             Assert.AreEqual(VipClaimResult.Success, vip.ClaimChest());
-            Assert.AreEqual(gold + 400 + 1600, world.Get(ResourceType.Gold));
+            Assert.AreEqual(gold + 402 + 1604, world.Get(ResourceType.Gold));
         }
 
         [Test]
@@ -205,20 +205,20 @@ namespace Deadzone.Tests
         [Test]
         public void Buy_ResourcePackChargesDiamondsAndDeliversOnce()
         {
-            world.Set(ResourceType.Diamonds, 100);
+            world.Set(ResourceType.Gold, 100);
             long food = world.Get(ResourceType.Food);
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("resources_food"));
-            Assert.AreEqual(50, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(50, world.Get(ResourceType.Gold));
             Assert.AreEqual(food + 5000, world.Get(ResourceType.Food));
         }
 
         [Test]
         public void Buy_RejectsWithoutChangingAnythingWhenItCannotBePaid()
         {
-            world.Set(ResourceType.Diamonds, 49);
+            world.Set(ResourceType.Gold, 49);
             long food = world.Get(ResourceType.Food);
             Assert.AreEqual(PurchaseResult.CannotAfford, shop.Buy("resources_food"));
-            Assert.AreEqual(49, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(49, world.Get(ResourceType.Gold));
             Assert.AreEqual(food, world.Get(ResourceType.Food));
             Assert.AreEqual(PurchaseResult.UnknownProduct, shop.Buy("ghost"));
         }
@@ -226,16 +226,16 @@ namespace Deadzone.Tests
         [Test]
         public void Buy_FullWalletBlocksBeforeAnythingIsCharged()
         {
-            world.Set(ResourceType.Diamonds, 100);
+            world.Set(ResourceType.Gold, 100);
             world.Set(ResourceType.Food, world.Wallet.GetCapacity(ResourceType.Food));
             Assert.AreEqual(PurchaseResult.NoRoom, shop.Buy("resources_food"));
-            Assert.AreEqual(100, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(100, world.Get(ResourceType.Gold));
         }
 
         [Test]
         public void Buy_VipShopNeedsTheRequiredVipLevel()
         {
-            world.Set(ResourceType.Diamonds, 5000);
+            world.Set(ResourceType.Gold, 5000);
             Assert.AreEqual(PurchaseResult.VipTooLow, shop.Buy("vip_shop_tickets"));
             SetVip(3);
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("vip_shop_tickets"));
@@ -252,7 +252,7 @@ namespace Deadzone.Tests
             world.Clock.Advance(Day);
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("offer_daily_fuel"));
 
-            world.Set(ResourceType.Diamonds, 5000);
+            world.Set(ResourceType.Gold, 5000);
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("hero_ticket_10"));
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("hero_ticket_10"));
             Assert.AreEqual(PurchaseResult.LimitReached, shop.Buy("hero_ticket_10"));
@@ -274,9 +274,9 @@ namespace Deadzone.Tests
         [Test]
         public void MockStore_SuccessGrantsDiamondsAndVipExperience()
         {
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("diamonds_400"));
-            Assert.AreEqual(400, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(400, world.Get(ResourceType.Gold));
             Assert.AreEqual(499, vip.Experience);
             Assert.AreEqual(1, shop.Ledger.Count);
             Assert.AreEqual(PurchaseState.Completed, shop.Ledger[0].state);
@@ -285,12 +285,12 @@ namespace Deadzone.Tests
         [Test]
         public void MockStore_CancelledAndFailedGrantNothing()
         {
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             store.NextStatus = ProviderStatus.Cancelled;
             Assert.AreEqual(PurchaseResult.Cancelled, shop.Buy("diamonds_80"));
             store.NextStatus = ProviderStatus.Failed;
             Assert.AreEqual(PurchaseResult.Failed, shop.Buy("diamonds_80"));
-            Assert.AreEqual(0, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(0, world.Get(ResourceType.Gold));
             Assert.AreEqual(0, shop.Ledger.Count);
             Assert.AreEqual(0, vip.Experience);
         }
@@ -298,17 +298,17 @@ namespace Deadzone.Tests
         [Test]
         public void MockStore_PendingDeliversOnlyWhenCompletedAndOnlyOnce()
         {
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             store.NextStatus = ProviderStatus.Pending;
             store.NextTransactionId = "tx-pending";
             Assert.AreEqual(PurchaseResult.Pending, shop.Buy("diamonds_80"));
-            Assert.AreEqual(0, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(0, world.Get(ResourceType.Gold));
             Assert.AreEqual(PurchaseState.Pending, shop.Ledger[0].state);
 
             Assert.AreEqual(PurchaseResult.Success, shop.CompletePending("tx-pending"));
-            Assert.AreEqual(80, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(80, world.Get(ResourceType.Gold));
             Assert.AreEqual(PurchaseResult.Duplicate, shop.CompletePending("tx-pending"));
-            Assert.AreEqual(80, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(80, world.Get(ResourceType.Gold));
             Assert.AreEqual(PurchaseResult.UnknownProduct, shop.CompletePending("nope"));
         }
 
@@ -326,20 +326,20 @@ namespace Deadzone.Tests
         [Test]
         public void MockStore_ReplayedTransactionNeverPaysTwice()
         {
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             store.NextTransactionId = "tx-1";
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("diamonds_80"));
             store.NextTransactionId = "tx-1";
             Assert.AreEqual(PurchaseResult.Duplicate, shop.Buy("diamonds_80"));
             store.NextStatus = ProviderStatus.Duplicate;
             Assert.AreEqual(PurchaseResult.Duplicate, shop.Buy("diamonds_80"));
-            Assert.AreEqual(80, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(80, world.Get(ResourceType.Gold));
         }
 
         [Test]
         public void MockStore_RealMoneyPurchaseIsBlockedWhenTheWalletCannotTakeIt()
         {
-            world.Set(ResourceType.Diamonds, world.Wallet.GetCapacity(ResourceType.Diamonds));
+            world.Set(ResourceType.Gold, world.Wallet.GetCapacity(ResourceType.Gold));
             Assert.AreEqual(PurchaseResult.NoRoom, shop.Buy("diamonds_80"));
             Assert.AreEqual(0, shop.Ledger.Count, "the store was never asked: nothing was charged");
         }
@@ -354,19 +354,19 @@ namespace Deadzone.Tests
         [Test]
         public void Refund_TakesDiamondsBackAndRecordsADebtForWhatIsSpent()
         {
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             store.NextTransactionId = "tx-r";
             shop.Buy("diamonds_400");
-            world.Set(ResourceType.Diamonds, 100); // 300 were spent
+            world.Set(ResourceType.Gold, 100); // 300 were spent
             Assert.IsTrue(shop.Refund("tx-r"));
             Assert.IsFalse(shop.Refund("tx-r"));
-            Assert.AreEqual(0, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(0, world.Get(ResourceType.Gold));
             Assert.AreEqual(300, world.Data.shop.refundDebtDiamonds);
             Assert.AreEqual(PurchaseState.Refunded, shop.Ledger[0].state);
 
             // The debt is paid from the next diamonds that arrive.
             Assert.AreEqual(PurchaseResult.Success, shop.Buy("diamonds_400"));
-            Assert.AreEqual(100, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(100, world.Get(ResourceType.Gold));
             Assert.AreEqual(0, world.Data.shop.refundDebtDiamonds);
         }
 
@@ -414,10 +414,10 @@ namespace Deadzone.Tests
             Assert.IsFalse(shop.ClaimMembership());
             shop.Buy("monthly_membership");
             Assert.IsTrue(shop.MembershipActive);
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             Assert.IsTrue(shop.ClaimMembership());
             Assert.IsFalse(shop.ClaimMembership());
-            Assert.AreEqual(PurchaseService.MembershipDailyDiamonds, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(PurchaseService.MembershipDailyDiamonds, world.Get(ResourceType.Gold));
             world.Clock.Advance(Day);
             Assert.IsTrue(shop.ClaimMembership());
 
@@ -555,7 +555,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(0, world.Data.shop.ledger.Count);
             Assert.AreEqual(-1, world.Data.shop.passSeason);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(15, SaveService.CurrentVersion);
+            Assert.AreEqual(16, SaveService.CurrentVersion);
         }
 
         [Test]

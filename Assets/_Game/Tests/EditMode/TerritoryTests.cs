@@ -351,10 +351,10 @@ namespace Deadzone.Tests
             Assert.That(territory.PreviousRank, Is.InRange(1, 4));
             Assert.AreEqual(0, territory.State.weekPoints, "a new week starts from zero");
 
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(TerritoryResult.Success, territory.ClaimWeekly());
             Assert.AreEqual(TerritoryResult.NothingToDo, territory.ClaimWeekly());
-            Assert.AreEqual(diamonds + TerritoryService.WeeklyRewards(territory.State.previousWeek >= 0 ? territory.PreviousRank : 4)[0].amount, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds + TerritoryService.WeeklyRewards(territory.State.previousWeek >= 0 ? territory.PreviousRank : 4)[0].amount, world.Get(ResourceType.Gold));
         }
 
         [Test]
@@ -405,7 +405,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(world.Data.territory);
             Assert.IsFalse(world.Data.territory.initialized);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(15, SaveService.CurrentVersion);
+            Assert.AreEqual(16, SaveService.CurrentVersion);
         }
 
         [Test]

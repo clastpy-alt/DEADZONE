@@ -1,5 +1,6 @@
 using System;
 using Deadzone.Data;
+using Deadzone.Drones;
 
 namespace Deadzone.SaveSystem
 {
@@ -22,6 +23,42 @@ namespace Deadzone.SaveSystem
             if (fromVersion < 13) EnsureTerritoryData(data);
             if (fromVersion < 14) EnsureSeasonData(data);
             if (fromVersion < 15) EnsureFuelRunData(data);
+            if (fromVersion < 16) MigrateV15ToV16(data);
+        }
+
+        /// <summary>Version 16: legacy Diamonds balances merge into Gold (enum id 5 kept for old payloads only).</summary>
+        private static void MigrateV15ToV16(PlayerData data)
+        {
+            if (data.resources == null) data.resources = new System.Collections.Generic.List<ResourceAmount>();
+            MergeDiamondsIntoGold(data.resources);
+
+            if (data.constructionQueue != null)
+                foreach (Buildings.ConstructionJobData job in data.constructionQueue)
+                    if (job?.paid != null) MergeDiamondsIntoGold(job.paid);
+            if (data.trainingQueue != null)
+                foreach (Troops.TrainingJobData job in data.trainingQueue)
+                    if (job?.paid != null) MergeDiamondsIntoGold(job.paid);
+            if (data.healingQueue != null)
+                foreach (Combat.HealingJobData job in data.healingQueue)
+                    if (job?.paid != null) MergeDiamondsIntoGold(job.paid);
+            if (data.world?.marches != null)
+                foreach (World.MarchData march in data.world.marches)
+                    if (march?.loot != null) MergeDiamondsIntoGold(march.loot);
+        }
+
+        private static void MergeDiamondsIntoGold(System.Collections.Generic.List<ResourceAmount> resources)
+        {
+            long diamonds = 0;
+            for (int i = resources.Count - 1; i >= 0; i--)
+            {
+                if (resources[i].type != ResourceType.Diamonds) continue;
+                diamonds += Math.Max(0, resources[i].amount);
+                resources.RemoveAt(i);
+            }
+            if (diamonds <= 0) return;
+            ResourceAmount gold = resources.Find(r => r.type == ResourceType.Gold);
+            if (gold != null) gold.amount = Math.Max(0, gold.amount) + diamonds;
+            else resources.Add(new ResourceAmount { type = ResourceType.Gold, amount = diamonds });
         }
 
         /// <summary>
@@ -356,6 +393,7 @@ namespace Deadzone.SaveSystem
             SanitizeHeroes(data);
             SanitizeInventory(data);
             SanitizeEquipment(data);
+            DroneService.Sanitize(data);
 
             if (data.lastLoginUtc < 0) data.lastLoginUtc = 0;
             if (data.lastSeenUtc < 0) data.lastSeenUtc = 0;

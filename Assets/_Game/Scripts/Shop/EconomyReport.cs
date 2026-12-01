@@ -20,7 +20,7 @@ namespace Deadzone.Shop
         {
             switch (type)
             {
-                case ResourceType.Diamonds: return 100;
+                case ResourceType.Gold: return 100;
                 case ResourceType.Steel:
                 case ResourceType.Fuel: return 1.2;
                 case ResourceType.AllianceCredits: return 10;
@@ -79,13 +79,13 @@ namespace Deadzone.Shop
                 {
                     new ResourceAmount { type = ResourceType.Gold, amount = 200L * vipLevel },
                     new ResourceAmount { type = ResourceType.Steel, amount = 100L * vipLevel },
-                    new ResourceAmount { type = ResourceType.Diamonds, amount = 2 + vipLevel / 4 }
+                    new ResourceAmount { type = ResourceType.Gold, amount = 2 + vipLevel / 4 }
                 });
             }
 
             if (paying)
             {
-                income.membership = PurchaseService.MembershipDailyDiamonds * Weight(ResourceType.Diamonds);
+                income.membership = PurchaseService.MembershipDailyDiamonds * Weight(ResourceType.Gold);
                 double pass = 0;
                 for (int level = 1; level <= 40; level++) pass += Value(BattlePassService.PremiumRewards(level));
                 income.battlePass = pass / BattlePassService.SeasonDays;

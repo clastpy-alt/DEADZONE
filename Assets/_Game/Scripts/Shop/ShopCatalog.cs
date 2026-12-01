@@ -30,7 +30,7 @@ namespace Deadzone.Shop
         public string id;
         public ProductCategory category;
         public int priceUsdCents;
-        public ResourceType costType = ResourceType.Diamonds;
+        public ResourceType costType = ResourceType.Gold;
         public long costAmount;
         public List<ResourceAmount> resources = new List<ResourceAmount>();
         public List<ItemGrant> items = new List<ItemGrant>();
@@ -62,14 +62,14 @@ namespace Deadzone.Shop
         private static ProductDefinition Money(string id, ProductCategory category, int cents, long diamonds, params (ResourceType, long)[] extra)
         {
             var p = new ProductDefinition { id = id, category = category, priceUsdCents = cents, vipExperience = cents };
-            if (diamonds > 0) p.resources.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = diamonds });
+            if (diamonds > 0) p.resources.Add(new ResourceAmount { type = ResourceType.Gold, amount = diamonds });
             foreach ((ResourceType type, long amount) in extra) p.resources.Add(new ResourceAmount { type = type, amount = amount });
             return p;
         }
 
         private static ProductDefinition Gems(string id, ProductCategory category, long cost, params (ResourceType, long)[] rewards)
         {
-            var p = new ProductDefinition { id = id, category = category, costType = ResourceType.Diamonds, costAmount = cost };
+            var p = new ProductDefinition { id = id, category = category, costType = ResourceType.Gold, costAmount = cost };
             foreach ((ResourceType type, long amount) in rewards) p.resources.Add(new ResourceAmount { type = type, amount = amount });
             return p;
         }
@@ -139,7 +139,7 @@ namespace Deadzone.Shop
             vipShop.purchaseLimit = 1;
             vipShop.reset = ResetSchedule.Weekly;
             all.Add(vipShop);
-            ProductDefinition vipGold = new ProductDefinition { id = "vip_shop_gold", category = ProductCategory.VipShop, costType = ResourceType.Diamonds, costAmount = 100, requiredVip = 5, purchaseLimit = 1, reset = ResetSchedule.Daily };
+            ProductDefinition vipGold = new ProductDefinition { id = "vip_shop_gold", category = ProductCategory.VipShop, costType = ResourceType.Gold, costAmount = 100, requiredVip = 5, purchaseLimit = 1, reset = ResetSchedule.Daily };
             vipGold.resources.Add(new ResourceAmount { type = ResourceType.Gold, amount = 12000 });
             all.Add(vipGold);
 

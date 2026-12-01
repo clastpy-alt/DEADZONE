@@ -47,15 +47,32 @@ namespace Deadzone.Tests
             service.Save(data);
 
             string json = File.ReadAllText(service.MainPath);
-            Assert.IsTrue(json.Contains("\"version\":15"), "test precondition: envelope format");
-            File.WriteAllText(service.MainPath, json.Replace("\"version\":15", "\"version\":1"));
+            Assert.IsTrue(json.Contains($"\"version\":{SaveService.CurrentVersion}"), "test precondition: envelope format");
+            File.WriteAllText(service.MainPath, json.Replace($"\"version\":{SaveService.CurrentVersion}", "\"version\":1"));
             return data;
         }
 
         // ---------------------------------------------------------------- Save Version Migration
 
         [Test]
-        public void CurrentSaveVersion_IsFifteen() => Assert.AreEqual(15, SaveService.CurrentVersion);
+        public void CurrentSaveVersion_IsSixteen() => Assert.AreEqual(16, SaveService.CurrentVersion);
+
+        [Test]
+        public void Migration_V15ToV16_MergesDiamondsIntoGold()
+        {
+            var data = PlayerData.CreateNew(config);
+            data.resources.RemoveAll(r => r.type == ResourceType.Gold || r.type == ResourceType.Diamonds);
+            data.resources.Add(new ResourceAmount { type = ResourceType.Gold, amount = 100 });
+            data.resources.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 25 });
+            service.Save(data);
+
+            string json = File.ReadAllText(service.MainPath);
+            File.WriteAllText(service.MainPath, json.Replace($"\"version\":{SaveService.CurrentVersion}", "\"version\":15"));
+
+            PlayerData loaded = service.Load(config).Data;
+            Assert.IsNull(loaded.resources.Find(r => r.type == ResourceType.Diamonds));
+            Assert.AreEqual(125, loaded.resources.Find(r => r.type == ResourceType.Gold).amount);
+        }
 
         [Test]
         public void Migration_V1ToV2_AddsStartingBuildings_AndKeepsEverythingElse()
@@ -105,7 +122,7 @@ namespace Deadzone.Tests
             PlayerData loaded = service.Load(config).Data;
             service.Save(loaded);
 
-            StringAssert.Contains("\"version\":15", File.ReadAllText(service.MainPath));
+            StringAssert.Contains($"\"version\":{SaveService.CurrentVersion}", File.ReadAllText(service.MainPath));
             PlayerData again = new SaveService(directory).Load(config).Data;
             Assert.AreEqual(GameConfig.DefaultStartingBuildings().Count, again.buildings.Count, "no duplicate starting buildings after another round trip");
         }

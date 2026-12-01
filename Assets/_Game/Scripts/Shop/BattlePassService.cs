@@ -116,7 +116,7 @@ namespace Deadzone.Shop
         public static List<ResourceAmount> PremiumRewards(int level)
         {
             var list = new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Gold, amount = 500L + 30L * level } };
-            if (level % 5 == 0) list.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 20 });
+            if (level % 5 == 0) list.Add(new ResourceAmount { type = ResourceType.Gold, amount = 20 });
             return list;
         }
 

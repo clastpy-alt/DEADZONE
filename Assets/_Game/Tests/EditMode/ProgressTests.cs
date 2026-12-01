@@ -240,7 +240,7 @@ namespace Deadzone.Tests
         public void DailyLogin_SeventhDayGivesDiamondsAndTheCycleRestarts()
         {
             for (int i = 0; i < 7; i++) { Assert.AreEqual(DailyClaimResult.Success, daily.ClaimLogin(), "day " + (i + 1)); if (i < 6) NextDay(); }
-            Assert.IsTrue(DailyRewardService.LoginRewards(7).Any(r => r.type == ResourceType.Diamonds));
+            Assert.IsTrue(DailyRewardService.LoginRewards(7).Any(r => r.type == ResourceType.Gold));
             NextDay();
             Assert.AreEqual(1, daily.NextLoginDay);
         }
@@ -545,7 +545,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(0, world.Data.progress.counters.Count);
             Assert.AreEqual(-1, world.Data.progress.daily.lastLoginClaimDay);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(15, SaveService.CurrentVersion);
+            Assert.AreEqual(16, SaveService.CurrentVersion);
         }
 
         [Test]

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Deadzone.SaveSystem;
 namespace Deadzone.Buildings
 {
-    public enum PowerCategory { Research = 0, Hero = 1, Troop = 2 }
+    public enum PowerCategory { Research = 0, Hero = 1, Troop = 2, Drone = 3 }
     /// <summary>Future systems (research, heroes, troops) register one of these. Until they exist they contribute zero.</summary>
     public interface IPowerSource
     {
@@ -46,7 +46,8 @@ namespace Deadzone.Buildings
                 {
                     case PowerCategory.Research: result.research += power; break;
                     case PowerCategory.Hero: result.heroes += power; break;
-                    case PowerCategory.Troop: result.troops += power; break;
+                    case PowerCategory.Troop:
+                    case PowerCategory.Drone: result.troops += power; break;
                 }
             }
             return result;

@@ -149,7 +149,7 @@ namespace Deadzone.Combat
             HealingJobData job = data.healingQueue.Find(j => j.jobId == jobId);
             if (job == null) return false;
             long cost = GetInstantFinishCost(jobId);
-            if (cost > 0 && !wallet.TrySpend(ResourceType.Diamonds, cost)) return false;
+            if (cost > 0 && !wallet.TrySpend(ResourceType.Gold, cost)) return false;
             job.endUtc = Math.Min(job.endUtc, clock.UtcNowSeconds);
             CompleteFinished();
             return true;

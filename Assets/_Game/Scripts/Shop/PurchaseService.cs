@@ -130,7 +130,7 @@ namespace Deadzone.Shop
             foreach (ResourceAmount r in p.resources)
             {
                 long amount = r.amount;
-                if (r.type == ResourceType.Diamonds && Shop.refundDebtDiamonds > 0) amount -= Math.Min(amount, Shop.refundDebtDiamonds);
+                if (r.type == ResourceType.Gold && Shop.refundDebtDiamonds > 0) amount -= Math.Min(amount, Shop.refundDebtDiamonds);
                 if (amount > 0) list.Add(new ResourceAmount { type = r.type, amount = amount });
             }
             return list;
@@ -195,14 +195,14 @@ namespace Deadzone.Shop
             foreach (ResourceAmount r in p.resources)
             {
                 long amount = r.amount;
-                if (r.type == ResourceType.Diamonds && Shop.refundDebtDiamonds > 0)
+                if (r.type == ResourceType.Gold && Shop.refundDebtDiamonds > 0)
                 {
                     long paidOff = Math.Min(amount, Shop.refundDebtDiamonds);
                     Shop.refundDebtDiamonds -= paidOff;
                     amount -= paidOff;
                 }
                 long added = amount > 0 ? wallet.Add(r.type, amount) : 0;
-                if (r.type == ResourceType.Diamonds) diamonds += added;
+                if (r.type == ResourceType.Gold) diamonds += added;
             }
             foreach (ItemGrant item in p.items) AddItem?.Invoke(item.itemId, item.amount);
             foreach (string cosmetic in p.cosmetics) { GrantCosmetic?.Invoke(cosmetic); if (!Shop.ownedCosmetics.Contains(cosmetic)) Shop.ownedCosmetics.Add(cosmetic); }
@@ -227,8 +227,8 @@ namespace Deadzone.Shop
             ProductDefinition p = ShopCatalog.Get(record.productId);
             if (p != null) CountPurchase(p, -1);
 
-            long take = Math.Min(wallet.Get(ResourceType.Diamonds), record.grantedDiamonds);
-            if (take > 0) wallet.TrySpend(ResourceType.Diamonds, take);
+            long take = Math.Min(wallet.Get(ResourceType.Gold), record.grantedDiamonds);
+            if (take > 0) wallet.TrySpend(ResourceType.Gold, take);
             Shop.refundDebtDiamonds += record.grantedDiamonds - take;
             onChanged?.Invoke();
             return true;
@@ -266,7 +266,7 @@ namespace Deadzone.Shop
         public bool ClaimMembership()
         {
             if (!CanClaimMembership) return false;
-            var reward = new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Diamonds, amount = MembershipDailyDiamonds } };
+            var reward = new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Gold, amount = MembershipDailyDiamonds } };
             if (!tracker.CanReceive(reward)) return false;
             Shop.membershipLastClaimDay = ProgressTracker.DayIndex(now());
             tracker.Grant(reward);

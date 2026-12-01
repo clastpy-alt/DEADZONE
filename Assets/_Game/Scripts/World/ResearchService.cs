@@ -242,7 +242,7 @@ namespace Deadzone.World
         {
             if (!HasJob) return false;
             long cost = GetInstantFinishCost();
-            if (cost > 0 && !wallet.TrySpend(ResourceType.Diamonds, cost)) return false;
+            if (cost > 0 && !wallet.TrySpend(ResourceType.Gold, cost)) return false;
             World.researchJob.endUtc = Math.Min(World.researchJob.endUtc, clock.UtcNowSeconds);
             CompleteFinished();
             return true;

@@ -290,9 +290,9 @@ namespace Deadzone.Combat
             rewards.Add(new ResourceAmount { type = ResourceType.Steel, amount = 20L * level });
             rewards.Add(new ResourceAmount { type = ResourceType.Food, amount = 30L * level });
             rewards.Add(new ResourceAmount { type = ResourceType.TrainingData, amount = StageCatalog.TrainingDataDrop(level) });
-            if (boss) rewards.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 10 });
+            if (boss) rewards.Add(new ResourceAmount { type = ResourceType.Gold, amount = 10 });
             double bonus = RewardMultiplier?.Invoke() ?? 1.0;
-            foreach (ResourceAmount r in rewards) if (r.type != ResourceType.Diamonds) r.amount = (long)(r.amount * bonus);
+            foreach (ResourceAmount r in rewards) if (r.type != ResourceType.Gold) r.amount = (long)(r.amount * bonus);
             return rewards;
         }
 

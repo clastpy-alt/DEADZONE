@@ -135,7 +135,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(3000, world.Wallet.GetCapacity(ResourceType.Food));
             Assert.AreEqual(3000, world.Wallet.GetCapacity(ResourceType.Steel));
             Assert.AreEqual(0, world.Buildings.GetCapacityBonus(ResourceType.Gold));
-            Assert.AreEqual(0, world.Buildings.GetCapacityBonus(ResourceType.Diamonds));
+            Assert.AreEqual(0, world.Buildings.GetCapacityBonus(ResourceType.Gold));
             Assert.AreEqual(120, world.Wallet.GetCapacity(ResourceType.Energy));
 
             world.Set(ResourceType.Food, 2900);
@@ -245,12 +245,12 @@ namespace Deadzone.Tests
             world.Upgrades.TryStartUpgrade(TestWorld.Hq);
             Assert.IsTrue(world.Upgrades.TryInstantFinish(TestWorld.Hq));
             long food = world.Get(ResourceType.Food);
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
 
             Assert.IsFalse(world.Upgrades.Cancel(TestWorld.Hq));
             Assert.IsFalse(world.Upgrades.TryInstantFinish(TestWorld.Hq));
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(diamonds, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds, world.Get(ResourceType.Gold));
         }
 
         [Test]
@@ -265,8 +265,7 @@ namespace Deadzone.Tests
                 Assert.AreEqual(5000, Amount(ResourceType.Wood));
                 Assert.AreEqual(5000, Amount(ResourceType.Steel));
                 Assert.AreEqual(2500, Amount(ResourceType.Fuel));
-                Assert.AreEqual(1000, Amount(ResourceType.Gold));
-                Assert.AreEqual(200, Amount(ResourceType.Diamonds));
+                Assert.AreEqual(1200, Amount(ResourceType.Gold));
                 Assert.AreEqual(100, Amount(ResourceType.Energy));
                 Assert.AreEqual(GameConfig.DefaultStartingBuildings().Count, data.buildings.Count);
             }

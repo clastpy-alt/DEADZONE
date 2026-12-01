@@ -96,7 +96,7 @@
      "perDifficulty": 500
     },
     {
-     "resource": "Diamonds",
+     "resource": "Gold",
      "perDifficulty": 1
     }
    ]
@@ -151,7 +151,7 @@
      "perDifficulty": 800
     },
     {
-     "resource": "Diamonds",
+     "resource": "Gold",
      "perDifficulty": 2
     }
    ]

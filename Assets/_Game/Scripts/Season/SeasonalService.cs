@@ -126,7 +126,7 @@ namespace Deadzone.Season
         public static readonly SeasonShopItem[] Shop =
         {
             new SeasonShopItem { id = "gold", crystalCost = 120, seasonLimit = 5, resource = ResourceType.Gold, amount = 8000 },
-            new SeasonShopItem { id = "diamonds", crystalCost = 200, seasonLimit = 3, resource = ResourceType.Diamonds, amount = 20 },
+            new SeasonShopItem { id = "diamonds", crystalCost = 200, seasonLimit = 3, resource = ResourceType.Gold, amount = 20 },
             new SeasonShopItem { id = "frame", crystalCost = 500, seasonLimit = 1, cosmetic = "hunter" }
         };
 
@@ -291,8 +291,8 @@ namespace Deadzone.Season
 
         public List<ResourceAmount> FrontRewards() => new List<ResourceAmount>
         {
-            new ResourceAmount { type = ResourceType.Gold, amount = 4000L * (State.front.week + 1) },
-            new ResourceAmount { type = ResourceType.Diamonds, amount = 25L * (State.front.week + 1) }
+            new ResourceAmount { type = ResourceType.Steel, amount = 4000L * (State.front.week + 1) },
+            new ResourceAmount { type = ResourceType.Gold, amount = 25L * (State.front.week + 1) }
         };
 
         public SeasonResult ClaimFront()
@@ -381,7 +381,7 @@ namespace Deadzone.Season
 
         public static List<ResourceAmount> MilestoneRewards(int index) => new List<ResourceAmount>
         {
-            new ResourceAmount { type = ResourceType.Diamonds, amount = 10L * (index + 1) },
+            new ResourceAmount { type = ResourceType.Gold, amount = 10L * (index + 1) },
             new ResourceAmount { type = ResourceType.Steel, amount = 1500L * (index + 1) }
         };
 
@@ -432,7 +432,7 @@ namespace Deadzone.Season
         public static List<ResourceAmount> ServerRewards(int rank)
         {
             long diamonds = rank == 1 ? 300 : rank == 2 ? 200 : rank == 3 ? 120 : 40;
-            return new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Diamonds, amount = diamonds }, new ResourceAmount { type = ResourceType.Gold, amount = diamonds * 100 } };
+            return new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Gold, amount = diamonds }, new ResourceAmount { type = ResourceType.Steel, amount = diamonds * 100 } };
         }
 
         public SeasonResult ClaimServerReward()

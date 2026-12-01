@@ -114,7 +114,7 @@ namespace Deadzone.Tests.PlayMode
 
         private static void Fill(long amount)
         {
-            foreach (ResourceType type in new[] { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold, ResourceType.Diamonds })
+            foreach (ResourceType type in new[] { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold, ResourceType.Gold })
                 Game.Wallet.Add(type, amount);
         }
 
@@ -145,12 +145,12 @@ namespace Deadzone.Tests.PlayMode
             yield return Shot("01_hq_upgrade");
 
             // Instant upgrade from HQ 1: resources + diamonds in one payment, officer cap follows.
-            long diamonds = Game.Wallet.Get(ResourceType.Diamonds);
+            long diamonds = Game.Wallet.Get(ResourceType.Gold);
             long price = Game.Upgrades.GetInstantUpgradeCost(Hq);
             Page().DoInstant();
             yield return null;
             Assert.AreEqual(2, Game.Buildings.GetLevel(Hq));
-            Assert.AreEqual(diamonds - price, Game.Wallet.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds - price, Game.Wallet.Get(ResourceType.Gold));
             Assert.AreEqual(10, Game.Heroes.LevelCap);
 
             // Missing requirements: both actions disabled, the reason is shown, Go is offered; pressing anyway changes nothing.

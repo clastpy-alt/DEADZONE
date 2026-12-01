@@ -71,8 +71,7 @@ namespace Deadzone.Data
                 new StartingResource(ResourceType.Wood, 5000),
                 new StartingResource(ResourceType.Steel, 5000),
                 new StartingResource(ResourceType.Fuel, 2500),
-                new StartingResource(ResourceType.Gold, 1000),
-                new StartingResource(ResourceType.Diamonds, 200),
+                new StartingResource(ResourceType.Gold, 1200),
                 new StartingResource(ResourceType.Energy, 100)
             };
         }
@@ -94,7 +93,8 @@ namespace Deadzone.Data
         [Min(0.1f)] public float maxOfflineHours = 8f;
         [Min(1)] public int constructionQueueSlots = 1;
         [Range(0, 100)] public int cancelRefundPercent = 80;
-        [Min(1)] public int instantFinishDiamondsPerMinute = 1;
+        [UnityEngine.Serialization.FormerlySerializedAs("instantFinishDiamondsPerMinute")]
+        [Min(1)] public int instantFinishGoldPerMinute = 1;
         [Min(0.1f)] public float tickIntervalSeconds = 0.5f;
 
         public long GetCapacity(ResourceType type)

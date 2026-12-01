@@ -44,14 +44,14 @@ namespace Deadzone.Tests
             PlayerData original = PlayerData.CreateNew(config);
             original.resources.Clear();
             original.resources.Add(new ResourceAmount { type = ResourceType.Steel, amount = 4200 });
-            original.resources.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 55 });
+            original.resources.Add(new ResourceAmount { type = ResourceType.Gold, amount = 55 });
 
             PlayerData copy = JsonUtility.FromJson<PlayerData>(JsonUtility.ToJson(original));
 
             Assert.AreEqual(2, copy.resources.Count);
             Assert.AreEqual(ResourceType.Steel, copy.resources[0].type);
             Assert.AreEqual(4200L, copy.resources[0].amount);
-            Assert.AreEqual(ResourceType.Diamonds, copy.resources[1].type);
+            Assert.AreEqual(ResourceType.Gold, copy.resources[1].type);
             Assert.AreEqual(55L, copy.resources[1].amount);
         }
 

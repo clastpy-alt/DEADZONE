@@ -147,14 +147,14 @@ namespace Deadzone.Tests
             long cost = troops.GetInstantFinishCost(jobId);
             Assert.Greater(cost, 0);
 
-            world.Set(ResourceType.Diamonds, cost - 1);
+            world.Set(ResourceType.Gold, cost - 1);
             Assert.IsFalse(troops.TryInstantFinish(jobId));
             Assert.AreEqual(0, troops.GetCount("recruit_t1"));
 
-            world.Set(ResourceType.Diamonds, cost);
+            world.Set(ResourceType.Gold, cost);
             Assert.IsTrue(troops.TryInstantFinish(jobId));
             Assert.AreEqual(10, troops.GetCount("recruit_t1"));
-            Assert.AreEqual(0, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(0, world.Get(ResourceType.Gold));
             Assert.IsFalse(troops.TryInstantFinish(jobId));
         }
 
@@ -259,7 +259,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(data.trainingQueue);
             Assert.AreEqual(0, data.troops.Count);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(15, SaveService.CurrentVersion);
+            Assert.AreEqual(16, SaveService.CurrentVersion);
         }
 
         [Test]

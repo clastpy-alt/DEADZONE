@@ -264,10 +264,10 @@ namespace Deadzone.Tests
             Assert.AreEqual(1, season.State.frontsWon);
             Assert.IsTrue(season.CanClaimFront);
 
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(SeasonResult.Success, season.ClaimFront());
             Assert.AreEqual(SeasonResult.NothingToDo, season.ClaimFront());
-            Assert.AreEqual(diamonds + 25, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds + 25, world.Get(ResourceType.Gold));
             Assert.AreEqual(SeasonResult.NotAvailable, season.AttackFront(out _), "a won front is closed");
         }
 
@@ -353,13 +353,13 @@ namespace Deadzone.Tests
             season.State.points = SeasonalService.MilestonePoints[1];
             Assert.IsTrue(season.MilestoneReached(1));
             Assert.IsFalse(season.MilestoneReached(2));
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(SeasonResult.Success, season.ClaimMilestone(0));
             Assert.AreEqual(SeasonResult.Success, season.ClaimMilestone(1));
             Assert.AreEqual(SeasonResult.AlreadyClaimed, season.ClaimMilestone(1));
             Assert.AreEqual(SeasonResult.NothingToDo, season.ClaimMilestone(2));
             Assert.AreEqual(SeasonResult.NothingToDo, season.ClaimMilestone(99));
-            Assert.AreEqual(diamonds + 10 + 20, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds + 10 + 20, world.Get(ResourceType.Gold));
         }
 
         // ---------------------------------------------------------------- ranking
@@ -377,10 +377,10 @@ namespace Deadzone.Tests
             season.Process();
             Assert.IsTrue(season.CanClaimServerReward);
             Assert.That(season.PreviousRank, Is.InRange(1, 6));
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(SeasonResult.Success, season.ClaimServerReward());
             Assert.AreEqual(SeasonResult.NothingToDo, season.ClaimServerReward());
-            Assert.AreEqual(diamonds + SeasonalService.ServerRewards(season.PreviousRank)[0].amount, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds + SeasonalService.ServerRewards(season.PreviousRank)[0].amount, world.Get(ResourceType.Gold));
         }
 
         // ---------------------------------------------------------------- season change keeps permanent progress
@@ -474,7 +474,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(world.Data.season);
             Assert.AreEqual(-1, world.Data.season.season);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(15, SaveService.CurrentVersion);
+            Assert.AreEqual(16, SaveService.CurrentVersion);
         }
 
         [Test]

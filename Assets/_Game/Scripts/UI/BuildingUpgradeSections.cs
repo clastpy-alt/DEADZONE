@@ -147,7 +147,7 @@ namespace Deadzone.UI
     {
         public static Button Create(Transform parent, string titleKey, long diamonds, Action onClick, bool enabled, float x, float y)
         {
-            long balance = Game.Wallet.Get(ResourceType.Diamonds);
+            long balance = Game.Wallet.Get(ResourceType.Gold);
             string balanceText = $"<color=#{Hex(balance >= diamonds ? Color.white : Missing)}>{Compact(balance)}</color>";
             return BuildingActionButton.Create(parent, UiIcons.Get("res_diamond"), Loc.T(titleKey),
                 string.Format(Loc.T("up.instant.cost"), Compact(diamonds), balanceText), PremiumBlue, onClick, enabled, x, y);

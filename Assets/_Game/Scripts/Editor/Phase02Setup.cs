@@ -33,7 +33,7 @@ namespace Deadzone.EditorTools
             var old = new Dictionary<ResourceType, long>
             {
                 { ResourceType.Food, 5000 }, { ResourceType.Wood, 5000 }, { ResourceType.Steel, 3000 }, { ResourceType.Fuel, 2000 },
-                { ResourceType.Gold, 10000 }, { ResourceType.Diamonds, 100 }, { ResourceType.Energy, 100 }
+                { ResourceType.Gold, 10100 }, { ResourceType.Energy, 100 }
             };
             if (list == null || list.Count != old.Count) return false;
             foreach (GameConfig.StartingResource entry in list)

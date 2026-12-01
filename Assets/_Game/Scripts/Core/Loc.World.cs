@@ -220,6 +220,7 @@ namespace Deadzone.Core
             { "alliance.shop.gold", new[] { "Altın 6000", "Gold 6000" } },
             { "alliance.shop.ticket", new[] { "Alım Bileti", "Recruitment Ticket" } },
             { "alliance.shop.diamonds", new[] { "Elmas 30", "Diamonds 30" } },
+            { "alliance.shop.battlechip", new[] { "Savaş Çipi 10", "Battle Chip 10" } },
             { "alliance.shop.restock", new[] { "Stok Yenile (R4)", "Restock (R4)" } },
             { "alliance.rally", new[] { "Seferberlik (Rally)", "Rally" } },
             { "alliance.rally.start", new[] { "Rally Başlat", "Start Rally" } },

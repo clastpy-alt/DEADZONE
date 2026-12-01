@@ -174,9 +174,9 @@ namespace Deadzone.World
                 case RadarMissionKind.ZombieHunt: Add(ResourceType.Gold, 300 * d); Add(ResourceType.Steel, 150 * d); break;
                 case RadarMissionKind.RescueSurvivors: Add(ResourceType.Food, 500 * d); Add(ResourceType.Gold, 200 * d); break;
                 case RadarMissionKind.HospitalExploration: Add(ResourceType.Gold, 400 * d); Add(ResourceType.Food, 200 * d); break;
-                case RadarMissionKind.LaboratoryExploration: Add(ResourceType.Gold, 500 * d); Add(ResourceType.Diamonds, d); break;
+                case RadarMissionKind.LaboratoryExploration: Add(ResourceType.Gold, 500 * d); Add(ResourceType.Gold, d); break;
                 case RadarMissionKind.ResourceGathering: Add(ResourceType.Wood, 600 * d); Add(ResourceType.Fuel, 300 * d); break;
-                case RadarMissionKind.MutantHunt: Add(ResourceType.Gold, 800 * d); Add(ResourceType.Diamonds, 2 * d); break;
+                case RadarMissionKind.MutantHunt: Add(ResourceType.Gold, 800 * d); Add(ResourceType.Gold, 2 * d); break;
                 default: Add(ResourceType.Steel, 500 * d); Add(ResourceType.Fuel, 250 * d); Add(ResourceType.Gold, 200 * d); break; // equipment recovery
             }
             return list;

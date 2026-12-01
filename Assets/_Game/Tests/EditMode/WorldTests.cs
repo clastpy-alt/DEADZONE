@@ -176,10 +176,10 @@ namespace Deadzone.Tests
             Assert.Greater(world.Get(ResourceType.Gold), goldAfter);
 
             research.Start("weapons");
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             Assert.IsFalse(research.TryInstantFinish());
             Assert.AreEqual(0, research.GetLevel("weapons"));
-            world.Set(ResourceType.Diamonds, 100);
+            world.Set(ResourceType.Gold, 100);
             Assert.IsTrue(research.TryInstantFinish());
             Assert.AreEqual(1, research.GetLevel("weapons"));
         }
@@ -492,7 +492,7 @@ namespace Deadzone.Tests
             Assert.AreEqual(0, data.world.marches.Count);
             Assert.IsFalse(data.world.hasResearchJob);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(15, SaveService.CurrentVersion);
+            Assert.AreEqual(16, SaveService.CurrentVersion);
         }
 
         [Test]

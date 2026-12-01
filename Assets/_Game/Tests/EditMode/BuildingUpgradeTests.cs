@@ -314,9 +314,10 @@ namespace Deadzone.Tests
             world.Upgrades.TryStartUpgrade(TestWorld.Hq); // V1 HQ L1->2 uses 5-minute diamond buckets
             Assert.AreEqual(1, world.Upgrades.GetInstantFinishCost(TestWorld.Hq));
 
+            long finishCost = world.Upgrades.GetInstantFinishCost(TestWorld.Hq);
             Assert.IsTrue(world.Upgrades.TryInstantFinish(TestWorld.Hq));
 
-            Assert.AreEqual(9, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(10_000 - finishCost, world.Get(ResourceType.Gold));
             Assert.AreEqual(2, world.Buildings.GetLevel(TestWorld.Hq));
             Assert.AreEqual(0, world.Upgrades.Queue.Count);
         }
@@ -325,12 +326,12 @@ namespace Deadzone.Tests
         public void InstantFinish_WithoutDiamonds_ChangesNothing()
         {
             world.Upgrades.TryStartUpgrade(TestWorld.Hq);
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
 
             Assert.IsFalse(world.Upgrades.TryInstantFinish(TestWorld.Hq));
             Assert.IsNotNull(world.Upgrades.GetJob(TestWorld.Hq));
             Assert.AreEqual(1, world.Buildings.GetLevel(TestWorld.Hq));
-            Assert.AreEqual(0, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(0, world.Get(ResourceType.Gold));
         }
 
         [Test]

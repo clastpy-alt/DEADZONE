@@ -177,9 +177,9 @@ namespace Deadzone.Tests.PlayMode
             Assert.AreEqual(Deadzone.Shop.PurchaseResult.Success, Game.Purchases.Buy("free_gift"));
             Assert.AreEqual(Deadzone.Shop.PurchaseResult.LimitReached, Game.Purchases.Buy("free_gift"));
             Game.MockStore.NextStatus = Deadzone.Shop.ProviderStatus.Success;
-            long diamonds = Game.Wallet.Get(ResourceType.Diamonds);
+            long diamonds = Game.Wallet.Get(ResourceType.Gold);
             Assert.AreEqual(Deadzone.Shop.PurchaseResult.Success, Game.Purchases.Buy("diamonds_400"));
-            Assert.AreEqual(diamonds + 400, Game.Wallet.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds + 400, Game.Wallet.Get(ResourceType.Gold));
             Assert.GreaterOrEqual(Game.Vip.Level, 1, "a $4.99 pack gives VIP level 2");
             Assert.AreEqual(Deadzone.Shop.VipClaimResult.Success, Game.Vip.ClaimChest());
 

@@ -73,7 +73,12 @@ namespace Deadzone.Progress
                 new ResourceAmount { type = ResourceType.Gold, amount = 300L * day },
                 new ResourceAmount { type = ResourceType.Food, amount = 300L * day }
             };
-            if (day == CycleDays) list.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 50 });
+            if (day == CycleDays)
+            {
+                ResourceAmount gold = list[0];
+                gold.amount += 50;
+                list[0] = gold;
+            }
             return list;
         }
 
@@ -98,9 +103,8 @@ namespace Deadzone.Progress
 
         public static List<ResourceAmount> ChestRewards() => new List<ResourceAmount>
         {
-            new ResourceAmount { type = ResourceType.Gold, amount = 500 },
-            new ResourceAmount { type = ResourceType.Steel, amount = 300 },
-            new ResourceAmount { type = ResourceType.Diamonds, amount = 5 }
+            new ResourceAmount { type = ResourceType.Gold, amount = 505 },
+            new ResourceAmount { type = ResourceType.Steel, amount = 300 }
         };
 
         public DailyClaimResult ClaimChest()
@@ -121,8 +125,7 @@ namespace Deadzone.Progress
 
         public static List<ResourceAmount> WeeklyRewards() => new List<ResourceAmount>
         {
-            new ResourceAmount { type = ResourceType.Gold, amount = 3000 },
-            new ResourceAmount { type = ResourceType.Diamonds, amount = 40 }
+            new ResourceAmount { type = ResourceType.Gold, amount = 3040 }
         };
 
         public DailyClaimResult ClaimWeekly()
@@ -143,9 +146,8 @@ namespace Deadzone.Progress
 
         public static List<ResourceAmount> NewPlayerRewards() => new List<ResourceAmount>
         {
-            new ResourceAmount { type = ResourceType.Gold, amount = 2000 },
-            new ResourceAmount { type = ResourceType.Steel, amount = 1000 },
-            new ResourceAmount { type = ResourceType.Diamonds, amount = 100 }
+            new ResourceAmount { type = ResourceType.Gold, amount = 2100 },
+            new ResourceAmount { type = ResourceType.Steel, amount = 1000 }
         };
 
         public DailyClaimResult ClaimNewPlayer()
@@ -165,8 +167,7 @@ namespace Deadzone.Progress
         public static List<ResourceAmount> ReturnRewards() => new List<ResourceAmount>
         {
             new ResourceAmount { type = ResourceType.Food, amount = 2000 },
-            new ResourceAmount { type = ResourceType.Gold, amount = 2000 },
-            new ResourceAmount { type = ResourceType.Diamonds, amount = 60 }
+            new ResourceAmount { type = ResourceType.Gold, amount = 2060 }
         };
 
         public DailyClaimResult ClaimReturn()

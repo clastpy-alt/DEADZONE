@@ -64,7 +64,7 @@ namespace Deadzone.Tests
         [Test]
         public void InstantUpgrade_PaysResourcesAndDiamondsOnce_AndRaisesTheLevelNow()
         {
-            long food = world.Get(ResourceType.Food), diamonds = world.Get(ResourceType.Diamonds);
+            long food = world.Get(ResourceType.Food), diamonds = world.Get(ResourceType.Gold);
             long price = world.Upgrades.GetInstantUpgradeCost(TestWorld.Hq);
             Assert.AreEqual(HeadquartersProgressionConfig.InstantDiamonds(300), price);
 
@@ -72,16 +72,16 @@ namespace Deadzone.Tests
             Assert.AreEqual(2, world.Buildings.GetLevel(TestWorld.Hq));
             Assert.AreEqual(0, world.Upgrades.Queue.Count, "the level never waits in the queue");
             Assert.AreEqual(food - 1200, world.Get(ResourceType.Food));
-            Assert.AreEqual(diamonds - price, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds - price, world.Get(ResourceType.Gold));
             Assert.AreEqual(1, world.SaveRequests);
         }
 
         [Test]
         public void InstantUpgrade_WithoutDiamonds_ChargesNothing()
         {
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             long food = world.Get(ResourceType.Food);
-            Assert.AreEqual(UpgradeBlockReason.NotEnoughDiamonds, world.Upgrades.TryInstantUpgrade(TestWorld.Hq));
+            Assert.AreEqual(UpgradeBlockReason.NotEnoughGold, world.Upgrades.TryInstantUpgrade(TestWorld.Hq));
             Assert.AreEqual(1, world.Buildings.GetLevel(TestWorld.Hq));
             Assert.AreEqual(food, world.Get(ResourceType.Food));
         }
@@ -90,9 +90,9 @@ namespace Deadzone.Tests
         public void InstantUpgrade_WithMissingResources_ChargesNoDiamonds()
         {
             world.Set(ResourceType.Food, 100);
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(UpgradeBlockReason.InsufficientResources, world.Upgrades.TryInstantUpgrade(TestWorld.Hq));
-            Assert.AreEqual(diamonds, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds, world.Get(ResourceType.Gold));
             Assert.AreEqual(100, world.Get(ResourceType.Food));
             Assert.AreEqual(1, world.Buildings.GetLevel(TestWorld.Hq));
         }
@@ -113,12 +113,12 @@ namespace Deadzone.Tests
         public void InstantUpgrade_NeverSkipsAMissingBuildingRequirement()
         {
             world.SetLevel(TestWorld.Hq, 3); // HQ 4 needs the barracks at level 3 (HeadquartersRules)
-            long food = world.Get(ResourceType.Food), diamonds = world.Get(ResourceType.Diamonds);
+            long food = world.Get(ResourceType.Food), diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(UpgradeBlockReason.RequirementNotMet, world.Upgrades.TryInstantUpgrade(TestWorld.Hq));
             Assert.AreEqual(UpgradeBlockReason.RequirementNotMet, world.Upgrades.TryStartUpgrade(TestWorld.Hq));
             Assert.AreEqual(3, world.Buildings.GetLevel(TestWorld.Hq));
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(diamonds, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds, world.Get(ResourceType.Gold));
         }
 
         [Test]

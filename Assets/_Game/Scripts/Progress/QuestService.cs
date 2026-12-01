@@ -29,10 +29,14 @@ namespace Deadzone.Progress
             Ensure();
             return all.Find(q => q.id == id);
         }
+        /// <summary>Battle Chips every daily quest pays on top of its own reward (design seed).</summary>
+        public const long DailyBattleChips = 5;
+
         private static QuestDefinition Q(QuestCategory category, string id, string counter, long target, ResourceType type, long amount, string requires = null, string title = null)
         {
             var q = new QuestDefinition { id = id, category = category, counter = counter, target = target, requires = requires, grantsTitle = title };
             q.rewards.Add(new ResourceAmount { type = type, amount = amount });
+            if (category == QuestCategory.Daily) q.rewards.Add(new ResourceAmount { type = ResourceType.BattleChip, amount = DailyBattleChips });
             return q;
         }
         private static void Ensure()
@@ -47,15 +51,15 @@ namespace Deadzone.Progress
                 // Main story (chained)
                 Q(QuestCategory.MainStory, "main_1", StatKeys.BuildingUpgrades, 3, ResourceType.Gold, 1000),
                 Q(QuestCategory.MainStory, "main_2", StatKeys.TroopsTrained, 50, ResourceType.Steel, 1000, "main_1"),
-                Q(QuestCategory.MainStory, "main_3", StatKeys.BattlesWon, 5, ResourceType.Diamonds, 20, "main_2"),
+                Q(QuestCategory.MainStory, "main_3", StatKeys.BattlesWon, 5, ResourceType.Gold, 20, "main_2"),
                 Q(QuestCategory.MainStory, "main_4", StatKeys.ResourcesGathered, 5000, ResourceType.Gold, 2000, "main_3"),
-                Q(QuestCategory.MainStory, "main_5", StatKeys.ResearchCompleted, 3, ResourceType.Diamonds, 40, "main_4"),
+                Q(QuestCategory.MainStory, "main_5", StatKeys.ResearchCompleted, 3, ResourceType.Gold, 40, "main_4"),
                 Q(QuestCategory.MainStory, "main_6", StatKeys.FuelRunsDelivered, 1, ResourceType.Steel, 1500, "main_5"),
                 // Chapter missions
                 Q(QuestCategory.ChapterMission, "chap_1_kill", StatKeys.ZombiesKilled, 100, ResourceType.Food, 1500),
                 Q(QuestCategory.ChapterMission, "chap_1_power", StatKeys.PowerPeak, 2000, ResourceType.Gold, 1500),
                 Q(QuestCategory.ChapterMission, "chap_2_kill", StatKeys.ZombiesKilled, 500, ResourceType.Steel, 3000, "chap_1_kill"),
-                Q(QuestCategory.ChapterMission, "chap_2_power", StatKeys.PowerPeak, 10000, ResourceType.Diamonds, 30, "chap_1_power"),
+                Q(QuestCategory.ChapterMission, "chap_2_power", StatKeys.PowerPeak, 10000, ResourceType.Gold, 30, "chap_1_power"),
                 // Daily
                 Q(QuestCategory.Daily, "daily_battles", StatKeys.BattlesWon, 3, ResourceType.Gold, 300),
                 Q(QuestCategory.Daily, "daily_train", StatKeys.TroopsTrained, 20, ResourceType.Food, 300),
@@ -63,18 +67,18 @@ namespace Deadzone.Progress
                 Q(QuestCategory.Daily, "daily_gather", StatKeys.ResourcesGathered, 1000, ResourceType.Fuel, 200),
                 Q(QuestCategory.Daily, "daily_convoy", StatKeys.FuelRunsDelivered, 1, ResourceType.Gold, 400),
                 // Weekly
-                Q(QuestCategory.Weekly, "weekly_kill", StatKeys.ZombiesKilled, 300, ResourceType.Diamonds, 20),
+                Q(QuestCategory.Weekly, "weekly_kill", StatKeys.ZombiesKilled, 300, ResourceType.Gold, 20),
                 Q(QuestCategory.Weekly, "weekly_radar", StatKeys.RadarMissions, 5, ResourceType.Gold, 2000),
-                Q(QuestCategory.Weekly, "weekly_research", StatKeys.ResearchCompleted, 2, ResourceType.Diamonds, 20),
+                Q(QuestCategory.Weekly, "weekly_research", StatKeys.ResearchCompleted, 2, ResourceType.Gold, 20),
                 // Side
                 Q(QuestCategory.Side, "side_marches", StatKeys.MarchesSent, 5, ResourceType.Gold, 1000),
                 Q(QuestCategory.Side, "side_defend", StatKeys.FuelThreatsDefended, 1, ResourceType.Gold, 1200),
                 Q(QuestCategory.Side, "side_heroes", StatKeys.HeroLevelUps, 3, ResourceType.Steel, 1000),
                 // Achievements (title rewards)
-                Q(QuestCategory.Achievement, "ach_zombies", StatKeys.ZombiesKilled, 1000, ResourceType.Diamonds, 50, null, "slayer"),
-                Q(QuestCategory.Achievement, "ach_power", StatKeys.PowerPeak, 50000, ResourceType.Diamonds, 100, null, "warlord"),
-                Q(QuestCategory.Achievement, "ach_builder", StatKeys.BuildingUpgrades, 25, ResourceType.Diamonds, 50, null, "builder"),
-                Q(QuestCategory.Achievement, "ach_login", StatKeys.LoginDays, 7, ResourceType.Diamonds, 30, null, "veteran")
+                Q(QuestCategory.Achievement, "ach_zombies", StatKeys.ZombiesKilled, 1000, ResourceType.Gold, 50, null, "slayer"),
+                Q(QuestCategory.Achievement, "ach_power", StatKeys.PowerPeak, 50000, ResourceType.Gold, 100, null, "warlord"),
+                Q(QuestCategory.Achievement, "ach_builder", StatKeys.BuildingUpgrades, 25, ResourceType.Gold, 50, null, "builder"),
+                Q(QuestCategory.Achievement, "ach_login", StatKeys.LoginDays, 7, ResourceType.Gold, 30, null, "veteran")
             };
         }
     }

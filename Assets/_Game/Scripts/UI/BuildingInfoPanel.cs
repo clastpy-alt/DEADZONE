@@ -175,7 +175,7 @@ namespace Deadzone.UI
             if (job == null) return;
             long cost = Game.Upgrades.GetInstantFinishCost(buildingId);
             string remaining = NumberFormatter.Duration(TimeSpan.FromSeconds(Game.Upgrades.RemainingSeconds(job)));
-            string message = string.Format(Loc.T("bi.speedup.detail"), remaining, cost, Game.Wallet.Get(ResourceType.Diamonds));
+            string message = string.Format(Loc.T("bi.speedup.detail"), remaining, cost, Game.Wallet.Get(ResourceType.Gold));
             UIOverlay.Confirm(Loc.T("bi.speedup"), message, () =>
             {
                 if (Game.Upgrades.GetJob(buildingId) == null) return;
@@ -344,7 +344,7 @@ namespace Deadzone.UI
                 case UpgradeBlockReason.RequirementNotMet: return "up.err.req";
                 case UpgradeBlockReason.InsufficientResources: return "up.err.res";
                 case UpgradeBlockReason.StorageTooSmall: return "up.err.storage";
-                case UpgradeBlockReason.NotEnoughDiamonds: return "up.err.diamonds";
+                case UpgradeBlockReason.NotEnoughGold: return "up.err.diamonds";
                 default: return "up.err.unknown";
             }
         }

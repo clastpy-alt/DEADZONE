@@ -68,7 +68,7 @@ namespace Deadzone.UI
 
         private static void Fill(long amount)
         {
-            foreach (ResourceType type in new[] { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold, ResourceType.Diamonds })
+            foreach (ResourceType type in new[] { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold, ResourceType.Gold })
                 Game.Wallet.Add(type, amount);
         }
 

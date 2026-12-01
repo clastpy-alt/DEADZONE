@@ -111,12 +111,20 @@ namespace Deadzone.Shop
 
         public bool CanClaimChest => Level >= 1 && Shop.vipChestDay != ProgressTracker.DayIndex(now());
 
-        public List<ResourceAmount> ChestRewards() => new List<ResourceAmount>
+        /// <summary>Battle Chips in the daily VIP chest: none below VIP 3, then 10 / 20 / 30 / 40 from VIP 3 / 6 / 9 / 12 (design seed).</summary>
+        public static long BattleChipsForLevel(int level) => level >= 12 ? 40 : level >= 9 ? 30 : level >= 6 ? 20 : level >= 3 ? 10 : 0;
+
+        public List<ResourceAmount> ChestRewards()
         {
-            new ResourceAmount { type = ResourceType.Gold, amount = 200L * Math.Max(1, Level) },
-            new ResourceAmount { type = ResourceType.Steel, amount = 100L * Math.Max(1, Level) },
-            new ResourceAmount { type = ResourceType.Diamonds, amount = 2 + Level / 4 }
-        };
+            var rewards = new List<ResourceAmount>
+            {
+                new ResourceAmount { type = ResourceType.Gold, amount = 200L * Math.Max(1, Level) + 2 + Level / 4 },
+                new ResourceAmount { type = ResourceType.Steel, amount = 100L * Math.Max(1, Level) }
+            };
+            long chips = BattleChipsForLevel(Level);
+            if (chips > 0) rewards.Add(new ResourceAmount { type = ResourceType.BattleChip, amount = chips });
+            return rewards;
+        }
 
         public VipClaimResult ClaimChest()
         {

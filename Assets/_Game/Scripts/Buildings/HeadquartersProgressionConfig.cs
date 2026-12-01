@@ -67,6 +67,9 @@ namespace Deadzone.Buildings
         private static void Add(Level row, ResourceType type, long basis, int exponent) =>
             row.cost.Add(new ResourceAmount { type = type, amount = Round(basis * Math.Pow(1.30, exponent), 50) });
 
-        public static long InstantDiamonds(long remainingSeconds) => remainingSeconds <= 0 ? 0 : 1 + (remainingSeconds - 1) / 300;
+        public static long InstantGold(long remainingSeconds) => remainingSeconds <= 0 ? 0 : 1 + (remainingSeconds - 1) / 300;
+
+        /// <summary>Legacy name kept for tests and older call sites.</summary>
+        public static long InstantDiamonds(long remainingSeconds) => InstantGold(remainingSeconds);
     }
 }

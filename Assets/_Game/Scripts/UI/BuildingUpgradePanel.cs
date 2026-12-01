@@ -284,7 +284,7 @@ namespace Deadzone.UI
             if (job != null)
             {
                 long cost = Game.Upgrades.GetInstantFinishCost(BuildingId);
-                bool canPay = Game.Wallet.Get(ResourceType.Diamonds) >= cost;
+                bool canPay = Game.Wallet.Get(ResourceType.Gold) >= cost;
                 InstantButton = InstantCompletionButton.Create(bottom, "up.finish.title", cost, OnSpeedUp, canPay, left, buttonY);
                 int items = SpeedupCount();
                 SpeedButton = BuildingActionButton.Create(bottom, UiIcons.Get("hud_speed"), Loc.T("up.speed.title"),
@@ -297,7 +297,7 @@ namespace Deadzone.UI
             long seconds = Game.Upgrades.UpgradeSeconds(check.target);
             long diamonds = Game.Upgrades.GetInstantUpgradeCost(BuildingId);
             bool requirementsOk = check.CanUpgrade || check.reason == UpgradeBlockReason.QueueFull;
-            bool diamondsOk = Game.Wallet.Get(ResourceType.Diamonds) >= diamonds;
+            bool diamondsOk = Game.Wallet.Get(ResourceType.Gold) >= diamonds;
             InstantButton = InstantCompletionButton.Create(bottom, "up.instant.title", diamonds, ConfirmInstant, requirementsOk && diamondsOk, left, buttonY);
             string duration = check.target != null ? BuildingInfoPanel.DurationText(check.target.upgradeDurationSeconds) : "-";
             UpgradeButton = BuildingActionButton.Create(bottom, UiIcons.Get("hud_clock"), Loc.T("up.upgrade.title"), duration, MilitaryGreen, OnUpgrade, check.CanUpgrade, right, buttonY);

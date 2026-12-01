@@ -215,9 +215,9 @@ namespace Deadzone.EditorTools
             RectTransform row = UIFactory.Rect("ResourceRow", top.transform);
             UIFactory.Place(row, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(-24, 76));
 
-            ResourceType[] shown = { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold, ResourceType.Diamonds };
-            string[] codes = { "FD", "WD", "ST", "FU", "GD", "DM" };
-            string[] colors = { "#8BC34A", "#A1783F", "#9AA7B5", "#E0A030", "#D4AF63", "#4C9FE8" };
+            ResourceType[] shown = { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold };
+            string[] codes = { "FD", "WD", "ST", "FU", "GD" };
+            string[] colors = { "#8BC34A", "#A1783F", "#9AA7B5", "#E0A030", "#D4AF63" };
             for (int i = 0; i < shown.Length; i++)
             {
                 GameObject counter = UIPrefabGenerator.Instantiate(UIPrefabGenerator.ResourceCounterPath, row);

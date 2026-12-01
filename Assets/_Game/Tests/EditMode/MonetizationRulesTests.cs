@@ -20,7 +20,7 @@ namespace Deadzone.Tests
             long previousAmount = 0;
             foreach (ProductDefinition pack in packs)
             {
-                long diamonds = pack.resources.Single(r => r.type == ResourceType.Diamonds).amount;
+                long diamonds = pack.resources.Single(r => r.type == ResourceType.Gold).amount;
                 double perDollar = diamonds / (pack.priceUsdCents / 100.0);
                 Assert.Greater(diamonds, previousAmount, pack.id + ": bigger price, more diamonds");
                 // Finding (MONETIZATION_DESIGN.md): the placeholder ladder is flat (80.8 -> 80.0 diamonds per dollar, i.e. bigger packs are very slightly

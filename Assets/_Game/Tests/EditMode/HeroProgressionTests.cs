@@ -244,8 +244,8 @@ namespace Deadzone.Tests
                 inventory.Add(HeroProgressionService.AbilityBookId, config.SkillBookCost(2));
                 saves.Save(player);
                 string json = File.ReadAllText(saves.MainPath);
-                StringAssert.Contains("\"version\":15", json);
-                File.WriteAllText(saves.MainPath, json.Replace("\"version\":15", "\"version\":5"));
+                StringAssert.Contains($"\"version\":{SaveService.CurrentVersion}", json);
+                File.WriteAllText(saves.MainPath, json.Replace($"\"version\":{SaveService.CurrentVersion}", "\"version\":5"));
                 SaveService.LoadResult read = saves.Load(gameConfig);
                 Assert.AreEqual(SaveService.LoadOutcome.Loaded, read.Outcome);
                 Bind(read.Data);

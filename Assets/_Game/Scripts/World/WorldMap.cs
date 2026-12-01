@@ -92,9 +92,9 @@ namespace Deadzone.World
                 case WorldNodeKind.AbandonedCity: list.Add(Pair(ResourceType.Food, 400 * l)); list.Add(Pair(ResourceType.Wood, 300 * l)); break;
                 case WorldNodeKind.AbandonedHospital: list.Add(Pair(ResourceType.Gold, 300 * l)); list.Add(Pair(ResourceType.Food, 200 * l)); break;
                 case WorldNodeKind.MilitaryCamp: list.Add(Pair(ResourceType.Steel, 400 * l)); list.Add(Pair(ResourceType.Fuel, 250 * l)); break;
-                case WorldNodeKind.Laboratory: list.Add(Pair(ResourceType.Gold, 500 * l)); list.Add(Pair(ResourceType.Diamonds, 2 * l)); break;
+                case WorldNodeKind.Laboratory: list.Add(Pair(ResourceType.Gold, 500 * l)); list.Add(Pair(ResourceType.Gold, 2 * l)); break;
                 case WorldNodeKind.StrategicLocation: list.Add(Pair(ResourceType.Gold, 800 * l)); list.Add(Pair(ResourceType.Steel, 300 * l)); break;
-                case WorldNodeKind.MutantBoss: list.Add(Pair(ResourceType.Gold, 1500 * l)); list.Add(Pair(ResourceType.Diamonds, 5 * l)); break;
+                case WorldNodeKind.MutantBoss: list.Add(Pair(ResourceType.Gold, 1500 * l)); list.Add(Pair(ResourceType.Gold, 5 * l)); break;
                 default: list.Add(Pair(ResourceType.Gold, 150 * l)); list.Add(Pair(ResourceType.Steel, 100 * l)); break;
             }
             return list;

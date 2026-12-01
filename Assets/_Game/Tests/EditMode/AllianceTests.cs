@@ -297,7 +297,7 @@ namespace Deadzone.Tests
             long food = world.Get(ResourceType.Food);
             Assert.AreEqual(AllianceResult.UnknownTech, alliance.Donate("ghost", ResourceType.Food, 1000));
             Assert.AreEqual(AllianceResult.InvalidAmount, alliance.Donate("gather", ResourceType.Food, 50));
-            Assert.AreEqual(AllianceResult.InvalidAmount, alliance.Donate("gather", ResourceType.Diamonds, 1000));
+            Assert.AreEqual(AllianceResult.InvalidAmount, alliance.Donate("gather", ResourceType.Energy, 1000));
             world.Set(ResourceType.Food, 500);
             Assert.AreEqual(AllianceResult.CannotAfford, alliance.Donate("gather", ResourceType.Food, 1000));
             Assert.AreEqual(500, world.Get(ResourceType.Food));
@@ -351,9 +351,9 @@ namespace Deadzone.Tests
             Found();
             world.Set(ResourceType.AllianceCredits, 2000);
             AllianceShopItem diamonds = AllianceService.ShopItems.First(i => i.id == "diamonds");
-            long before = world.Get(ResourceType.Diamonds);
+            long before = world.Get(ResourceType.Gold);
             Assert.AreEqual(AllianceResult.Success, alliance.Buy("diamonds"));
-            Assert.AreEqual(before + 30, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(before + 30, world.Get(ResourceType.Gold));
             Assert.AreEqual(2000 - diamonds.creditCost, world.Get(ResourceType.AllianceCredits));
             Assert.AreEqual(AllianceResult.DailyLimit, alliance.Buy("diamonds"));
 
@@ -572,10 +572,10 @@ namespace Deadzone.Tests
             Assert.IsTrue(alliance.CanClaimTitan);
             Assert.AreEqual(AllianceResult.NothingToDo, alliance.StartTitanHunt(), "claim first");
 
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(AllianceResult.Success, alliance.ClaimTitan());
             Assert.AreEqual(AllianceResult.NothingToDo, alliance.ClaimTitan());
-            Assert.GreaterOrEqual(world.Get(ResourceType.Diamonds), diamonds + 50);
+            Assert.GreaterOrEqual(world.Get(ResourceType.Gold), diamonds + 50);
             Assert.AreEqual(AllianceResult.Success, alliance.StartTitanHunt(), "a new hunt after the claim");
             Assert.AreEqual(2, alliance.State.titan.huntNumber);
             Assert.Greater(alliance.State.titan.level, 1 - 1);
@@ -614,10 +614,10 @@ namespace Deadzone.Tests
             Assert.IsTrue(alliance.CanClaimCompetition);
             int rank = alliance.PreviousRank;
             Assert.That(rank, Is.InRange(1, 6));
-            long diamonds = world.Get(ResourceType.Diamonds);
+            long diamonds = world.Get(ResourceType.Gold);
             Assert.AreEqual(AllianceResult.Success, alliance.ClaimCompetition());
             Assert.AreEqual(AllianceResult.NothingToDo, alliance.ClaimCompetition());
-            Assert.AreEqual(diamonds + AllianceService.CompetitionRewards(rank)[0].amount, world.Get(ResourceType.Diamonds));
+            Assert.AreEqual(diamonds + AllianceService.CompetitionRewards(rank)[0].amount, world.Get(ResourceType.Gold));
             Assert.AreEqual(0, alliance.Player.weeklyContribution, "a new week starts from zero");
         }
 
@@ -669,7 +669,7 @@ namespace Deadzone.Tests
             Assert.IsNotNull(world.Data.alliance);
             Assert.IsFalse(world.Data.alliance.joined);
             Assert.AreEqual(food, world.Get(ResourceType.Food));
-            Assert.AreEqual(15, SaveService.CurrentVersion);
+            Assert.AreEqual(16, SaveService.CurrentVersion);
         }
 
         [Test]

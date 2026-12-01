@@ -305,11 +305,11 @@ namespace Deadzone.Alliance
             var rewards = new List<ResourceAmount>
             {
                 new ResourceAmount { type = ResourceType.Gold, amount = 5000L * level },
-                new ResourceAmount { type = ResourceType.Diamonds, amount = 50 }
+                new ResourceAmount { type = ResourceType.Gold, amount = 50 }
             };
             long best = 0;
             foreach (TitanDamageData d in State.titan.damage) best = Math.Max(best, d.damage);
-            if (TitanDamage("player") >= best) rewards.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = 100 });
+            if (TitanDamage("player") >= best) rewards.Add(new ResourceAmount { type = ResourceType.Gold, amount = 100 });
             return rewards;
         }
 
@@ -367,7 +367,7 @@ namespace Deadzone.Alliance
         public static List<ResourceAmount> CompetitionRewards(int rank)
         {
             long diamonds = rank == 1 ? 100 : rank == 2 ? 60 : rank == 3 ? 30 : 10;
-            return new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Diamonds, amount = diamonds }, new ResourceAmount { type = ResourceType.AllianceCredits, amount = diamonds * 5 } };
+            return new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Gold, amount = diamonds }, new ResourceAmount { type = ResourceType.AllianceCredits, amount = diamonds * 5 } };
         }
 
         public int PreviousRank => State.previousWeek < 0 ? 0 : Rank(BuildStandings(1.0, State.previousWeekScore));

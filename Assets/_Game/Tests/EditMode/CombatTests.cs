@@ -463,10 +463,10 @@ namespace Deadzone.Tests
             hospital.ReceiveCasualties("recruit_t1", 20);
             hospital.Heal("recruit_t1", 10);
             string id = hospital.Queue[0].jobId;
-            world.Set(ResourceType.Diamonds, 0);
+            world.Set(ResourceType.Gold, 0);
             Assert.IsFalse(hospital.TryInstantFinish(id));
             Assert.AreEqual(0, troops.GetCount("recruit_t1"));
-            world.Set(ResourceType.Diamonds, 100);
+            world.Set(ResourceType.Gold, 100);
             Assert.IsTrue(hospital.TryInstantFinish(id));
             Assert.AreEqual(10, troops.GetCount("recruit_t1"));
         }

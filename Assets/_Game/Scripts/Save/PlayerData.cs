@@ -13,6 +13,7 @@ using Deadzone.Season;
 using Deadzone.Shop;
 using Deadzone.Troops;
 using Deadzone.World;
+using Deadzone.Drones;
 
 namespace Deadzone.SaveSystem
 {
@@ -87,6 +88,8 @@ namespace Deadzone.SaveSystem
         // ---- Save version 14 (PHASE 11, offline simulation)
         public SeasonSaveData season = new SeasonSaveData();
 
+        public List<DroneSlotData> drones = new List<DroneSlotData>();
+
         public static PlayerData CreateNew(GameConfig config) => CreateNew(config, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 
         /// <summary>'nowUtc' comes from the game clock so a new save and the production anchors share one time source.</summary>
@@ -106,6 +109,7 @@ namespace Deadzone.SaveSystem
             }
 
             AddStartingBuildings(data, config.startingBuildings, nowUtc);
+            DroneService.EnsureDroneData(data);
             data.lastLoginUtc = nowUtc;
             data.lastSeenUtc = nowUtc;
             return data;

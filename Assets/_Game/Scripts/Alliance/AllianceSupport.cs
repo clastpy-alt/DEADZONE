@@ -46,7 +46,8 @@ namespace Deadzone.Alliance
             new AllianceShopItem { id = "steel", creditCost = 50, dailyLimit = 5, resource = ResourceType.Steel, amount = 5000 },
             new AllianceShopItem { id = "gold", creditCost = 80, dailyLimit = 3, resource = ResourceType.Gold, amount = 6000 },
             new AllianceShopItem { id = "ticket", creditCost = 200, dailyLimit = 2, itemId = "recruitment_ticket", amount = 1 },
-            new AllianceShopItem { id = "diamonds", creditCost = 300, dailyLimit = 1, resource = ResourceType.Diamonds, amount = 30 }
+            new AllianceShopItem { id = "diamonds", creditCost = 300, dailyLimit = 1, resource = ResourceType.Gold, amount = 30 },
+            new AllianceShopItem { id = "battlechip", creditCost = 120, dailyLimit = 5, resource = ResourceType.BattleChip, amount = 10 }
         };
 
         public static readonly ResourceType[] DonationResources = { ResourceType.Food, ResourceType.Wood, ResourceType.Steel, ResourceType.Fuel, ResourceType.Gold };

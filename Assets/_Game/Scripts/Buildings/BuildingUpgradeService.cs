@@ -12,7 +12,7 @@ namespace Deadzone.Buildings
         /// <summary>A cost line is larger than the wallet can ever hold: it could never be paid. Fix: upgrade the Warehouse.</summary>
         StorageTooSmall,
         /// <summary>Instant upgrade only: the diamond price of skipping the timer is not affordable.</summary>
-        NotEnoughDiamonds
+        NotEnoughGold
     }
     /// <summary>Result of CheckUpgrade: why it is blocked, and exactly what is missing.</summary>
     public sealed class UpgradeCheck
@@ -171,7 +171,7 @@ namespace Deadzone.Buildings
             BuildingDefinition definition = buildings.GetDefinition(buildingId);
             if (definition != null && definition.IsHeadquarters) return HeadquartersProgressionConfig.InstantDiamonds(seconds);
             long minutes = (seconds + 59) / 60;
-            return minutes * Math.Max(1, config.instantFinishDiamondsPerMinute);
+            return minutes * Math.Max(1, config.instantFinishGoldPerMinute);
         }
 
         /// <summary>Upgrade time of the next level after the duration factor (what TryStartUpgrade would schedule). 0 when not upgradable.</summary>
@@ -200,11 +200,11 @@ namespace Deadzone.Buildings
             long diamonds = DiamondsFor(buildingId, UpgradeSeconds(check.target));
             var payment = new List<ResourceAmount>();
             foreach (ResourceAmount cost in check.target.upgradeCost) payment.Add(new ResourceAmount { type = cost.type, amount = cost.amount });
-            if (diamonds > 0) payment.Add(new ResourceAmount { type = ResourceType.Diamonds, amount = diamonds });
+            if (diamonds > 0) payment.Add(new ResourceAmount { type = ResourceType.Gold, amount = diamonds });
 
             long diamondsNeeded = diamonds;
-            foreach (ResourceAmount cost in check.target.upgradeCost) if (cost.type == ResourceType.Diamonds) diamondsNeeded += cost.amount;
-            if (wallet.Get(ResourceType.Diamonds) < diamondsNeeded) return UpgradeBlockReason.NotEnoughDiamonds;
+            foreach (ResourceAmount cost in check.target.upgradeCost) if (cost.type == ResourceType.Gold) diamondsNeeded += cost.amount;
+            if (wallet.Get(ResourceType.Gold) < diamondsNeeded) return UpgradeBlockReason.NotEnoughGold;
             if (payment.Count > 0 && !wallet.TrySpendAll(payment)) return UpgradeBlockReason.InsufficientResources;
 
             BuildingInstanceData instance = buildings.GetInstance(buildingId);
@@ -230,7 +230,7 @@ namespace Deadzone.Buildings
             ConstructionJobData job = GetJob(buildingId);
             if (job == null) return false;
             long cost = GetInstantFinishCost(buildingId);
-            if (cost > 0 && !wallet.TrySpend(ResourceType.Diamonds, cost)) return false;
+            if (cost > 0 && !wallet.TrySpend(ResourceType.Gold, cost)) return false;
             job.endUtc = Math.Min(job.endUtc, buildings.Now());
             Complete(job);
             saveRequested?.Invoke();

@@ -23,7 +23,7 @@ namespace Deadzone.UI
     /// </summary>
     public sealed partial class MilitaryPanel : MonoBehaviour
     {
-        public enum Tab { Troops, Squad, Battle, Hospital, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Mail, Help, Vip, Shop, Pass, Alliance, Season, Convoy }
+        public enum Tab { Troops, Squad, Battle, Hospital, Drones, Map, Marches, Radar, Research, Quests, Daily, Events, Calendar, Profile, Mail, Help, Vip, Shop, Pass, Alliance, Season, Convoy }
 
         private static MilitaryPanel instance;
 
@@ -48,7 +48,7 @@ namespace Deadzone.UI
         /// <summary>Two-level navigation: four groups on top, the tabs of the active group below (instead of twenty buttons at once).</summary>
         private static readonly KeyValuePair<string, Tab[]>[] Groups =
         {
-            new KeyValuePair<string, Tab[]>("nav.group.army", new[] { Tab.Troops, Tab.Squad, Tab.Battle, Tab.Hospital }),
+            new KeyValuePair<string, Tab[]>("nav.group.army", new[] { Tab.Troops, Tab.Squad, Tab.Battle, Tab.Hospital, Tab.Drones }),
             new KeyValuePair<string, Tab[]>("nav.group.world", new[] { Tab.Map, Tab.Marches, Tab.Radar, Tab.Convoy, Tab.Alliance, Tab.Season }),
             new KeyValuePair<string, Tab[]>("nav.group.growth", new[] { Tab.Research, Tab.Quests, Tab.Daily, Tab.Events, Tab.Calendar, Tab.Pass }),
             new KeyValuePair<string, Tab[]>("nav.group.account", new[] { Tab.Profile, Tab.Mail, Tab.Help, Tab.Vip, Tab.Shop })
@@ -202,6 +202,7 @@ namespace Deadzone.UI
                 case Tab.Squad: return "combat.squad";
                 case Tab.Battle: return "combat.title";
                 case Tab.Hospital: return "combat.hospital";
+                case Tab.Drones: return "drone.title";
                 case Tab.Map: return "world.title";
                 case Tab.Marches: return "world.marches";
                 case Tab.Radar: return "radar.title";
@@ -310,6 +311,7 @@ namespace Deadzone.UI
                 case Tab.Troops: DrawTroops(); break;
                 case Tab.Squad: DrawSquad(); break;
                 case Tab.Battle: DrawBattle(); break;
+                case Tab.Drones: DrawDrones(); break;
                 case Tab.Map: DrawMap(); break;
                 case Tab.Marches: DrawMarches(); break;
                 case Tab.Radar: DrawRadar(); break;
@@ -327,7 +329,8 @@ namespace Deadzone.UI
                 case Tab.Alliance: DrawAlliance(); break;
                 case Tab.Season: DrawSeason(); break;
                 case Tab.Convoy: DrawConvoy(); break;
-                default: DrawHospital(); break;
+                case Tab.Hospital: DrawHospital(); break;
+                default: NewText(content, "?", 28, UIColors.TextSecondary); break;
             }
         }
 

@@ -14,6 +14,7 @@ using Deadzone.SaveSystem;
 using Deadzone.Season;
 using Deadzone.Shop;
 using Deadzone.Troops;
+using Deadzone.Drones;
 using Deadzone.World;
 using UnityEngine;
 
@@ -43,6 +44,7 @@ namespace Deadzone.Core
         public static EquipmentDatabase EquipDb { get; private set; }
         public static EquipmentService Equipment { get; private set; }
         public static TroopService Troops { get; private set; }
+        public static DroneService Drones { get; private set; }
         public static SquadService Squad { get; private set; }
         public static HospitalService Hospital { get; private set; }
         public static BattleService Battles { get; private set; }
@@ -116,6 +118,7 @@ namespace Deadzone.Core
             EquipDb = null;
             Equipment = null;
             Troops = null;
+            Drones = null;
             Squad = null;
             Hospital = null;
             Battles = null;
@@ -258,7 +261,7 @@ namespace Deadzone.Core
             {
                 foreach (ResourceType type in Enum.GetValues(typeof(ResourceType)))
                 {
-                    if (type == ResourceType.Diamonds) continue;
+                    if (type == ResourceType.Gold) continue;
                     long capacity = Wallet.GetCapacity(type);
                     if (capacity > 0 && Wallet.Get(type) * 100 >= capacity * 95) return true;
                 }
@@ -330,17 +333,20 @@ namespace Deadzone.Core
             Equipment = new EquipmentService(Player, EquipDb, Heroes, Wallet, () => { Buildings.RecalculatePower(); Save(false); });
             Heroes.Equipment = Equipment;
             if (Troops != null) PlayerPower.Unregister(Troops);
-            Troops = new TroopService(Player, Wallet, Clock, TrainingBuildingLevel, Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute,
+            Troops = new TroopService(Player, Wallet, Clock, TrainingBuildingLevel, Config.cancelRefundPercent, Config.instantFinishGoldPerMinute,
                 () => { Buildings.RecalculatePower(); Save(false); });
             PlayerPower.Register(Troops);
             void SaveCombatChange() { Buildings.RecalculatePower(); Save(false); }
+            if (Drones != null) PlayerPower.Unregister(Drones);
+            Drones = new DroneService(Player, Wallet, () => TrainingBuildingLevel(BuildingType.DroneBase), SaveCombatChange);
+            PlayerPower.Register(Drones);
             Squad = new SquadService(Player, Heroes, Troops, SaveCombatChange);
             Hospital = new HospitalService(Player, Troops, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.MilitaryHospital),
-                Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
+                Config.cancelRefundPercent, Config.instantFinishGoldPerMinute, SaveCombatChange);
             Battles = new BattleService(Player, Squad, Troops, Hospital, Heroes, Wallet, Clock, TrainingBuildingLevel, SaveCombatChange);
             if (Research != null) PlayerPower.Unregister(Research);
             Research = new ResearchService(Player, Wallet, Clock, () => TrainingBuildingLevel(BuildingType.ResearchLaboratory),
-                Config.cancelRefundPercent, Config.instantFinishDiamondsPerMinute, SaveCombatChange);
+                Config.cancelRefundPercent, Config.instantFinishGoldPerMinute, SaveCombatChange);
             PlayerPower.Register(Research);
             Squad.Research = Boost;
             Squad.HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters);

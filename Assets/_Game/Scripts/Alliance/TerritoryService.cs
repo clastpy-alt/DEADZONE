@@ -317,7 +317,7 @@ namespace Deadzone.Alliance
         public static List<ResourceAmount> WeeklyRewards(int rank)
         {
             long diamonds = rank == 1 ? 80 : rank == 2 ? 50 : rank == 3 ? 30 : 10;
-            return new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Diamonds, amount = diamonds }, new ResourceAmount { type = ResourceType.Steel, amount = diamonds * 100 } };
+            return new List<ResourceAmount> { new ResourceAmount { type = ResourceType.Gold, amount = diamonds }, new ResourceAmount { type = ResourceType.Steel, amount = diamonds * 100 } };
         }
 
         public TerritoryResult ClaimWeekly()
