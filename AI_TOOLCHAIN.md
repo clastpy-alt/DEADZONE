@@ -212,3 +212,8 @@ Kapsam: mevcut Gemini/Codex/Cursor/Claude bağlantıları; **CheaperInference ve
 - **429 / TOOL-009:** Sonnet 5.5 geçmiş 429; shell sınıflandırıcı timeout devam.
 - **Runbook:** `Docs/OmniRoute/V15_FREE_ROUTING.md` · çıktı: `Logs/v15_omniroute_benchmark.json`
 - **Sonraki geliştirme görevi:** P0 `fix_repo_line_prefix.py` → DZ-001/002/003 Unity testleri (`Tools/V15_RECOVERY_COMMANDS.txt`).
+## OmniRoute `deadzone` kombosu (2026-12-01, kullanıcı isteğiyle yeniden kuruldu)
+- Kaynak: `Tools/omniroute/deadzone-combo.json` (OmniRoute > Kombolar > İçe aktar). Strateji `priority` (sırayla yedek).
+- Sıra: `cc/claude-opus-5-5` → `cc/claude-sonnet-5-5` → `cx/gpt-6.1-sol` → `cu/composer-2.5` → `gemini/gemini-3.1-flash-lite` → ücretsiz: `groq/openai/gpt-oss-120b` → `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` → `openrouter/nvidia/nemotron-3.5-super-vl:free` → `groq/qwen/qwen3.8-27b`.
+- Kesinti kök nedeni: 30 Kasım 15:04'ten beri sağlayıcı model listelerinde neredeyse tüm modeller "chat için gizli" idi → her istek 404 "Model not found" / "Combo has no executable targets". Kombodaki modeller Sağlayıcılar sayfasından görünür yapıldı; 9 hedefin 8'i canlı test OK (Codex haftalık kota dolu, 3 Aralık'ta yenilenir; kombo otomatik atlar).
+- Bir model 404 verirse: Sağlayıcılar > ilgili sağlayıcı > Mevcut Modeller > göz simgesi (gizli olmamalı).
