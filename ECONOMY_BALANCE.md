@@ -123,3 +123,11 @@ Tüm seviyelerin (L1→L35) toplam süresi ≈ 42 gün (tek yuva, tek bina).
 - (ÇÖZÜLDÜ, 02.5) Depo işlevsel: depolama `20.000 × 1.42^(L−1)` (cüzdan kapasitesine eklenir). Bir maliyet toplam kapasiteyi aşarsa yükseltme `StorageTooSmall` nedeniyle engellenir ve arayüz "Depoyu geliştir" uyarısı verir. Validate Economy her kaynak için maliyetin ulaşılabilirliğini denetler.
 - Süre eğrisi (×1.25) çok uzundur (L35 ≈ 8,4 gün); hızlandırma öğeleri ve VIP yuvaları eklenince yeniden dengelenmeli.
 - Elmas hızlandırma oranı (1 elmas/dk) yer tutucudur; gerçek ekonomi ve satın alma Faz 06+.
+
+
+## 12. Araştırma ekonomisi (2026-12-01 spec)
+- 72 teknoloji: Ekonomi 15, Askerî 20, İnşaat 12, Savunma 15, Sezon 10. Seviye tavanı 10–20.
+- Maliyet/süre mevcut formülle ölçeklenir: `Cost(level,tier)` altın+çelik, `Seconds(level,tier)` 60 sn × 2^(level-1) × (1+0.5×(tier-1)); Araştırma Hızı bonusu böler.
+- Teknoloji gücü: seviye başına 100 × 1,5^(n-1) (100/150/225/337/506); dal gücü ve toplam güç tamamlanmış seviyelerden hesaplanır.
+- Sezon 1 penceresi 2026-12-15 – 2027-03-15 (UTC); pencere dışında sezon teknolojileri `SeasonLocked` ile reddedilir. Sezon ilerlemesi kalıcı kayıtta tutulur, bonuslar sezon kapanınca da geçerli kalır (spec gereği).
+- Hızlandırıcı: yalnız Genel + Araştırma hızlandırıcıları (`InventoryService`), inşaat/eğitim hızlandırıcıları araştırmada reddedilir.
