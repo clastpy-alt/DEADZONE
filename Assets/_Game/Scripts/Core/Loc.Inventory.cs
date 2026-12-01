@@ -13,6 +13,8 @@ namespace Deadzone.Core
             { "item.cat.construction", new[] { "İnşaat Hızlandırma", "Construction Speedups" } },
             { "item.cat.research", new[] { "Araştırma Hızlandırma", "Research Speedups" } },
             { "item.cat.training", new[] { "Eğitim Hızlandırma", "Training Speedups" } },
+            { "item.cat.general",  new[] { "Genel Hızlandırıcı", "General Speedups" } },
+            { "item.cat.equipment", new[] { "Ekipman", "Equipment" } },
             { "item.cat.equipment", new[] { "Ekipman", "Equipment" } },
             { "item.cat.shard", new[] { "Kahraman Parçaları", "Hero Shards" } },
             { "item.cat.special", new[] { "Özel Eşyalar", "Special Items" } },
@@ -28,6 +30,7 @@ namespace Deadzone.Core
             // ---- names (templates: {0}/{1} come from the item's numbers)
             { "item.name.pack", new[] { "{0} Paketi ({1})", "{0} Pack ({1})" } },
             { "item.name.xpbook", new[] { "{0} XP Kitabı", "{0} XP Book" } },
+            { "item.name.general", new[] { "Genel Hızlandırıcı ({0})", "General Speedup ({0})" } },
             { "item.name.construction", new[] { "İnşaat Hızlandırma ({0})", "Construction Speedup ({0})" } },
             { "item.name.research",     new[] { "Araştırma Hızlandırma ({0})", "Research Speedup ({0})" } },
             { "item.name.training",     new[] { "Eğitim Hızlandırma ({0})", "Training Speedup ({0})" } },
@@ -41,11 +44,14 @@ namespace Deadzone.Core
             { "item.desc.construction", new[] { "Çalışan bir inşaatı {0} kısaltır.", "Shortens a running construction by {0}." } },
             { "item.desc.research",     new[] { "Çalışan bir araştırmayı {0} kısaltır.", "Shortens a running research by {0}." } },
             { "item.desc.training",     new[] { "Çalışan bir birlik eğitimini {0} kısaltır.", "Shortens a running troop training by {0}." } },
+            { "item.desc.general",      new[] { "Herhangi bir çalışan kuyruğu {0} kısaltır.", "Shortens any running queue by {0}." } },
             { "item.desc.locked", new[] { "Bu eşyanın kullanılacağı sistem henüz geliştirilmedi.", "The system that uses this item is not available yet." } },
             { "inventory.reason.noresearch", new[] { "Hızlandırılacak araştırma yok", "No running research to speed up" } },
             { "inventory.reason.notraining", new[] { "Hızlandırılacak eğitim yok", "No running training to speed up" } },
+            { "inventory.reason.noqueue",    new[] { "Hızlandırılacak çalışan kuyruk yok", "No running queue to speed up" } },
             { "inventory.toast.research_speedup", new[] { "Araştırma {0} kısaldı", "Research shortened by {0}" } },
             { "inventory.toast.training_speedup", new[] { "Eğitim {0} kısaldı", "Training shortened by {0}" } },
+            { "inventory.summary", new[] { "HIZLANDIRMA", "SPEED-UPS" } },
 
             // ---- inventory screen
             { "inventory.title", new[] { "Envanter", "Inventory" } },
@@ -92,6 +98,12 @@ namespace Deadzone.Core
             { "heroes.xpbook", new[] { "XP Kitabı", "XP Book" } },
             { "heroes.cost.books", new[] { "XP kitapları: {0} XP", "XP books: {0} XP" } },
             { "heroes.reason.nobook", new[] { "XP kitabın yok. Envanter'deki kitaplar buradan kullanılır.", "You have no XP books. Books from the inventory are used here." } },
+
+            // ---- hızlandırma özeti (envanter sağ alt "Hızlandırma" paneli)
+            { "speedup.cat.general",      new[] { "Genel Hızlandırıcı",   "General Speedups" } },
+            { "speedup.cat.construction", new[] { "İnşaat Hızlandırma",   "Construction Speedups" } },
+            { "speedup.cat.research",     new[] { "Araştırma Hızlandırma", "Research Speedups" } },
+            { "speedup.cat.training",     new[] { "Eğitim Hızlandırma",   "Training Speedups" } },
         };
     }
 }

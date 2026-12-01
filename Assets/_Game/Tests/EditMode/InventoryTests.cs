@@ -73,7 +73,7 @@ namespace Deadzone.Tests.EditMode
             MakeItem("xp_100", ItemCategory.HeroXpBook, ItemEffect.HeroExperience, 100);
             MakeItem("xp_500", ItemCategory.HeroXpBook, ItemEffect.HeroExperience, 500);
             MakeItem("speed_1m", ItemCategory.ConstructionSpeedup, ItemEffect.ConstructionSpeedup, 60);
-            MakeItem("speed_60m", ItemCategory.ConstructionSpeedup, ItemEffect.ConstructionSpeedup, 3600);
+            MakeItem("constr_speedup_1h", ItemCategory.ConstructionSpeedup, ItemEffect.ConstructionSpeedup, 3600);
             MakeItem("research_ph", ItemCategory.ResearchSpeedup, ItemEffect.None, 300);
 
             changedCalls = 0;
@@ -500,8 +500,8 @@ namespace Deadzone.Tests.EditMode
                 StringAssert.Contains("5.000", pack.GetName());
                 StringAssert.Contains("Steel", pack.GetName());
 
-                var speedup = items.definitions.Find(i => i.itemId == "speed_60m");
-                StringAssert.Contains("60", speedup.GetName());
+                var speedup = items.definitions.Find(i => i.itemId == "constr_speedup_1h");
+                StringAssert.Contains("1s", speedup.GetName());
             }
             finally { Loc.SetLanguage(previous); }
         }

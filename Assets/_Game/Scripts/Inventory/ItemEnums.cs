@@ -5,14 +5,15 @@ namespace Deadzone.Inventory
     {
         ResourcePack = 0,
         HeroXpBook = 1,
-        ConstructionSpeedup = 2,
-        ResearchSpeedup = 3,
-        TrainingSpeedup = 4,
+        ConstructionSpeedup = 2,   // only construction
+        ResearchSpeedup = 3,       // only research / technology
+        TrainingSpeedup = 4,       // only troop training
         Equipment = 5,
         HeroShard = 6,
         Special = 7,
         RecruitmentTicket = 8,
-        AbilityBook = 9
+        AbilityBook = 9,
+        GeneralSpeedup = 10        // any queue (construction / research / training)
     }
 
     /// <summary>What using the item does. None = the system that would use it does not exist yet, so the item cannot be used.</summary>
@@ -23,7 +24,8 @@ namespace Deadzone.Inventory
         HeroExperience = 2,
         ConstructionSpeedup = 3,
         ResearchSpeedup = 4,
-        TrainingSpeedup = 5
+        TrainingSpeedup = 5,
+        GeneralSpeedup = 6         // applies to whichever queue the player selects
     }
 
     /// <summary>What kind of target the player has to pick before using the item.</summary>
@@ -32,8 +34,9 @@ namespace Deadzone.Inventory
         None,
         Hero,
         Construction,
-        Research,     // no explicit target — applies to the running research job
-        Training      // target = jobId of the running training queue
+        Research,       // applies to the running research job (no explicit target needed)
+        Training,       // target = jobId of the running training queue
+        AnyQueue        // general speedup: player picks construction / research / training
     }
 
     public enum ItemUseResult

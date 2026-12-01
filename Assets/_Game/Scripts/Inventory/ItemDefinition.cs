@@ -43,6 +43,7 @@ namespace Deadzone.Inventory
                     case ItemEffect.ConstructionSpeedup: return ItemTargetKind.Construction;
                     case ItemEffect.ResearchSpeedup: return ItemTargetKind.Research;
                     case ItemEffect.TrainingSpeedup: return ItemTargetKind.Training;
+                    case ItemEffect.GeneralSpeedup:  return ItemTargetKind.AnyQueue;
                     default: return ItemTargetKind.None;
                 }
             }
@@ -83,6 +84,7 @@ namespace Deadzone.Inventory
                 case ItemCategory.ConstructionSpeedup:
                 case ItemCategory.ResearchSpeedup:
                 case ItemCategory.TrainingSpeedup:
+                case ItemCategory.GeneralSpeedup:
                     return string.Format(template, FormatMinutes(effectValue));
                 default:
                     return template;
@@ -106,6 +108,8 @@ namespace Deadzone.Inventory
                     return string.Format(Loc.T("item.desc.research"), FormatMinutes(effectValue));
                 case ItemEffect.TrainingSpeedup:
                     return string.Format(Loc.T("item.desc.training"), FormatMinutes(effectValue));
+                case ItemEffect.GeneralSpeedup:
+                    return string.Format(Loc.T("item.desc.general"), FormatMinutes(effectValue));
                 default:
                     return Loc.T("item.desc.locked");
             }
@@ -124,8 +128,9 @@ namespace Deadzone.Inventory
                     case ItemCategory.ResourcePack: return UI.UiIcons.ForResource(effectResource);
                     case ItemCategory.HeroXpBook: return "nav_heroes";
                     case ItemCategory.ConstructionSpeedup: return "side_construction";
-                    case ItemCategory.ResearchSpeedup: return "side_research";
-                    case ItemCategory.TrainingSpeedup: return "nav_troops";
+                    case ItemCategory.ResearchSpeedup:     return "side_research";
+                    case ItemCategory.TrainingSpeedup:     return "nav_troops";
+                    case ItemCategory.GeneralSpeedup:      return "hud_speed";
                     default: return null;
                 }
             }

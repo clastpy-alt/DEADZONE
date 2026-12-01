@@ -58,6 +58,7 @@ namespace Deadzone.UI
             }
             instance.w.panel.Show();
             instance.ShowList();
+            SpeedupSummaryPanel.EnsureExists();
         }
 
         public void Hide() => w.panel.Hide();
@@ -189,9 +190,11 @@ namespace Deadzone.UI
             {
                 case ItemCategory.ResourcePack: return "item.cat.resource";
                 case ItemCategory.HeroXpBook: return "item.cat.xp";
+                case ItemCategory.GeneralSpeedup: return "item.cat.general";
                 case ItemCategory.ConstructionSpeedup: return "item.cat.construction";
                 case ItemCategory.ResearchSpeedup: return "item.cat.research";
                 case ItemCategory.TrainingSpeedup: return "item.cat.training";
+                case ItemCategory.GeneralSpeedup: return "item.cat.general";
                 case ItemCategory.Equipment: return "item.cat.equipment";
                 case ItemCategory.HeroShard: return "item.cat.shard";
                 case ItemCategory.RecruitmentTicket: return "recruit.ticket";

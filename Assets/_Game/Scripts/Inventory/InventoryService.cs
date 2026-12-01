@@ -188,9 +188,71 @@ namespace Deadzone.Inventory
                     long remaining = Troops.RemainingSeconds(job);
                     return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
                 }
+                case ItemEffect.GeneralSpeedup:
+                {
+                    // General speedup: remaining seconds of whichever queue targetId refers to
+                    long remaining = GeneralRemaining(targetId);
+                    return remaining <= 0 ? 0 : (int)Math.Min(have, (remaining + value - 1) / value);
+                }
                 default:
                     return 0;
             }
+        }
+
+        private long ApplyGeneralSpeedup(string targetId, long seconds)
+        {
+            if (!string.IsNullOrEmpty(targetId))
+            {
+                if (targetId.StartsWith("construction:"))
+                    return upgrades.ApplySpeedup(targetId.Substring(13), seconds) ? seconds : 0;
+                if (targetId == "research")
+                    return (Research != null && Research.ApplySpeedup(seconds)) ? seconds : 0;
+                if (targetId.StartsWith("training:"))
+                {
+                    if (Troops == null) return 0;
+                    TrainingJobData tj2 = Troops.GetJobById(targetId.Substring(9));
+                    return (tj2 != null && Troops.ApplySpeedup(tj2.jobId, seconds)) ? seconds : 0;
+                }
+            }
+            // Auto-apply to the longest remaining queue
+            long rc = upgrades.RemainingSeconds(null);
+            long rr = Research != null ? Research.RemainingSeconds : 0;
+            TrainingJobData tj = Troops?.AnyRunningJob();
+            long rt = Troops != null ? Troops.RemainingSeconds(tj) : 0;
+            if (rc >= rr && rc >= rt) { ConstructionJobData cj = FindAnyConstructionJob(); return cj != null && upgrades.ApplySpeedup(cj.buildingId, seconds) ? seconds : 0; }
+            if (rr >= rc && rr >= rt) return (Research != null && Research.ApplySpeedup(seconds)) ? seconds : 0;
+            return (tj != null && Troops!.ApplySpeedup(tj.jobId, seconds)) ? seconds : 0;
+        }
+
+        private ConstructionJobData FindAnyConstructionJob()
+        {
+            if (!Game.IsInitialized || Game.Buildings == null) return null;
+            foreach (Deadzone.Buildings.BuildingInstanceData b in Game.Buildings.Instances)
+            {
+                ConstructionJobData job = upgrades.GetJob(b.buildingId);
+                if (job != null) return job;
+            }
+            return null;
+        }
+
+        private long GeneralRemaining(string targetId)
+        {
+            if (!string.IsNullOrEmpty(targetId))
+            {
+                // targetId encodes which queue: "construction:<id>", "research", "training:<jobId>"
+                if (targetId.StartsWith("construction:"))
+                    return upgrades.RemainingSeconds(upgrades.GetJob(targetId.Substring(13)));
+                if (targetId == "research")
+                    return Research != null ? Research.RemainingSeconds : 0;
+                if (targetId.StartsWith("training:"))
+                    return Troops != null ? Troops.RemainingSeconds(Troops.GetJobById(targetId.Substring(9))) : 0;
+            }
+            // Auto-pick the longest remaining queue
+            long c = upgrades.RemainingSeconds(null); // will return 0 for null job
+            long r = Research != null ? Research.RemainingSeconds : 0;
+            TrainingJobData tj = Troops?.AnyRunningJob();
+            long t = Troops != null ? Troops.RemainingSeconds(tj) : 0;
+            return Math.Max(c, Math.Max(r, t));
         }
 
         private long HeroXpRemaining(string heroId)
@@ -231,6 +293,10 @@ namespace Deadzone.Inventory
                     if (tj == null) return ItemUseResult.TargetFull;
                     break;
                 }
+                case ItemTargetKind.AnyQueue:
+                    // General speedup: at least one queue must be running
+                    if (GeneralRemaining(targetId) <= 0) return ItemUseResult.TargetFull;
+                    break;
             }
 
             int max = MaxUsable(itemId, targetId);
@@ -289,6 +355,8 @@ namespace Deadzone.Inventory
                     TrainingJobData tj = !string.IsNullOrEmpty(targetId) ? Troops.GetJobById(targetId) : Troops.AnyRunningJob();
                     return (tj != null && Troops.ApplySpeedup(tj.jobId, total)) ? total : 0;
                 }
+                case ItemEffect.GeneralSpeedup:
+                    return ApplyGeneralSpeedup(targetId, total);
                 default:
                     return 0;
             }
