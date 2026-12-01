@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
-- **Aktif faz:** WM.01 (koordinatlar, mantıksal grid, chunk, deterministik üretim, temel bölgeler)
+- **Aktif faz:** WM.02 (kamera matematiği, koordinat navigasyonu, dünya HUD'ı) — çekirdek tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** WM.02 — `WorldCameraMath` (pan/zoom sınırları), koordinat navigasyonu/ayrıştırma, bölge HUD parçası; testleriyle.
+- **Sonraki kesin eylem:** WM.02 kalanı — gerçek dünya kamera bileşeni (mevcut diorama üstünde), üs↔dünya geçişi ve kalıcı dünya HUD'ı; ardından WM.03 kaynak düğümleri.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,13 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## WM.02 durumu
+- [x] `WorldCameraMath`: pan/zoom sınırları, ekran↔tile eşlemesi, merkez chunk
+- [x] `WorldNavigation`: "x:y"/"x,y"/"x y" ayrıştırma, sınır, biçim, bölge adı
+- [x] Düğüm kartında bölge + dünya koordinatı satırı
+- [ ] Gerçek kamera bileşeni ve geçiş animasyonu (render katmanı WM.08)
+- [ ] Kalıcı dünya HUD'ı (koordinat/bölge çipi) ve oyuncu karargâhı işareti
 
 ## Kalan gereksinimler (1.txt özeti)
 - WM.02 kamera, üs↔dünya geçişi, dünya HUD, oyuncu karargâhı, koordinat navigasyonu
