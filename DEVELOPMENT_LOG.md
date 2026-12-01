@@ -1,3 +1,15 @@
+## 2026-12-01 — 1.txt WM.06 kalkan/keşif/taşınma
+
+**Yapılanlar:**
+- `WorldShieldService`: UTC kalkan, en fazla 72 saat, uzatma/kaldırma.
+- `WorldScoutService`: keşif yolculuğu (10 sn/kare), rapor 24 saat, max 2, Sanitize.
+- `WorldRelocationService`: üs koordinatı kayıtta, 24 saat bekleme, sınır kontrolü.
+- Testler: EM 37/37 hedefli.
+
+**Durum:** WM.06 çekirdeği tamam; UI ve takviye/rally sırada.
+**Sıradaki:** WM.07 ittifak bölgeleri/stratejik hedefler.
+
+---
 ## 2026-12-01 — 1.txt WM.05 dünya savaşı
 
 **Yapılanlar:**

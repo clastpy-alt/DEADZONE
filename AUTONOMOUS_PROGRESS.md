@@ -4,9 +4,9 @@ Güncelleme: 2026-12-01
 
 ## Durum
 - **Aktif TXT:** 1.txt — MASSIVE OPEN WORLD MAP SYSTEM
-- **Aktif faz:** WM.05 (savaş köprüsü, zombi/elit/boss, ganimet) — çekirdek tamam
+- **Aktif faz:** WM.06 (kalkan, keşif, üs taşıma) — çekirdek tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** WM.05 kalanı — görev raporu kartı/savaş sonucu bildirimi; ardından WM.06 kalkan/keşif/taşınma.
+- **Sonraki kesin eylem:** WM.06 kalanı — kalkan/keşif/taşınma UI'ı ve takviye/rally temeli; ardından WM.07 ittifak bölgeleri.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,13 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## WM.06 durumu (çekirdek)
+- [x] `WorldShieldService`: UTC kalkan, +72 saate kadar uzatma, kaldırma
+- [x] `WorldScoutService`: keşif yolculuğu, intel raporu, 24 saat ömür, max 2, Sanitize
+- [x] `WorldRelocationService`: büyük dünyada üs koordinatı, 24 saat bekleme, kayıt
+- [x] Testler: 37/37 (WM.06 hedefli)
+- [ ] Takviye/rally temeli + UI kartları
 
 ## WM.05 durumu (çekirdek)
 - [x] `WorldEntityCombat`: sürü/elit/boss savunmacıları, CombatEngine köprüsü, kayıpların dönüşe yansıması

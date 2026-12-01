@@ -92,6 +92,20 @@ namespace Deadzone.World
         public int y;
     }
 
+    /// <summary>WM.06 scout report: target intel becomes readable at <see cref="arriveUtc"/>.</summary>
+    [Serializable]
+    public sealed class WorldScoutReportData
+    {
+        public string entityId;
+        public int x;
+        public int y;
+        public int kind;
+        public int level;
+        public int resource;
+        public long amount;
+        public long arriveUtc;
+    }
+
     /// <summary>WM.04: one army travelling to a large-world entity and back.</summary>
     [Serializable]
     public sealed class WorldMissionData
@@ -125,6 +139,12 @@ namespace Deadzone.World
         public long radarRefreshUtc;
         public int radarMissionsDone;
         public List<ResearchLevelData> research = new List<ResearchLevelData>();
+        /// <summary>WM.06 shield timestamp, scout reports and base tile on the large world.</summary>
+        public long shieldUntilUtc;
+        public List<WorldScoutReportData> scouts = new List<WorldScoutReportData>();
+        public int baseX = -1;
+        public int baseY = -1;
+        public long lastRelocateUtc;
         /// <summary>WM.04 large-world missions; old saves load as null and are sanitized on first use.</summary>
         public List<WorldMissionData> missions = new List<WorldMissionData>();
         /// <summary>WM.03 bookmarks; old saves load as null and are sanitized on first use.</summary>
