@@ -15,8 +15,14 @@ namespace Deadzone.Visuals
         public static int LastWalkerDisplayCount { get; private set; } = 5;
         public static bool HasResult => LastBlockReason != BattleBlockReason.None || LastReport != null;
 
+        /// <summary>The stage of the last queued stage fight (0 = the last fight was a defense wave or none). Survives ClearPending: the result screen's "repeat" uses it.</summary>
+        public static int LastQueuedStage { get; private set; }
+        public static bool LastQueuedDefense { get; private set; }
+
         public static void QueueStageFight(int stage)
         {
+            LastQueuedStage = stage;
+            LastQueuedDefense = false;
             PendingStage = stage;
             PendingDefenseWave = false;
             LastReport = null;
@@ -25,6 +31,8 @@ namespace Deadzone.Visuals
 
         public static void QueueDefenseWave()
         {
+            LastQueuedStage = 0;
+            LastQueuedDefense = true;
             PendingStage = 0;
             PendingDefenseWave = true;
             LastReport = null;
@@ -90,6 +98,8 @@ namespace Deadzone.Visuals
         {
             PendingStage = 0;
             PendingDefenseWave = false;
+            LastQueuedStage = 0;
+            LastQueuedDefense = false;
             LastBlockReason = BattleBlockReason.None;
             LastReport = null;
             LastWalkerDisplayCount = 5;

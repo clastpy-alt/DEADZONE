@@ -467,7 +467,11 @@ namespace Deadzone.UI
         {
             if (BattlePresentationSession.LastBlockReason == BattleBlockReason.None && BattlePresentationSession.LastReport == null) return;
             ShowResult(BattlePresentationSession.LastBlockReason);
-            if (BattlePresentationSession.LastReport != null) lastReport = BattlePresentationSession.LastReport;
+            if (BattlePresentationSession.LastReport != null)
+            {
+                lastReport = BattlePresentationSession.LastReport;
+                BattleResultScreen.Show(lastReport); // full-screen result above this panel; the report card below stays for later
+            }
             tab = Tab.Battle;
             BattlePresentationSession.ConsumeResult();
         }

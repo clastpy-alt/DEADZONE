@@ -21,6 +21,9 @@ namespace Deadzone.UI
             content = animatedContent;
         }
 
+        /// <summary>Length of the show/hide animation (default 0.18 s). Full-screen panels use a longer one.</summary>
+        public void SetDuration(float seconds) => duration = Mathf.Max(0.01f, seconds);
+
         public void Show()
         {
             IsOpen = true;

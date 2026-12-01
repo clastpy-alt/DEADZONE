@@ -108,6 +108,7 @@ namespace Deadzone.EditorTools
             UIFactory.AutoSize(value, 16f, 30f);
 
             root.gameObject.AddComponent<TooltipTrigger>();
+            root.gameObject.AddComponent<AnimatedCounter>().Bind(value);
             var view = root.gameObject.AddComponent<ResourceCounterView>();
             view.Configure(ResourceType.Food, value);
             return root.gameObject;

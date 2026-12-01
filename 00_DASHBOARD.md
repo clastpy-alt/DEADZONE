@@ -41,6 +41,13 @@ Kaynak ve Windows Playtest **v0.17.0 / 259 MB** (yerel derleme, 0 istisna, masa�
 - [ ] P3 · ANIM-001 · Animator Controller tamamlama: Zombie_Walker ve Marcus için Idle/Walk/Attack/Death state machine; LOD2'de basit animasyon · bağımlı: DZ-023 · onay: evet · bitiş: 3 state geçişi Unity'de doğrulandı, iskelet korunur · test: AnimationStateTests + PlayMode · commit: —
 - [ ] P3 · GFX-009 · Üs bina kademeleri görsel farkı: HQ 1→10→20→30 normal kamerada silüet ayırt edilebilirliği; bina kimliği ve collider korunur · bağımlı: GFX-003 · onay: evet · bitiş: 4 kademe önizleme görüntüsü, bina kimliği değişmez · test: BuildingKademeTests + ekran görüntüsü · commit: —
 - [ ] P3 · DZ-025 · Komutan Profili (DZ-010) + Build güvenliği (DZ-011) commit kararı sonrası birleştirme · bağımlı: DZ-010, DZ-011 · onay: bekliyor · bitiş: kullanıcı DZ-010 ve DZ-011'e onay verirse birleştirip commit edilir · test: CommanderProfilePlayModeTests · commit: —
+- [x] P1 · UI-001 · Kaynak HUD sayaç animasyonu (AnimatedCounter: 0,4 sn EaseOutCubic, yeşil/kırmızı flaş, kaydırma; azaltılmış harekette anında) · bağımlı: — · onay: evet (kullanıcı 2026-12-01) · bitiş: `AnimatedCounter` + `ResourceCounterView` entegrasyonu (eski prefab/sahne değişmeden çalışır) · test: GEÇTİ EM AnimatedCounterTests 7/7 · commit: (V25)
+- [x] P1 · UI-003 · Savaş sonuç ekranı (BattleResultScreen: başlık+simge, kayıplar, ödül sayacı, Tekrar/Kapat, 0,3 sn ölçek) · bağımlı: DZ-023 · onay: evet (kullanıcı 2026-12-01) · bitiş: savaştan dönüşte açılır; `Tools > DEADZONE > UI > Generate Battle Result Screen`; ödüllerin uçma animasyonu UI-004'e bırakıldı · test: GEÇTİ EM BattleResultScreenTests 10/10 + PM BattleResultScreenPlayModeTests 4/4 (ekran görüntüsü `Docs/Screenshots/battle_result`) · commit: (V25)
+- [?] P1 · UI-002 · Bildirim rozeti sistemi (NotificationBadge, olay tabanlı) · bağımlı: — · onay: bekliyor (kullanıcı "diğerleri onay sonrası" dedi) · bitiş: HUD ikonlarında rozet · test: EM · commit: —
+- [?] P2 · UI-004 · FlyingRewardSystem (havuz 20, Bezier, 0,8 sn) · bağımlı: UI-003 · onay: bekliyor · bitiş: ödül ikonları HUD'a uçar · test: EM · commit: —
+- [?] P2 · UI-005 · BuildingProgressChip (ekran uzayı, en çok 3 + "+N daha") · bağımlı: — · onay: bekliyor · bitiş: HudQueueChip deseniyle bina başına chip · test: EM · commit: —
+- [?] P2 · UI-006 · QuestTrackerWidget (sağ kenar, 3 kart, slide-out) · bağımlı: — · onay: bekliyor · bitiş: aktif görevler oyunda görünür · test: EM · commit: —
+- [?] P3 · UI-007 · SpeedupPickerDialog (hızlandırıcı item seçici; DZ-013 hızlandırıcı kaynağı kararına bağlı) · bağımlı: DZ-013 · onay: bekliyor · bitiş: envanterden hızlandırıcı kullanımı · test: EM · commit: —
 <!-- devamm:queue:end -->
 
 ## Checkpoint denemesi — 2026-11-29
