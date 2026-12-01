@@ -102,3 +102,7 @@
 - Kök neden: `LoginScreenDecorator` `FindFirstObjectByType<Canvas>()` kullanıyordu; AfterSceneLoad sırasında oluşan kalıcı `VersionOverlay` canvas'ı (sortingOrder 500, CanvasScaler yok) MainMenu canvas'ından önce bulunabiliyordu. Dekorasyon o canvas'a eklenince opak arka plan MainMenu'yü örtüyordu. PlayMode testi doğrudan MainMenu yüklediği için hatayı yakalamamıştı.
 - Düzeltme: `FindMenuCanvas()` yalnız adı "Canvas" olan, CanvasScaler + GraphicRaycaster taşıyan sahne canvas'ını seçer.
 - Test güvencesi: `LoginScreenPlayModeTests` artık dekore edilen canvas'ta "DEADZONE" başlığını ve "PlayButton"u arar; gerçek build `-logintour` turu tekrar koşulur.
+
+## B-037 · Destroy edit modda hata (savaş sahnesi test; 2026-12-01) — ÇÖZÜLDÜ
+- Belirti: `BattleVfxPool/WorldMapZombieCrowd.Dispose` EditMode testlerinde `Destroy may not be called from edit mode` hatası.
+- Düzeltme: `Kill()` yardımcısı (`isPlaying ? Destroy : DestroyImmediate`); `BattlePresentationStage.Piece` ve `WorldMapZombieCrowd.Dispose` yönlendirdi.

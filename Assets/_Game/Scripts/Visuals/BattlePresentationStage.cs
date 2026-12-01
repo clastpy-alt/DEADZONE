@@ -11,7 +11,10 @@ namespace Deadzone.Visuals
     {
         public const string RootName = "BattlePresentationStage";
         public const float WalkerHeightUnits = 1.75f;
+        public const int SceneryPieces = 18;
         private static readonly Vector3 StageOrigin = new Vector3(-5500f, 0f, -7000f);
+
+        private static Material groundMaterial, sceneryDark, sceneryWall, sceneryGlow;
 
         public const int WalkersPerRow = 4;
         public const float RowDepth = 1.2f;
@@ -39,11 +42,11 @@ namespace Deadzone.Visuals
             GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
             ground.name = "Ground";
             ground.transform.SetParent(root.transform, false);
-            ground.transform.localScale = new Vector3(2.5f, 1f, 2f);
+            ground.transform.localScale = new Vector3(6f, 1f, 6f);
             var groundRenderer = ground.GetComponent<Renderer>();
-            groundRenderer.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-            groundRenderer.sharedMaterial.color = new Color(0.14f, 0.15f, 0.13f);
-            Object.Destroy(ground.GetComponent<Collider>());
+            groundRenderer.sharedMaterial = Material(ref groundMaterial, "BattleGround_PH", new Color(0.14f, 0.15f, 0.13f));
+            Kill(ground.GetComponent<Collider>());
+            BuildScenery(root.transform);
 
             Light key = new GameObject("KeyLight").AddComponent<Light>();
             key.transform.SetParent(root.transform, false);
@@ -74,6 +77,99 @@ namespace Deadzone.Visuals
             camera.transform.localPosition = new Vector3(0f, 2.1f, -7.5f);
             camera.transform.localRotation = Quaternion.Euler(9f, 0f, 0f);
             return root;
+        }
+
+        /// <summary>
+        /// FINAL.04/05: a ruined street behind the enemy line — dark skyline blocks, a few lit windows,
+        /// rubble, barricades and a red beacon. Visual only, no colliders, shadows off, deterministic layout.
+        /// </summary>
+        private static void BuildScenery(Transform root)
+        {
+            Material dark = Material(ref sceneryDark, "BattleSceneryDark_PH", new Color(0.045f, 0.05f, 0.065f));
+            Material wall = Material(ref sceneryWall, "BattleSceneryWall_PH", new Color(0.08f, 0.085f, 0.09f));
+            Material glow = Material(ref sceneryGlow, "BattleSceneryGlow_PH", new Color(1f, 0.62f, 0.25f));
+            if (dark == null) return;
+            if (glow != null)
+            {
+                glow.EnableKeyword("_EMISSION");
+                glow.SetColor("_EmissionColor", new Color(1f, 0.55f, 0.18f) * 1.6f);
+                glow.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            }
+
+            var blocks = new (float x, float z, float w, float h, float d)[]
+            {
+                (-12f, 26f, 4f, 7f, 2.5f),
+                (-7f, 23f, 2.8f, 4.5f, 2.2f),
+                (-3f, 27f, 4.2f, 9f, 2.8f),
+                (2f, 24f, 3.4f, 5.8f, 2.4f),
+                (7f, 26.5f, 3f, 7.5f, 2.4f),
+                (12f, 23.5f, 4.6f, 5f, 2.6f)
+            };
+            int index = 0;
+            foreach (var block in blocks)
+            {
+                Material material = index % 2 == 0 ? wall : dark;
+                Piece(root, "Scenery_Block_" + index, new Vector3(block.x, block.h * 0.5f, block.z),
+                    new Vector3(block.w, block.h, block.d), material);
+                index++;
+            }
+
+            // Lit windows on the two central towers, facing the camera.
+            Piece(root, "Scenery_Window_1", new Vector3(-4.2f, 4.8f, 25.55f), new Vector3(1.1f, 0.22f, 0.06f), glow);
+            Piece(root, "Scenery_Window_2", new Vector3(-1.8f, 6.2f, 25.55f), new Vector3(1.1f, 0.22f, 0.06f), glow);
+            Piece(root, "Scenery_Window_3", new Vector3(6.2f, 5.2f, 25.25f), new Vector3(0.8f, 0.18f, 0.06f), glow);
+            Piece(root, "Scenery_Window_4", new Vector3(7.6f, 6.4f, 25.25f), new Vector3(0.8f, 0.18f, 0.06f), glow);
+
+            var rubble = new (float x, float z, float s)[]
+            {
+                (-3.2f, 7.6f, 0.5f), (-2.5f, 8.2f, 0.35f), (2.9f, 7.4f, 0.6f), (3.8f, 8.3f, 0.4f), (0.4f, 8.8f, 0.3f)
+            };
+            index = 0;
+            foreach (var piece in rubble)
+            {
+                GameObject go = Piece(root, "Scenery_Rubble_" + index, new Vector3(piece.x, piece.s * 0.5f, piece.z),
+                    new Vector3(piece.s, piece.s * 0.7f, piece.s), wall);
+                go.transform.localRotation = Quaternion.Euler(0f, index * 17f, 0f);
+                index++;
+            }
+
+            GameObject barricadeA = Piece(root, "Scenery_Barricade_1", new Vector3(-4.2f, 0.25f, 5.2f), new Vector3(2.2f, 0.5f, 0.25f), dark);
+            barricadeA.transform.localRotation = Quaternion.Euler(0f, 12f, 0f);
+            GameObject barricadeB = Piece(root, "Scenery_Barricade_2", new Vector3(4.2f, 0.22f, 5.4f), new Vector3(2f, 0.45f, 0.25f), dark);
+            barricadeB.transform.localRotation = Quaternion.Euler(0f, -9f, 0f);
+
+            Piece(root, "Scenery_Beacon", new Vector3(-3f, 9.2f, 27f), new Vector3(0.22f, 0.22f, 0.22f), glow);
+        }
+
+        private static Material Material(ref Material slot, string name, Color color)
+        {
+            if (slot != null) return slot;
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) return null;
+            slot = new Material(shader) { name = name, color = color };
+            return slot;
+        }
+
+        private static GameObject Piece(Transform root, string name, Vector3 position, Vector3 scale, Material material)
+        {
+            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(root, false);
+            go.transform.localPosition = position;
+            go.transform.localScale = scale;
+            var renderer = go.GetComponent<Renderer>();
+            if (material != null) renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            Kill(go.GetComponent<Collider>());
+            return go;
+        }
+
+        private static void Kill(Object target)
+        {
+            if (target == null) return;
+            if (Application.isPlaying) Object.Destroy(target);
+            else Object.DestroyImmediate(target);
         }
     }
 }

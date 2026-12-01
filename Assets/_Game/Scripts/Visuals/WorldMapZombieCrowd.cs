@@ -108,7 +108,7 @@ namespace Deadzone.Visuals
         {
             GameObject go = Object.Instantiate(set.walker, root, false);
             go.name = "Walker" + pool.Count;
-            foreach (Collider c in go.GetComponentsInChildren<Collider>(true)) Object.Destroy(c);
+            foreach (Collider c in go.GetComponentsInChildren<Collider>(true)) Kill(c);
             foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
             {
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -153,10 +153,18 @@ namespace Deadzone.Visuals
             return false;
         }
 
-        public void Dispose()        {
-            foreach (Walker w in pool) if (w.go != null) Object.Destroy(w.go);
+        public void Dispose()
+        {
+            foreach (Walker w in pool) if (w.go != null) Kill(w.go);
             pool.Clear();
-            if (root != null) Object.Destroy(root.gameObject);
+            if (root != null) Kill(root.gameObject);
+        }
+
+        private static void Kill(Object target)
+        {
+            if (target == null) return;
+            if (Application.isPlaying) Object.Destroy(target);
+            else Object.DestroyImmediate(target);
         }
     }
 }

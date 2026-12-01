@@ -34,5 +34,27 @@ namespace Deadzone.Tests
             Assert.Greater(count, 0);
             Assert.LessOrEqual(count, WorldMapZombieCrowd.CapFor(GraphicsQuality.High));
         }
+
+        [Test]
+        public void Stage_BuildsRuinedStreetSceneryBehindTheLine()
+        {
+            GameObject root = BattlePresentationStage.Build(4, out _, out WorldMapZombieCrowd crowd);
+            try
+            {
+                int pieces = 0;
+                foreach (Transform child in root.transform)
+                    if (child.name.StartsWith("Scenery")) pieces++;
+                Assert.GreaterOrEqual(pieces, BattlePresentationStage.SceneryPieces,
+                    "skyline, windows, rubble, barricades and the beacon are built");
+                foreach (Transform child in root.transform)
+                    if (child.name.StartsWith("Scenery_Block"))
+                        Assert.Greater(child.localPosition.z, 10f, "backdrop blocks sit behind the enemy line");
+            }
+            finally
+            {
+                crowd?.Dispose();
+                Object.DestroyImmediate(root);
+            }
+        }
     }
 }
