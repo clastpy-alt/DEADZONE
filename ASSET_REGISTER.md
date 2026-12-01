@@ -58,3 +58,9 @@ Kaynak: `C:\packet\VaultCache\FabLibrary` (salt okunur kullanıldı) ve `%APPDAT
 - [İÇE AKTARILDI, SAHNEDE DEĞİL] Stone Golem · buxoided · AI serbest · `Assets/_Game/Art/Fab/StoneGolem/` (git dışı) · 21.892 üçgen, 60 kemik özel iskelet, **animasyon yok** · doku 9×4096 → 2048 PNG, 113,8 → 37,3 MB · URP Shader Graph.
 - [DEĞERLENDİRİLDİ, İÇE AKTARILMADI] Starter Assets FP/TP Character Controllers · Unity Technologies · strateji oyununa katkısı yok; paket `manifest.json` taşıdığı için içe aktarma bağımlılık değiştirebilir.
 - Satıcı import hatası düzeltildi: Dekogon `_MS`/`_AO` haritaları sRGB işaretli → `FabConstructionImportRules` doğrusal yapar (+ Android ASTC 6×6, Mesh LOD).
+
+
+## Araştırma arayüzü ikonları (2026-12-01)
+- Teknoloji düğümleri ve beş dal kartı, çalışma anında üretilen `HexArt` prosedürel ikonlarını ve mevcut HUD ikon paketini kullanır (`_PH`).
+- Nihai sanat geldiğinde: 5 dal kartı, 72 teknoloji düğümü ve kategori ikonları için atlas (300 MB arayüz bütçesi içinde), ardından `UiIcons` eşlemesi güncellenecek.
+- Yeni harici varlık eklenmedi; 5 GB kurulu boyut sınırı korunur.
