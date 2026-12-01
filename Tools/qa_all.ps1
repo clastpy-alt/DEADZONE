@@ -18,26 +18,26 @@ try {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
     $out = Join-Path $root "Reports\qa\$stamp"
     New-Item -ItemType Directory -Force $out | Out-Null
-21
+
     $versionLine = Select-String -Path (Join-Path $root 'ProjectSettings\ProjectVersion.txt') -Pattern '^m_EditorVersion:\s*(\S+)' | Select-Object -First 1
     $version = $versionLine.Matches[0].Groups[1].Value
     $unity = if ($env:DEADZONE_UNITY) { $env:DEADZONE_UNITY } else { "C:\Program Files\Unity\Hub\Editor\$version\Editor\Unity.exe" }
     $commit = (git -C $root rev-parse --short HEAD).Trim()
     $dirty = (git -C $root status --porcelain --untracked-files=no | Measure-Object).Count
-27
+
     $steps = [ordered]@{}
     function Set-Step([string]$name, [string]$status, [string]$detail) {
         $steps[$name] = [ordered]@{ status = $status; detail = $detail }
         Write-Host ('[{0}] {1}: {2}' -f $status, $name, $detail)
     }
-33
+
     function Read-TestRun([string]$xmlPath) {
         if (-not (Test-Path $xmlPath)) { return $null }
         [xml]$doc = Get-Content -LiteralPath $xmlPath -Raw
         $run = $doc.'test-run'
         return [ordered]@{ total = [int]$run.total; passed = [int]$run.passed; failed = [int]$run.failed; skipped = [int]$run.skipped; inconclusive = [int]$run.inconclusive }
     }
-40
+
     function Invoke-UnityTests([string]$project, [string]$platform, [string]$label) {
         $xml = Join-Path $out "$label.xml"
         $log = Join-Path $out "$label.log"
@@ -55,13 +55,18 @@ try {
         $status = if ($result.failed -eq 0 -and $compileErrors -eq 0) { 'PASS' } else { 'FAIL' }
         Set-Step $label $status ("{0} total, {1} passed, {2} failed, {3} skipped, {4} compile errors" -f $result.total, $result.passed, $result.failed, $result.skipped, $compileErrors)
     }
-58
+
     # ---- 0. environment
     if (-not (Test-Path $unity)) {
         Set-Step 'unity' 'BLOCKED' "Unity $version not found at $unity (set DEADZONE_UNITY to override)"
     }
     else { Set-Step 'unity' 'PASS' "Unity $version" }
-64
+
+    # File integrity (line-number prefixes, JSON, C# brackets, Markdown fences); a failure here is a real defect, not a block.
+    $integrity = (& python -I (Join-Path $root 'Tools\file_integrity.py') 2>&1) -join "`n"
+    $integrityLast = ($integrity -split "`n" | Select-Object -Last 1)
+    Set-Step 'file-integrity' ($(if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL' })) $integrityLast
+
     $project = $root
     if ($steps['unity'].status -eq 'PASS') {
         if ($Clean) {
@@ -75,14 +80,14 @@ try {
             if ($editorOpen) { Set-Step 'project-lock' 'BLOCKED' 'a Unity Editor seems to have this project open; close it or use -Clean' }
         }
     }
-78
+
     # ---- 1. unity runs
     $blocked = $steps.Values | Where-Object { $_.status -eq 'BLOCKED' }
     if (-not $blocked) {
         Invoke-UnityTests $project 'EditMode' 'editmode'
         if (-not $SkipPlayMode) { Invoke-UnityTests $project 'PlayMode' 'playmode' }
     }
-85
+
     # ---- 2. report
     $overall = if ($steps.Values | Where-Object { $_.status -ne 'PASS' }) { 'NOT PASS' } else { 'PASS' }
     $summary = [ordered]@{ stamp = $stamp; commit = $commit; uncommittedTrackedChanges = $dirty; clean = [bool]$Clean; unity = $version; overall = $overall; steps = $steps }

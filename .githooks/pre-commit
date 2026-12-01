@@ -1,0 +1,7 @@
+#!/bin/sh
+# DEADZONE pre-commit: blocks commits with pasted line-number prefixes, invalid JSON,
+# unbalanced C# brackets, open Markdown code fences or merge-conflict markers.
+# Enabled with: git config core.hooksPath .githooks
+PY=python
+command -v "$PY" >/dev/null 2>&1 || PY=py
+exec "$PY" -I "$(git rev-parse --show-toplevel)/Tools/file_integrity.py" --staged
