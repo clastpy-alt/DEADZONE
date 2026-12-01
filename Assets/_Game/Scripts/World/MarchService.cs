@@ -26,6 +26,9 @@ namespace Deadzone.World
         public const int MinTravelSeconds = 5;
         public const long GatherPerHourBase = 1500;
         public const int RespawnSeconds = 3600;
+        public const int BossRespawnSeconds = 6 * 3600;
+        public const int BossLootMultiplier = 3;
+        public const string BossDropItemId = "general_speedup_1h";
         public const int MaxReports = BattleService.MaxReports;
 
         private readonly PlayerData data;
@@ -39,6 +42,8 @@ namespace Deadzone.World
 
         /// <summary>DZ-012 option C: HQ level for the army command bonus on march troops (null = no bonus). Set by Game.</summary>
         public Func<int> HeadquartersLevel { get; set; }
+        /// <summary>Set by Game so a Mutant Boss kill can hand out its guaranteed item drop.</summary>
+        public Deadzone.Inventory.InventoryService Inventory { get; set; }
 
         public MarchService(PlayerData data, TroopService troops, HospitalService hospital, ResourceWallet wallet, IGameClock clock,
             Func<int> maxMarches, Func<ResearchEffect, double> researchMultiplier, Action onChanged)
@@ -221,6 +226,36 @@ namespace Deadzone.World
             return changes;
         }
 
+        /// <summary>Shortens a running march by up to its remaining time (speed-up items / general speed-ups).</summary>
+        public bool ApplySpeedup(string marchId, long seconds)
+        {
+            MarchData m = World.marches.Find(x => x.marchId == marchId);
+            if (m == null || seconds <= 0) return false;
+            long remaining = RemainingSeconds(m);
+            if (remaining <= 0) return false;
+            long shift = Math.Min(seconds, remaining);
+            long now = clock.UtcNowSeconds;
+            m.arriveUtc = Math.Max(now, m.arriveUtc - shift);
+            if (m.workEndUtc > 0) m.workEndUtc = Math.Max(m.arriveUtc, m.workEndUtc - shift);
+            if (m.returnUtc > 0) m.returnUtc = Math.Max(Math.Max(m.arriveUtc, m.workEndUtc), m.returnUtc - shift);
+            Process();
+            Changed();
+            return true;
+        }
+
+        /// <summary>The march with the most time left (general speed-ups use it when no target is chosen).</summary>
+        public MarchData LongestMarch()
+        {
+            MarchData best = null;
+            long bestRemaining = 0;
+            foreach (MarchData m in World.marches)
+            {
+                long remaining = RemainingSeconds(m);
+                if (remaining > bestRemaining) { bestRemaining = remaining; best = m; }
+            }
+            return best;
+        }
+
         public long RemainingSeconds(MarchData m)
         {
             long end = m.phase == MarchPhase.Outbound ? m.arriveUtc : m.phase == MarchPhase.Working ? m.workEndUtc : m.returnUtc;
@@ -303,10 +338,13 @@ namespace Deadzone.World
             if (result.victory)
             {
                 WorldNodeState state = StateOf(node);
-                state.respawnUtc = m.arriveUtc + RespawnSeconds;
-                double bonus = research(ResearchEffect.RewardBonus);
+                // Roadmap #6: the Mutant Boss is a world-event target: longer respawn, richer loot, guaranteed speed-up.
+                bool boss = node.kind == WorldNodeKind.MutantBoss;
+                state.respawnUtc = m.arriveUtc + (boss ? BossRespawnSeconds : RespawnSeconds);
+                double bonus = research(ResearchEffect.RewardBonus) * (boss ? BossLootMultiplier : 1);
                 foreach (KeyValuePair<ResourceType, long> loot in WorldMap.Loot(node))
                     m.loot.Add(new ResourceAmount { type = loot.Key, amount = (long)(loot.Value * bonus) });
+                if (boss) Inventory?.Add(BossDropItemId, 1);
                 report.rewards.AddRange(m.loot.ConvertAll(l => new ResourceAmount { type = l.type, amount = l.amount }));
             }
             data.battleReports.Insert(0, report);

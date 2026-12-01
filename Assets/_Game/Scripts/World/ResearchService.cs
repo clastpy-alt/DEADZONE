@@ -13,7 +13,7 @@ namespace Deadzone.World
     public enum ResearchCategory
     {
         Foundations = 0, Economy = 1, MilitaryTech = 2, BiologicalDefense = 3, SpecialOperations = 4, TacticalSuperiority = 5,
-        ArmoredForces = 6, Infantry = 7, AirAndArtillery = 8, AllianceCompetition = 9
+        ArmoredForces = 6, Infantry = 7, AirAndArtillery = 8, AllianceCompetition = 9, Seasonal = 10
     }
 
     /// <summary>What a technology improves (percent per level unless noted). Every effect is read by a real game system.</summary>
@@ -21,6 +21,12 @@ namespace Deadzone.World
     {
         GatherSpeed, TroopAttack, TroopDefense, TroopHealth, CarryCapacity, MarchSpeed, ResearchSpeed, HealingSpeed, RewardBonus,
         ProductionSpeed, StorageCapacity, ConstructionSpeed, TrainingSpeed, InfantryAttack, ArmorAttack, AirAttack, BioDefense, CriticalChance, EventPoints
+    }
+
+    public sealed class ResearchRequirement
+    {
+        public string techId;
+        public int level;
     }
 
     public sealed class ResearchDefinition
@@ -34,14 +40,30 @@ namespace Deadzone.World
         public int tier = 1;
         public string prerequisiteId;
         public int prerequisiteLevel;
+        /// <summary>Additional prerequisites (multi-requirement technologies); every entry must be met.</summary>
+        public List<ResearchRequirement> requirements;
+        public int maximumLevel = 15;
+        public int powerBase = ResearchPower.BasePower;
         public string nameKey => "research." + techId;
+
+        public ResearchBranch branch => ResearchBranches.BranchOf(category);
+
+        /// <summary>All prerequisites as (tech, level) pairs, legacy field included.</summary>
+        public IEnumerable<ResearchRequirement> Prerequisites()
+        {
+            if (!string.IsNullOrEmpty(prerequisiteId) && prerequisiteLevel > 0)
+                yield return new ResearchRequirement { techId = prerequisiteId, level = prerequisiteLevel };
+            if (requirements == null) yield break;
+            foreach (ResearchRequirement requirement in requirements)
+                if (!string.IsNullOrEmpty(requirement.techId) && requirement.level > 0) yield return requirement;
+        }
     }
 
     public static class ResearchCatalog
     {
         public const int TargetTechnologies = 30;
 
-        private static readonly ResearchDefinition[] All =
+        private static readonly ResearchDefinition[] Legacy =
         {
             // Foundations
             T("methods", ResearchCategory.Foundations, ResearchEffect.ResearchSpeed, 6, 1, null, 0),
@@ -88,7 +110,65 @@ namespace Deadzone.World
         private static ResearchDefinition T(string id, ResearchCategory category, ResearchEffect effect, float percent, int tier, string prereq, int prereqLevel) =>
             new ResearchDefinition { techId = id, category = category, effect = effect, percentPerLevel = percent, tier = tier, prerequisiteId = prereq, prerequisiteLevel = prereqLevel };
 
+        private static readonly List<ResearchDefinition> All = BuildAll();
+
+        private static List<ResearchDefinition> BuildAll()
+        {
+            var list = new List<ResearchDefinition>(Legacy);
+            list.AddRange(ResearchSpec.Build());
+            return list;
+        }
+
         public static IReadOnlyList<ResearchDefinition> Definitions => All;
+
+        /// <summary>Data validation: unique ids, known prerequisites, positive levels and no dependency cycles.</summary>
+        public static List<string> Validate()
+        {
+            var problems = new List<string>();
+            var ids = new HashSet<string>();
+            foreach (ResearchDefinition d in All)
+            {
+                if (string.IsNullOrEmpty(d.techId)) { problems.Add("empty techId"); continue; }
+                if (!ids.Add(d.techId)) problems.Add(d.techId + ": duplicate id");
+                if (d.maxLevel <= 0) problems.Add(d.techId + ": maxLevel must be positive");
+                foreach (ResearchRequirement requirement in d.Prerequisites())
+                {
+                    ResearchDefinition prerequisite = Get(requirement.techId);
+                    if (prerequisite == null) problems.Add(d.techId + ": unknown prerequisite " + requirement.techId);
+                    else if (requirement.level <= 0 || requirement.level > prerequisite.maxLevel)
+                        problems.Add(d.techId + ": prerequisite level out of range");
+                }
+            }
+            foreach (string cycle in FindCycles()) problems.Add(cycle);
+            return problems;
+        }
+
+        private static IEnumerable<string> FindCycles()
+        {
+            var visiting = new HashSet<string>();
+            var done = new HashSet<string>();
+            foreach (ResearchDefinition d in All)
+            {
+                string cycle = Visit(d.techId, visiting, done);
+                if (cycle != null) yield return cycle;
+            }
+        }
+
+        private static string Visit(string techId, HashSet<string> visiting, HashSet<string> done)
+        {
+            if (done.Contains(techId)) return null;
+            if (!visiting.Add(techId)) return "dependency cycle at " + techId;
+            ResearchDefinition d = Get(techId);
+            if (d != null)
+                foreach (ResearchRequirement requirement in d.Prerequisites())
+                {
+                    string cycle = Visit(requirement.techId, visiting, done);
+                    if (cycle != null) return cycle;
+                }
+            visiting.Remove(techId);
+            done.Add(techId);
+            return null;
+        }
 
         public static ResearchDefinition Get(string id)
         {
@@ -108,12 +188,12 @@ namespace Deadzone.World
         public static long Seconds(int level, int tier = 1) => (long)(60 * Math.Pow(2.0, level - 1) * (1 + 0.5 * (tier - 1)));
     }
 
-    public enum ResearchBlockReason { None, UnknownTech, MaxLevel, Busy, LabMissing, LabLevelTooLow, PrerequisiteMissing, CannotAfford }
+    public enum ResearchBlockReason { None, UnknownTech, MaxLevel, Busy, LabMissing, LabLevelTooLow, PrerequisiteMissing, CannotAfford, SeasonLocked }
 
     /// <summary>One research at a time, validated and paid all-or-nothing; completes also after an offline period. Supplies research power.</summary>
     public sealed class ResearchService : IPowerSource
     {
-        public const int PowerPerLevel = 150;
+        public const int PowerPerLevel = 150; // legacy constant kept for old tests/reports; power now follows ResearchPower
 
         private readonly PlayerData data;
         private readonly ResourceWallet wallet;
@@ -145,8 +225,38 @@ namespace Deadzone.World
         public long GetPower()
         {
             long total = 0;
-            foreach (ResearchLevelData r in World.research) total += (long)Math.Max(0, r.level) * PowerPerLevel;
+            foreach (ResearchLevelData r in World.research)
+            {
+                ResearchDefinition definition = ResearchCatalog.Get(r.techId);
+                int basePower = definition != null ? definition.powerBase : ResearchPower.BasePower;
+                total += ResearchPower.TechnologyPower(Math.Max(0, r.level), basePower);
+            }
             return total;
+        }
+
+        /// <summary>Technology power of one branch (completed levels only).</summary>
+        public long GetBranchPower(ResearchBranch branch)
+        {
+            long total = 0;
+            foreach (ResearchLevelData r in World.research)
+            {
+                ResearchDefinition definition = ResearchCatalog.Get(r.techId);
+                if (definition == null || definition.branch != branch) continue;
+                total += ResearchPower.TechnologyPower(Math.Max(0, r.level), definition.powerBase);
+            }
+            return total;
+        }
+
+        /// <summary>Completed levels as a percentage of the branch's maximum (0–100).</summary>
+        public int GetBranchProgressPercent(ResearchBranch branch)
+        {
+            long done = 0, total = 0;
+            foreach (ResearchDefinition d in ResearchBranches.Technologies(branch))
+            {
+                total += d.maxLevel;
+                done += Math.Min(GetLevel(d.techId), d.maxLevel);
+            }
+            return total <= 0 ? 0 : (int)(done * 100 / total);
         }
 
         /// <summary>Total percentage bonus of an effect from all researched levels (e.g. 16 = +16%).</summary>
@@ -191,7 +301,9 @@ namespace Deadzone.World
             int lab = labLevel();
             if (lab <= 0) return ResearchBlockReason.LabMissing;
             if (lab < ResearchCatalog.RequiredLabLevel(next)) return ResearchBlockReason.LabLevelTooLow;
-            if (!string.IsNullOrEmpty(d.prerequisiteId) && GetLevel(d.prerequisiteId) < d.prerequisiteLevel) return ResearchBlockReason.PrerequisiteMissing;
+            foreach (ResearchRequirement requirement in d.Prerequisites())
+                if (GetLevel(requirement.techId) < requirement.level) return ResearchBlockReason.PrerequisiteMissing;
+            if (d.branch == ResearchBranch.Seasonal && !SeasonalResearch.IsActive(clock.UtcNowSeconds)) return ResearchBlockReason.SeasonLocked;
             return wallet.CanAffordAll(NextCost(techId)) ? ResearchBlockReason.None : ResearchBlockReason.CannotAfford;
         }
 

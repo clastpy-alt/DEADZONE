@@ -34,7 +34,8 @@ namespace Deadzone.UI
             new KeyValuePair<ResearchCategory, Vector2Int>(ResearchCategory.AirAndArtillery, new Vector2Int(0, 4)),
             new KeyValuePair<ResearchCategory, Vector2Int>(ResearchCategory.BiologicalDefense, new Vector2Int(-1, 5)),
             new KeyValuePair<ResearchCategory, Vector2Int>(ResearchCategory.SpecialOperations, new Vector2Int(1, 5)),
-            new KeyValuePair<ResearchCategory, Vector2Int>(ResearchCategory.AllianceCompetition, new Vector2Int(0, 6))
+            new KeyValuePair<ResearchCategory, Vector2Int>(ResearchCategory.AllianceCompetition, new Vector2Int(0, 6)),
+            new KeyValuePair<ResearchCategory, Vector2Int>(ResearchCategory.Seasonal, new Vector2Int(0, 7))
         };
 
         private static readonly Dictionary<ResearchCategory, Color> Accents = new Dictionary<ResearchCategory, Color>
@@ -48,7 +49,8 @@ namespace Deadzone.UI
             { ResearchCategory.ArmoredForces, new Color32(0x9A, 0x9C, 0x4E, 255) },
             { ResearchCategory.Infantry, new Color32(0xD9, 0x8B, 0x3A, 255) },
             { ResearchCategory.AirAndArtillery, new Color32(0x7F, 0xB3, 0xC8, 255) },
-            { ResearchCategory.AllianceCompetition, new Color32(0x3A, 0xA8, 0xA0, 255) }
+            { ResearchCategory.AllianceCompetition, new Color32(0x3A, 0xA8, 0xA0, 255) },
+            { ResearchCategory.Seasonal, new Color32(0x8B, 0x5C, 0xD6, 255) }
         };
 
         public event Action Closed, ActionDone;
