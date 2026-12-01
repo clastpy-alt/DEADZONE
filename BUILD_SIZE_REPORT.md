@@ -6,7 +6,7 @@ Tarih: 2026-12-01 · Sınır: **5.000.000.000 bayt (5 GB), kurulu oyun + tüm in
 
 | Öğe | Boyut | Kanıt |
 | --- | --- | --- |
-| Windows Playtest v0.20.0 (Development) | **286 MB** | `Builds/Windows/Playtest` klasörü, 2026-12-01 23:30 (savaş çevresi dahil); `-hqtour` ve `-logintour` PASS |
+| Windows Playtest v0.20.0 (Development) | **286 MB** | `Builds/Windows/Playtest` klasörü, 2026-12-01 23:30 (savaş çevresi dahil); `-hqtour` ve `-logintour` PASS. Genişletilmiş login turu (02_servers) build'i sistem bellek baskısıyla durduruldu; **önceki çalışan build korunuyor** |
 | Editör `Assets/` toplamı | **400,2 MB** | `python -I Tools/asset_audit.py` |
 | 10 MB üzeri tek dosya | 0 | aynı denetim |
 | Android kurulu boyut | **ölçülmedi** | Android build ortamı/cihaz yok (TOOL-006) |

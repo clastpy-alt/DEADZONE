@@ -20,12 +20,13 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] 7.txt §33: yükleme arka planı üç prosedürel varyant (alacakaranlık/gece/fırtına) arasında dönüyor; `LoadingIllustrationTests` 3/3
 - [x] `LoginTour` (-logintour): gerçek build'de giriş ekranı PNG + tour.txt (v0.20.0 PASS)
 - [x] 7.txt FINAL.04/05: savaş sahnesi harabe çevresi (6 bina, 4 pencere, 5 moloz, 2 barikat, işaret feneri); `BattlePresentationTests` 4/4; B-037 edit-mode `Destroy` düzeltmesi; commit `2aba28d`
-- [x] Kapılar: EM **1238 / 1236 / 0 / 2**, PM **117 / 114 / 0 / 3**; v0.20.0 286 MB, `-hqtour` + `-logintour` PASS
+- [x] Kapılar: EM **1238 / 1236 / 0 / 2**, PM **118 / 115 / 0 / 3**; v0.20.0 286 MB, `-hqtour` + `-logintour` PASS
+- [x] Hava doğrulama testi: zorlanan yağmur parçacıkları canlı, URP materyal, magenta = 0; temiz havada kapanır (PM 2/2). Commit `f5667e3`.
+- [x] `LoginTour` sunucu seçim sayfasını da yakalar (02_servers.png) — kod derlendi, hedefli testler geçti; **build sistem bellek güvenliği nedeniyle durduruldu**, çalışan v0.20.0 (23:30) korunuyor.
 
 ## Sıradaki işler (öncelik)
-1. Hava yağmur/kar parçacık doğrulama testi (emission + magenta = 0) — kod + hedefli test 2/2 geçti; full kapı koşuyor
-2. `-logintour`'u sunucu seçimi sayfasını da yakalayacak şekilde genişlet (02_servers.png)
-3. 7.txt FINAL.02–.06 sanat: Blender üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt `ArtIncoming/DEADZONE_Pack_01` gelince (B-034)
+1. **Kullanıcı onayı/uygun bellek sonrası:** genişletilmiş login turu ile v0.20.0 yeniden build + `-logintour` (02_servers.png) + yeni HEAD için temiz klon kapısı
+2. 7.txt FINAL.02–.06 sanat: Blender üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt `ArtIncoming/DEADZONE_Pack_01` gelince (B-034)
 
 ## Bilinen engeller
 - `ArtIncoming/DEADZONE_Pack_01` yok → 8.txt uygulanamaz (B-034)
