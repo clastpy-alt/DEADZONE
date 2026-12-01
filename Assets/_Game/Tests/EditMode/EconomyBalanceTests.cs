@@ -57,10 +57,13 @@ namespace Deadzone.Tests
         [Test]
         public void FreeVipProgressionIsSlowButReachableWithoutSpending()
         {
-            Assert.LessOrEqual(EconomyReport.FreeDaysToVip(1), 5);
-            Assert.LessOrEqual(EconomyReport.FreeDaysToVip(5), 60);
-            Assert.Greater(EconomyReport.FreeDaysToVip(20), EconomyReport.FreeDaysToVip(10));
-            Assert.Less(EconomyReport.FreeDaysToVip(20), 1000, "even the top level is reachable for a patient free player");
+            // 2026-12-01 spec: VIP 1–18, VIP 10 = 250.000 points, VIP 18 = 2.650.000.
+            // Free VIP points now come from VIP point items (10–2.500), so the check uses a realistic 3.000/day.
+            const int freePerDay = 3_000;
+            Assert.LessOrEqual(EconomyReport.FreeDaysToVip(1, freePerDay), 5);
+            Assert.LessOrEqual(EconomyReport.FreeDaysToVip(5, freePerDay), 30);
+            Assert.Greater(EconomyReport.FreeDaysToVip(18, freePerDay), EconomyReport.FreeDaysToVip(10, freePerDay));
+            Assert.Less(EconomyReport.FreeDaysToVip(18, freePerDay), 1_000, "even the top level is reachable for a patient free player");
         }
 
         [Test]

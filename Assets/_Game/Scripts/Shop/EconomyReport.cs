@@ -120,7 +120,7 @@ namespace Deadzone.Shop
             sb.AppendLine("## VIP");
             sb.AppendLine("| Seviye | Toplam puan | Ücretsiz oyuncu için gün (günde 40 puan) |");
             sb.AppendLine("|---|---|---|");
-            foreach (int level in new[] { 1, 3, 5, 8, 10, 15, 20 }) sb.AppendLine($"| {level} | {VipService.ExperienceFor(level)} | {FreeDaysToVip(level)} |");
+            foreach (int level in new[] { 1, 3, 5, 8, 10, 12, 15, 18 }) sb.AppendLine($"| {level} | {VipService.ExperienceFor(level)} | {FreeDaysToVip(level)} |");
             sb.AppendLine();
             sb.AppendLine("## Mağaza fiyatları (geliştirme test fiyatları, gerçek fiyatlar mağazadan gelir)");
             sb.AppendLine("| Ürün | Kategori | Fiyat | Sınır |");

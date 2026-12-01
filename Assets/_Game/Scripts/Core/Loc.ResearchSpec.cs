@@ -10,6 +10,8 @@ namespace Deadzone.Core
             { "research.completed.title", new[] { "ARAŞTIRMA TAMAMLANDI!", "RESEARCH COMPLETE!" } },
             { "research.completed.bonus", new[] { "Yeni bonus: +%{0} {1}", "New bonus: +%{0} {1}" } },
             { "research.completed.power", new[] { "Teknoloji Gücü: +{0}", "Technology Power: +{0}" } },
+            { "research.block.SeasonLocked", new[] { "Sezon teknolojileri şu an kapalı.", "Seasonal technologies are not active right now." } },
+            { "research.cat.seasonal", new[] { "Sezon Teknolojileri", "Seasonal Technologies" } },
             { "research.queue.title", new[] { "Araştırma Kuyruğu", "Research Queue" } },
             { "research.queue.empty", new[] { "Kuyruk boş", "Queue is empty" } },
             { "research.queue.cancel", new[] { "İptal", "Cancel" } },

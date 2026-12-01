@@ -37,9 +37,10 @@ namespace Deadzone.Tests
             foreach (var line in cost)
                 Assert.AreEqual(balances[line.type] - line.amount, world.Wallet.Get(line.type));
             Assert.AreEqual(duration, research.Job.endUtc - research.Job.startUtc);
-            if (techId != "methods")
-                Assert.Less(duration, ResearchCatalog.Seconds(1, definition.tier), "researched methods reduce the quoted time too");
-            else Assert.AreEqual(ResearchCatalog.Seconds(1, definition.tier), duration);
+            // Every other technology is maxed in this fixture, including the research-speed ones, so the
+            // quote must equal the base time divided by the research-speed multiplier (spec curve included).
+            long expected = (long)System.Math.Max(1, ResearchCatalog.Seconds(1, definition.tier) / research.Multiplier(ResearchEffect.ResearchSpeed));
+            Assert.AreEqual(expected, duration, "the quote and the charge use the same multiplier");
         }
 
         [Test]

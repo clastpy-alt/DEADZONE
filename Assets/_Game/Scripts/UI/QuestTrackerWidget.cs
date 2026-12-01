@@ -73,7 +73,7 @@ namespace Deadzone.UI
             tab.rectTransform.anchoredPosition = new Vector2(0f, 0f);
             tab.gameObject.AddComponent<Button>().onClick.AddListener(Toggle);
 
-            tabLabel = MilitaryPanel.NewText(tab.transform, "❯", 26, UIColors.Gold, TextAlignmentOptions.Center);
+            tabLabel = MilitaryPanel.NewText(tab.transform, ">", 26, UIColors.Gold, TextAlignmentOptions.Center);
             tabLabel.raycastTarget = false;
             tabLabel.rectTransform.anchorMin = Vector2.zero;
             tabLabel.rectTransform.anchorMax = Vector2.one;
@@ -83,7 +83,7 @@ namespace Deadzone.UI
         public void Toggle()
         {
             open = !open;
-            if (tabLabel != null) tabLabel.text = open ? "❮" : "❯";
+            if (tabLabel != null) tabLabel.text = open ? "<" : ">";
             if (open) Refresh();
         }
 

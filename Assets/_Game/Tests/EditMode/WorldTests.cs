@@ -153,7 +153,10 @@ namespace Deadzone.Tests
             long gold = world.Get(ResourceType.Gold);
             Assert.AreEqual(ResearchBlockReason.None, research.Start("weapons"));
             Assert.AreEqual(gold - ResearchCatalog.Cost(1).First(c => c.type == ResourceType.Gold).amount, world.Get(ResourceType.Gold));
-            Assert.AreEqual(ResearchBlockReason.Busy, research.Start("armor"));
+            Assert.AreEqual(ResearchBlockReason.PrerequisiteMissing, research.Start("armor"), "the queue still validates prerequisites");
+            Assert.AreEqual(ResearchBlockReason.None, research.Start("gathering"), "a free technology joins the queue");
+            Assert.AreEqual(1, research.Queue.Count);
+            Assert.AreEqual(ResearchBlockReason.Busy, research.Start("packs"), "the queue is full");
 
             Assert.IsFalse(research.CompleteFinished());
             world.Clock.Advance(ResearchCatalog.Seconds(1));
@@ -161,7 +164,7 @@ namespace Deadzone.Tests
             Assert.IsFalse(research.CompleteFinished());
             Assert.AreEqual(1, research.GetLevel("weapons"));
             Assert.AreEqual(1.05, research.Multiplier(ResearchEffect.TroopAttack), 1e-9);
-            Assert.AreEqual(ResearchService.PowerPerLevel, research.GetPower());
+            Assert.AreEqual(ResearchPower.PowerForLevel(1), research.GetPower(), "technology power follows the spec curve");
             Assert.AreEqual(ResearchBlockReason.LabLevelTooLow, research.Start("weapons"), "level 2 needs lab level 3");
         }
 
@@ -201,7 +204,7 @@ namespace Deadzone.Tests
         {
             Assert.AreEqual(ResearchCatalog.TargetTechnologies, ResearchCatalog.Definitions.Count);
             Assert.AreEqual(ResearchCatalog.TargetTechnologies, ResearchCatalog.Definitions.Select(d => d.techId).Distinct().Count());
-            Assert.AreEqual(10, ResearchCatalog.Definitions.Select(d => d.category).Distinct().Count());
+            Assert.AreEqual(11, ResearchCatalog.Definitions.Select(d => d.category).Distinct().Count()); // 10 legacy + Seasonal
             foreach (ResearchDefinition d in ResearchCatalog.Definitions.Where(d => d.prerequisiteId != null))
                 Assert.IsNotNull(ResearchCatalog.Get(d.prerequisiteId), d.techId);
             Assert.Greater(ResearchCatalog.Cost(3)[0].amount, ResearchCatalog.Cost(2)[0].amount);

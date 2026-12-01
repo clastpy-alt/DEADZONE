@@ -223,8 +223,8 @@ namespace Deadzone.Tests
         [Test]
         public void ResearchHas30FunctionalTechnologiesEachWithARealEffect()
         {
-            Assert.AreEqual(30, ResearchCatalog.Definitions.Count);
-            Assert.AreEqual(10, ResearchCatalog.Definitions.Select(d => d.category).Distinct().Count());
+            Assert.AreEqual(ResearchCatalog.TargetTechnologies, ResearchCatalog.Definitions.Count);
+            Assert.AreEqual(11, ResearchCatalog.Definitions.Select(d => d.category).Distinct().Count()); // 10 legacy + Seasonal
             Assert.IsTrue(ResearchCatalog.Definitions.All(d => d.percentPerLevel > 0 && d.maxLevel >= 3 && Deadzone.Core.Loc.Has(d.nameKey)));
             foreach (ResearchDefinition d in ResearchCatalog.Definitions.Where(d => d.prerequisiteId != null))
                 Assert.IsNotNull(ResearchCatalog.Get(d.prerequisiteId), d.techId);

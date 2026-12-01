@@ -61,7 +61,7 @@ namespace Deadzone.World
 
     public static class ResearchCatalog
     {
-        public const int TargetTechnologies = 30;
+        public const int TargetTechnologies = 102; // 30 legacy (PHASE 05) + 72 spec technologies (2026-12-01)
 
         private static readonly ResearchDefinition[] Legacy =
         {
