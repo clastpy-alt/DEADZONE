@@ -21,6 +21,20 @@ namespace Deadzone.World
 
         public static WorldEnvironmentPresenter Instance { get; private set; }
 
+        public bool WeatherActive => weather != null && weather.gameObject.activeSelf;
+        public int WeatherParticleCount => WeatherActive ? weather.particleCount : 0;
+        public Material WeatherMaterial => weatherRenderer != null ? weatherRenderer.sharedMaterial : null;
+
+        /// <summary>Test hook: forces a weather state without waiting for the 20-minute slot.</summary>
+        public void ForceWeatherForTests(WorldWeather kind, float strength)
+        {
+            weatherKind = kind;
+            weatherStrength = Mathf.Clamp01(strength);
+            if (!Application.isPlaying) return;
+            EnsureWeather();
+            ConfigureWeatherParticles(WorldQualityBudget.For(GraphicsQuality.High));
+        }
+
         // Night floor: the authored light is dimmed to at most 60% so the base stays playable.
         public static float SunScale(long utcSeconds) => Mathf.Lerp(0.60f, 1f, WorldTimeOfDay.SunIntensity(utcSeconds));
         public static Color AmbientFor(long utcSeconds, Color authored) => Color.Lerp(authored, WorldTimeOfDay.Ambient(utcSeconds), 0.35f);

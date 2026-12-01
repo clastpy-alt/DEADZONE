@@ -1,4 +1,4 @@
-save folder (temporary): C:\Users\Clast\AppData\Local\Temp\deadzone-hqtour-639317528711544160
+save folder (temporary): C:\Users\Clast\AppData\Local\Temp\deadzone-hqtour-639317538349900041
 [OK]   HQ page opens in the player
 [OK]   upgrade possible at HQ 1
 [SHOT] 01_hq_upgrade

@@ -18,11 +18,13 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] 7.txt §23–24: `WorldEnvironmentPresenter` — Base/WorldMap sahnelerinde gece/gündüz ışığı, ortam, sis + deterministik hava parçacıkları; gece okunabilirlik tabanı %60; LOW profilde hava kapalı, hareket azaltmada parçacık yok. Test: `WorldEnvironmentPresenterTests` 5/5, `WorldEnvironmentPlayModeTests` 1/1; kanıt `Docs/Screenshots/world_environment/01_day.png` (luma 0.287) ve `02_night.png` (luma 0.169)
 - [x] 7.txt §30–32: premium giriş katmanı (`LoginScreenDecorator`) — illüstrasyon arka planı + yavaş zoom, logo, Oyuna Başla/Yeni Oyun/Dil (mevcut), Hesaba Giriş (geliştirme modu bilgisi), Misafir, Sunucu Seçimi (4 sunucu, bakım/dolu reddi, kayda yazma), Ayarlar (kalite/hareket/müzik/efekt/dil), Destek, sürüm + geliştirme rozeti. Test: `LoginScreenPlayModeTests` 1/1; kanıt `Docs/Screenshots/login/01_login.png`
 - [x] 7.txt §33: yükleme arka planı üç prosedürel varyant (alacakaranlık/gece/fırtına) arasında dönüyor; `LoadingIllustrationTests` 3/3
-- [x] `LoginTour` (-logintour): gerçek build'de giriş ekranı PNG + tour.txt
+- [x] `LoginTour` (-logintour): gerçek build'de giriş ekranı PNG + tour.txt (v0.20.0 PASS)
+- [x] 7.txt FINAL.04/05: savaş sahnesi harabe çevresi (6 bina, 4 pencere, 5 moloz, 2 barikat, işaret feneri); `BattlePresentationTests` 4/4; B-037 edit-mode `Destroy` düzeltmesi; commit `2aba28d`
+- [x] Kapılar: EM **1238 / 1236 / 0 / 2**, PM **117 / 114 / 0 / 3**; v0.20.0 286 MB, `-hqtour` + `-logintour` PASS
 
 ## Sıradaki işler (öncelik)
-1. v0.20.0 Windows build + `-hqtour` + `-logintour` sonuçları
-2. Full regresyon kapısı (EM+PM) sonucu + commit
+1. Hava yağmur/kar parçacık doğrulama testi (emission + magenta = 0) — kod + hedefli test 2/2 geçti; full kapı koşuyor
+2. `-logintour`'u sunucu seçimi sayfasını da yakalayacak şekilde genişlet (02_servers.png)
 3. 7.txt FINAL.02–.06 sanat: Blender üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt `ArtIncoming/DEADZONE_Pack_01` gelince (B-034)
 
 ## Bilinen engeller

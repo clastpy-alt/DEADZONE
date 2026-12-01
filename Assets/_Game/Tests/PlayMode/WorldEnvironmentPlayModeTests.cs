@@ -112,6 +112,38 @@ namespace Deadzone.Tests.PlayMode
             WritePng(folder, "02_night.png", nightFrame);
         }
 
+        [UnityTest]
+        public IEnumerator RainWeather_EmitsParticles_AndStaysUrpClean()
+        {
+            AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
+            Assert.IsNotNull(load, "Base scene must be in Build Settings");
+            while (!load.isDone) yield return null;
+            yield return null;
+            yield return null;
+
+            WorldEnvironmentPresenter presenter = WorldEnvironmentPresenter.Instance;
+            Assert.IsNotNull(presenter, "the WM.08 presenter exists");
+            WorldEnvironmentPresenter.Enabled = false; // stop the automatic slot from overriding the forced state
+            presenter.ForceWeatherForTests(WorldWeather.Rain, 1f);
+            yield return new WaitForSecondsRealtime(0.8f);
+
+            Assert.IsTrue(presenter.WeatherActive, "the rain system is visible");
+            Assert.Greater(presenter.WeatherParticleCount, 0, "rain particles are alive");
+            Assert.IsNotNull(presenter.WeatherMaterial, "the weather system has a material");
+            StringAssert.Contains("Universal Render Pipeline", presenter.WeatherMaterial.shader.name,
+                "weather particles must not use the magenta built-in default material");
+
+            Color32[] frame = RenderFrame(Camera.main);
+            int magenta = 0;
+            foreach (Color32 c in frame)
+                if (c.r > 200 && c.b > 200 && c.g < 64) magenta++;
+            Assert.AreEqual(0, magenta, "no magenta weather pixels");
+
+            presenter.ForceWeatherForTests(WorldWeather.Clear, 0f);
+            yield return null;
+            Assert.IsFalse(presenter.WeatherActive, "clear weather stops the particles");
+        }
+
         private static void WritePng(string folder, string name, Color32[] pixels)
         {
             var texture = new Texture2D(1080, 1920, TextureFormat.RGB24, false);

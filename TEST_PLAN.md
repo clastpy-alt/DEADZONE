@@ -79,3 +79,4 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - `WorldEnvironmentPlayModeTests` (PlayMode, 1): gerçek Base sahnesi yüklenir, presenter bağlanır, gündüz karesi gece karesinden daha parlak ve gece karesi siyah değil; `Docs/Screenshots/world_environment/01_day.png`, `02_night.png` yazılır.
 - `LoadingIllustrationTests` (EditMode, 3): üç boya varyantı (gündüz batımı/gece/fırtına) aynı boyutta ve birbirinden farklı; gece varyantı daha koyu; doku bir kez boyanıp önbelleğe alınır, aralık dışı indeks kırpılır.
 - `LoginScreenPlayModeTests` (PlayMode, 1): gerçek MainMenu'de giriş katmanı kurulur; sunucu seçimi kayda yazılır; ekran görüntüsü `Docs/Screenshots/login/01_login.png`.
+- `WorldEnvironmentPlayModeTests.RainWeather_EmitsParticles_AndStaysUrpClean` (PlayMode): zorlanan yağmur durumunda parçacık sistemi görünür ve canlı, materyal URP, karede magenta piksel yok; açık havada sistem kapanır.

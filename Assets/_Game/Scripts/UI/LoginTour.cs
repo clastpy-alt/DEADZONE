@@ -4,6 +4,7 @@ using System.Collections;
 using System.IO;
 using Deadzone.Core;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Deadzone.UI
 {
@@ -55,6 +56,30 @@ namespace Deadzone.UI
                 yield return new WaitForSecondsRealtime(1f);
                 ok = File.Exists(file);
                 log.AppendLine(ok ? "[SHOT] 01_login" : "[FAIL] screenshot missing");
+            }
+
+            if (ok)
+            {
+                Button server = LoginScreenDecorator.Instance.FindButton("ServerButton");
+                if (server == null)
+                {
+                    ok = false;
+                    log.AppendLine("[FAIL] no server button");
+                }
+                else
+                {
+                    server.onClick.Invoke();
+                    yield return new WaitForSecondsRealtime(0.6f);
+                    string sheet = Path.Combine(folder, "02_servers.png");
+                    ScreenCapture.CaptureScreenshot(sheet, Screen.height < 1920 ? 2 : 1);
+                    yield return new WaitForSecondsRealtime(0.8f);
+                    bool sheetOk = File.Exists(sheet) && LoginScreenDecorator.Instance.SheetOpen;
+                    log.AppendLine(sheetOk ? "[SHOT] 02_servers" : "[FAIL] server sheet");
+                    ok &= sheetOk;
+                    Button close = LoginScreenDecorator.Instance.FindButton("SheetClose");
+                    close?.onClick.Invoke();
+                    yield return null;
+                }
             }
 
             log.AppendLine(ok ? "RESULT: PASS" : "RESULT: FAIL");
