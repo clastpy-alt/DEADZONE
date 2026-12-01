@@ -107,17 +107,25 @@ namespace Deadzone.EditorTools
             {
                 string path = $"{ItemFolder}/Item_{seed.Id}{(seed.Placeholder ? "_PH" : string.Empty)}.asset";
                 var item = AssetDatabase.LoadAssetAtPath<ItemDefinition>(path);
-                if (item == null && seed.Id == "shard_marcus")
+                if (item == null)
                 {
-                    string oldPath = $"{ItemFolder}/Item_shard_marcus_PH.asset";
-                    item = AssetDatabase.LoadAssetAtPath<ItemDefinition>(oldPath);
-                    if (item != null)
+                    // Older saves may still point at a _PH asset that already uses the final itemId
+                    // (e.g. research_speedup_5m_PH). Move and upgrade it instead of creating a duplicate id.
+                    string oldPath = $"{ItemFolder}/Item_{seed.Id}_PH.asset";
+                    var legacy = oldPath == path ? null : AssetDatabase.LoadAssetAtPath<ItemDefinition>(oldPath);
+                    if (legacy != null)
                     {
                         string moveError = AssetDatabase.MoveAsset(oldPath, path);
                         if (!string.IsNullOrEmpty(moveError)) throw new System.InvalidOperationException(moveError);
-                        item.placeholder = false;
-                        item.rarity = seed.Rarity;
+                        item = legacy;
                         item.nameKey = seed.NameKey;
+                        item.category = seed.Category;
+                        item.rarity = seed.Rarity;
+                        item.effect = seed.Effect;
+                        item.effectResource = seed.Resource;
+                        item.effectValue = seed.Value;
+                        item.starterAmount = seed.Starter;
+                        item.placeholder = seed.Placeholder;
                         EditorUtility.SetDirty(item);
                     }
                 }

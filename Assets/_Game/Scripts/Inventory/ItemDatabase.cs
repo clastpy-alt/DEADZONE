@@ -60,6 +60,7 @@ namespace Deadzone.Inventory
                 if (item.effect == ItemEffect.ConstructionSpeedup && item.category != ItemCategory.ConstructionSpeedup) problems.Add($"{item.itemId}: speedup effect outside ConstructionSpeedup");
                 if (item.effect == ItemEffect.ResearchSpeedup && item.category != ItemCategory.ResearchSpeedup) problems.Add($"{item.itemId}: research speedup effect outside ResearchSpeedup");
                 if (item.effect == ItemEffect.TrainingSpeedup && item.category != ItemCategory.TrainingSpeedup) problems.Add($"{item.itemId}: training speedup effect outside TrainingSpeedup");
+                if (item.effect == ItemEffect.GeneralSpeedup && item.category != ItemCategory.GeneralSpeedup) problems.Add($"{item.itemId}: general speedup effect outside GeneralSpeedup");
             }
             return problems;
         }

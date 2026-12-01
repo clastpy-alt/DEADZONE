@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff08b17b90352914f8995767bd79265f, type: 3}
-  m_Name: Item_research_speedup_5m_PH
+  m_Name: Item_general_speedup_5m
   m_EditorClassIdentifier: Deadzone.Runtime::Deadzone.Inventory.ItemDefinition
-  itemId: research_speedup_5m
-  nameKey: item.name.research
-  category: 3
+  itemId: general_speedup_5m
+  nameKey: item.name.general
+  category: 10
   rarity: 1
   icon: {fileID: 0}
   maxStack: 999999
-  effect: 0
+  effect: 6
   effectResource: 0
   effectValue: 300
   starterAmount: 3
-  placeholder: 1
+  placeholder: 0
