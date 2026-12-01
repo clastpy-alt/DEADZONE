@@ -1,5 +1,6 @@
 # TASK_STATUS  (PENDING · IN_PROGRESS · TEST_REQUIRED · COMPLETED · BLOCKED)
 
+- COMPLETED · 2026-12-01 3.txt EV.04 çekirdeği: haftalık WS eşleşme (deterministik), 7 günlük hedef rotasyonu, günlük puan tavanı, tek ödeme, hafta dönüşü. Test: EM 63/63. 2.txt temiz klon kapısı: 1184/1199 + 15 atlandı (0 hata).
 - COMPLETED · 2026-12-01 2.txt AL.09 çekirdeği: ittifak kayıt göçü (idempotent) + R1–R5 izin matrisi. Test: EM 61/61 hedefli. AL.08 görsel cila sanat varlığına bağlı (ertelendi).
 - COMPLETED · 2026-12-01 2.txt AL.07 çekirdeği: sohbet (kanal/izin/hız sınırı/tag temizliği), duyuru, günlük, diplomasi teklifleri. Test: EM 65/65. Tam PlayMode kapısı: 113/115 + 2 atlandı (0 hata).
 - COMPLETED · 2026-12-01 2.txt AL.06 çekirdeği: 5 boss (Titan/Venom/Frostborn/Abomination/Patient Zero), haftalık deterministik rotasyon, av başlangıcında bossId + hp ölçeği. Test: EM 59/59.

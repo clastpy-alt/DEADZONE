@@ -3,10 +3,10 @@
 Güncelleme: 2026-12-01
 
 ## Durum
-- **Aktif TXT:** 2.txt — ADVANCED ALLIANCE & TERRITORY WARFARE (1.txt çekirdek fazları tamam, kapı yeşil)
-- **Aktif faz:** AL.09 (kayıt göçü + izin matrisi) — tamam; 2.txt çekirdek kapanışı
+- **Aktif TXT:** 3.txt — LIVE EVENTS / CALENDAR / WS (1.txt ve 2.txt çekirdek fazları tamam; 2.txt TEMİZ KLON KAPISI KOŞUYOR)
+- **Aktif faz:** EV.04 (haftalık WS: eşleşme, 7 günlük hedef, günlük puan tavanı, haftalık ödeme) — tamam
 - **Son kararlı checkpoint:** WM.01 commit'i (bu commit)
-- **Sonraki kesin eylem:** temiz klon EM kapısı (2.txt) → 3.txt okunup ilk fazına geçiş. AL.08 görsel cila sanat varlığı gerektiriyor (kayıtlı kalan).
+- **Sonraki kesin eylem:** EV.06 özel etkinlikler boşluk analizi (lucky wheel/günlük giriş/boss etkinliği mevcut mu) → 3.txt kapı; sonra 4.txt.
 
 ## Tamamlanan gereksinimler (WM.01)
 - [x] Mevcut mimari incelemesi (WorldMap 32×32, WorldData, MarchService, WorldMapView)
@@ -17,6 +17,11 @@ Güncelleme: 2026-12-01
 - [x] Sekiz bölge + TR/EN adlar
 - [x] Testler: WorldGridTests + ChunkStreamingTests 12/12 (toplam 28/28)
 - [ ] Temel arazi (render) — WM.08'e ertelendi (mevcut diorama korunur)
+
+## 3.txt EV.04 durumu
+- [x] `AllianceWarService`: haftalık deterministik rakip, 7 günlük hedef rotasyonu, günlük 5.000 tavan, tek seferlik ödeme, hafta dönüşü
+- [x] Kayıt alanları + testler 63/63
+- [ ] WS savaş alanı/rally entegrasyonu (EV.05) — UI/görsel
 
 ## 2.txt AL.09 durumu
 - [x] `AllianceSaveMigration`: tüm listeler, negatif değerler, geçersiz üyeler; idempotent

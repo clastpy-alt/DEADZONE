@@ -1,3 +1,14 @@
+## 2026-12-01 — 3.txt EV.04 haftalık ittifak savaşı
+
+**Yapılanlar:**
+- `AllianceWarService`: haftalık deterministik rakip, 7 günlük hedef rotasyonu, günlük 5.000 puan tavanı, tek seferlik haftalık ödeme, hafta dönüşü.
+- Kayıt alanları (warWeek/scores/settled) + testler EM 63/63.
+- 2.txt temiz klon kapısı: 1199 test, 1184 geçti, 0 hata, 15 atlandı.
+
+**Durum:** EV.04 çekirdeği tamam; EV.05 savaş alanı ve EV.06 özel etkinlikler sırada.
+**Sıradaki:** EV.06 boşluk analizi (tekerlek/giriş/boss), 3.txt kapısı, sonra 4.txt.
+
+---
 ## 2026-12-01 — 2.txt AL.09 kayıt göçü + izin matrisi
 
 **Yapılanlar:**

@@ -150,6 +150,14 @@ namespace Deadzone.Alliance
         public TitanHuntData titan = new TitanHuntData();
         public int titanHunts;
         public long competitionWeek = -1;
+        /// <summary>EV.04 weekly alliance war state (simulated rival).</summary>
+        public long warWeek = -1;
+        public string warRivalId = "";
+        public long warScoreUs;
+        public long warScoreThem;
+        public long warDay = -1;
+        public long warDayScore;
+        public bool warSettled;
         /// <summary>AL.07 social foundation (simulated until a backend exists).</summary>
         public List<AllianceChatMessageData> chat = new List<AllianceChatMessageData>();
         public List<AllianceAnnouncementData> announcements = new List<AllianceAnnouncementData>();
