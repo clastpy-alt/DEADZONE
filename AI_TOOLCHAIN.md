@@ -21,7 +21,8 @@ Kural: yalnız resmî kurulum yöntemleri kullanıldı; ücretli hizmet yok; API
 ## Claude Code yapılandırması (`.claude/`)
 - `skills/`: unity-development, csharp-architecture, bug-fixing, game-design, qa-testing, build-management, mobile-optimization, project-memory.
 - `agents/`: unity-engineer, qa-tester (salt okunur + Bash), build-manager, bug-hunter. Yalnızca gerektiğinde kullanılır; paralel ajan açılmaz.
-- `hooks/` + `settings.json`: PreToolUse (Bash) koruması `git push`, `git reset --hard`, `git clean -f`, `--force` komutlarını reddeder; SessionStart NEXT_TASK.md başını bağlama koyar. İzin listesi genişletilmedi.
+- `hooks/` + `settings.json`: PreToolUse (Bash **ve** PowerShell) koruması `git push`, `git reset --hard`, `git clean -f`, `--force` komutlarını reddeder; SessionStart NEXT_TASK.md başını bağlama koyar. İzin listesi genişletilmedi.
+- Auto mode uyarısı (2026-12-01): gateway (OmniRoute, 127.0.0.1:20128) `anthropic-beta`/`safeguards` alanlarını ve `safeguard_results` sonucunu geçirmediği için Claude Code her oturumda "classifier requests are billed" uyarısı veriyordu. `settings.json` → `env.CLAUDE_CODE_AUTO_MODE_SERVER=0` ile sunucu taraflı kontrol istenmez; uyarı kalkar, izin davranışı değişmez. Kalıcı çözüm gateway'in alanları değiştirmeden geçirmesidir (code.claude.com/docs/en/llm-gateway-protocol).
 - MCP kayıtları: serena ve context7 yerel kapsamda (`~/.claude.json`), UnityMCP önceden vardı. Hostinger MCP sunucuları eskiden beri bağlanamıyor (bu görevin parçası değil, dokunulmadı).
 
 ## Verimlilik kuralları
