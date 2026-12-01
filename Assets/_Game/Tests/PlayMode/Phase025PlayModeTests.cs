@@ -146,7 +146,10 @@ namespace Deadzone.Tests.PlayMode
             Assert.That(viewport.y, Is.InRange(0.2f, 0.8f), "model is vertically centred in the preview");
 
             BuildingSelectionController.Deselect();
-            yield return new WaitForSecondsRealtime(0.5f);
+            yield return null;
+            yield return null;
+            yield return null;
+            // The panel subscribes to GameEvents.BuildingSelected and calls preview.Clear() on the same frame.
             Assert.IsFalse(previewCamera.enabled, "the preview camera stops when nothing is selected");
         }
 

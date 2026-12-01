@@ -73,7 +73,8 @@ namespace Deadzone.Tests.PlayMode
 
             string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Docs", "Screenshots", "research"));
             Directory.CreateDirectory(directory);
-            yield return new WaitForEndOfFrame();
+            yield return null; // batch PlayMode never delivers WaitForEndOfFrame
+            yield return null;
             Texture2D frame = ScreenCapture.CaptureScreenshotAsTexture();
             try
             {

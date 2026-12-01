@@ -104,6 +104,7 @@ namespace Deadzone.Tests.PlayMode
             string turkish = string.Join("|", overlay.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));
             StringAssert.Contains("normalden uzun", turkish);
             Loc.SetLanguage(before);
+            LoadingOverlay.LongWaitSeconds = 8f; // static: restore for the next test
             overlay.Hide();
         }
     }

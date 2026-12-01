@@ -55,7 +55,8 @@ namespace Deadzone.Tests.PlayMode
 
         private IEnumerator Capture(string name)
         {
-            yield return new WaitForEndOfFrame();
+            yield return null; // batch PlayMode never delivers WaitForEndOfFrame
+            yield return null;
             Texture2D texture = ScreenCapture.CaptureScreenshotAsTexture();
             File.WriteAllBytes(Path.Combine(outputDirectory, name + ".png"), texture.EncodeToPNG());
             Debug.Log($"[DEADZONE] Screenshot {name}.png {texture.width}x{texture.height}");
@@ -74,6 +75,8 @@ namespace Deadzone.Tests.PlayMode
         [UnityTest, Explicit("QA screenshots - run on demand")]
         public IEnumerator CapturePhase025Screens()
         {
+            if (Application.isBatchMode)
+                Assert.Ignore("ScreenCapture needs a Game View; run this test in the Editor or use the exe tour (see TEST_PLAN).");
             AsyncOperation load = SceneManager.LoadSceneAsync(SceneNames.Base);
             while (!load.isDone) yield return null;
             GraphicsSettingsService.Set(GraphicsQuality.High, false);

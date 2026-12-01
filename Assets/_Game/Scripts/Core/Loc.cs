@@ -102,7 +102,6 @@ namespace Deadzone.Core
             { "loading.status.scene", new[] { "Harita yükleniyor...", "Loading map..." } },
             { "loading.failed",    new[] { "Yükleme başarısız. Tekrar dene.", "Load failed. Please retry." } },
             { "loading.failed.save", new[] { "Kayıt başarısız. Tekrar dene.", "Save failed. Please retry." } },
-            { "loading.long",      new[] { "Bu biraz uzuyor, lütfen bekle...", "This is taking a while, please wait..." } },
             { "loading.retry",     new[] { "Tekrar Dene", "Retry" } },
             { "loading.tip.1",     new[] { "Karargâhını geliştirerek daha fazla kaderine hükmet.", "Upgrade your HQ to unlock more of your destiny." } },
             { "loading.tip.2",     new[] { "Birliklerini tedavi etmeyi unutma — her asker önemlidir.", "Don't forget to heal your troops — every soldier matters." } },

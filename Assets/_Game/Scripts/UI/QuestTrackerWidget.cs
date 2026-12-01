@@ -69,7 +69,7 @@ namespace Deadzone.UI
             // Tab that stays visible on the screen edge.
             Image tab = MilitaryPanel.NewImage("Tab", transform, UIColors.WithAlpha(UIColors.Panel, 0.95f));
             tab.rectTransform.anchorMin = tab.rectTransform.anchorMax = tab.rectTransform.pivot = new Vector2(1f, 0.5f);
-            tab.rectTransform.sizeDelta = new Vector2(44f, 150f);
+            tab.rectTransform.sizeDelta = new Vector2(58f, 160f); // recorded touch-target floor
             tab.rectTransform.anchoredPosition = new Vector2(0f, 0f);
             tab.gameObject.AddComponent<Button>().onClick.AddListener(Toggle);
 

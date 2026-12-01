@@ -93,7 +93,7 @@ namespace Deadzone.Tests.PlayMode
             yield return LoadBase();
             Assert.AreEqual(5000, Game.Wallet.Get(ResourceType.Food));
             Assert.AreEqual(2500, Game.Wallet.Get(ResourceType.Fuel));
-            Assert.AreEqual(200, Game.Wallet.Get(ResourceType.Gold));
+            Assert.AreEqual(1000, Game.Wallet.Get(ResourceType.Gold)); // GameConfig.asset starting gold
             Assert.Greater(Game.Player.combatPower, 0);
         }
 
