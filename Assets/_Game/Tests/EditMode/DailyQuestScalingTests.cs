@@ -1,3 +1,4 @@
+using Deadzone.Data;
 using Deadzone.Progress;
 using NUnit.Framework;
 
@@ -49,7 +50,7 @@ namespace Deadzone.Tests
             var def = QuestCatalog.Get("daily_battles");
             var sq = DailyQuestScaling.Scale(def, 10);
             var rewards = sq.BuildRewards();
-            Assert.IsTrue(rewards.Exists(r => r.type == Deadzone.SaveSystem.ResourceType.BattleChip),
+            Assert.IsTrue(rewards.Exists(r => r.type == ResourceType.BattleChip),
                 "BattleChip reward must be preserved");
         }
 
