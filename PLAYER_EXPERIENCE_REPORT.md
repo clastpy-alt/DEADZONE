@@ -6,7 +6,7 @@ Tarih: 2026-12-01 · Değerlendiren: geliştirme ekibi (tek değerlendirici) · 
 
 | Kategori | Puan | Gerekçe (kanıt) |
 | --- | --- | --- |
-| İlk izlenim | 8/10 | Açılış splash'i (logo + amber çizgi, atlanabilir), premium giriş ekranı (illüstrasyon, logo, misafir/hesap/sunucu/ayarlar/dil/sürüm) ve üç dönen yükleme arka planı; gerçek v0.20.0 build'inde `-logintour` PASS (`Docs/Screenshots/login/build/01_login.png`, `02_servers.png`); splash kanıtı `Docs/Screenshots/splash/01_splash.png`. Sinematik 3D açılış yok. |
+| İlk izlenim | 8/10 | Açılış splash'i, premium giriş ekranı (Sinematik düğmesiyle 5 panelli prolog), üç dönen yükleme arka planı; gerçek v0.20.0 build'inde `-logintour` PASS (`Docs/Screenshots/login/build/01_login.png`, `02_servers.png`); prolog kanıtı `Docs/Screenshots/intro/01_intro.png`. Gerçek 3D sinematik yok. |
 | Grafik kalitesi | 6/10 | Üs genel görünümü tutarlı low-poly; Blender üs propları (sandık, varil, kum torbası, jeneratör, anten) ve PBR inşaat propları detay katıyor. Gece aydınlatması okunaklı. |
 | Karakter kalitesi | 4/10 | Premium Marcus (Fab Renegade) iyi; diğer beş komutan düşük poligonlu prototip. |
 | Animasyon kalitesi | 4/10 | Idle/Walk/Run/Attack/Hit/Death çalışıyor; nefes/oturma/zafer animasyonu yok, idle statik. |

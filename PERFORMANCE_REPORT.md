@@ -72,3 +72,14 @@ Not: Birlikler sekmesindeki küçük sıçrama (23,6 ms) saniyelik yeniden çizi
 | GPU / RAM | Radeon RX 580 / 16 GB (MS-7D14) |
 
 Not: Bu bir Windows PC ölçümüdür; 4 GB Android cihaz performansının kanıtı değildir. Android ölçümü TOOL-006 nedeniyle yapılamıyor.
+
+## v0.20.0 preset ölçümü (2026-12-02 14:0x) — PC, mobil DEĞİL
+Gerçek build, `-perfprobe 12 -perfscene Base -perftab Map -perfquality <preset> -perfquit`, RX 580, 540×960.
+
+| Preset | Ortalama FPS | p99 | En kötü | Bellek |
+| --- | --- | --- | --- | --- |
+| LOW | **30,0** | 33,36 ms | 33,51 ms | 225 MB |
+| MEDIUM | **45,0** | 22,23 ms | 22,42 ms | 225 MB |
+| HIGH | **60,0** | 16,70 ms | 16,95 ms | 226 MB |
+
+Profil hedefleri (30/45/60) bu PC'de tam olarak tutuyor; bellek presetler arasında ~225 MB'ta sabit. Android cihaz ölçümü hâlâ yok (TOOL-006).

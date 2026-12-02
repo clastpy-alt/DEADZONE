@@ -6,7 +6,7 @@ Tarih: 2026-12-01 · Sınır: **5.000.000.000 bayt (5 GB), kurulu oyun + tüm in
 
 | Öğe | Boyut | Kanıt |
 | --- | --- | --- |
-| Windows Playtest v0.20.0 (Development) | **287 MB** | `Builds/Windows/Playtest`, 2026-12-02 06:54 (Blender üs propları dahil); `-hqtour` ve `-logintour` PASS |
+| Windows Playtest v0.20.0 (Development) | **287 MB** | `Builds/Windows/Playtest`, 2026-12-02 13:57 (sinematik + zaman/hava sanatı + proplar); `-hqtour` ve `-logintour` PASS |
 | Editör `Assets/` toplamı | **400,2 MB** | `python -I Tools/asset_audit.py` |
 | 10 MB üzeri tek dosya | 0 | aynı denetim |
 | Android kurulu boyut | **ölçülmedi** | Android build ortamı/cihaz yok (TOOL-006) |

@@ -1,6 +1,6 @@
 # NEXT_TASK — Sıradaki görev
 
-> **V34 (2026-12-02):** 7.txt §31 sinematik prolog eklendi (5 boyalı panel, ~11 s, dokunuş/Atla, reduced-motion; giriş ekranında "Sinematik"). Zaman/hava duyarlı yükleme-giriş sanatı ve `-perfquality` anahtarı da tamamlandı. Testler: Intro 2/2 + PM 1/1, Login PM 1/1, hedefli toplam 10/10. Windows build **bellek guard'ı** nedeniyle erteleniyor (5,9–6,0 GB < 6,144 GB); çalışan v0.20.0 (07:14, 287 MB) korunuyor. Sırada: uygun bellekte build + `-hqtour`/`-logintour` + üç preset ölçümü + tam/temiz klon kapısı; 8.txt B-034 paketi, lisanslı sanat/ses ve Android engelleri. Push yok.
+> **V34 (2026-12-02):** 7.txt §31 sinematik prolog (5 panel, atlanabilir), zaman/hava duyarlı yükleme-giriş sanatı ve `-perfquality` tamamlandı. **Windows Playtest v0.20.0 derlendi (13:57, 287 MB); `-hqtour` + `-logintour` RESULT: PASS.** Preset ölçümü: LOW **30,0** / MEDIUM **45,0** / HIGH **60,0** FPS (p99 33,36/22,23/16,70 ms, ~225 MB; RX 580, 540×960 — mobil değil). Full/temiz klon kapısı sonucu rapora işlenecek. Sırada: 8.txt B-034 paketi, lisanslı sanat/ses, Android cihaz ölçümü. Push yok.
 
 > **V31 (2026-12-01):** Windows Playtest **v0.19.0** derlendi (286 MB, 20:16) ve gerçek exe `-hqtour` **RESULT: PASS** (8 görüntü, `Docs/Screenshots/hq_v6`). Kaynak `ea7aa1b`. Temiz klon tam EditMode **1108/1108 + 15 atlandı** (`c2068dd`). Sırada: tam PlayMode süiti, araştırma ekranının gerçek oyunda görsel kontrolü, kategori/node sanat varlıkları. Engelliler: GFX-001/002 (Fab), DZ-015 (Android SDK), push.
 
