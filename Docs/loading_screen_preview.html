@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADZONE: SON İMPARATORLUK — Yükleme Ekranı</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060a0d;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'Segoe UI',sans-serif}
+
+/* ── Portrait phone frame ──────────────────── */
+.frame{
+  position:relative;
+  width:360px;height:640px;
+  overflow:hidden;border-radius:12px;
+  box-shadow:0 0 40px #000a;
+  background:#060e14;
+}
+
+/* ── Illustration (canvas) ─────────────────── */
+canvas#bg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ── Top & bottom shades ───────────────────── */
+.shade-bot{position:absolute;bottom:0;left:0;right:0;height:26%;background:linear-gradient(to top,#000d 60%,transparent)}
+.shade-top{position:absolute;top:0;left:0;right:0;height:28%;background:linear-gradient(to bottom,#000a 50%,transparent)}
+
+/* ── Wordmark ──────────────────────────────── */
+.wordmark{
+  position:absolute;top:7%;left:4%;right:4%;
+  text-align:center;
+  font-size:clamp(28px,8vw,46px);
+  font-weight:900;letter-spacing:.12em;
+  color:#D4AF63;
+  text-shadow:0 0 24px #D4AF6388,0 2px 4px #000;
+}
+.subtitle{
+  position:absolute;top:20%;left:4%;right:4%;
+  text-align:center;font-size:12px;letter-spacing:.35em;
+  color:#9bb5c0;text-transform:uppercase;
+}
+
+/* ── Utility buttons (top right) ───────────── */
+.util-row{position:absolute;top:1%;right:1%;display:flex;gap:3px}
+.util-btn{
+  background:rgba(9,18,22,.9);
+  border:1px solid rgba(131,216,196,.35);
+  border-radius:4px;padding:3px 7px;
+  font-size:9px;letter-spacing:.04em;
+  color:#83D8C4;cursor:pointer;
+  transition:background .15s,box-shadow .15s;
+  display:flex;align-items:center;gap:4px;
+}
+.util-btn:hover{background:rgba(131,216,196,.18);box-shadow:0 0 8px rgba(131,216,196,.4)}
+.util-btn svg{flex-shrink:0}
+#netStatus{
+  position:absolute;top:5%;right:1%;
+  font-size:10px;color:#83D8C4;text-align:right;
+  opacity:0;transition:opacity .3s;
+}
+
+/* ── Zombie silhouette ─────────────────────── */
+.zombie-layer{position:absolute;bottom:22%;left:0;right:0;height:14%;display:flex;align-items:flex-end;justify-content:center;gap:0;overflow:hidden}
+.zombie-layer svg{width:100%;max-height:100%}
+
+/* ── Status & bar ──────────────────────────── */
+.status{
+  position:absolute;bottom:22%;left:5%;right:5%;
+  font-size:12px;color:#e6ecec;text-align:center;letter-spacing:.05em;
+}
+.bar-track{
+  position:absolute;bottom:19%;left:8%;right:8%;
+  height:9px;border-radius:5px;
+  background:rgba(5,7,10,.9);border:1px solid rgba(212,175,99,.2);overflow:hidden;
+}
+.bar-fill{
+  height:100%;border-radius:5px;width:0;
+  background:linear-gradient(90deg,#8A6A20,#D4AF63 60%,#F5D98A);
+  box-shadow:0 0 10px #D4AF6388;
+  transition:width .3s ease;
+}
+.bar-pct{
+  position:absolute;bottom:16.5%;left:8%;right:8%;
+  font-size:10px;color:#8095a0;text-align:right;
+}
+.tip{
+  position:absolute;bottom:2%;left:6%;right:6%;
+  font-size:10px;color:#6b7f8a;text-align:center;line-height:1.4;
+}
+
+/* ── Loading step cycling ──────────────────── */
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- Background canvas (city illustration) -->
+  <canvas id="bg" width="360" height="640"></canvas>
+
+  <!-- Shades -->
+  <div class="shade-bot"></div>
+  <div class="shade-top"></div>
+
+  <!-- Utility buttons -->
+  <div class="util-row">
+    <button class="util-btn" onclick="handleSupport()">
+      <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+        <circle cx="5" cy="5" r="4.5" stroke="#83D8C4" stroke-width="1"/>
+        <text x="5" y="8" text-anchor="middle" font-size="7" fill="#83D8C4" font-family="sans-serif">?</text>
+      </svg>
+      Destek
+    </button>
+    <button class="util-btn" onclick="handleNetwork()">
+      <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+        <path d="M1 7 Q5 1 9 7" stroke="#83D8C4" stroke-width="1" fill="none"/>
+        <path d="M2.5 7 Q5 3.5 7.5 7" stroke="#83D8C4" stroke-width="1" fill="none"/>
+        <circle cx="5" cy="7" r="1" fill="#83D8C4"/>
+      </svg>
+      Ağ Tanılama
+    </button>
+    <button class="util-btn" onclick="handleRepair()">
+      <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+        <path d="M2 5 L4 7 L8 3" stroke="#83D8C4" stroke-width="1.2" fill="none"/>
+      </svg>
+      Onar
+    </button>
+  </div>
+  <div id="netStatus"></div>
+
+  <!-- Wordmark -->
+  <div class="wordmark">DEADZONE</div>
+  <div class="subtitle">SON İMPARATORLUK</div>
+
+  <!-- Zombie silhouettes -->
+  <div class="zombie-layer">
+    <svg viewBox="0 0 360 48" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="fog"><feGaussianBlur stdDeviation="2"/></filter>
+      </defs>
+      <!-- Fog strip -->
+      <rect width="360" height="48" fill="url(#fogGrad)"/>
+      <defs>
+        <linearGradient id="fogGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="rgba(6,14,20,0)" />
+          <stop offset="60%" stop-color="rgba(6,14,20,0.6)" />
+          <stop offset="100%" stop-color="rgba(6,14,20,0)" />
+        </linearGradient>
+      </defs>
+      <!-- Zombie 1 -->
+      <g opacity=".9" transform="translate(60,0)">
+        <rect x="0" y="8" width="6" height="30" rx="2" fill="#020406"/>
+        <ellipse cx="3" cy="6" rx="4" ry="4.5" fill="#020406"/>
+        <rect x="6" y="14" width="10" height="2" rx="1" fill="#020406" transform="rotate(-10,6,14)"/>
+        <rect x="-3" y="22" width="4" height="12" rx="2" fill="#020406" transform="rotate(5,0,22)"/>
+        <rect x="3" y="22" width="4" height="12" rx="2" fill="#020406" transform="rotate(-3,6,22)"/>
+      </g>
+      <!-- Zombie 2 (taller) -->
+      <g opacity=".75" transform="translate(140,0)" filter="url(#fog)">
+        <rect x="0" y="4" width="7" height="34" rx="2" fill="#020406"/>
+        <ellipse cx="3.5" cy="2.5" rx="4.5" ry="4" fill="#020406"/>
+        <rect x="7" y="10" width="12" height="2" rx="1" fill="#020406" transform="rotate(-15,7,10)"/>
+        <rect x="-4" y="20" width="4" height="14" rx="2" fill="#020406"/>
+        <rect x="3" y="20" width="4" height="14" rx="2" fill="#020406"/>
+      </g>
+      <!-- Zombie 3 (distant, blurred) -->
+      <g opacity=".45" transform="translate(230,8)" filter="url(#fog)">
+        <rect x="0" y="4" width="5" height="26" rx="2" fill="#020406"/>
+        <ellipse cx="2.5" cy="2" rx="3.5" ry="3.5" fill="#020406"/>
+        <rect x="5" y="10" width="8" height="2" rx="1" fill="#020406"/>
+        <rect x="-2" y="16" width="3" height="10" rx="2" fill="#020406"/>
+        <rect x="2" y="16" width="3" height="10" rx="2" fill="#020406"/>
+      </g>
+      <!-- Zombie 4 (far) -->
+      <g opacity=".3" transform="translate(295,12)" filter="url(#fog)">
+        <rect x="0" y="3" width="4" height="20" rx="2" fill="#010203"/>
+        <ellipse cx="2" cy="1.5" rx="3" ry="3" fill="#010203"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Status text -->
+  <div class="status" id="statusTxt">Harita yükleniyor...</div>
+
+  <!-- Loading bar -->
+  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+  <div class="bar-pct" id="barPct">0%</div>
+
+  <!-- Tip -->
+  <div class="tip" id="tipTxt">Karargâhını geliştirerek daha fazla kaderine hükmet.</div>
+
+</div>
+
+<script>
+// ── Procedural illustration (matches LoadingIllustration.cs logic) ──
+(function(){
+  const cv=document.getElementById('bg');
+  const cx=cv.getContext('2d');
+  const W=360,H=640;
+  cv.width=W;cv.height=H;
+
+  // Sky gradient
+  const sky=cx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#0a0f19');
+  sky.addColorStop(0.4,'#28243a');
+  sky.addColorStop(0.65,'#c86c37');
+  sky.addColorStop(1,'#1a1f2a');
+  cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+
+  // Stars
+  const rnd=new Math.random.constructor(5);
+  for(let i=0;i<80;i++){
+    cx.fillStyle=`rgba(220,228,245,${0.2+rnd()*0.6})`;
+    cx.fillRect(Math.floor(rnd()*W),Math.floor(H*0.3+rnd()*H*0.7),rnd()<0.3?2:1,rnd()<0.3?2:1);
+  }
+  function rnd(){return Math.random();}
+
+  // Moon
+  cx.save();cx.beginPath();cx.arc(236,195,16,0,Math.PI*2);cx.fillStyle='#ece8cc';cx.fill();cx.restore();
+
+  // Ruined skyline — back layer
+  cx.fillStyle='#13192a';
+  for(let x=0;x<W;){
+    const w=10+Math.floor(Math.random()*22);
+    const h=Math.floor(H*(0.44+0.14*Math.random()));
+    cx.fillRect(x,H-h,w,h);
+    x+=w+Math.floor(Math.random()*5);
+  }
+  // Mid skyline
+  cx.fillStyle='#0d1218';
+  for(let x=0;x<W;){
+    const w=8+Math.floor(Math.random()*18);
+    const h=Math.floor(H*(0.35+0.1*Math.random()));
+    cx.fillRect(x,H-h,w,h);
+    // Broken antenna
+    if(Math.random()<0.3) cx.fillRect(x+Math.floor(w/2),H-h-Math.floor(10+Math.random()*14),2,Math.floor(10+Math.random()*14));
+    // Faint windows
+    for(let i=0;i<3;i++){
+      const wx=x+2+Math.floor(Math.random()*(w-4));
+      const wy=H-h+Math.floor(Math.random()*(h-6));
+      cx.fillStyle=Math.random()<0.35?'rgba(255,220,80,0.45)':'rgba(5,7,10,0.9)';
+      cx.fillRect(wx,wy,3,3);
+      cx.fillStyle='#0d1218';
+    }
+    cx.fillStyle='#0d1218';
+    x+=w+Math.floor(Math.random()*4);
+  }
+
+  // Ground
+  const gnd=cx.createLinearGradient(0,H*0.33,0,H*0.42);
+  gnd.addColorStop(0,'transparent');gnd.addColorStop(1,'#060a0d');
+  cx.fillStyle=gnd;cx.fillRect(0,H*0.33,W,H*0.1);
+  cx.fillStyle='#060a0d';cx.fillRect(0,H*0.42,W,H*0.58);
+
+  // Road to gate
+  cx.fillStyle='rgba(16,17,18,0.9)';cx.fillRect(W*0.44,H*0.42,W*0.12,H*0.58);
+  cx.strokeStyle='rgba(190,155,55,0.5)';cx.lineWidth=2;cx.setLineDash([12,10]);
+  cx.beginPath();cx.moveTo(W*0.5,H*0.42);cx.lineTo(W*0.5,H);cx.stroke();cx.setLineDash([]);
+
+  // Fire/explosion glow (distant)
+  const glow1=cx.createRadialGradient(W*0.78,H*0.52,0,W*0.78,H*0.52,40);
+  glow1.addColorStop(0,'rgba(255,120,20,0.45)');glow1.addColorStop(1,'transparent');
+  cx.fillStyle=glow1;cx.fillRect(W*0.58,H*0.42,W*0.4,H*0.2);
+
+  // Smoke pillars (semi-transparent)
+  for(let p=0;p<3;p++){
+    const sx=W*(0.6+p*0.12),sy=H*0.44;
+    const sg=cx.createLinearGradient(sx,sy,sx,sy-80);
+    sg.addColorStop(0,'rgba(60,60,65,0.5)');sg.addColorStop(1,'transparent');
+    cx.fillStyle=sg;cx.beginPath();cx.ellipse(sx,sy-40,8+p*4,40,0,0,Math.PI*2);cx.fill();
+  }
+
+  // Volumetric fog strip (bottom)
+  const fogG=cx.createLinearGradient(0,H*0.68,0,H);
+  fogG.addColorStop(0,'transparent');fogG.addColorStop(0.4,'rgba(10,16,22,0.65)');fogG.addColorStop(1,'#060a0d');
+  cx.fillStyle=fogG;cx.fillRect(0,H*0.68,W,H*0.32);
+
+  // Top vignette
+  const topV=cx.createLinearGradient(0,0,0,H*0.28);
+  topV.addColorStop(0,'rgba(0,0,0,0.6)');topV.addColorStop(1,'transparent');
+  cx.fillStyle=topV;cx.fillRect(0,0,W,H*0.28);
+})();
+
+// ── Animated loading bar ───────────────────────────────────────────────
+const steps=[
+  "Harita oluşturuluyor...",
+  "Kaynaklar (Metal, Enerji) yerleştiriliyor...",
+  "Zombi tehdidi simüle ediliyor...",
+  "Üs sistemleri başlatılıyor...",
+  "Harita yükleniyor..."
+];
+const tips=[
+  "Karargâhını geliştirerek daha fazla kaderine hükmet.",
+  "Birliklerini tedavi etmeyi unutma — her asker önemlidir.",
+  "Radar, düşman hareketlerini saatler öncesinden sezebilir.",
+  "İttifak teknolojileri tüm üyeler için güç çarpar."
+];
+let pct=0;
+document.getElementById('tipTxt').textContent=tips[Math.floor(Math.random()*tips.length)];
+const iv=setInterval(()=>{
+  pct+=Math.random()*5+1;
+  if(pct>=100){pct=100;clearInterval(iv);}
+  document.getElementById('barFill').style.width=pct+'%';
+  document.getElementById('barPct').textContent=Math.floor(pct)+'%';
+  const si=Math.min(Math.floor(pct/25),steps.length-1);
+  document.getElementById('statusTxt').textContent=steps[si];
+},250);
+
+// ── Utility button handlers ─────────────────────────────────────────────
+function showNet(msg,ms){
+  const el=document.getElementById('netStatus');
+  el.textContent=msg;el.style.opacity=1;
+  if(ms)setTimeout(()=>el.style.opacity=0,ms);
+}
+function handleSupport(){window.open('https://deadzonegame.com/support','_blank');}
+function handleNetwork(){
+  showNet('Ping ölçülüyor...',0);
+  setTimeout(()=>showNet('Bağlantı iyi · 42 ms',4000),1200);
+}
+function handleRepair(){
+  showNet('Dosyalar doğrulanıyor...',0);
+  setTimeout(()=>showNet('Onarım tamamlandı.',3500),1500);
+}
+</script>
+</body>
+</html>

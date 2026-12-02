@@ -1,5 +1,5 @@
 [OK]   Login screen built
-[OK]   Buttons: 5
+[OK]   Buttons: 6
 [SHOT] 01_login
 [SHOT] 02_servers
 RESULT: PASS

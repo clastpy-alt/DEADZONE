@@ -65,3 +65,7 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 
 ## Kural hatırlatması
 Her TXT sonunda: derle → konsol → EM+PM → UI gözle → oyuncu gözü → regresyon → 5 GB → DEVELOPMENT_LOG/TASK_STATUS/BUG_TRACKER/TEST_PLAN/ASSET_REGISTER/NEXT_TASK güncelle → yerel commit → Türkçe rapor → sonraki TXT.
+
+## GENESIS senkronizasyon checkpoint (2026-12-02)
+- [x] Geçici artefaktlar ignore, kullanıcı workspace dosyası untrack, güncel ekran görüntüleri/belgeler commit.
+- [ ] 105 commit GitHub'a gönderilmeyi bekliyor; guard nedeniyle kullanıcı komutu gerekli.

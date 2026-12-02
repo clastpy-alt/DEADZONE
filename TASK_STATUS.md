@@ -218,3 +218,9 @@ Obsidian: [[OBSIDIAN_TEST]] · [[AI_TOOLCHAIN]] · [[EXTERNAL_REFERENCES]] · [[
 - PENDING    Windows Playtest v0.20.0 build ve `-hqtour` (bu blok tamamlanınca güncellenecek).
 - PENDING    7.txt §5–22 sanat üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt B-034 bloke.
 - COMPLETED  Windows Playtest v0.20.0 (286 MB): `-hqtour` PASS (hq_v7), `-logintour` PASS (login/build); B-035/B-036 düzeltmeleri dahil.
+
+## GENESIS senkronizasyon checkpoint (2026-12-02)
+- COMPLETED  GENESIS Phase 01 denetim, HUD/minimap, kalkan/keşif/taşınma bağlantısı, bölge etiketi ve envanter UI düzeltmesi, VIP seviye sunumu.
+- COMPLETED  Build v0.20.0 287 MB; son tam kapı EM 1252/1250, PM 122/119; turlar PASS.
+- PENDING    Depoya gönderim: guard nedeniyle kullanıcı komutu gerekli.
+- BLOCKED    VIP sonrası tam/temiz klon kapıları bellek nedeniyle durduruldu; 8.txt B-034; Android TOOL-006; gerçek backend.

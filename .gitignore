@@ -72,3 +72,14 @@ service-account*.json
 
 # devamm runtime state (project lock, session counters)
 /.devamm/
+
+# Local generated/test artifacts (regenerated on demand; Assets copies are the source of truth)
+/ArtSource/Blender/out_base_props/
+/Assets/InitTestScene*
+/Tools/__pycache__/
+/Tools/_tmp_touch.py
+/Tools/dz023_*.patch
+/Tools/pm_bisect.ps1
+
+# Per-user Obsidian layout (keep local, not a project source)
+/.obsidian/workspace.json

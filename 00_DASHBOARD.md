@@ -2302,3 +2302,11 @@ VERIFY FACTS.
 PROTECT AUTOMATION.  
 OPTIMIZE CONTEXT.  
 CONTINUE DEVELOPMENT SAFELY.
+
+---
+
+## GENESIS senkronizasyon checkpoint — 2026-12-02
+- Build v0.20.0 287 MB; son tam kapı EM 1252/1250, PM 122/119; `-hqtour`/`-logintour` PASS.
+- GENESIS Phase 01–03/07–09 çıktıları commit edildi; 105 commit origin/main önünde.
+- Gönderim guard nedeniyle kullanıcı komutu bekliyor.
+- Açık engeller: 8.txt B-034 paketi, Android TOOL-006, gerçek backend, lisanslı sanat/ses.
