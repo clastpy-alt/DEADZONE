@@ -68,6 +68,21 @@ namespace Deadzone.Tests.PlayMode
             + "|troops=" + Game.Troops.GetCount("recruit_t1") + "|marches=" + Game.Marches.Marches.Count;
 
         [UnityTest]
+        public IEnumerator HudChip_ShowsCurrentCoordinatesAndRegion()
+        {
+            WorldMapScreen screen = null;
+            yield return OpenWorld(s => screen = s);
+            yield return null;
+            Assert.IsNotEmpty(screen.PositionChipText, "the persistent position chip is visible");
+            StringAssert.Contains(":", screen.PositionChipText, "it shows map coordinates");
+            string region = Loc.T(WorldRegions.KeyOf(WorldRegions.BiomeAt(WorldMap.BaseX, WorldMap.BaseY)));
+            StringAssert.Contains(region, screen.PositionChipText, "it names the region under the camera");
+            Assert.IsTrue(screen.HasMiniMap, "the regional minimap is present");
+            Assert.AreEqual(WorldMiniMap.Size, screen.MiniMapTexture.width);
+            Assert.AreEqual(WorldMiniMap.Size, screen.MiniMapTexture.height);
+        }
+
+        [UnityTest]
         public IEnumerator NothingSelected_NoPreview()
         {
             WorldMapScreen screen = null;

@@ -8,8 +8,8 @@ Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
 | --- | --- | --- | --- | --- | --- |
 | Temiz klon EditMode (HEAD 2ad32f9) | 1245 | 1228 | 0 | 17 | 0 |
 | Temiz klon PlayMode (HEAD 2ad32f9) | 121 | 113 | 0 | 8 | 0 |
-| Çalışma ağacı EditMode | 1245 | 1243 | 0 | 2 | 0 |
-| Çalışma ağacı PlayMode (giriş ekranı dahil) | 121 | 118 | 0 | 3 | 0 |
+| Çalışma ağacı EditMode | 1248 | 1246 | 0 | 2 | 0 |
+| Çalışma ağacı PlayMode (giriş ekranı dahil) | 122 | 119 | 0 | 3 | 0 |
 
 Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klon). Raporlar: `Reports/qa/20261201-222943`, `Reports/qa/20261201-230152` ve son koşu.
 

@@ -37,12 +37,18 @@ namespace Deadzone.UI
         public WorldMapView View => view;
         public string SelectedId => selectedId;
         public int BadgeCount => badges.Count;
+        public string PositionChipText => positionChip != null ? positionChip.text : string.Empty;
+        public bool HasMiniMap => miniTexture != null;
+        public Texture2D MiniMapTexture => miniTexture;
 
         private WorldMapView view;
         private RectTransform badgeLayer;
         private readonly List<Badge> badges = new List<Badge>();
         private string badgeKey;
-        private TMP_Text titleText, handleText, levelText;
+        private TMP_Text titleText, handleText, levelText, positionChip;
+        private RawImage miniMap;
+        private Texture2D miniTexture;
+        private float chipTimer, miniTimer;
         private RectTransform body, detailHolder, cardsRow;
         private readonly List<Button> tabButtons = new List<Button>();
         private readonly List<TMP_Text> tabTexts = new List<TMP_Text>();
@@ -99,6 +105,73 @@ namespace Deadzone.UI
             Button marches = MilitaryPanel.NewButton(r, Loc.T("world.marches"), () => MarchesRequested?.Invoke(), 0, UIColors.MilitaryGreen);
             Place(marches, new Vector2(1, 0.5f), new Vector2(-144, -14), new Vector2(230, 104));
             marches.GetComponentInChildren<TMP_Text>().fontSize = 26;
+
+            Image chip = MilitaryPanel.NewImage("PositionChip", transform, UIColors.WithAlpha(UIColors.Panel, 0.92f));
+            var chipRect = chip.rectTransform;
+            chipRect.anchorMin = chipRect.anchorMax = new Vector2(0, 1);
+            chipRect.pivot = new Vector2(0, 1);
+            chipRect.sizeDelta = new Vector2(470, 54);
+            chipRect.anchoredPosition = new Vector2(24, -166);
+            positionChip = MilitaryPanel.NewText(chipRect, "", 24, UIColors.Silver, TextAlignmentOptions.MidlineLeft);
+            positionChip.raycastTarget = false;
+            MilitaryPanel.Stretch(positionChip.rectTransform, 12f, 4f, 12f, 4f);
+            RefreshPositionChip();
+
+            Image mapFrame = MilitaryPanel.NewImage("MiniMapFrame", transform, UIColors.WithAlpha(UIColors.Background, 0.94f));
+            var frameRect = mapFrame.rectTransform;
+            frameRect.anchorMin = frameRect.anchorMax = new Vector2(0, 1);
+            frameRect.pivot = new Vector2(0, 1);
+            frameRect.sizeDelta = new Vector2(190, 190);
+            frameRect.anchoredPosition = new Vector2(24, -232);
+            var mapObject = new GameObject("MiniMap", typeof(RectTransform), typeof(RawImage));
+            mapObject.transform.SetParent(frameRect, false);
+            miniMap = mapObject.GetComponent<RawImage>();
+            miniMap.raycastTarget = false;
+            var mapRect = miniMap.rectTransform;
+            mapRect.anchorMin = Vector2.zero; mapRect.anchorMax = Vector2.one;
+            mapRect.offsetMin = new Vector2(6, 6); mapRect.offsetMax = new Vector2(-6, -6);
+            RefreshMiniMap();
+        }
+
+        private void Update()
+        {
+            chipTimer -= Time.unscaledDeltaTime;
+            if (chipTimer <= 0f)
+            {
+                chipTimer = 0.2f;
+                RefreshPositionChip();
+            }
+            miniTimer -= Time.unscaledDeltaTime;
+            if (miniTimer <= 0f)
+            {
+                miniTimer = 1f;
+                RefreshMiniMap();
+            }
+        }
+
+        private void RefreshMiniMap()
+        {
+            if (miniMap == null) return;
+            int radius = Deadzone.Core.Game.IsInitialized ? Deadzone.Core.Game.Marches.ExploredRadius : WorldMap.StartRadius;
+            Texture2D next = WorldMiniMap.Create(radius, selectedId);
+            miniMap.texture = next;
+            if (miniTexture != null) Destroy(miniTexture);
+            miniTexture = next;
+        }
+
+        private void OnDestroy()
+        {
+            if (miniTexture != null) Destroy(miniTexture);
+        }
+
+        private void RefreshPositionChip()
+        {
+            if (positionChip == null || view == null) return;
+            Vector2 focus = view.Focus;
+            int x = Mathf.Clamp(Mathf.FloorToInt(focus.x), 0, WorldMap.Size - 1);
+            int y = Mathf.Clamp(Mathf.FloorToInt(focus.y), 0, WorldMap.Size - 1);
+            WorldBiome biome = WorldRegions.BiomeAt(x, y);
+            positionChip.text = MilitaryPanel.L("world.hud.position", x, y, Loc.T(WorldRegions.KeyOf(biome)));
         }
 
         private static void Place(Button b, Vector2 anchor, Vector2 position, Vector2 size)
@@ -264,6 +337,7 @@ namespace Deadzone.UI
             view.Sync(marches.ExploredRadius, selectedId, n => marches.IsCleared(n), n => marches.GetRemaining(n) <= 0);
             RebuildBadges(marches.ExploredRadius);
             RefreshTexts();
+            RefreshMiniMap();
             RebuildCards();
             RebuildDetail();
         }

@@ -59,6 +59,7 @@ namespace Deadzone.Core
             { "world.route.noarmy", new[] { "Rota önizlemesi: takımda birlik yok", "Route preview: no troops in the squad" } },
             { "world.search.found", new[] { "{0} konum bulundu", "{0} found" } },
             { "world.coords", new[] { "Koordinat {0}", "Coordinates {0}" } },
+            { "world.hud.position", new[] { "{0}:{1} · {2}", "{0}:{1} · {2}" } },
             { "world.level", new[] { "Sv. {0}", "Lv. {0}" } },
             { "world.send", new[] { "Ordu Gönder", "Send Army" } },
             { "world.recall", new[] { "Geri Çağır", "Recall" } },

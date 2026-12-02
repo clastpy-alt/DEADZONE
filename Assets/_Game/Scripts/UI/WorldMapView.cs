@@ -33,6 +33,8 @@ namespace Deadzone.UI
         public event Action<string> NodeTapped;
         public event Action EmptyTapped;
         public float Zoom => zoom;
+        /// <summary>Map-cell position the camera is looking at (0..Size); used by the persistent HUD chip.</summary>
+        public Vector2 Focus => focus;
         public Vector3 BasePosition => markers != null ? markers.BasePosition : Vector3.zero;
         public IReadOnlyList<MapPick> Picks => markers != null ? (IReadOnlyList<MapPick>)markers.Picks : Array.Empty<MapPick>();
 

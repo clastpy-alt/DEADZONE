@@ -90,3 +90,5 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - `IntroCinematicTests` (EditMode, 2): 5 panelin TR/EN metinleri ve geçerli sanat varyantları.
 - `IntroCinematicPlayModeTests` (PlayMode, 1): prolog açılır, ilk panel görünür, Atla kapatır; kare yazılır.
 - `LoginScreenPlayModeTests`: "Sinematik" düğmesi prologu açar/kapatır.
+- `WorldMiniMapTests` (EditMode, 3): keşfedilmemiş koyu, üs altın, seçim beyaz, düğüm renkleri farklı, 32×32 doku.
+- `WorldMapRoutePreviewPlayModeTests.HudChip_ShowsCurrentCoordinatesAndRegion` (PlayMode): koordinat/bölge çipi ve minimap gerçek haritada görünür.
