@@ -10,7 +10,7 @@ Bu denetim yalnız izlenim değil, tekrar çalıştırılabilir kanıta dayanır
 | --- | --- | --- |
 | Statik varlık denetimi | `python -I Tools/asset_audit.py` | 25.072 meta GUID tarandı; **0 yinelenen GUID**, **0 boş materyal yuvası**, **0 oyun koduna ait çözülemeyen script referansı** |
 | Çözülemeyen referanslar | aynı araç | 21 kayıt; URP sürüm farkından kalan debug shader referansları ve kullanılmayan şablon/TMP varsayılanları; oyun prefab'ı ve gameplay kodu değil |
-| Oyun içi otomatik testler | temiz klon `qa_all.ps1 -Clean` | EditMode **1241 / 1224 / 0 hata / 17 atlandı**; PlayMode **120 / 112 / 0 / 8** (HEAD 08d413c). Çalışma ağacı: EM **1245 / 1243 / 0**, PM **121 / 118 / 0** (REGRESSION_TEST_REPORT.md) |
+| Oyun içi otomatik testler | temiz klon `qa_all.ps1 -Clean` | EditMode **1245 / 1228 / 0 hata / 17 atlandı**; PlayMode **121 / 113 / 0 / 8** (HEAD 2ad32f9). Çalışma ağacı: EM **1245 / 1243 / 0**, PM **121 / 118 / 0** (REGRESSION_TEST_REPORT.md) |
 | Windows oynanabilir sürüm | `Builds/Windows/Playtest` v0.19.0 | Derlendi, gerçek exe `-hqtour` turu PASS (8 görüntü `Docs/Screenshots/hq_v6/`) |
 | Görsel kanıt | `Docs/Screenshots/` | hq_v4, hq_v5, hq_v6, graphics_overhaul_v20, worldmap3d, hero_detail, research, loading |
 

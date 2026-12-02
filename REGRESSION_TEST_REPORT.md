@@ -6,14 +6,14 @@ Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
 
 | Koşu | Toplam | Geçti | Hata | Atlandı | Derleme hatası |
 | --- | --- | --- | --- | --- | --- |
-| Temiz klon EditMode (HEAD 08d413c) | 1241 | 1224 | 0 | 17 | 0 |
-| Temiz klon PlayMode (HEAD 08d413c) | 120 | 112 | 0 | 8 | 0 |
+| Temiz klon EditMode (HEAD 2ad32f9) | 1245 | 1228 | 0 | 17 | 0 |
+| Temiz klon PlayMode (HEAD 2ad32f9) | 121 | 113 | 0 | 8 | 0 |
 | Çalışma ağacı EditMode | 1245 | 1243 | 0 | 2 | 0 |
 | Çalışma ağacı PlayMode (giriş ekranı dahil) | 121 | 118 | 0 | 3 | 0 |
 
 Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klon). Raporlar: `Reports/qa/20261201-222943`, `Reports/qa/20261201-230152` ve son koşu.
 
-> Not: HEAD `ff3a785` için başlatılan temiz klon kapısı, sistem belleği kritik seviyeye düştüğü için harness tarafından durduruldu (başarısız test değil). Talimat gereği kendiliğinden yeniden başlatılmadı. Son **tamamlanmış** temiz klon kapısı HEAD `08d413c` içindir; çalışma ağacı `ff3a785` full kapısı EM 1241/1239, PM 120/117 ile geçti.
+> Not: Daha önce `ff3a785` temiz klon koşusu bellek nedeniyle durdurulmuştu; güncel HEAD `2ad32f9` temiz klon kapısı **PASS** (EM 1245/1228, PM 121/113).
 
 ## 2. Bu oturumda eklenen hedefli testler
 
