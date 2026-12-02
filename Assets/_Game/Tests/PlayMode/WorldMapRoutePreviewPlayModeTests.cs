@@ -80,6 +80,10 @@ namespace Deadzone.Tests.PlayMode
             Assert.IsTrue(screen.HasMiniMap, "the regional minimap is present");
             Assert.AreEqual(WorldMiniMap.Size, screen.MiniMapTexture.width);
             Assert.AreEqual(WorldMiniMap.Size, screen.MiniMapTexture.height);
+            Assert.IsNotEmpty(screen.OperationsText, "shield/scout/base status is connected to the running game");
+            Assert.IsNotNull(Game.Shield, "the shield service is part of the running game");
+            Assert.IsNotNull(Game.Scouts, "the scout service is part of the running game");
+            Assert.IsNotNull(Game.Relocation, "the relocation service is part of the running game");
         }
 
         [UnityTest]

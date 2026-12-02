@@ -50,6 +50,9 @@ namespace Deadzone.Core
         public static BattleService Battles { get; private set; }
         public static ResearchService Research { get; private set; }
         public static MarchService Marches { get; private set; }
+        public static WorldShieldService Shield { get; private set; }
+        public static WorldScoutService Scouts { get; private set; }
+        public static WorldRelocationService Relocation { get; private set; }
         public static RadarService Radar { get; private set; }
         public static FuelRunService FuelRuns { get; private set; }
         public static ProgressTracker Progress { get; private set; }
@@ -124,6 +127,9 @@ namespace Deadzone.Core
             Battles = null;
             Research = null;
             Marches = null;
+            Shield = null;
+            Scouts = null;
+            Relocation = null;
             Radar = null;
             FuelRuns = null;
             Progress?.Dispose();
@@ -363,6 +369,9 @@ namespace Deadzone.Core
             Marches = new MarchService(Player, Troops, Hospital, Wallet, Clock, () => 1 + TrainingBuildingLevel(BuildingType.Headquarters) / 5 + Vip.ExtraMarches,
                 effect => Boost(effect) * (effect == ResearchEffect.GatherSpeed ? Vip.GatherSpeedMultiplier : 1.0), SaveCombatChange)
             { HeadquartersLevel = () => TrainingBuildingLevel(BuildingType.Headquarters), Inventory = Inventory };
+            Shield = new WorldShieldService(Player, Clock, () => Save(false));
+            Scouts = new WorldScoutService(Player, Clock, () => Save(false));
+            Relocation = new WorldRelocationService(Player, Clock, () => Save(false));
             Progress?.Dispose();
             Progress = new ProgressTracker(Player, Wallet, () => Save(false));
             Vip?.Dispose();

@@ -38,6 +38,7 @@ namespace Deadzone.UI
         public string SelectedId => selectedId;
         public int BadgeCount => badges.Count;
         public string PositionChipText => positionChip != null ? positionChip.text : string.Empty;
+        public string OperationsText => opsText != null ? opsText.text : string.Empty;
         public bool HasMiniMap => miniTexture != null;
         public Texture2D MiniMapTexture => miniTexture;
 
@@ -45,7 +46,7 @@ namespace Deadzone.UI
         private RectTransform badgeLayer;
         private readonly List<Badge> badges = new List<Badge>();
         private string badgeKey;
-        private TMP_Text titleText, handleText, levelText, positionChip;
+        private TMP_Text titleText, handleText, levelText, positionChip, opsText;
         private RawImage miniMap;
         private Texture2D miniTexture;
         private float chipTimer, miniTimer;
@@ -131,6 +132,16 @@ namespace Deadzone.UI
             mapRect.anchorMin = Vector2.zero; mapRect.anchorMax = Vector2.one;
             mapRect.offsetMin = new Vector2(6, 6); mapRect.offsetMax = new Vector2(-6, -6);
             RefreshMiniMap();
+
+            Image opsPanel = MilitaryPanel.NewImage("Operations", transform, UIColors.WithAlpha(UIColors.Background, 0.9f));
+            var opsRect = opsPanel.rectTransform;
+            opsRect.anchorMin = opsRect.anchorMax = new Vector2(0, 1);
+            opsRect.pivot = new Vector2(0, 1);
+            opsRect.sizeDelta = new Vector2(620, 92);
+            opsRect.anchoredPosition = new Vector2(24, -434);
+            opsText = MilitaryPanel.NewText(opsRect, "", 22, UIColors.TextSecondary, TextAlignmentOptions.MidlineLeft);
+            opsText.raycastTarget = false;
+            MilitaryPanel.Stretch(opsText.rectTransform, 10f, 4f, 10f, 4f);
         }
 
         private void Update()
@@ -349,6 +360,19 @@ namespace Deadzone.UI
             titleText.text = Loc.T("world.title") + "\n<size=24><color=#8C97A3>" + MilitaryPanel.L("world.radius", marches.ExploredRadius) + "  ·  " + Loc.T("world.marches") + " " + marches.Marches.Count + "/" + marches.MaxMarches + "</color></size>";
             int found = Matches().Count;
             handleText.text = Loc.T("world.search.title") + "  ·  " + MilitaryPanel.L("world.search.found", found) + "   " + (collapsed ? "^" : "v");
+            if (opsText != null)
+            {
+                string shield = Game.Shield != null && Game.Shield.IsActive
+                    ? MilitaryPanel.L("world.ops.shield.active", NumberFormatter.Duration(TimeSpan.FromSeconds(Game.Shield.RemainingSeconds)))
+                    : Loc.T("world.ops.shield.none");
+                string scouts = Game.Scouts != null
+                    ? MilitaryPanel.L("world.ops.scouts", Game.Scouts.Reports.Count, WorldScoutService.MaxScouts)
+                    : string.Empty;
+                string baseTile = Game.Relocation != null
+                    ? MilitaryPanel.L("world.ops.base", Game.Relocation.BaseTile.x + ":" + Game.Relocation.BaseTile.y)
+                    : string.Empty;
+                opsText.text = shield + "\n" + scouts + "  ·  " + baseTile;
+            }
             levelText.text = MilitaryPanel.L("world.search.minlevel", minLevel);
             if (slider != null && (int)slider.value != minLevel) slider.SetValueWithoutNotify(minLevel);
             for (int i = 0; i < tabButtons.Count; i++)
