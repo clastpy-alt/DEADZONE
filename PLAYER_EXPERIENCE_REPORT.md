@@ -6,13 +6,13 @@ Tarih: 2026-12-01 · Değerlendiren: geliştirme ekibi (tek değerlendirici) · 
 
 | Kategori | Puan | Gerekçe (kanıt) |
 | --- | --- | --- |
-| İlk izlenim | 7/10 | Premium giriş ekranı: illüstrasyon arka planı, logo, misafir/hesap/sunucu/ayarlar/dil/sürüm ve geliştirme rozeti; gerçek v0.20.0 build'inde `-logintour` PASS (`Docs/Screenshots/login/build/01_login.png`); yükleme ekranı üç dönen arka plan varyantıyla okunaklı. Sinematik açılış ve splash animasyonu yok. |
+| İlk izlenim | 8/10 | Açılış splash'i (logo + amber çizgi, atlanabilir), premium giriş ekranı (illüstrasyon, logo, misafir/hesap/sunucu/ayarlar/dil/sürüm) ve üç dönen yükleme arka planı; gerçek v0.20.0 build'inde `-logintour` PASS (`Docs/Screenshots/login/build/01_login.png`, `02_servers.png`); splash kanıtı `Docs/Screenshots/splash/01_splash.png`. Sinematik 3D açılış yok. |
 | Grafik kalitesi | 5/10 | Üs genel görünümü tutarlı low-poly; PBR inşaat propları ile düz renk binalar arasında stil farkı var. |
 | Karakter kalitesi | 4/10 | Premium Marcus (Fab Renegade) iyi; diğer beş komutan düşük poligonlu prototip. |
 | Animasyon kalitesi | 4/10 | Idle/Walk/Run/Attack/Hit/Death çalışıyor; nefes/oturma/zafer animasyonu yok, idle statik. |
 | Bina görselleri | 6/10 | Yedi bina Blender modeli + HQ Core/Tier1–7; kimlikler ve seviyeler okunaklı. |
 | Dünya haritası | 5/10 | Prosedürel low-poly, işlevsel; zombi sürüleri ve kaynak düğümleri ayırt edilebilir. |
-| Savaş sunumu | 4/10 | Zombi hattı ve saldırı tetikleyicileri var. **Bulunan gerçek hata:** kodla üretilen savaş parçacıkları URP'de varsayılan materyal yüzünden magenta kare olarak çiziliyordu (`13_battle_zombie_line.png`); düzeltme bu oturumda yapıldı, doğrulaması BattlePresentationPlayModeTests magenta piksel kontrolüyle güvenceye alındı. |
+| Savaş sunumu | 5/10 | Harabe silüeti, moloz, barikat ve ışıklı pencereler eklendi; zombi hattı gerçek modellerle ve üç boyut varyantıyla çiziliyor. Magenta parçacık hatası (B-035) düzeltildi; efektler hâlâ yer tutucu. |
 | Arayüz kalitesi | 6/10 | Tutarlı renk/buton dili, TR/EN, okunaklı sayılar; bazı ekranlarda bilgi yoğunluğu yüksek. |
 | Gezinme kolaylığı | 5/10 | Sekmeler ve paneller tutarlı; ilk kez oynayan için derinlik fazla olabilir. Otomatik tıklama testi 24 ekranda 397 düğmeyi hatasız gezdi. |
 | Eğitim | 4/10 | `GuideService`/hedef ipucu var; 7.txt'deki 18 adımlı ilk oyuncu akışı uçtan uca doğrulanmadı. |
@@ -20,11 +20,11 @@ Tarih: 2026-12-01 · Değerlendiren: geliştirme ekibi (tek değerlendirici) · 
 | İlerleme tatmini | 6/10 | HQ/teknoloji/kahraman eğrileri yapılandırılmış ve simülasyonla test edilmiş; gerçek oyuncu oturumunda tempo ölçülmedi. |
 | Etkinlik çeşitliliği | 6/10 | 11 veri tabanlı etkinlik, takvim, günlük çark, günlük giriş; sunucu sıralaması yok. |
 | İttifak deneyimi | 3/10 | Tamamı çevrimdışı simülasyon; gerçek çok oyunculu doğrulanmadı (dürüst sınır). |
-| Ses kalitesi | 3/10 | Prosedürel yer tutucu tonlar ve müzikler; lisanslı ses paketi yok. |
+| Ses kalitesi | 4/10 | Zafer/yenilgi/sandık/araştırma için sentezlenmiş efektler eklendi; hâlâ lisanslı ses paketi yok. |
 | Performans | 5/10 | Windows PC: 60 FPS (RX 580, 540×960, 164 MB). Android cihaz ölçümü **yok**. |
-| Kararlılık | 6/10 | Temiz klon EditMode 1223/1206 (0 hata), PlayMode 115/107 (0 hata); 60 dk soak testi yapılmadı. |
+| Kararlılık | 6/10 | Temiz klon EditMode 1238/1221 (0 hata), PlayMode 118/110 (0 hata); 60 dk soak testi yapılmadı. |
 | Adalet | 5/10 | Ekonomi simülasyonunda ücretsiz oyuncu ödeyen oyuncunun ~%71'ine ulaşıyor; gerçek PvP dengesi sunucu gerektirir. |
-| Genel keyif | 5/10 | Sağlam bir sistem iskeleti ve okunaklı arayüz var; görsel/animasyon/ses ve ilk oyuncu akışı henüz prototip seviyesinde. |
+| Genel keyif | 6/10 | Sağlam sistem iskeleti, okunaklı arayüz, splash/giriş/savaş sahnesi ve ses efektleriyle daha bütünlüklü; görsel/animasyon/ses ve ilk oyuncu akışı hâlâ prototip seviyesinde. |
 
 ## Oyuncuyu nerede kaybedebilir?
 
