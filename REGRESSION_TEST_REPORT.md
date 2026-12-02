@@ -13,6 +13,8 @@ Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
 
 Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klon). Raporlar: `Reports/qa/20261201-222943`, `Reports/qa/20261201-230152` ve son koşu.
 
+> Not: HEAD `ff3a785` için başlatılan temiz klon kapısı, sistem belleği kritik seviyeye düştüğü için harness tarafından durduruldu (başarısız test değil). Talimat gereği kendiliğinden yeniden başlatılmadı. Son **tamamlanmış** temiz klon kapısı HEAD `08d413c` içindir; çalışma ağacı `ff3a785` full kapısı EM 1241/1239, PM 120/117 ile geçti.
+
 ## 2. Bu oturumda eklenen hedefli testler
 
 | Test | Platform | Sonuç | Kapsam |
