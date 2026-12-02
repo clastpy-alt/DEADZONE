@@ -15,6 +15,7 @@ namespace Deadzone.UI
         {
             Close();
             if (definition == null) return;
+            AudioDirector.Play(Sfx.Research);
 
             var canvasGo = new GameObject("[ResearchCompletion]", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = canvasGo.GetComponent<Canvas>();

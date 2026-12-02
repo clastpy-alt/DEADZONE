@@ -81,3 +81,4 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - `LoginScreenPlayModeTests` (PlayMode, 1): gerçek MainMenu'de giriş katmanı kurulur; sunucu seçimi kayda yazılır; ekran görüntüsü `Docs/Screenshots/login/01_login.png`.
 - `WorldEnvironmentPlayModeTests.RainWeather_EmitsParticles_AndStaysUrpClean` (PlayMode): zorlanan yağmur durumunda parçacık sistemi görünür ve canlı, materyal URP, karede magenta piksel yok; açık havada sistem kapanır.
 - `LaunchSplashPlayModeTests` (PlayMode, 1): Bootstrap splash'i görünür, menü yüklenir, splash söner; `Docs/Screenshots/splash/01_splash.png` yazılır.
+- `AudioTests.AdditionalEffects_AreAudibleAndDistinct` (EditMode): zafer/yenilgi/sandık/araştırma efektleri duyulabilir uzunlukta, 0-1 aralığında ve birbirinden farklı.

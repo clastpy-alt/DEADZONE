@@ -19,7 +19,7 @@ Tarih: 2026-12-01 · Durum: prototip animasyon katmanı çalışıyor; sinematik
 - Savaş sunumu ANIM-001: `Attack` ve `Death` tetikleyicileri `BattlePresentationStage` zombi hattında bağlı; 7/7 hedefli test.
 - Humanoid retarget: Marcus (Renegade) ve Zombie_Walker aynı `Humanoid_Shared` klipleriyle çalışır (önceki oturumda EditMode/PlayMode doğrulandı).
 - Karakter önizleme: `HeroPreviewScreen` gerçek modeli döndürür, kılık/ışık sahnesi vardır; Icosphere kalıntısı B-016'da temizlendi.
-- Uzak/çoklu zombi: `WorldMapZombies` gösterimi ve `WorldMapZombieCrowdTests`; her zombi için ayrı yüksek detay model yüklenmez.
+- Uzak/çoklu zombi: `WorldMapZombies` gösterimi ve `WorldMapZombieCrowdTests`; her zombi için ayrı yüksek detay model yüklenmez. Yakın planda üç deterministik boyut varyantı (`VariantScale` 0.94/0.99/1.04) klon görünümünü kırar.
 
 ## 3. 7.txt hedefleriyle fark
 

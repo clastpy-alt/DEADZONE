@@ -64,6 +64,24 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void AdditionalEffects_AreAudibleAndDistinct()
+        {
+            float[][] clips = { ProceduralAudio.Victory(), ProceduralAudio.Defeat(), ProceduralAudio.Chest(), ProceduralAudio.Research() };
+            foreach (float[] samples in clips)
+            {
+                Assert.Greater(samples.Length, 1000, "each effect has real duration");
+                float peak = 0f;
+                foreach (float sample in samples) peak = Mathf.Max(peak, Mathf.Abs(sample));
+                Assert.Greater(peak, 0.05f, "each effect is audible");
+                Assert.Less(peak, 1f, "no clipping");
+            }
+            float difference = 0f;
+            int shared = Mathf.Min(clips[0].Length, clips[1].Length);
+            for (int i = 0; i < shared; i++) difference += Mathf.Abs(clips[0][i] - clips[1][i]);
+            Assert.Greater(difference, 1f, "victory and defeat are different sounds");
+        }
+
+        [Test]
         public void ClipsCanBeCreatedAndAreMarkedAsPlaceholders()
         {
             AudioClip clip = ProceduralAudio.ToClip("click", ProceduralAudio.Click());

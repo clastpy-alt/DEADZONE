@@ -23,12 +23,12 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] Kapılar: EM **1238 / 1236 / 0 / 2**, PM **118 / 115 / 0 / 3**; v0.20.0 286 MB, `-hqtour` + `-logintour` PASS
 - [x] Hava doğrulama testi: zorlanan yağmur parçacıkları canlı, URP materyal, magenta = 0; temiz havada kapanır (PM 2/2). Commit `f5667e3`.
 - [x] `LoginTour` sunucu seçim sayfasını da yakalar (02_servers.png) — gerçek build'de **PASS**; yerleşim çakışması düzeltildi (commit `b4951b3`); v0.20.0 02:36, 286 MB.
-- [ ] Yeni HEAD `b4951b3` için temiz klon kapısı — **koşuyor**
+- [x] Zombi kalabalığı ölçek çeşitliliği (`VariantScale`, 6/6 test), açılış splash ekranı (`LaunchSplash`, PM 1/1, kanıt `Docs/Screenshots/splash/01_splash.png`), prosedürel zafer/yenilgi/sandık/araştırma sesleri (`AudioTests` 7/7)
+- [ ] Full kapı (ses + splash) — koşuyor; ardından commit
 
 ## Sıradaki işler (öncelik)
-1. Temiz klon kapısı sonucu + REGRESSION raporu güncelleme
-2. Zombi kalabalığı görsel çeşitliliği (ölçek varyantı) + test
-3. 7.txt FINAL.02–.06 sanat: Blender üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt `ArtIncoming/DEADZONE_Pack_01` gelince (B-034)
+1. Full kapı sonucu + commit; yeni HEAD temiz klon kapısı
+2. 7.txt FINAL.02–.06 sanat: Blender üretimi (altı komutan, zombi ailesi, boss animasyonu) — kalite/bütçe kararı; 8.txt `ArtIncoming/DEADZONE_Pack_01` gelince (B-034)
 
 ## Bilinen engeller
 - `ArtIncoming/DEADZONE_Pack_01` yok → 8.txt uygulanamaz (B-034)

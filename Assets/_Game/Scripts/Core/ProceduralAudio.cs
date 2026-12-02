@@ -78,6 +78,70 @@ namespace Deadzone.Core
             return s;
         }
 
+        /// <summary>Rising three-note fanfare for a won battle.</summary>
+        public static float[] Victory()
+        {
+            float[] s = Buffer(1.1f);
+            int[] notes = { 72, 76, 79, 84 };
+            for (int i = 0; i < s.Length; i++)
+            {
+                float t = i / (float)SampleRate;
+                int index = Mathf.Min(notes.Length - 1, (int)(t / 0.18f));
+                float local = Mathf.Min(0.5f, t - index * 0.18f);
+                float f = Hz(notes[index]);
+                s[i] = (Mathf.Sin(2f * Mathf.PI * f * t) + 0.35f * Mathf.Sin(4f * Mathf.PI * f * t)) * Mathf.Exp(-local * 4.5f) * 0.32f;
+            }
+            return s;
+        }
+
+        /// <summary>Descending minor sting for a lost battle.</summary>
+        public static float[] Defeat()
+        {
+            float[] s = Buffer(1.2f);
+            int[] notes = { 67, 63, 60 };
+            for (int i = 0; i < s.Length; i++)
+            {
+                float t = i / (float)SampleRate;
+                int index = Mathf.Min(notes.Length - 1, (int)(t / 0.35f));
+                float local = Mathf.Min(0.6f, t - index * 0.35f);
+                float f = Hz(notes[index]);
+                s[i] = (Mathf.Sin(2f * Mathf.PI * f * t) + 0.25f * Mathf.Sin(4f * Mathf.PI * f * t)) * Mathf.Exp(-local * 3.2f) * 0.3f;
+            }
+            return s;
+        }
+
+        /// <summary>Short shimmering arpeggio for opening a reward chest.</summary>
+        public static float[] Chest()
+        {
+            float[] s = Buffer(0.55f);
+            int[] notes = { 84, 88, 91, 96 };
+            for (int i = 0; i < s.Length; i++)
+            {
+                float t = i / (float)SampleRate;
+                int index = Mathf.Min(notes.Length - 1, (int)(t / 0.1f));
+                float local = Mathf.Min(0.2f, t - index * 0.1f);
+                float f = Hz(notes[index]);
+                s[i] = (Mathf.Sin(2f * Mathf.PI * f * t) + 0.5f * Mathf.Sin(6f * Mathf.PI * f * t)) * Mathf.Exp(-local * 9f) * 0.28f;
+            }
+            return s;
+        }
+
+        /// <summary>Two rising beeps for a completed research.</summary>
+        public static float[] Research()
+        {
+            float[] s = Buffer(0.42f);
+            int[] notes = { 76, 81 };
+            for (int i = 0; i < s.Length; i++)
+            {
+                float t = i / (float)SampleRate;
+                int index = Mathf.Min(notes.Length - 1, (int)(t / 0.19f));
+                float local = Mathf.Min(0.3f, t - index * 0.19f);
+                float f = Hz(notes[index]);
+                s[i] = (Mathf.Sin(2f * Mathf.PI * f * t) + 0.3f * Mathf.Sin(4f * Mathf.PI * f * t)) * Mathf.Exp(-local * 7f) * 0.3f;
+            }
+            return s;
+        }
+
         /// <summary>Seamless low drone with slow movement and a little wind noise: base ambience.</summary>
         public static float[] AmbienceLoop(float seconds = 8f)
         {

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Deadzone.Core
 {
     public enum MusicTrack { None, Menu, Ambience, Combat }
-    public enum Sfx { Click, Reward, Error, Impact }
+    public enum Sfx { Click, Reward, Error, Impact, Victory, Defeat, Chest, Research }
 
     /// <summary>
     /// [PLACEHOLDER audio] Plays the synthesized loops and effects: music by scene, a click on every UI button, a chime when gold/diamonds arrive or a
@@ -87,6 +87,10 @@ namespace Deadzone.Core
             sfxClips[Sfx.Reward] = ProceduralAudio.ToClip("reward", ProceduralAudio.Reward());
             sfxClips[Sfx.Error] = ProceduralAudio.ToClip("error", ProceduralAudio.Error());
             sfxClips[Sfx.Impact] = ProceduralAudio.ToClip("impact", ProceduralAudio.Impact());
+            sfxClips[Sfx.Victory] = ProceduralAudio.ToClip("victory", ProceduralAudio.Victory());
+            sfxClips[Sfx.Defeat] = ProceduralAudio.ToClip("defeat", ProceduralAudio.Defeat());
+            sfxClips[Sfx.Chest] = ProceduralAudio.ToClip("chest", ProceduralAudio.Chest());
+            sfxClips[Sfx.Research] = ProceduralAudio.ToClip("research", ProceduralAudio.Research());
             musicClips[MusicTrack.Menu] = ProceduralAudio.ToClip("menu", ProceduralAudio.MenuLoop());
             musicClips[MusicTrack.Ambience] = ProceduralAudio.ToClip("ambience", ProceduralAudio.AmbienceLoop());
             musicClips[MusicTrack.Combat] = ProceduralAudio.ToClip("combat", ProceduralAudio.CombatLoop());

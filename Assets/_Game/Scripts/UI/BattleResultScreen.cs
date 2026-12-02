@@ -56,6 +56,7 @@ namespace Deadzone.UI
         public static void Show(BattleReportData report, Action repeat = null)
         {
             if (report == null) return;
+            AudioDirector.Play(report.victory ? Sfx.Victory : Sfx.Defeat);
             if (instance == null) instance = Build();
             instance.Present(BattleResultSummary.From(report), repeat ?? (CanRepeatLastFight ? (Action)RepeatLastFight : null));
         }

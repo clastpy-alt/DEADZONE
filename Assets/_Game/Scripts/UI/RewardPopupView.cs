@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Deadzone.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,6 +29,7 @@ namespace Deadzone.UI
 
         public void Show(string title, IEnumerable<string> lines, Action claimed = null)
         {
+            AudioDirector.Play(Sfx.Chest);
             titleText.text = title;
             linesText.text = string.Join("\n", lines);
             onClaim = claimed;
