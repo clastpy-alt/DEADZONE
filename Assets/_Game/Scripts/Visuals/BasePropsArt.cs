@@ -51,8 +51,9 @@ namespace Deadzone.Visuals
             if (part == null) return null;
             GameObject clone = Object.Instantiate(part.gameObject, parent, false);
             clone.name = name;
-            clone.transform.position = position;
-            clone.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            // Positions are local to the caller's parent (Base root or the battle stage root, which is far from the origin).
+            clone.transform.localPosition = position;
+            clone.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
             clone.transform.localScale = Vector3.one * scale;
             foreach (Renderer renderer in clone.GetComponentsInChildren<Renderer>(true))
             {

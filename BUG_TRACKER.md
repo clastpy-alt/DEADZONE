@@ -111,3 +111,7 @@
 - Belirti: `build_windows.ps1` art arda `Free RAM ~5.9–6.1 GB < 6.144 GB` ile engelleniyor; harici uygulamalar (msedgewebview2 ~1,26 GB, OmniRoute ~1,18 GB, birden çok Claude süreci) belleği tutuyor.
 - Etki: zaman/hava duyarlı sanat ve `-perfquality` kodu hedefli testlerden geçti (9/9) ama yeni build + üç preset ölçümü yapılamadı. **Çalışan v0.20.0 (07:14, 287 MB) korunuyor**, kısmi build yok.
 - Çözüm: kullanıcı uygulamaları kapatmadan guard zorlanmaz. Boş RAM ≥ 6,4 GB olduğunda `pwsh -File build_windows.ps1` → `-hqtour`, `-logintour`, `-perfprobe 12 -perfquality low/medium/high` koşulacak.
+
+## B-039 · Savaş sahnesi propları görünmüyordu (2026-12-02) — ÇÖZÜLDÜ
+- Belirti: `BasePropsArt.Clone` konumu dünya koordinatı olarak atıyordu; savaş sahnesi kökü dünyada (-5500,-7000) olduğu için proplar sahne dışına düşüyordu (Base'de görünüyordu).
+- Düzeltme: klon `localPosition`/`localRotation` kullanır. Kamera çerçevesi (FOV 40, z -9.5) ve ön plan varil/kum torbası ile kompozisyon iyileştirildi; PlayMode kare testi 1/1.

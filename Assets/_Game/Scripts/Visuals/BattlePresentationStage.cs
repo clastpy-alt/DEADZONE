@@ -67,15 +67,16 @@ namespace Deadzone.Visuals
 
             camera = new GameObject("BattleCamera").AddComponent<Camera>();
             camera.transform.SetParent(root.transform, false);
-            camera.fieldOfView = 38f;
+            camera.fieldOfView = 40f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.04f, 0.05f, 0.06f);
             camera.nearClipPlane = 0.1f;
             camera.farClipPlane = 120f;
             camera.depth = 10f;   // above the scene's placeholder camera
             // Local to the stage root: the stage sits far from the world origin (isolated from Base / world map).
-            camera.transform.localPosition = new Vector3(0f, 2.1f, -7.5f);
-            camera.transform.localRotation = Quaternion.Euler(9f, 0f, 0f);
+            // Slightly farther and higher than the first slice so the ruined street is visible around the line.
+            camera.transform.localPosition = new Vector3(0f, 2.6f, -9.5f);
+            camera.transform.localRotation = Quaternion.Euler(7f, 0f, 0f);
             return root;
         }
 
@@ -155,6 +156,11 @@ namespace Deadzone.Visuals
                 new Vector3(-3.6f, 0f, 7f), 0f, 1.2f, material);
             BasePropsArt.Clone(root, BasePropsArt.FindPart(donor.transform, "Barrel"), "Scenery_Prop_Barrel_B",
                 new Vector3(4.8f, 0f, 7.4f), 0f, 1.1f, material);
+            // Foreground dressing frames the line instead of leaving the lower frame empty.
+            BasePropsArt.Clone(root, BasePropsArt.FindPart(donor.transform, "Barrel"), "Scenery_Prop_Foreground_Barrel",
+                new Vector3(-2.1f, 0f, 1.6f), 0f, 0.95f, material);
+            BasePropsArt.Clone(root, BasePropsArt.FindPart(donor.transform, "Sandbags"), "Scenery_Prop_Foreground_Sandbags",
+                new Vector3(2.15f, 0f, 1.35f), -18f, 0.95f, material);
             BasePropsArt.Kill(donor);
         }
 
