@@ -95,3 +95,4 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - `AllianceEmblemArtTests` (EditMode, 3): şekil içi dolu/dışı saydam, şekil ve renk farkı, sprite önbelleği.
 - `AllianceTests.Emblem_LeaderCanSet_OthersCannot_AndOutOfRangeIsRejected` (EditMode): R5/R1 yetkisi, aralık reddi, kayıt.
 - `WorldMapRoutePreviewPlayModeTests.HudChip...`: kalkan/keşif/taşınma servislerinin `Game`e bağlı olduğu ve operasyon durum satırının göründüğü doğrulanır.
+- `VipLevelUpPlayModeTests` (PlayMode, 1): VIP 1'e ulaşınca banner açılır, seviye doğru, kapatılabilir; kare yazılır.

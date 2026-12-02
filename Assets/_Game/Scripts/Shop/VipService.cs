@@ -60,6 +60,9 @@ namespace Deadzone.Shop
         private ShopSaveData Shop => data.shop;
         private void OnReported(string key, long amount) { if (key == ExperienceStat) AddExperience(amount); }
 
+        /// <summary>Raised after a real level change (not on the initial save load).</summary>
+        public event Action<int> LevelChanged;
+
         public long Experience => Shop.vipExperience;
         public int Level => LevelFor(Shop.vipExperience);
         public static IReadOnlyList<VipBenefit> AllBenefits => Benefits;
@@ -91,6 +94,7 @@ namespace Deadzone.Shop
             int level = Level;
             if (data.vipLevel == level) return;
             data.vipLevel = level;
+            LevelChanged?.Invoke(level);
             GameEvents.RaisePlayerProfileChanged();
         }
 

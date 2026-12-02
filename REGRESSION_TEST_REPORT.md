@@ -13,7 +13,7 @@ Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
 
 Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klon). Raporlar: `Reports/qa/20261201-222943`, `Reports/qa/20261201-230152` ve son koşu.
 
-> Not: `182f557` temiz klon koşusu sistem belleği nedeniyle durduruldu (test hatası değil). Son tamamlanmış temiz klon `c81f639`: EM 1252/1235, PM 122/114. Çalışma ağacı `182f557` full kapısı EM 1252/1250, PM 122/119 ile geçti; build 16:04 turları PASS.
+> Not: `182f557` temiz klon ve VIP sonrası tam kapı koşuları sistem belleği nedeniyle durduruldu (test hatası değil). Son tamamlanmış tam kapı EM 1252/1250, PM 122/119; son tamamlanmış temiz klon `c81f639` EM 1252/1235, PM 122/114. VIP için hedefli test 1/1 ve build 16:51 turları PASS.
 
 ## 2. Bu oturumda eklenen hedefli testler
 

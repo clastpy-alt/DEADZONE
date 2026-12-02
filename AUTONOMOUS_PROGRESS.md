@@ -40,7 +40,7 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] Phase 08: `GENESIS_BALANCE_REVIEW.md` (öneri; onaylı denge değişmedi)
 - [x] Phase 09: `GENESIS_MULTIPLAYER_READINESS.md` (Nakama sunucusu kapalı; simülasyon)
 - [ ] Phase 04–06 profesyonel sanat/animasyon/sinematik genişletmesi (dış varlık/lisans kararı)
-- [!] HEAD `182f557` temiz klon kapısı bellek nedeniyle durduruldu; yeniden başlatma kullanıcı/uygun bellek bekliyor
+- [!] `182f557` temiz klon ve VIP sonrası tam kapı bellek nedeniyle durduruldu; yeniden başlatma kullanıcı/uygun bellek bekliyor. VIP hedefli 1/1, build 16:51 turları PASS.
 
 ## Sıradaki işler
 1. G-02 sosyal ekran (sohbet/arkadaş/PM/profil/sıralama, yerel)
