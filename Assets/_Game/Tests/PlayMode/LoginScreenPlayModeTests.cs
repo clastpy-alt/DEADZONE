@@ -72,6 +72,15 @@ namespace Deadzone.Tests.PlayMode
 
             Canvas canvas = FindMenuCanvas();
             Assert.IsNotNull(canvas, "the MainMenu canvas exists");
+            Button intro = decorator.FindButton("IntroButton");
+            Assert.IsNotNull(intro, "the cinematic button is on the login layer");
+            intro.onClick.Invoke();
+            yield return null;
+            Assert.IsTrue(IntroCinematic.IsOpen, "the prologue opens from the login screen");
+            IntroCinematic.Skip();
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.IsFalse(IntroCinematic.IsOpen, "the prologue closes on skip");
+
             bool hasTitle = false, hasPlay = false;
             foreach (TMPro.TMP_Text text in canvas.GetComponentsInChildren<TMPro.TMP_Text>(true))
                 if (text.text == "DEADZONE") hasTitle = true;

@@ -132,6 +132,8 @@ namespace Deadzone.UI
             MakeButton("SettingsButton", layer, Loc.T("login.settings"), 0f, -748f, 190f, 88f, UIColors.Panel, UIColors.TextPrimary, OpenSettingsSheet, 24f);
             MakeButton("SupportButton", layer, Loc.T("login.support"), 215f, -748f, 190f, 88f, UIColors.Panel, UIColors.TextPrimary,
                 () => Application.OpenURL("https://deadzonegame.com/support"), 24f);
+            MakeAnchoredButton("IntroButton", layer, Loc.T("login.cinematic"), 0.64f, 0.905f, 0.96f, 0.955f,
+                UIColors.WithAlpha(UIColors.Panel, 0.92f), UIColors.TextPrimary, () => IntroCinematic.Show(), 22f);
 
             built = true;
         }
@@ -306,6 +308,21 @@ namespace Deadzone.UI
         {
             Image image = NewImage(name, parent, background);
             AnchorMid(image.rectTransform, x, y, width, height);
+            image.raycastTarget = true;
+            var button = image.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            var text = NewText(name + "_Label", image.transform, label, fontSize, foreground, FontStyles.Bold);
+            Stretch(text.rectTransform, 4f);
+            if (onClick != null) button.onClick.AddListener(() => onClick());
+            buttons.Add(button);
+            return button;
+        }
+
+        private Button MakeAnchoredButton(string name, Transform parent, string label, float x0, float y0, float x1, float y1,
+            Color background, Color foreground, Action onClick, float fontSize = 24f)
+        {
+            Image image = NewImage(name, parent, background);
+            Anchor(image.rectTransform, x0, y0, x1, y1);
             image.raycastTarget = true;
             var button = image.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
