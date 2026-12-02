@@ -83,3 +83,10 @@ Gerçek build, `-perfprobe 12 -perfscene Base -perftab Map -perfquality <preset>
 | HIGH | **60,0** | 16,70 ms | 16,95 ms | 226 MB |
 
 Profil hedefleri (30/45/60) bu PC'de tam olarak tutuyor; bellek presetler arasında ~225 MB'ta sabit. Android cihaz ölçümü hâlâ yok (TOOL-006).
+
+### Son build teyidi (2026-12-02 15:18, HUD/minimap + amblem dahil)
+| Preset | FPS | p99 | Bellek |
+| --- | --- | --- | --- |
+| LOW | 30,0 | 33,37 ms | 225 MB |
+| MEDIUM | 45,0 | 22,23 ms | 225 MB |
+| HIGH | 59,99 | 16,77 ms | 225 MB |
