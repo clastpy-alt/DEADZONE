@@ -32,9 +32,20 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] `-perfquality` (5/5), zaman/hava duyarlı yükleme-giriş sanatı (9/9), savaş kompozisyonu + B-039 (PM 1/1), **sinematik prolog §31** (5 panel, atlanabilir; 2/2 + PM 1/1) — commit `f438137`, `c56b706`, `015372c`, `5cb1da7`
 - [ ] Build/üç preset ölçümü/tam kapı: **bellek guard'ı** sürekli engelliyor (5,9–6,0 GB < 6,144 GB). Tekrarlanan denemeler durduruldu; çalışan v0.20.0 (07:14, 287 MB) korunuyor.
 
-## Sıradaki işler (engel durumu)
-1. Boş RAM ≥ 6,4 GB olduğunda: `build_windows.ps1` → `-hqtour`, `-logintour`, `-perfprobe 12 -perfquality low/medium/high` → `qa_all.ps1`/`-Clean`
-2. **8.txt:** `ArtIncoming/DEADZONE_Pack_01` yok (B-034). **7.txt §5–22:** lisans/bütçe. **Android:** TOOL-006. **Ses:** DZ-014. **Çok oyunculu:** sunucu yok.
+## PROJECT GENESIS (2026-12-02)
+- [x] Phase 01: `GENESIS_AUDIT.md` — kanıtlar, P0–P3 bulgular, G-01…G-08 planı
+- [x] Phase 02 (kısmi): kalkan/keşif/taşınma servisleri `Game`e bağlı; dünya haritası operasyon durum satırı
+- [x] Phase 03: gerçek build ekranları (`genesis/01_base.png`, `02_world_map.png`); bölge etiketi hatası düzeltildi
+- [x] Phase 07: envanter HIZLANDIRMA düğmesi alt navigasyonun üzerine taşındı
+- [x] Phase 08: `GENESIS_BALANCE_REVIEW.md` (öneri; onaylı denge değişmedi)
+- [x] Phase 09: `GENESIS_MULTIPLAYER_READINESS.md` (Nakama sunucusu kapalı; simülasyon)
+- [ ] Phase 04–06 profesyonel sanat/animasyon/sinematik genişletmesi (dış varlık/lisans kararı)
+
+## Sıradaki işler
+1. G-02 sosyal ekran (sohbet/arkadaş/PM/profil/sıralama, yerel)
+2. G-03 VIP seviye atlama + ilk satın alma sunumu
+3. G-05 komutan/zombi/boss sanat ve animasyon
+4. Gerçek backend yalnız kullanıcı onayı ve bütçesiyle
 
 ## Bilinen engeller
 - `ArtIncoming/DEADZONE_Pack_01` yok → 8.txt uygulanamaz (B-034)
