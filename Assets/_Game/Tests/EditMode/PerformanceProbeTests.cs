@@ -41,6 +41,17 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void QualityArgument_ParsesThePresetNames()
+        {
+            Assert.IsTrue(PerformanceProbe.TryQuality("low", out Deadzone.Visuals.GraphicsQuality low));
+            Assert.AreEqual(Deadzone.Visuals.GraphicsQuality.Low, low);
+            Assert.IsTrue(PerformanceProbe.TryQuality("HIGH", out Deadzone.Visuals.GraphicsQuality high));
+            Assert.AreEqual(Deadzone.Visuals.GraphicsQuality.High, high);
+            Assert.IsFalse(PerformanceProbe.TryQuality("", out _));
+            Assert.IsFalse(PerformanceProbe.TryQuality("banana", out _));
+        }
+
+        [Test]
         public void ArgumentParsing_FindsValuesAndFlags()
         {
             string[] args = { "game.exe", "-perfprobe", "20", "-perfscene", "Base", "-perfquit" };

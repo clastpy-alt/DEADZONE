@@ -77,6 +77,14 @@ namespace Deadzone.Core
 
         public static bool HasFlag(string[] args, string name) => Array.IndexOf(args, name) >= 0;
 
+        /// <summary>Optional "-perfquality low|medium|high" so the same build can be measured per graphics preset.</summary>
+        public static bool TryQuality(string value, out Deadzone.Visuals.GraphicsQuality quality)
+        {
+            quality = Deadzone.Visuals.GraphicsQuality.Medium;
+            if (string.IsNullOrWhiteSpace(value)) return false;
+            return Enum.TryParse(value, true, out quality) && Enum.IsDefined(typeof(Deadzone.Visuals.GraphicsQuality), quality);
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Start()
         {
@@ -87,16 +95,22 @@ namespace Deadzone.Core
 
             var go = new GameObject("[PerformanceProbe]");
             UnityEngine.Object.DontDestroyOnLoad(go);
-            go.AddComponent<Runner>().Begin(duration, ArgumentValue(args, "-perfscene"), HasFlag(args, "-perfquit"), ArgumentValue(args, "-perftab"), ArgumentValue(args, "-perfshot"));
+            go.AddComponent<Runner>().Begin(duration, ArgumentValue(args, "-perfscene"), HasFlag(args, "-perfquit"), ArgumentValue(args, "-perftab"), ArgumentValue(args, "-perfshot"), ArgumentValue(args, "-perfquality"));
         }
 
         private sealed class Runner : MonoBehaviour
         {
-            public void Begin(float duration, string scene, bool quit, string tab, string shot) => StartCoroutine(Run(duration, scene, quit, tab, shot));
+            public void Begin(float duration, string scene, bool quit, string tab, string shot, string quality = null) => StartCoroutine(Run(duration, scene, quit, tab, shot, quality));
 
-            private IEnumerator Run(float duration, string scene, bool quit, string tab, string shot)
+            private IEnumerator Run(float duration, string scene, bool quit, string tab, string shot, string quality)
             {
                 yield return new WaitForSecondsRealtime(3f); // let the first scene settle
+                if (TryQuality(quality, out Deadzone.Visuals.GraphicsQuality preset))
+                {
+                    Game.EnsureInitialized();
+                    Deadzone.Visuals.GraphicsSettingsService.Set(preset, false);
+                    yield return new WaitForSecondsRealtime(0.5f);
+                }
                 if (!string.IsNullOrEmpty(scene))
                 {
                     Game.EnsureInitialized();
