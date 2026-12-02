@@ -6,8 +6,8 @@ Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
 
 | Koşu | Toplam | Geçti | Hata | Atlandı | Derleme hatası |
 | --- | --- | --- | --- | --- | --- |
-| Temiz klon EditMode (HEAD ae811cc) | 1240 | 1223 | 0 | 17 | 0 |
-| Temiz klon PlayMode (HEAD ae811cc) | 119 | 111 | 0 | 8 | 0 |
+| Temiz klon EditMode (HEAD 08d413c) | 1241 | 1224 | 0 | 17 | 0 |
+| Temiz klon PlayMode (HEAD 08d413c) | 120 | 112 | 0 | 8 | 0 |
 | Çalışma ağacı EditMode | 1241 | 1239 | 0 | 2 | 0 |
 | Çalışma ağacı PlayMode (giriş ekranı dahil) | 120 | 117 | 0 | 3 | 0 |
 
