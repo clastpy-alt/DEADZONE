@@ -89,3 +89,7 @@ Kanıt: `Docs/Screenshots/genesis/01_base.png`, `02_world_map.png`; `Docs/Screen
 
 ### Phase 07 ilk düzeltme
 - Envanterdeki "HIZLANDIRMA" hızlı eylem düğmesi alt navigasyonun etiketlerini örtüyordu; navigasyonun üstüne taşındı (y=190). İçerik kaydırılabilir olduğu için son satırın bir kısmını örtebilir; kalıcı çözüm için envanter içerik alt boşluğu ileride eklenecek.
+
+## 8. Phase 08–09 çıktıları
+- `GENESIS_BALANCE_REVIEW.md`: gelir oranı %71 (hedef ≥%35), VIP/etkinlik/araştırma süre riskleri ve **onay bekleyen** öneriler. Onaylı denge değiştirilmedi.
+- `GENESIS_MULTIPLAYER_READINESS.md`: Nakama 3.42 compose dosyası var fakat **sunucu çalışmıyor** (7350 kapalı); istemci ve tüm sosyal/ittifak/WS yerel simülasyon. Gerçek çok oyunculu doğrulama yok; altyapı başlatma kullanıcı onayına bağlı.
