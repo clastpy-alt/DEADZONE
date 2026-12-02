@@ -42,6 +42,15 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void VariantFor_MapsNightAndStorm()
+        {
+            Assert.AreEqual(0, LoadingIllustration.VariantFor(12 * 3600, Deadzone.World.WorldWeather.Clear));
+            Assert.AreEqual(1, LoadingIllustration.VariantFor(0, Deadzone.World.WorldWeather.Clear));
+            Assert.AreEqual(2, LoadingIllustration.VariantFor(12 * 3600, Deadzone.World.WorldWeather.Storm));
+            Assert.AreEqual(2, LoadingIllustration.VariantFor(0, Deadzone.World.WorldWeather.Storm));
+        }
+
+        [Test]
         public void Textures_AreCachedAndOutOfRangeClamps()
         {
             Texture2D dusk = LoadingIllustration.Create(0);

@@ -86,3 +86,4 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - `WorldEnvironmentPlayModeTests` (PlayMode, 2): yağmur parçacıkları + yağmur sesi aktif; açık havada ikisi de durur.
 - `BasePropDressingPlayModeTests` (PlayMode, 1): gerçek Base sahnesinde en az 8 Blender prop yerleşir, collider yok, tüm materyaller URP; kare `Docs/Screenshots/base_props/01_base_props.png`.
 - `PerformanceProbeTests.QualityArgument_ParsesThePresetNames` (EditMode): `-perfquality low/medium/high` eşlemesi; geçersiz değer reddedilir.
+- `LoadingIllustrationTests.VariantFor_MapsNightAndStorm` (EditMode): gece/fırtına/gündüz eşlemesi.

@@ -1,3 +1,4 @@
+using Deadzone.World;
 using UnityEngine;
 
 namespace Deadzone.UI
@@ -16,6 +17,13 @@ namespace Deadzone.UI
         private static readonly Texture2D[] cached = new Texture2D[VariantCount];
 
         public static Texture2D Create() => Create(0);
+
+        /// <summary>Time/weather-aware choice for the loading and login art: storm → storm, night → night, else dusk.</summary>
+        public static int VariantFor(long utcSeconds, WorldWeather weather)
+        {
+            if (weather == WorldWeather.Storm) return 2;
+            return WorldTimeOfDay.IsNight(utcSeconds) ? 1 : 0;
+        }
 
         /// <summary>0 = dusk (default), 1 = night, 2 = storm. The loading overlay rotates them per load.</summary>
         public static Texture2D Create(int variant)

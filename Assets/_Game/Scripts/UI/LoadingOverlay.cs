@@ -1,4 +1,5 @@
 using Deadzone.Core;
+using Deadzone.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -175,7 +176,9 @@ namespace Deadzone.UI
             var artHolder = NewRect("Art", root.transform);
             Stretch(artHolder);
             var art = artHolder.gameObject.AddComponent<RawImage>();
-            art.texture = LoadingIllustration.Create(Random.Range(0, LoadingIllustration.VariantCount));
+            long now = Game.Clock.UtcNowSeconds;
+            WorldWeather weather = WorldWeatherService.WeatherAt(WorldBiome.SurvivorOutskirts, now);
+            art.texture = LoadingIllustration.Create(LoadingIllustration.VariantFor(now, weather));
             art.raycastTarget = true; // swallows taps while loading
             var fitter = artHolder.gameObject.AddComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;

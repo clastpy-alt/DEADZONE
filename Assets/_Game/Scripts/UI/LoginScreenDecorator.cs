@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Deadzone.Core;
 using Deadzone.Net;
 using Deadzone.Visuals;
+using Deadzone.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -87,7 +88,7 @@ namespace Deadzone.UI
             Game.EnsureInitialized();
 
             art = NewRawImage("LoginArt", canvas.transform);
-            art.texture = LoadingIllustration.Create();
+            art.texture = LoadingIllustration.Create(LoadingIllustration.VariantFor(Game.Clock.UtcNowSeconds, WorldWeather.Clear));
             Stretch(art.rectTransform);
             art.raycastTarget = true;
             var fit = art.gameObject.AddComponent<AspectRatioFitter>();
