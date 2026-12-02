@@ -29,13 +29,12 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] Hava sesleri: yağmur/rüzgâr döngüleri, hava durumuna bağlı çalma/susma; `AudioTests` 8/8, `WorldEnvironmentPlayModeTests` 2/2; commit `a93c23e`; build + kapı PASS (EM 1241/1239, PM 119/116)
 - [x] Blender üs donatı seti: 8 özgün prop, tek 1024 atlas; `BasePropDressing` 10 yerleşim; `BasePropDressingPlayModeTests` 1/1; build 287 MB, turlar PASS; commit `08d413c`
 - [x] Ortak prop sanatı: `BasePropsArt`; savaş sokağında kum torbası/varil; testler 4/4 + PM 1/1; PC ölçümü 59,99 FPS / 225 MB; commit `ff3a785`
-- [x] `-perfquality` ölçüm anahtarı (5/5) ve zaman/hava duyarlı yükleme-giriş sanatı (9/9) — commit `f438137`, `c56b706`
-- [ ] `ff3a785`+ temiz klon kapısı ve build/üç preset ölçümü — **bellek guard'ı bekliyor** (6.090 MB < 6.144 MB); build kendiliğinden zorlanmıyor
+- [x] `-perfquality` (5/5), zaman/hava duyarlı yükleme-giriş sanatı (9/9), savaş kompozisyonu + B-039 prop konumu (PM 1/1) — commit `f438137`, `c56b706`, `015372c`
+- [ ] Build/üç preset ölçümü/tam kapı: **bellek guard'ı** sürekli engelliyor (5,9–6,0 GB < 6,144 GB). Tekrarlanan denemeler durduruldu; çalışan v0.20.0 (07:14, 287 MB) korunuyor.
 
 ## Sıradaki işler (engel durumu)
-1. Bellek açılınca: build + `-perfquality low/medium/high` ölçümleri + yeni HEAD temiz klon kapısı
-2. **8.txt:** `ArtIncoming/DEADZONE_Pack_01` yok (B-034).
-3. **7.txt §5–22 profesyonel sanat:** lisans/bütçe kararı. **Android:** TOOL-006. **Ses:** DZ-014. **Çok oyunculu:** gerçek sunucu yok.
+1. Boş RAM ≥ 6,4 GB olduğunda: `build_windows.ps1` → `-hqtour`, `-logintour`, `-perfprobe 12 -perfquality low/medium/high` → `qa_all.ps1`/`-Clean`
+2. **8.txt:** `ArtIncoming/DEADZONE_Pack_01` yok (B-034). **7.txt §5–22:** lisans/bütçe. **Android:** TOOL-006. **Ses:** DZ-014. **Çok oyunculu:** sunucu yok.
 
 ## Bilinen engeller
 - `ArtIncoming/DEADZONE_Pack_01` yok → 8.txt uygulanamaz (B-034)
