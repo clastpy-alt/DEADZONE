@@ -29,7 +29,7 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] Hava sesleri: yağmur/rüzgâr döngüleri, hava durumuna bağlı çalma/susma; `AudioTests` 8/8, `WorldEnvironmentPlayModeTests` 2/2; commit `a93c23e`; build + kapı PASS (EM 1241/1239, PM 119/116)
 - [x] Blender üs donatı seti: 8 özgün prop, tek 1024 atlas; `BasePropDressing` 10 yerleşim; `BasePropDressingPlayModeTests` 1/1; build 287 MB, turlar PASS; commit `08d413c`
 - [x] Ortak prop sanatı: `BasePropsArt`; savaş sokağında kum torbası/varil; testler 4/4 + PM 1/1; PC ölçümü 59,99 FPS / 225 MB; commit `ff3a785`
-- [x] `-perfquality` (5/5), zaman/hava duyarlı yükleme-giriş sanatı (9/9), savaş kompozisyonu + B-039 prop konumu (PM 1/1) — commit `f438137`, `c56b706`, `015372c`
+- [x] `-perfquality` (5/5), zaman/hava duyarlı yükleme-giriş sanatı (9/9), savaş kompozisyonu + B-039 (PM 1/1), **sinematik prolog §31** (5 panel, atlanabilir; 2/2 + PM 1/1) — commit `f438137`, `c56b706`, `015372c`, `5cb1da7`
 - [ ] Build/üç preset ölçümü/tam kapı: **bellek guard'ı** sürekli engelliyor (5,9–6,0 GB < 6,144 GB). Tekrarlanan denemeler durduruldu; çalışan v0.20.0 (07:14, 287 MB) korunuyor.
 
 ## Sıradaki işler (engel durumu)
