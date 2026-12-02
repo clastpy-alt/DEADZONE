@@ -129,6 +129,7 @@ namespace Deadzone.Tests.PlayMode
 
             Assert.IsTrue(presenter.WeatherActive, "the rain system is visible");
             Assert.Greater(presenter.WeatherParticleCount, 0, "rain particles are alive");
+            Assert.IsTrue(presenter.WeatherAudioActive, "the rain loop is playing");
             Assert.IsNotNull(presenter.WeatherMaterial, "the weather system has a material");
             StringAssert.Contains("Universal Render Pipeline", presenter.WeatherMaterial.shader.name,
                 "weather particles must not use the magenta built-in default material");
@@ -142,6 +143,7 @@ namespace Deadzone.Tests.PlayMode
             presenter.ForceWeatherForTests(WorldWeather.Clear, 0f);
             yield return null;
             Assert.IsFalse(presenter.WeatherActive, "clear weather stops the particles");
+            Assert.IsFalse(presenter.WeatherAudioActive, "clear weather stops the rain loop");
         }
 
         private static void WritePng(string folder, string name, Color32[] pixels)

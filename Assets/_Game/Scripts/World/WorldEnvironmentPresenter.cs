@@ -24,6 +24,10 @@ namespace Deadzone.World
         public bool WeatherActive => weather != null && weather.gameObject.activeSelf;
         public int WeatherParticleCount => WeatherActive ? weather.particleCount : 0;
         public Material WeatherMaterial => weatherRenderer != null ? weatherRenderer.sharedMaterial : null;
+        public bool WeatherAudioActive => weatherAudio != null && weatherAudio.isPlaying;
+
+        private AudioSource weatherAudio;
+        private AudioClip rainClip, windClip;
 
         /// <summary>Test hook: forces a weather state without waiting for the 20-minute slot.</summary>
         public void ForceWeatherForTests(WorldWeather kind, float strength)
@@ -244,13 +248,45 @@ namespace Deadzone.World
                 weatherRenderer.maxParticleSize = 0.5f;
             }
             weather.gameObject.SetActive(false);
+            EnsureWeatherAudio();
+        }
+
+        private void EnsureWeatherAudio()
+        {
+            if (weatherAudio != null) return;
+            var go = new GameObject("WeatherAudio");
+            go.transform.SetParent(transform, false);
+            weatherAudio = go.AddComponent<AudioSource>();
+            weatherAudio.playOnAwake = false;
+            weatherAudio.loop = true;
+            weatherAudio.spatialBlend = 0f;
+        }
+
+        private void UpdateWeatherAudio(bool audible, bool snow)
+        {
+            EnsureWeatherAudio();
+            if (weatherAudio == null) return;
+            if (!audible)
+            {
+                weatherAudio.Stop();
+                return;
+            }
+            if (rainClip == null) rainClip = ProceduralAudio.ToClip("rain", ProceduralAudio.RainLoop());
+            if (windClip == null) windClip = ProceduralAudio.ToClip("wind", ProceduralAudio.WindLoop());
+            AudioClip clip = snow ? windClip : rainClip;
+            if (weatherAudio.clip != clip) weatherAudio.clip = clip;
+            weatherAudio.volume = 0.35f * Core.AudioDirector.SfxVolume * (0.35f + weatherStrength * 0.65f);
+            if (!weatherAudio.isPlaying) weatherAudio.Play();
         }
 
         private void StopWeatherParticles()
         {
-            if (weather == null) return;
-            weather.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            weather.gameObject.SetActive(false);
+            if (weather != null)
+            {
+                weather.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                weather.gameObject.SetActive(false);
+            }
+            if (weatherAudio != null) weatherAudio.Stop();
         }
 
         private void ConfigureWeatherParticles(WorldQualityBudget budget)
@@ -289,6 +325,7 @@ namespace Deadzone.World
             weather.gameObject.SetActive(true);
             if (view != null) weather.transform.position = view.transform.position + Vector3.up * 12f;
             if (Application.isPlaying) weather.Play();
+            UpdateWeatherAudio(true, !rain);
         }
 
         private void OnDestroy()

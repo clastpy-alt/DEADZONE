@@ -82,3 +82,5 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - `WorldEnvironmentPlayModeTests.RainWeather_EmitsParticles_AndStaysUrpClean` (PlayMode): zorlanan yağmur durumunda parçacık sistemi görünür ve canlı, materyal URP, karede magenta piksel yok; açık havada sistem kapanır.
 - `LaunchSplashPlayModeTests` (PlayMode, 1): Bootstrap splash'i görünür, menü yüklenir, splash söner; `Docs/Screenshots/splash/01_splash.png` yazılır.
 - `AudioTests.AdditionalEffects_AreAudibleAndDistinct` (EditMode): zafer/yenilgi/sandık/araştırma efektleri duyulabilir uzunlukta, 0-1 aralığında ve birbirinden farklı.
+- `AudioTests.WeatherLoops_AreAudibleAndSeamless` (EditMode): yağmur/rüzgâr döngüleri duyulabilir, clipping yok, döngü dikişi küçük.
+- `WorldEnvironmentPlayModeTests` (PlayMode, 2): yağmur parçacıkları + yağmur sesi aktif; açık havada ikisi de durur.

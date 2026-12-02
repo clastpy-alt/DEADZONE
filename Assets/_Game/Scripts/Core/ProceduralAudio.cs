@@ -142,6 +142,39 @@ namespace Deadzone.Core
             return s;
         }
 
+        /// <summary>Filtered noise rain bed, seamless for looping during rain and storms.</summary>
+        public static float[] RainLoop(float seconds = 4f)
+        {
+            float[] s = Buffer(seconds);
+            var rng = new System.Random(23);
+            float low = 0f;
+            for (int i = 0; i < s.Length; i++)
+            {
+                float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                low = low * 0.82f + noise * 0.18f;
+                float droplets = (i % 997) < 3 ? noise * 0.6f : 0f;
+                s[i] = low * 0.55f + noise * 0.22f + droplets;
+            }
+            return LoopSafe(s);
+        }
+
+        /// <summary>Low wind bed with slow gusting, seamless for looping in snow and fog.</summary>
+        public static float[] WindLoop(float seconds = 6f)
+        {
+            float[] s = Buffer(seconds);
+            var rng = new System.Random(29);
+            float low = 0f;
+            for (int i = 0; i < s.Length; i++)
+            {
+                float t = i / (float)SampleRate;
+                float gust = 0.55f + 0.45f * Mathf.Sin(2f * Mathf.PI * t / seconds * 2f);
+                float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                low = low * 0.985f + noise * 0.015f;
+                s[i] = (low * 1.6f + noise * 0.08f) * gust * 0.5f;
+            }
+            return LoopSafe(s);
+        }
+
         /// <summary>Seamless low drone with slow movement and a little wind noise: base ambience.</summary>
         public static float[] AmbienceLoop(float seconds = 8f)
         {
@@ -201,6 +234,14 @@ namespace Deadzone.Core
                 float k = i / (float)fade;
                 int tail = samples.Length - fade + i;
                 samples[tail] = samples[tail] * (1f - k) + samples[i] * k;
+            }
+            // Force the wrap point itself to match so the loop has no click at the seam.
+            int edge = Mathf.Min(32, samples.Length / 4);
+            for (int i = 0; i < edge; i++)
+            {
+                float k = i / (float)edge;
+                int tail = samples.Length - 1 - i;
+                samples[tail] = Mathf.Lerp(samples[0], samples[tail], k);
             }
             return samples;
         }

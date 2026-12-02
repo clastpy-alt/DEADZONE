@@ -82,6 +82,20 @@ namespace Deadzone.Tests
         }
 
         [Test]
+        public void WeatherLoops_AreAudibleAndSeamless()
+        {
+            foreach (float[] samples in new[] { ProceduralAudio.RainLoop(), ProceduralAudio.WindLoop() })
+            {
+                float peak = 0f;
+                foreach (float sample in samples) peak = Mathf.Max(peak, Mathf.Abs(sample));
+                Assert.Greater(peak, 0.02f, "the weather bed is audible");
+                Assert.Less(peak, 1f, "no clipping");
+                float seam = Mathf.Abs(samples[samples.Length - 1] - samples[0]);
+                Assert.Less(seam, 0.25f, "the loop seam is small");
+            }
+        }
+
+        [Test]
         public void ClipsCanBeCreatedAndAreMarkedAsPlaceholders()
         {
             AudioClip clip = ProceduralAudio.ToClip("click", ProceduralAudio.Click());
