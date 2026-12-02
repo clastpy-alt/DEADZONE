@@ -15,7 +15,7 @@ Prefabs/**  →  sahneler (Base, Battle, World)
 ```
 
 - Blender 5.3.0: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (komut satırı doğrulandı).
-- Mevcut üretici betikler: `Tools/Blender/build_base_buildings.py` (7 bina), `build_hq.py` (HQ Core+Tier1–7), `build_marcus.py` (mevcut iskeleti koruyan Marcus), `build_tile.py` (22×22 m harita karosu), `make_lods.py` (statik modeller için LOD1/2).
+- Mevcut üretici betikler: `Tools/Blender/build_base_buildings.py` (7 bina), `build_hq.py` (HQ Core+Tier1–7), `build_marcus.py` (mevcut iskeleti koruyan Marcus), `build_tile.py` (22×22 m harita karosu), `make_lods.py` (statik modeller için LOD1/2), `ArtSource/Blender/build_base_props.py` (8 üs donatı propu, tek 1024 atlas).
 - Marcus mobil LOD ayrı araçla üretildi: `Assets/_Game/Scripts/Editor/MarcusMobileLodTools.cs` → `Marcus_Renegade_Mobile.prefab`.
 
 ## 2. Zorunlu kurallar (kod ve testlerle korunur)

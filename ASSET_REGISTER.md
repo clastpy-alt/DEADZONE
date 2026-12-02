@@ -73,3 +73,7 @@ Kaynak: `C:\packet\VaultCache\FabLibrary` (salt okunur kullanıldı) ve `%APPDAT
 - Premium giriş katmanı (`LoginScreenDecorator`) mevcut `LoadingIllustration_PH` prosedürel dokusunu ve `UIColors` paletini kullanır; yeni harici varlık eklenmedi.
 - WM.08 hava parçacıkları mevcut `Resources/Effects/Fx_Additive_PH.mat` + `SoftDot_PH.png` (kendi üretimimiz) üzerinden çalışır; yeni doku yok.
 - İkon atlası ve sinematik arka plan hâlâ `ArtIncoming/DEADZONE_Pack_01/` bekliyor (B-034).
+
+## Üs donatı propları (2026-12-02)
+- `Assets/_Game/Resources/Models/BaseProps.fbx` + `BaseProps_BaseMap.png`, `BaseProps_Emission.png`: 8 özgün prop (sandık, varil, kum torbası, jeneratör, anten, mühimmat kutusu, yakıt pompası, tezgâh). `ArtSource/Blender/build_base_props.py` ile Blender 5.3'te üretildi; tek 1024 atlas + tek malzeme; sahibi proje, harici varlık yok.
+- `BasePropDressing` Base sahnesinde 10 yerleşim; collider yok, seçimi engellemez; düşük poligon, mobil bütçe içinde.

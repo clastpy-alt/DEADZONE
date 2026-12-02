@@ -7,10 +7,10 @@ Tarih: 2026-12-01 · Değerlendiren: geliştirme ekibi (tek değerlendirici) · 
 | Kategori | Puan | Gerekçe (kanıt) |
 | --- | --- | --- |
 | İlk izlenim | 8/10 | Açılış splash'i (logo + amber çizgi, atlanabilir), premium giriş ekranı (illüstrasyon, logo, misafir/hesap/sunucu/ayarlar/dil/sürüm) ve üç dönen yükleme arka planı; gerçek v0.20.0 build'inde `-logintour` PASS (`Docs/Screenshots/login/build/01_login.png`, `02_servers.png`); splash kanıtı `Docs/Screenshots/splash/01_splash.png`. Sinematik 3D açılış yok. |
-| Grafik kalitesi | 5/10 | Üs genel görünümü tutarlı low-poly; PBR inşaat propları ile düz renk binalar arasında stil farkı var. |
+| Grafik kalitesi | 6/10 | Üs genel görünümü tutarlı low-poly; Blender üs propları (sandık, varil, kum torbası, jeneratör, anten) ve PBR inşaat propları detay katıyor. Gece aydınlatması okunaklı. |
 | Karakter kalitesi | 4/10 | Premium Marcus (Fab Renegade) iyi; diğer beş komutan düşük poligonlu prototip. |
 | Animasyon kalitesi | 4/10 | Idle/Walk/Run/Attack/Hit/Death çalışıyor; nefes/oturma/zafer animasyonu yok, idle statik. |
-| Bina görselleri | 6/10 | Yedi bina Blender modeli + HQ Core/Tier1–7; kimlikler ve seviyeler okunaklı. |
+| Bina görselleri | 7/10 | Yedi bina Blender modeli + HQ Core/Tier1–7 + üs donatı propları; kimlikler ve seviyeler okunaklı. |
 | Dünya haritası | 5/10 | Prosedürel low-poly, işlevsel; zombi sürüleri ve kaynak düğümleri ayırt edilebilir. |
 | Savaş sunumu | 5/10 | Harabe silüeti, moloz, barikat ve ışıklı pencereler eklendi; zombi hattı gerçek modellerle ve üç boyut varyantıyla çiziliyor. Magenta parçacık hatası (B-035) düzeltildi; efektler hâlâ yer tutucu. |
 | Arayüz kalitesi | 6/10 | Tutarlı renk/buton dili, TR/EN, okunaklı sayılar; bazı ekranlarda bilgi yoğunluğu yüksek. |

@@ -8,8 +8,8 @@ Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
 | --- | --- | --- | --- | --- | --- |
 | Temiz klon EditMode (HEAD ae811cc) | 1240 | 1223 | 0 | 17 | 0 |
 | Temiz klon PlayMode (HEAD ae811cc) | 119 | 111 | 0 | 8 | 0 |
-| Çalışma ağacı EditMode | 1240 | 1238 | 0 | 2 | 0 |
-| Çalışma ağacı PlayMode (giriş ekranı dahil) | 119 | 116 | 0 | 3 | 0 |
+| Çalışma ağacı EditMode | 1241 | 1239 | 0 | 2 | 0 |
+| Çalışma ağacı PlayMode (giriş ekranı dahil) | 120 | 117 | 0 | 3 | 0 |
 
 Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klon). Raporlar: `Reports/qa/20261201-222943`, `Reports/qa/20261201-230152` ve son koşu.
 
@@ -24,7 +24,8 @@ Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klo
 | `WorldEnvironmentPlayModeTests` | PlayMode | 2/2 | gerçek Base: gündüz > gece parlaklığı, kare kanıtı; yağmur parçacıkları canlı, URP materyal, magenta = 0 |
 | `LoginScreenPlayModeTests` | PlayMode | 1/1 | MainMenu dekorasyonu, sunucu seçimi kaydı, başlık/Oyna korunur, kare |
 | `LaunchSplashPlayModeTests` | PlayMode | 1/1 | Bootstrap splash görünür, menü yüklenir, splash söner, kare |
-| `AudioTests` (yeni efektler) | EditMode | 7/7 | zafer/yenilgi/sandık/araştırma sesleri duyulabilir ve farklı |
+| `BasePropDressingPlayModeTests` | PlayMode | 1/1 | Blender propları Base'de, collider yok, URP materyal |
+| `AudioTests` (yeni efektler) | EditMode | 8/8 | zafer/yenilgi/sandık/araştırma sesleri duyulabilir ve farklı |
 | `BattlePresentationPlayModeTests` | PlayMode | 1/1 | zombi hattı + magenta piksel = 0 |
 
 ## 3. Gerçek build doğrulaması
