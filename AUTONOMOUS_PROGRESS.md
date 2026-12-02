@@ -29,12 +29,13 @@ Güncelleme: 2026-12-01 (gece oturumu, 1.txt–8.txt sırası)
 - [x] Hava sesleri: yağmur/rüzgâr döngüleri, hava durumuna bağlı çalma/susma; `AudioTests` 8/8, `WorldEnvironmentPlayModeTests` 2/2; commit `a93c23e`; build + kapı PASS (EM 1241/1239, PM 119/116)
 - [x] Blender üs donatı seti: 8 özgün prop, tek 1024 atlas; `BasePropDressing` 10 yerleşim; `BasePropDressingPlayModeTests` 1/1; build 287 MB, turlar PASS; commit `08d413c`
 - [x] Ortak prop sanatı: `BasePropsArt`; savaş sokağında kum torbası/varil; testler 4/4 + PM 1/1; PC ölçümü 59,99 FPS / 225 MB; commit `ff3a785`
-- [ ] HEAD `ff3a785` temiz klon kapısı — sistem bellek güvenliği nedeniyle **durduruldu** (başarısız değil, yeniden başlatma kullanıcı/uygun bellek bekliyor). Son tamamlanmış temiz klon: `08d413c` EM 1241/1224, PM 120/112.
+- [x] `-perfquality` ölçüm anahtarı (5/5) ve zaman/hava duyarlı yükleme-giriş sanatı (9/9) — commit `f438137`, `c56b706`
+- [ ] `ff3a785`+ temiz klon kapısı ve build/üç preset ölçümü — **bellek guard'ı bekliyor** (6.090 MB < 6.144 MB); build kendiliğinden zorlanmıyor
 
 ## Sıradaki işler (engel durumu)
-1. Uygun bellekte `ff3a785` temiz klon kapısı (yalnız kullanıcı isterse/uygun bellek); sonrasında 7.txt §5–22 profesyonel sanat (lisans/bütçe kararı)
+1. Bellek açılınca: build + `-perfquality low/medium/high` ölçümleri + yeni HEAD temiz klon kapısı
 2. **8.txt:** `ArtIncoming/DEADZONE_Pack_01` yok (B-034).
-3. **Android:** SDK/cihaz yok (TOOL-006). **Ses:** lisanslı paket yok (DZ-014). **Çok oyunculu:** gerçek sunucu yok.
+3. **7.txt §5–22 profesyonel sanat:** lisans/bütçe kararı. **Android:** TOOL-006. **Ses:** DZ-014. **Çok oyunculu:** gerçek sunucu yok.
 
 ## Bilinen engeller
 - `ArtIncoming/DEADZONE_Pack_01` yok → 8.txt uygulanamaz (B-034)
