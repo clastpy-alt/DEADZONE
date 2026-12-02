@@ -181,7 +181,11 @@ namespace Deadzone.UI
             Vector2 focus = view.Focus;
             int x = Mathf.Clamp(Mathf.FloorToInt(focus.x), 0, WorldMap.Size - 1);
             int y = Mathf.Clamp(Mathf.FloorToInt(focus.y), 0, WorldMap.Size - 1);
-            WorldBiome biome = WorldRegions.BiomeAt(x, y);
+            // The 32×32 home map is always Survivor Outskirts; convert to the large-world tile first rather than
+            // feeding home coordinates into WorldRegions.BiomeAt (which painted the base as Desert Badlands).
+            WorldBiome biome = WorldGrid.TryHomeToWorld(x, y, out Vector2Int world)
+                ? WorldRegions.BiomeAt(world.x, world.y)
+                : WorldBiome.SurvivorOutskirts;
             positionChip.text = MilitaryPanel.L("world.hud.position", x, y, Loc.T(WorldRegions.KeyOf(biome)));
         }
 

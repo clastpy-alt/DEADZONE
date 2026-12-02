@@ -72,3 +72,17 @@ Tarih: 2026-12-02 · Kapsam: 1.txt–8.txt, tüm Unity projesi, mevcut kayıt/te
 - Yukarıdaki P0 yokluğu yalnız mevcut otomatik test + Windows build kanıtı içindir; gerçek Android cihaz ve gerçek çok oyunculu doğrulaması yapılmadı.
 - 8.txt paketi gelmeden ikon atlası/arka plan entegrasyonu yapılmaz.
 - Bu denetimde yeni sistem eklemek yerine kopuk sistemleri bağlamak esastır; önce G-01 ele alınır.
+
+## 6. Phase 02 ilerlemesi (2026-12-02)
+
+- **G-01 kısmi:** `WorldShieldService`, `WorldScoutService`, `WorldRelocationService` artık `Game.Shield/Scouts/Relocation` olarak bağlı. Dünya haritasında operasyon satırı kalkan/keşif/üs durumunu gösteriyor (`world.ops.*`), PlayMode harita testleri 5/5. Eylem arayüzü (kalkan verme, keşif gönderme, taşınma) büyük dünya oynanışı gelmeden açılmıyor; sahte buton yok.
+
+## 7. Phase 03 gerçek oyuncu gözlemi (build 15:57)
+
+Kanıt: `Docs/Screenshots/genesis/01_base.png`, `02_world_map.png`; `Docs/Screenshots/hq_v7`, `login/build`, `intro/01_intro.png`.
+
+- **Üs ilk bakış:** kaynak sayaçları, bina seviye rozetleri ve yan sekmeler okunaklı; üs propları görünür. Geliştirme build'i filigranı ("Development Build") alt navigasyonun sağ köşesini örtüyor; bu yalnız development build'e özgüdür, yayın build'inde görünmez.
+- **Dünya haritası:** koordinat/bölge çipi, 32×32 minimap ve operasyon satırı görünür. **Gerçek hata bulundu ve düzeltildi:** ev haritası koordinatı (16:16) büyük dünya bölgesi sanılıp "Çöl Çoraklığı" yazıyordu; artık "Hayatta Kalanların Bölgesi".
+- **HQ turu:** 8 durum PASS; yükseltme, gereksinim, maliyet, inşaat ve seviye 30 akışı gerçek exe'de çalışıyor.
+- **Giriş/sinematik:** Sinematik ve giriş ekranı gerçek build'de açılıyor; sunucu seçimi kaydediliyor.
+- **Oyuncu açısından eksik:** dünya haritasında büyük dünya (1200×1200) görünmüyor; sosyal/sohbet/sıralama ekranları yok; VIP/WS sunumları yok. Bunlar G-02…G-04 kapsamında.

@@ -75,8 +75,8 @@ namespace Deadzone.Tests.PlayMode
             yield return null;
             Assert.IsNotEmpty(screen.PositionChipText, "the persistent position chip is visible");
             StringAssert.Contains(":", screen.PositionChipText, "it shows map coordinates");
-            string region = Loc.T(WorldRegions.KeyOf(WorldRegions.BiomeAt(WorldMap.BaseX, WorldMap.BaseY)));
-            StringAssert.Contains(region, screen.PositionChipText, "it names the region under the camera");
+            string region = Loc.T(WorldRegions.KeyOf(Deadzone.World.WorldBiome.SurvivorOutskirts));
+            StringAssert.Contains(region, screen.PositionChipText, "the 32×32 home map is named Survivor Outskirts, not a large-world sector");
             Assert.IsTrue(screen.HasMiniMap, "the regional minimap is present");
             Assert.AreEqual(WorldMiniMap.Size, screen.MiniMapTexture.width);
             Assert.AreEqual(WorldMiniMap.Size, screen.MiniMapTexture.height);
