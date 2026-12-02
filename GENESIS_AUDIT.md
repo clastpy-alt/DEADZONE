@@ -86,3 +86,6 @@ Kanıt: `Docs/Screenshots/genesis/01_base.png`, `02_world_map.png`; `Docs/Screen
 - **HQ turu:** 8 durum PASS; yükseltme, gereksinim, maliyet, inşaat ve seviye 30 akışı gerçek exe'de çalışıyor.
 - **Giriş/sinematik:** Sinematik ve giriş ekranı gerçek build'de açılıyor; sunucu seçimi kaydediliyor.
 - **Oyuncu açısından eksik:** dünya haritasında büyük dünya (1200×1200) görünmüyor; sosyal/sohbet/sıralama ekranları yok; VIP/WS sunumları yok. Bunlar G-02…G-04 kapsamında.
+
+### Phase 07 ilk düzeltme
+- Envanterdeki "HIZLANDIRMA" hızlı eylem düğmesi alt navigasyonun etiketlerini örtüyordu; navigasyonun üstüne taşındı (y=190). İçerik kaydırılabilir olduğu için son satırın bir kısmını örtebilir; kalıcı çözüm için envanter içerik alt boşluğu ileride eklenecek.

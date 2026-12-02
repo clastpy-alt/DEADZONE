@@ -112,7 +112,8 @@ namespace Deadzone.UI
             rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
             rect.pivot = new Vector2(1f, 0f);
             rect.sizeDelta = new Vector2(300f, 96f);
-            rect.anchoredPosition = new Vector2(-24f, 24f);
+            // Floating quick action above the persistent bottom navigation (it may overlap the last scroll row by design).
+            rect.anchoredPosition = new Vector2(-24f, 190f);
 
             var image = go.GetComponent<Image>();
             image.color = new Color(0.16f, 0.17f, 0.19f, 0.96f);
