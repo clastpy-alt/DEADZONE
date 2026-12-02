@@ -92,3 +92,5 @@ Topla/İptal toast'ının elle görsel doğrulaması (B-008); gerçek cihaz/Andr
 - `LoginScreenPlayModeTests`: "Sinematik" düğmesi prologu açar/kapatır.
 - `WorldMiniMapTests` (EditMode, 3): keşfedilmemiş koyu, üs altın, seçim beyaz, düğüm renkleri farklı, 32×32 doku.
 - `WorldMapRoutePreviewPlayModeTests.HudChip_ShowsCurrentCoordinatesAndRegion` (PlayMode): koordinat/bölge çipi ve minimap gerçek haritada görünür.
+- `AllianceEmblemArtTests` (EditMode, 3): şekil içi dolu/dışı saydam, şekil ve renk farkı, sprite önbelleği.
+- `AllianceTests.Emblem_LeaderCanSet_OthersCannot_AndOutOfRangeIsRejected` (EditMode): R5/R1 yetkisi, aralık reddi, kayıt.

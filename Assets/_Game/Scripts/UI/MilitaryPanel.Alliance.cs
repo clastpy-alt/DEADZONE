@@ -57,7 +57,34 @@ namespace Deadzone.UI
                 return;
             }
 
-            NewText(content, $"[{alliance.State.tag}] {alliance.State.name}  ·  " + L("alliance.rank", (int)alliance.PlayerRank), 32, UIColors.Gold);
+            RectTransform header = NewRow(content, 88);
+            Image emblem = NewImage("AllianceEmblem", header, Color.white);
+            emblem.sprite = AllianceEmblemArt.Get(alliance.EmblemShape, alliance.EmblemColor);
+            emblem.preserveAspect = true;
+            emblem.raycastTarget = false;
+            var emblemLayout = emblem.gameObject.AddComponent<LayoutElement>();
+            emblemLayout.preferredWidth = 64; emblemLayout.preferredHeight = 64;
+            NewText(header, $"[{alliance.State.tag}] {alliance.State.name}  ·  " + L("alliance.rank", (int)alliance.PlayerRank), 32, UIColors.Gold)
+                .gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+
+            if (alliance.PlayerCan(AllianceAction.EditNotice))
+            {
+                NewText(content, Loc.T("alliance.emblem"), 26, UIColors.TextSecondary);
+                RectTransform shapes = NewRow(content, 60);
+                for (int i = 0; i < AllianceService.EmblemShapeCount; i++)
+                {
+                    int captured = i;
+                    Choice(shapes, Loc.T("alliance.emblem.shape." + i), () => Act(() => ShowAlliance(alliance.SetEmblem(captured, alliance.EmblemColor))),
+                        alliance.EmblemShape == i ? UIColors.Gold : UIColors.MilitaryGreen);
+                }
+                RectTransform colors = NewRow(content, 60);
+                for (int i = 0; i < AllianceService.EmblemColorCount; i++)
+                {
+                    int captured = i;
+                    Choice(colors, Loc.T("alliance.emblem.color." + i), () => Act(() => ShowAlliance(alliance.SetEmblem(alliance.EmblemShape, captured))),
+                        alliance.EmblemColor == i ? UIColors.Gold : UIColors.MilitaryGreen);
+                }
+            }
             string[] sections = { "alliance.members", "alliance.aid", "alliance.shop", "alliance.rally", "alliance.titan", "alliance.competition", "territory.title" };
             RectTransform rowA = NewRow(content, 70);
             RectTransform rowB = NewRow(content, 70);

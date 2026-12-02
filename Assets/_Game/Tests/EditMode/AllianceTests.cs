@@ -691,5 +691,20 @@ namespace Deadzone.Tests
             Assert.AreEqual(AllianceService.MaxTechLevel, a.techs[0].level);
             Assert.AreEqual(0, a.garrison.Count);
         }
+
+        [Test]
+        public void Emblem_LeaderCanSet_OthersCannot_AndOutOfRangeIsRejected()
+        {
+            Found();
+            Assert.AreEqual(0, alliance.EmblemShape);
+            Assert.AreEqual(AllianceResult.Success, alliance.SetEmblem(4, 2));
+            Assert.AreEqual(4, alliance.EmblemShape);
+            Assert.AreEqual(2, alliance.EmblemColor);
+            Assert.AreEqual(AllianceResult.InvalidAmount, alliance.SetEmblem(AllianceService.EmblemShapeCount, 0));
+            Assert.AreEqual(AllianceResult.InvalidAmount, alliance.SetEmblem(0, AllianceService.EmblemColorCount));
+            SetRank(AllianceRank.R1);
+            Assert.AreEqual(AllianceResult.NoPermission, alliance.SetEmblem(1, 1));
+            Assert.AreEqual(4, alliance.EmblemShape, "the rejected change leaves the emblem untouched");
+        }
     }
 }

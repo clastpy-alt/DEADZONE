@@ -8,7 +8,7 @@ Tarih: 2026-12-01 · Unity 6000.6.10f1 · Sürüm: Windows Playtest v0.20.0
 | --- | --- | --- | --- | --- | --- |
 | Temiz klon EditMode (HEAD 2ad32f9) | 1245 | 1228 | 0 | 17 | 0 |
 | Temiz klon PlayMode (HEAD 2ad32f9) | 121 | 113 | 0 | 8 | 0 |
-| Çalışma ağacı EditMode | 1248 | 1246 | 0 | 2 | 0 |
+| Çalışma ağacı EditMode | 1252 | 1250 | 0 | 2 | 0 |
 | Çalışma ağacı PlayMode (giriş ekranı dahil) | 122 | 119 | 0 | 3 | 0 |
 
 Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klon). Raporlar: `Reports/qa/20261201-222943`, `Reports/qa/20261201-230152` ve son koşu.
@@ -29,6 +29,7 @@ Komut: `pwsh -File Tools/qa_all.ps1` (çalışma ağacı) ve `-Clean` (temiz klo
 | `IntroCinematicTests` | EditMode | 2/2 | 5 panel TR/EN, geçerli varyant |
 | `IntroCinematicPlayModeTests` | PlayMode | 1/1 | prolog açılır, ilk panel, Atla kapatır, kare |
 | `BasePropDressingPlayModeTests` | PlayMode | 1/1 | Blender propları Base'de, collider yok, URP materyal |
+| `AllianceEmblemArtTests` | EditMode | 3/3 | şekil/renk pikselleri, önbellek |
 | `AudioTests` (yeni efektler) | EditMode | 8/8 | zafer/yenilgi/sandık/araştırma sesleri duyulabilir ve farklı |
 | `BattlePresentationPlayModeTests` | PlayMode | 1/1 | zombi hattı + magenta piksel = 0 |
 

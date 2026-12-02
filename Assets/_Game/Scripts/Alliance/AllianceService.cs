@@ -46,6 +46,8 @@ namespace Deadzone.Alliance
         public const bool IsSimulated = true;
         public const int CreateCostGold = 5000;
         public const int MaxNameLength = 20;
+        public const int EmblemShapeCount = 6;
+        public const int EmblemColorCount = 6;
 
         private readonly AllianceContext c;
 
@@ -55,6 +57,8 @@ namespace Deadzone.Alliance
             if (c.data.alliance == null) c.data.alliance = new AllianceSaveData();
             if (c.data.alliance.rally == null) c.data.alliance.rally = new RallyData();
             if (c.data.alliance.titan == null) c.data.alliance.titan = new TitanHuntData();
+            if (c.data.alliance.emblemShape < 0 || c.data.alliance.emblemShape >= EmblemShapeCount) c.data.alliance.emblemShape = 0;
+            if (c.data.alliance.emblemColor < 0 || c.data.alliance.emblemColor >= EmblemColorCount) c.data.alliance.emblemColor = 0;
         }
 
         public AllianceSaveData State => c.data.alliance;
@@ -171,6 +175,22 @@ namespace Deadzone.Alliance
             if (!PlayerCan(AllianceAction.Disband)) return AllianceResult.NoPermission;
             State.members.RemoveAll(m => !m.isPlayer);
             return Leave();
+        }
+
+        public int EmblemShape => Joined ? State.emblemShape : 0;
+        public int EmblemColor => Joined ? State.emblemColor : 0;
+
+        /// <summary>2.txt §3: officers/leader pick a preset shape and colour; the emblem is part of the alliance save.</summary>
+        public AllianceResult SetEmblem(int shape, int color)
+        {
+            if (!Joined) return AllianceResult.NotInAlliance;
+            if (!PlayerCan(AllianceAction.EditNotice)) return AllianceResult.NoPermission;
+            if (shape < 0 || shape >= EmblemShapeCount || color < 0 || color >= EmblemColorCount) return AllianceResult.InvalidAmount;
+            if (State.emblemShape == shape && State.emblemColor == color) return AllianceResult.Success;
+            State.emblemShape = shape;
+            State.emblemColor = color;
+            Changed();
+            return AllianceResult.Success;
         }
 
         public AllianceResult SetNotice(string notice)

@@ -127,6 +127,9 @@ namespace Deadzone.Alliance
         public string name = "";
         public string tag = "";
         public string notice = "";
+        /// <summary>2.txt §3 alliance emblem designer: shape index 0..5 and colour index 0..5.</summary>
+        public int emblemShape;
+        public int emblemColor;
         public int simSeed;
         public List<AllianceMemberData> members = new List<AllianceMemberData>();
         public List<AidRequestData> aidRequests = new List<AidRequestData>();
