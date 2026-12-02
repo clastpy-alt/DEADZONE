@@ -42,10 +42,15 @@ namespace Deadzone.Tests
             try
             {
                 int pieces = 0;
+                bool hasDressingProps = false;
                 foreach (Transform child in root.transform)
+                {
                     if (child.name.StartsWith("Scenery")) pieces++;
+                    if (child.name.StartsWith("Scenery_Prop")) hasDressingProps = true;
+                }
                 Assert.GreaterOrEqual(pieces, BattlePresentationStage.SceneryPieces,
                     "skyline, windows, rubble, barricades and the beacon are built");
+                Assert.IsTrue(hasDressingProps, "the original Blender props dress the battle street too");
                 foreach (Transform child in root.transform)
                     if (child.name.StartsWith("Scenery_Block"))
                         Assert.Greater(child.localPosition.z, 10f, "backdrop blocks sit behind the enemy line");

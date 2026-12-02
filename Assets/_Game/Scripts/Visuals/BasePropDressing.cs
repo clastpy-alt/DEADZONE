@@ -13,9 +13,6 @@ namespace Deadzone.Visuals
     /// </summary>
     public sealed class BasePropDressing : MonoBehaviour
     {
-        public const string ModelPath = "Models/BaseProps";
-        public const string BaseMapPath = "Models/BaseProps_BaseMap";
-        public const string EmissionPath = "Models/BaseProps_Emission";
         public const string RootName = "[BaseProps]";
 
         public static BasePropDressing Instance { get; private set; }
@@ -75,7 +72,7 @@ namespace Deadzone.Visuals
 
         private void Build()
         {
-            GameObject source = Resources.Load<GameObject>(ModelPath);
+            GameObject source = BasePropsArt.LoadModel();
             if (source == null)
             {
                 Debug.Log("[DEADZONE] Base prop models not installed; the placeholder environment stays as is.");
@@ -84,7 +81,7 @@ namespace Deadzone.Visuals
             HasModel = true;
             GameObject donor = Instantiate(source);
             donor.name = "BasePropsDonor";
-            Material material = CreateMaterial();
+            Material material = BasePropsArt.Material();
             foreach (Renderer renderer in donor.GetComponentsInChildren<Renderer>(true))
             {
                 if (material != null) renderer.sharedMaterial = material;
@@ -93,46 +90,14 @@ namespace Deadzone.Visuals
             }
             foreach (Placement placement in Layout)
             {
-                Transform part = FindPart(donor.transform, placement.Name);
-                if (part == null) continue;
-                GameObject clone = Instantiate(part.gameObject, transform, false);
-                clone.name = "BaseProp_" + placement.Name;
-                clone.transform.position = placement.Position;
-                clone.transform.rotation = Quaternion.Euler(0f, placement.Yaw, 0f);
-                clone.transform.localScale = Vector3.one * placement.Scale;
-                foreach (Collider collider in clone.GetComponentsInChildren<Collider>(true)) Destroy(collider);
+                Transform part = BasePropsArt.FindPart(donor.transform, placement.Name);
+                GameObject clone = BasePropsArt.Clone(transform, part, "BaseProp_" + placement.Name,
+                    placement.Position, placement.Yaw, placement.Scale, material);
+                if (clone == null) continue;
                 props.Add(clone);
                 PropCount++;
             }
             Destroy(donor);
-        }
-
-        private static Transform FindPart(Transform root, string name)
-        {
-            foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
-            {
-                if (child == root) continue;
-                if (child.name == name || child.name.StartsWith(name + ".")) return child;
-            }
-            return null;
-        }
-
-        private static Material CreateMaterial()
-        {
-            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) return null;
-            var material = new Material(shader) { name = "BaseProps_PH" };
-            Texture2D baseMap = Resources.Load<Texture2D>(BaseMapPath);
-            if (baseMap != null) material.SetTexture("_BaseMap", baseMap);
-            Texture2D emission = Resources.Load<Texture2D>(EmissionPath);
-            if (emission != null)
-            {
-                material.SetTexture("_EmissionMap", emission);
-                material.EnableKeyword("_EMISSION");
-                material.SetColor("_EmissionColor", Color.white * 1.6f);
-                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-            }
-            return material;
         }
 
         private void OnDestroy()

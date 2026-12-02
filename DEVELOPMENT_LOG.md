@@ -852,3 +852,5 @@ Resmî Unity paketleri manifest'e eklendi (ProBuilder, AI Navigation, Rigging, A
 - **v0.20.0 yeniden derlendi (06:44, 286 MB):** hava sesleri dahil; `-hqtour` ve `-logintour` **RESULT: PASS**.
 - **Blender üs donatı seti (7.txt §20):** `build_base_props.py` ile 8 özgün prop (sandık, varil, kum torbası, jeneratör, anten, mühimmat, yakıt pompası, tezgâh) tek 1024 atlasla üretildi; `BasePropDressing` Base sahnesine 10 adet yerleştirir (collider yok). `BasePropDressingPlayModeTests` 1/1; kanıt `Docs/Screenshots/base_props/01_base_props.png`. Toplam ek ~0,7 MB.
 - **Temiz klon kapısı (HEAD 08d413c):** EditMode **1241 / 1224 geçti / 0 hata / 17 atlandı**, PlayMode **120 / 112 geçti / 0 hata / 8 atlandı**. Blender propları temiz klonda da yükleniyor.
+- **Savaş + üs ortak prop sanatı:** `BasePropsArt` yardımcısı; savaş sahnesinde kum torbası/variller (`Scenery_Prop_*`). BattlePresentation testleri 4/4 + PlayMode kare testi 1/1. v0.20.0 yeniden derlendi; `-hqtour`/`-logintour` PASS.
+- **PC performans ölçümü (v0.20.0):** 59,99 FPS, p99 16,67 ms, en kötü 17,04 ms, 225 MB (RX 580, 540×960, High, Base+Map). PERFORMANCE_REPORT.md'ye işlendi; mobil değildir.

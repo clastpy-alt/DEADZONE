@@ -139,6 +139,23 @@ namespace Deadzone.Visuals
             barricadeB.transform.localRotation = Quaternion.Euler(0f, -9f, 0f);
 
             Piece(root, "Scenery_Beacon", new Vector3(-3f, 9.2f, 27f), new Vector3(0.22f, 0.22f, 0.22f), glow);
+            AddDressingProps(root);
+        }
+
+        /// <summary>Reuse the original Blender base props (sandbags, barrels) on the battle street.</summary>
+        private static void AddDressingProps(Transform root)
+        {
+            GameObject source = BasePropsArt.LoadModel();
+            if (source == null) return;
+            GameObject donor = Object.Instantiate(source);
+            Material material = BasePropsArt.Material();
+            BasePropsArt.Clone(root, BasePropsArt.FindPart(donor.transform, "Sandbags"), "Scenery_Prop_Sandbags",
+                new Vector3(2.4f, 0f, 6.8f), 18f, 1.2f, material);
+            BasePropsArt.Clone(root, BasePropsArt.FindPart(donor.transform, "Barrel"), "Scenery_Prop_Barrel_A",
+                new Vector3(-3.6f, 0f, 7f), 0f, 1.2f, material);
+            BasePropsArt.Clone(root, BasePropsArt.FindPart(donor.transform, "Barrel"), "Scenery_Prop_Barrel_B",
+                new Vector3(4.8f, 0f, 7.4f), 0f, 1.1f, material);
+            BasePropsArt.Kill(donor);
         }
 
         private static Material Material(ref Material slot, string name, Color color)

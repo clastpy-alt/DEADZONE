@@ -58,3 +58,17 @@ Not: 60 FPS hedefi bu PC'de kilitli çalışıyor; bu, gerçek 4 GB Android ciha
 | İttifak | 60,0 | 16,7 ms | 16,8 ms | 168 MB |
 
 Not: Birlikler sekmesindeki küçük sıçrama (23,6 ms) saniyelik yeniden çizimden gelir; mobilde ölçülmedi, ölçülene kadar risk olarak not edilir (azaltma: satır havuzu).
+
+## v0.20.0 PC ölçümü (2026-12-02, gece/gündüz + hava + proplar) — mobil DEĞİL
+`Builds/Windows/Playtest` gerçek build, `-perfprobe 15 -perfscene Base -perftab Map -perfquit`.
+
+| Ölçüt | Değer |
+| --- | --- |
+| Ortalama FPS | **59,99** |
+| Ortalama / p50 / p95 / p99 | 16,67 / 16,67 / 16,67 / 16,67 ms |
+| En kötü kare | 17,04 ms |
+| Ayrılan bellek | **225 MB** (Mono 14 MB) |
+| Çözünürlük / kalite | 540×960 / High |
+| GPU / RAM | Radeon RX 580 / 16 GB (MS-7D14) |
+
+Not: Bu bir Windows PC ölçümüdür; 4 GB Android cihaz performansının kanıtı değildir. Android ölçümü TOOL-006 nedeniyle yapılamıyor.
