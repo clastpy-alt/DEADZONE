@@ -106,3 +106,8 @@
 ## B-037 · Destroy edit modda hata (savaş sahnesi test; 2026-12-01) — ÇÖZÜLDÜ
 - Belirti: `BattleVfxPool/WorldMapZombieCrowd.Dispose` EditMode testlerinde `Destroy may not be called from edit mode` hatası.
 - Düzeltme: `Kill()` yardımcısı (`isPlaying ? Destroy : DestroyImmediate`); `BattlePresentationStage.Piece` ve `WorldMapZombieCrowd.Dispose` yönlendirdi.
+
+## B-038 · Windows build bellek guard'ına takılıyor (2026-12-02)
+- Belirti: `build_windows.ps1` art arda `Free RAM ~5.9–6.1 GB < 6.144 GB` ile engelleniyor; harici uygulamalar (msedgewebview2 ~1,26 GB, OmniRoute ~1,18 GB, birden çok Claude süreci) belleği tutuyor.
+- Etki: zaman/hava duyarlı sanat ve `-perfquality` kodu hedefli testlerden geçti (9/9) ama yeni build + üç preset ölçümü yapılamadı. **Çalışan v0.20.0 (07:14, 287 MB) korunuyor**, kısmi build yok.
+- Çözüm: kullanıcı uygulamaları kapatmadan guard zorlanmaz. Boş RAM ≥ 6,4 GB olduğunda `pwsh -File build_windows.ps1` → `-hqtour`, `-logintour`, `-perfprobe 12 -perfquality low/medium/high` koşulacak.
